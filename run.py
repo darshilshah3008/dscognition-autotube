@@ -37,7 +37,7 @@ def mmss(t: float) -> str:
 
 
 def build_description(lang: str, script: dict, chapters: list[tuple[float, str]], evidence: list[dict],
-                      images: list[dict | None]) -> str:
+                      images: list[list[dict]], footer: str = "") -> str:
     L = LABELS[lang]
     used_ids = {x for s in script["segments"] for x in s.get("evidence", [])}
     seen, src_lines = set(), []
@@ -49,15 +49,20 @@ def build_description(lang: str, script: dict, chapters: list[tuple[float, str]]
                 seen.add(u)
                 src_lines.append(f"• {(t[:48].strip() or domain(u))} — {u}")
     credits = []
-    for im in images:
-        if im and im["credit"] not in [c.split(" — ")[0] for c in credits]:
+    seen_pages = set()
+    for im in (g for seg_imgs in images for g in seg_imgs):
+        if im["page"] not in seen_pages:
+            seen_pages.add(im["page"])
             credits.append(f"{im['credit']} — {im['page']}")
-    tags = [t for t in script.get("tags", []) if " " not in t][:3]
+    tags = sorted(script.get("tags", []), key=lambda t: " " in t)[:3]
     head = [script["description_intro"], "", f"⏱ {L['ch']}", *[f"{mmss(t)} {h}" for t, h in chapters], ""]
     tail = []
     if credits:
-        tail += [f"🖼 {L['img']}", *credits[:15], ""]
-    tail += [f"ℹ️ {L['about']}", "", " ".join(f"#{t}" for t in tags)]
+        tail += [f"🖼 {L['img']}", *credits[:30], ""]
+    tail += [f"ℹ️ {L['about']}", ""]
+    if footer:
+        tail += ["──────────", footer.strip(), ""]
+    tail += [" ".join(f"#{t.replace(' ', '')}" for t in tags)]
     # YouTube caps descriptions at 5000 characters. Credits and the disclosure always stay;
     # sources fill the space that is left, official sources first.
     budget = 4850 - len("\n".join(head + tail)) - len(L["src"]) - 4
@@ -90,10 +95,12 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     video = render.concat(parts, wd / f"video_{lang}.mp4", cfg["video"].get("music_file"), cfg["video"]["music_volume_db"])
     full_srt = wd / f"captions_{lang}.srt"
     tts.write_srt(all_cues, full_srt)
-    first_img = next((im for im in images if im), None)
+    first_img = next((g for seg_imgs in images for g in seg_imgs), None)
     thumb = render.thumbnail(script["thumbnail_text"], first_img, cfg["channel"]["name"], wd / f"thumb_{lang}.jpg")
     meta = {"title": script["title"], "tags": script.get("tags", []),
-            "description": build_description(lang, script, chapters, evidence, images), "duration_s": round(t, 1)}
+            "description": build_description(lang, script, chapters, evidence, images,
+                                                 cfg["channel"].get("description_footer", "")),
+            "duration_s": round(t, 1)}
     (wd / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     for pat in ("seg_*.mp4", "seg_*.ffconcat", "seg_*.mp3"):
         for p in wd.glob(pat):
@@ -177,9 +184,12 @@ def main():
         seg["source_urls"] = [u for x in seg.get("evidence", []) if x in ev for u in ev[x]["urls"]]
 
     if args.offline and data.get("test_image"):
-        images = [{"path": data["test_image"], "credit": "Test image, CC0", "page": "local"}] * len(script["segments"])
-    else:
+        images = [[{"path": data["test_image"], "credit": "Test image, CC0", "page": "local", "title": "test"}]
+                  for _ in script["segments"]]
+    elif args.offline:
         images = visuals.find_images(script["segments"], workdir)
+    else:
+        images = visuals.find_images(script["segments"], workdir, choose=lambda l: research.choose_images(cfg, l))
     langs = [l for l in cfg["languages"] if not args.langs or l["code"] in args.langs.split(",")]
     uploads, made, failed = {}, [], []
     for lc in langs:

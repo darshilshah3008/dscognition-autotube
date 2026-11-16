@@ -164,27 +164,31 @@ Angle: {angle}
 EVIDENCE (the only facts you may use):
 {_ev_block(evidence)}
 
-Write a ~{words}-word narration split into 9-14 segments (each 60-120 words).
-Segment 1: a strong hook (the most important fact) + what the viewer will learn. Do not greet with "hello guys".
+Write a ~{words}-word narration split into 8-10 segments (each 60-95 words). Viewers leave quickly, so:
+- Segment 1 is the hook: open with the single most striking fact in one short sentence, then pose the India
+  question the video answers, then one line on what the viewer will learn. No greeting, no "in this video we will".
+- Every segment must earn its place with concrete facts; cut background that the story does not need.
+- Short spoken sentences. One idea per sentence. End most segments with a line that pulls into the next.
 Then, in this order:
 - The news: what happened, how the technology works, key numbers, who is involved, what is planned next.
 - Where India stands: India's programmes and status in this same area.
-- The gap: sourced comparison of India vs the leaders (be fair and factual, neither boastful nor dismissive).
-- How India can improve: 2-3 segments presenting recommendations ONLY from the evidence, always attributed
+- The gap: sourced comparison of India vs the leaders (fair and factual, neither boastful nor dismissive).
+- How India can improve: 1-2 segments presenting recommendations ONLY from the evidence, always attributed
   ("The Parliamentary Standing Committee on Defence recommended...", "Analysts at MP-IDSA argue...").
   Never present your own opinion as a recommendation.
 - Opportunities: what this means for Indian engineers, startups and industry, only if the evidence supports it.
 Last segment: 3-point recap + this call to action: "{cfg['channel']['call_to_action']}"
 
 Return JSON:
-{{"title": "YouTube title, max 90 chars, accurate, keyword-rich",
-  "thumbnail_text": "2-5 punchy words for the thumbnail",
-  "description_intro": "2-3 sentence factual summary for the description",
-  "tags": ["10-15 search tags"],
+{{"title": "max 60 characters; a short question or contrast that names the news AND India, e.g. 'SpaceX Caught a Starship. Where Does ISRO Stand?'; accurate, no clickbait the facts don't support",
+  "thumbnail_text": "2-4 punchy words for the thumbnail",
+  "description_intro": "2-3 sentence factual summary for the description; the first sentence states the news",
+  "tags": ["20-25 search tags: start with broad terms people type (e.g. ISRO, SpaceX, space news India, ISRO vs SpaceX, defence news India), then specific ones; every tag must match the video's content"],
   "segments": [{{"heading": "on-screen heading, max 6 words",
                 "narration": "spoken text",
                 "evidence": ["E1", "E4"],
-                "image_query": "2-4 word Wikimedia Commons search for a REAL photo of the concrete subject, e.g. 'PSLV launch' or 'HAL Tejas'"}}]}}"""
+                "key_stat": {{"value": "ONE number with unit that is spoken in this segment, e.g. '70 m' or 'Rs 8,240 crore' (or null if none stands out)", "label": "max 5 words saying what the number is"}},
+                "image_queries": ["2-3 different Wikimedia Commons searches (2-4 words each) for REAL photos of the concrete subjects of this segment, e.g. 'PSLV launch', 'Satish Dhawan Space Centre', 'HAL Tejas'"]}}]}}"""
     return ask_json(cfg["models"]["writer"], sys, user, 12000)
 
 
@@ -242,7 +246,11 @@ Return JSON: {{"verdicts": [{{"id": "S0.0", "verdict": "...", "reason": "short"}
     segs = []
     for si, seg in enumerate(script["segments"]):
         if keep.get(si):
-            segs.append({**seg, "narration": " ".join(keep[si])})
+            narration = " ".join(keep[si])
+            ks = seg.get("key_stat") or None
+            if ks and not (ks.get("value") and _nums(str(ks["value"])) and _nums(str(ks["value"])) <= _nums(narration)):
+                ks = None  # a stat card may only show a number that is actually spoken (and fact-checked)
+            segs.append({**seg, "narration": narration, "key_stat": ks})
     out = {**script, "segments": segs}
     report["removed_ratio"] = len(report["removed"]) / max(1, report["total"])
     report["words"] = sum(len(s["narration"].split()) for s in segs)
@@ -258,7 +266,8 @@ def translate_hindi(cfg, script: dict) -> dict | None:
            "digits exactly as in the source, keep names and units. Never convert units or currencies (no "
            "lakh/crore conversion) and never round.")
     src = {k: script[k] for k in ("title", "thumbnail_text", "description_intro", "tags")}
-    src["segments"] = [{"heading": s["heading"], "narration": s["narration"]} for s in script["segments"]]
+    src["segments"] = [{"heading": s["heading"], "narration": s["narration"],
+                        "stat_label": (s.get("key_stat") or {}).get("label", "")} for s in script["segments"]]
     user = ("Translate this JSON into Hindi (Devanagari). Keep the same keys and segment count. "
             "The title should be Hindi with 1-2 key English search terms. Tags: mix of Hindi and English.\n\n"
             + json.dumps(src, ensure_ascii=False))
@@ -288,5 +297,20 @@ def translate_hindi(cfg, script: dict) -> dict | None:
         if dropped:  # usually digits written as words; not a factual risk, so only logged
             log.warning("hindi omits or spells out some source numbers: %s", dropped)
         return {**script, **{k: hi[k] for k in ("title", "thumbnail_text", "description_intro", "tags")},
-                "segments": [{**a, "heading": b["heading"], "narration": b["narration"]} for a, b in zip(script["segments"], segs)]}
+                "segments": [{**a, "heading": b["heading"], "narration": b["narration"],
+                              "key_stat": ({**a["key_stat"], "label": b.get("stat_label") or a["key_stat"]["label"]}
+                                           if a.get("key_stat") else None)}
+                             for a, b in zip(script["segments"], segs)]}
     return None
+
+
+# ------------------------------------------------------------------ 6. image choice
+def choose_images(cfg, listing: list[dict]) -> dict:
+    sys = ("You pick photographs for a serious defence & space explainer video. For each segment choose up to 3 "
+           "candidates that genuinely show the subject being discussed (the actual rocket, aircraft, ship, facility, "
+           "organisation building, or a closely related real scene). Reject anything humorous, souvenirs, toys, "
+           "merchandise, logos, charts, unrelated subjects, or photos of a different vehicle than the one discussed. "
+           "It is better to return fewer images, or none, than a poor match. Prefer variety across segments.")
+    user = ("Segments and candidates:\n" + json.dumps(listing, ensure_ascii=False) +
+            '\n\nReturn {"picks": {"<segment index>": [candidate i, ...]}} with the best first.')
+    return ask_json(cfg["models"]["picker"], sys, user, 3000).get("picks", {})

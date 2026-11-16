@@ -12,11 +12,11 @@ There are no manual steps after setup.
 | 2. Pick the topic | Claude picks the strongest story for your audience. On a slow news day it uses the next topic from the `evergreen_topics` list in `config.yaml`. |
 | 3. Research with citations | Claude reads the full articles and runs up to 8 web searches to confirm each fact with a second source. **Only facts with a verbatim quote from a source are kept.** |
 | 4. Source gate | The run stops if there are fewer than 15 cited facts, or if there's no official source and fewer than 3 independent sites. |
-| 5. Script | A ~1,100-word script (7–8 min). Each segment lists the evidence IDs it relies on. |
+| 5. Script | A ~750-word script (5–6 min) that opens with the most striking fact. Each segment lists the evidence IDs it relies on. |
 | 6. Fact-check | A **different model** checks every sentence against the quotes. Sentences that are unsupported or contradicted get deleted, and any number not found in the sources gets deleted too. If more than 15% fails, or fewer than 650 words survive, the script is rewritten once. If it fails again, **nothing is published that day**. |
 | 7. Hindi version | Translated from the checked English script, adding no new facts. If any number differs from the English, the Hindi video is skipped. |
 | 8. Voice | Microsoft neural voices (free): `en-IN-PrabhatNeural` and `hi-IN-MadhurNeural`. |
-| 9. Visuals | Real photos from Wikimedia Commons and NASA, limited to licences that allow reuse (CC0, CC BY, CC BY-SA, public domain). Each one is credited on screen and in the description. Each segment also shows its source sites, a slow pan, captions burned in, and a thumbnail. |
+| 9. Visuals | Real photos from Wikimedia Commons and NASA, limited to licences that allow reuse (CC0, CC BY, CC BY-SA, public domain). Each one is credited on screen and in the description. A model picks the photos that really show the subject and rejects joke or merchandise images. The picture changes about every 9 seconds with a slow zoom. Each segment shows its source sites, burned-in captions and, where one stands out, a large on-screen number that is spoken and fact-checked. |
 | 10. Upload | YouTube Data API: video, thumbnail, captions file, chapters, a full **Sources** list, image credits, and the AI-voice disclosure (`containsSyntheticMedia`). |
 
 The video, script, evidence and fact-check report (with every deleted sentence and the reason) are kept as a

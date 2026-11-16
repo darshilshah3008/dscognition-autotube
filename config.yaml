@@ -12,6 +12,16 @@ channel:
     for Indian engineers, startups and industry. Audience: Indian students, engineers and
     professionals who want to contribute to India's defence and space sectors.
   call_to_action: "Subscribe to DS Cognition Hub for daily defence and space explainers."
+  description_footer: |
+    NAMASTE FRIENDS, welcome to DS Cognition Hub.
+
+    Our mission:
+    1) Help you see the opportunity areas in defence and space, so you can build skills there and contribute to India's progress.
+    2) Show that you can contribute to society as a creator and problem-solver, and need not depend only on a job.
+
+    Telegram: t.me/DS_Cognition_Hub
+    Facebook: https://www.facebook.com/DS_Cognition_Hub-428576724630693/
+    Twitter: https://twitter.com/darshilshah3008
 
 languages:
   - code: en
@@ -38,8 +48,8 @@ models:
   max_web_searches: 8
 
 video:
-  min_words: 650                   # below this (after fact-check) the video is NOT published
-  target_words: 1100               # ~7-8 minutes of narration
+  min_words: 450                   # below this (after fact-check) the video is NOT published
+  target_words: 750                # ~5-6 minutes of narration
   max_unsupported_ratio: 0.15      # abort if >15% of sentences fail fact-check
   burn_captions: true
   music_file: assets/music.mp3     # optional; used only if the file exists (royalty-free only!)

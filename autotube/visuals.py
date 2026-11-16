@@ -7,6 +7,9 @@ from pathlib import Path
 
 from .common import http, log
 
+# file titles that signal joke, merchandise or non-photo images
+JUNK = re.compile(r"banana|meme|memento|souvenir|toy\b|lego|cosplay|logo|infographic|diagram|\bmap\b|patch|stamp|"
+                  r"coin|poster|cartoon|drawing|screenshot|selfie|cake|costume|t-shirt|mug\b", re.I)
 ALLOWED = re.compile(r"^(cc0|cc by(-sa)? ?\d|cc-by(-sa)?-\d|public domain|pd[- ]|pdm)", re.I)
 
 
@@ -21,7 +24,7 @@ def commons(query: str, n: int = 12) -> list[dict]:
     pages = None
     for attempt in range(3):  # Commons rate-limits bursts; back off and retry
         try:
-            time.sleep(1.5 * (attempt + 1))
+            time.sleep(2.0 * (attempt + 1) ** 2)
             r = http().get("https://commons.wikimedia.org/w/api.php", params=p, timeout=25)
             pages = r.json().get("query", {}).get("pages", {})
             break
@@ -38,7 +41,11 @@ def commons(query: str, n: int = 12) -> list[dict]:
             continue
         if ii.get("width", 0) < 1000 or ii.get("width", 0) < ii.get("height", 1) * 1.1:  # want landscape, large
             continue
+        title = re.sub(r"^File:|\.[A-Za-z]{3,4}$", "", pg.get("title", ""))
+        if JUNK.search(title):
+            continue
         out.append({"url": ii.get("thumburl") or ii["url"], "page": ii.get("descriptionurl", ""),
+                    "title": title, "desc": _clean(md.get("ImageDescription", {}).get("value", "")),
                     "credit": f"{_clean(md.get('Artist', {}).get('value', '')) or 'Unknown'} / Wikimedia Commons, {lic}"})
     return out
 
@@ -56,35 +63,63 @@ def nasa(query: str, n: int = 8) -> list[dict]:
             continue
         d = it["data"][0]
         href = it["links"][0]["href"].replace("~thumb", "~large")
+        if JUNK.search(d.get("title", "")):
+            continue
         out.append({"url": href, "page": f"https://images.nasa.gov/details/{d['nasa_id']}",
+                    "title": d.get("title", ""), "desc": _clean(d.get("description", "")),
                     "credit": f"{d.get('center', 'NASA')} / NASA (public domain)"})
     return out
 
 
-def find_images(segments: list[dict], workdir: Path) -> list[dict | None]:
-    """One distinct image per segment where possible; None = designed background."""
-    used, results = set(), []
-    s = http()
-    for i, seg in enumerate(segments):
-        q = seg.get("image_query") or seg["heading"]
-        pick = None
-        for cand in commons(q) + nasa(q) + commons(" ".join(q.split()[:2])):
-            if cand["url"] in used:
+def find_images(segments: list[dict], workdir: Path, choose=None, per_segment: int = 3) -> list[list[dict]]:
+    """Up to `per_segment` distinct images for each segment ([] = designed background).
+
+    `choose(listing) -> {segment_index: [candidate_index, ...]}` lets a model pick the candidates that
+    really show the subject; without it the first candidates are used.
+    """
+    cands: list[list[dict]] = []
+    for seg in segments:
+        qs = seg.get("image_queries") or [seg.get("image_query") or seg["heading"]]
+        found, seen = [], set()
+        for q in qs[:3]:
+            for c in commons(q, 8) + (nasa(q, 4) if len(found) < 4 else []):
+                if c["url"] not in seen:
+                    seen.add(c["url"])
+                    found.append(c)
+        cands.append(found[:12])
+    picks = None
+    if choose and any(cands):
+        try:
+            picks = choose([{"segment": i, "heading": s["heading"], "narration": s["narration"][:300],
+                             "candidates": [{"i": k, "title": c["title"], "desc": c["desc"]} for k, c in enumerate(cs)]}
+                            for i, (s, cs) in enumerate(zip(segments, cands))])
+        except Exception as e:
+            log.warning("image chooser failed, using search order: %s", e)
+    used, results, sess = set(), [], http()
+    for i, cs in enumerate(cands):
+        order = [k for k in (picks.get(i) or picks.get(str(i)) or []) if isinstance(k, int) and 0 <= k < len(cs)] \
+            if picks is not None else list(range(len(cs)))
+        got = []
+        for k in order:
+            c = cs[k]
+            if c["url"] in used or len(got) >= per_segment:
                 continue
             try:
-                r = s.get(cand["url"], timeout=40)
+                r = sess.get(c["url"], timeout=40)
                 r.raise_for_status()
                 if len(r.content) < 30_000:
                     continue
-                path = workdir / f"img_{i:02d}.jpg"
+                path = workdir / f"img_{i:02d}_{len(got)}.jpg"
                 path.write_bytes(r.content)
-                pick = {**cand, "path": str(path)}
-                used.add(cand["url"])
-                break
+                got.append({**c, "path": str(path)})
+                used.add(c["url"])
             except Exception as e:
                 log.warning("image download failed: %s", e)
-        if pick is None and results:  # reuse a previous image rather than nothing
-            pick = next((r for r in reversed(results) if r), None)
-        results.append(pick)
-        log.info("segment %d image: %s", i, pick["credit"] if pick else "designed background")
+        results.append(got)
+        log.info("segment %d images: %d (%s)", i, len(got), "; ".join(g["title"][:40] for g in got) or "designed background")
+    # a segment with nothing borrows from its neighbours rather than showing a blank background
+    flat = [g for r in results for g in r]
+    for i, r in enumerate(results):
+        if not r and flat:
+            results[i] = [flat[i % len(flat)]]
     return results

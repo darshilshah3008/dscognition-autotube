@@ -114,16 +114,34 @@ def caption(text: str) -> Image.Image:
     return im
 
 
-def render_segment(i: int, seg: dict, img: dict | None, audio: Path, dur: float, cues: list[dict] | None,
-                   channel: str, workdir: Path, title_mode: bool = False) -> Path:
-    """One still frame per caption chunk, encoded in a single fast ffmpeg pass (static content compresses quickly)."""
+def stat_card(stat: dict) -> Image.Image:
+    """Large on-screen number (already verified as spoken) with a short label."""
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    vf, lf = font(120, "Bold"), font(40, "Medium")
+    value, label = str(stat["value"])[:18], str(stat.get("label", ""))[:40]
+    while d.textlength(value, font=vf) > 760 and vf.size > 60:
+        vf = font(vf.size - 8, "Bold")
+    bw = int(max(d.textlength(value, font=vf), d.textlength(label, font=lf))) + 80
+    x, y, bh = 60, 560, int(vf.size * 1.25) + 80
+    d.rounded_rectangle([x, y, x + bw, y + bh], 18, fill=(5, 10, 25, 215))
+    d.rectangle([x, y, x + 10, y + bh], fill=ACCENT)
+    d.text((x + 40, y + 10), value, font=vf, fill=ACCENT)
+    d.text((x + 42, y + 18 + int(vf.size * 1.12)), label, font=lf, fill="white")
+    return im
+
+
+def render_segment(i: int, seg: dict, imgs: list[dict], audio: Path, dur: float, cues: list[dict] | None,
+                   channel: str, workdir: Path, title_mode: bool = False, shot_len: float = 9.0) -> Path:
+    """A segment is cut into ~9 s shots; each shot shows a different image with a slow zoom.
+    Heading, sources, the stat card and captions are composited once per caption chunk and overlaid."""
     out = workdir / f"seg_{i:02d}.mp4"
     total = dur + 0.45  # small breath between segments
-    bg = background(img["path"] if img else None, i, (W, H)).convert("RGBA")
+    n_shots = max(1, round(total / shot_len))
+    bounds = [total * k / n_shots for k in range(n_shots + 1)]
     srcs = sorted({domain(u) for u in seg.get("source_urls", []) if u})
-    base = Image.alpha_composite(bg, overlay(seg["heading"], srcs, img["credit"] if img else "", channel, title_mode))
-    # timeline of (start, end, caption text or None) covering [0, total]
-    spans, t = [], 0.0
+    stat = stat_card(seg["key_stat"]) if seg.get("key_stat") and not title_mode else None
+    spans, t = [], 0.0  # (start, end, caption or None) covering [0, total]
     for c in cues or []:
         a, b = max(t, c["start"]), min(c["end"], total)
         if b - a < 0.05:
@@ -134,22 +152,43 @@ def render_segment(i: int, seg: dict, img: dict | None, audio: Path, dur: float,
         t = b
     if total - t > 0.01:
         spans.append((t, total, None))
-    lines, last = ["ffconcat version 1.0"], None
-    for k, (a, b, text) in enumerate(spans):
-        fp = workdir / f"fr_{i:02d}_{k:02d}.png"
-        frame = Image.alpha_composite(base, caption(text)) if text else base
-        frame.convert("RGB").save(fp)
-        lines += [f"file '{fp.resolve().as_posix()}'", f"duration {b - a:.3f}"]
-        last = fp
-    lines.append(f"file '{last.resolve().as_posix()}'")  # concat demuxer needs the last file repeated
+    shots = []
+    for k in range(n_shots):
+        s0, s1 = bounds[k], bounds[k + 1]
+        img = imgs[k % len(imgs)] if imgs else None
+        bg_p = workdir / f"bg_{i:02d}_{k}.jpg"
+        background(img["path"] if img else None, i + k, (BW, BH)).save(bg_p, quality=92)
+        ov = overlay(seg["heading"], srcs, img["credit"] if img else "", channel, title_mode)
+        if stat is not None:
+            ov = Image.alpha_composite(ov, stat)
+        inputs = ["-loop", "1", "-framerate", "30", "-i", str(bg_p)]
+        frames = max(1, round((s1 - s0) * 30))
+        z = "1+0.07*on/{n}".format(n=frames) if k % 2 == 0 else "1.07-0.07*on/{n}".format(n=frames)
+        vf = (f"[0:v]zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps=30[v0]")
+        n = 0
+        for (a, b, text) in spans:
+            a2, b2 = max(a, s0), min(b, s1)
+            if b2 - a2 < 0.04:
+                continue
+            fp = workdir / f"ov_{i:02d}_{k}_{n}.png"
+            (Image.alpha_composite(ov, caption(text)) if text else ov).save(fp)
+            inputs += ["-loop", "1", "-framerate", "30", "-i", str(fp)]
+            vf += f";[v{n}][{n + 1}:v]overlay=0:0:enable='between(t,{a2 - s0:.3f},{b2 - s0:.3f})'[v{n + 1}]"
+            n += 1
+        vf += f";[v{n}]format=yuv420p[v]"
+        sp = workdir / f"shot_{i:02d}_{k}.mp4"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", vf, "-map", "[v]",
+                        "-frames:v", str(frames), "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-r", "30",
+                        "-g", "60", "-an", str(sp)], check=True)
+        shots.append(sp)
     lst = workdir / f"seg_{i:02d}.ffconcat"
-    lst.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    lst.write_text("ffconcat version 1.0\n" + "".join(f"file '{p.resolve().as_posix()}'\n" for p in shots))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(audio),
-                    "-vf", "fps=30,format=yuv420p", "-af", "apad", "-t", f"{total:.3f}",
-                    "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "20", "-g", "60",
-                    "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", str(out)], check=True)
-    for fp in workdir.glob(f"fr_{i:02d}_*.png"):
-        fp.unlink()
+                    "-af", "apad", "-t", f"{len(shots) and sum(max(1, round((bounds[k + 1] - bounds[k]) * 30)) for k in range(n_shots)) / 30:.3f}",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", str(out)], check=True)
+    for pat in (f"shot_{i:02d}_*.mp4", f"ov_{i:02d}_*.png", f"bg_{i:02d}_*.jpg"):
+        for fp in workdir.glob(pat):
+            fp.unlink()
     return out
 
 
