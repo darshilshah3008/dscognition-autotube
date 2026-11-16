@@ -11,7 +11,7 @@ from pathlib import Path
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
-from autotube import youtube
+from autotube import render, visuals, youtube
 from autotube.common import load_config
 
 log = logging.getLogger("channel_setup")
@@ -39,7 +39,7 @@ KEYWORDS = ["DS Cognition Hub", "defence news India", "defence news Hindi", "spa
 # video id -> changes
 VIDEOS = {
     "uZDlgF1LOLc": {  # SpaceX ने Starship को हवा में पकड़ा (Hindi)
-        "playlist": "space", "thumbnail": "thumbnail_starship_hindi.jpg",
+        "playlist": "space", "thumb": ("CAUGHT MID-AIR", ["SpaceX Starship Super Heavy", "Starship launch tower"]),
         "tags": ["SpaceX Starship", "Starship catch", "Starship Hindi", "SpaceX Starship latest news",
                  "Starship chopsticks catch", "SpaceX news Hindi", "ISRO vs SpaceX", "ISRO reusable rocket",
                  "ISRO RLV", "reusable launch vehicle", "ISRO news", "ISRO latest news", "space news Hindi",
@@ -47,7 +47,7 @@ VIDEOS = {
                  "Indian space programme", "rocket landing", "science news Hindi", "स्टारशिप", "स्पेसएक्स",
                  "इसरो", "अंतरिक्ष समाचार"]},
     "xIN3aDV8lxw": {  # Voyager 1 (Hindi)
-        "playlist": "space",
+        "playlist": "space", "thumb": ("1 LIGHT-DAY AWAY", ["Voyager spacecraft", "Voyager 1"]),
         "tags": ["Voyager 1", "Voyager 1 Hindi", "Voyager 1 light day", "Voyager 1 latest news",
                  "Voyager 1 kahan hai", "NASA Voyager", "NASA news Hindi", "Deep Space Network",
                  "ISRO Deep Space Network", "ISRO news", "ISRO latest news", "ISRO vs NASA", "space news Hindi",
@@ -114,8 +114,18 @@ def main():
                 yt.playlists().update(part="snippet", body={"id": it["id"], "snippet": {
                     "title": names[key], "description": desc[key]}}).execute()
                 log.info("renamed playlist to %s", names[key])
+        # remove empty duplicates (same title) left by an earlier run; the first one found is kept
+        mine = yt.playlists().list(part="snippet,contentDetails", mine=True, maxResults=50).execute().get("items", [])
+        seen = {}
+        for it in sorted(mine, key=lambda x: -x["contentDetails"]["itemCount"]):
+            t = it["snippet"]["title"]
+            if t in names.values() and t in seen and it["contentDetails"]["itemCount"] == 0:
+                yt.playlists().delete(id=it["id"]).execute()
+                log.info("deleted empty duplicate playlist %s (%s)", t, it["id"])
+            else:
+                seen.setdefault(t, it["id"])
         for key, title in names.items():
-            ids[key] = youtube.ensure_playlist(yt, title, desc.get(key, ""))
+            ids[key] = seen.get(title) or youtube.ensure_playlist(yt, title, desc.get(key, ""))
             log.info("playlist %s: https://www.youtube.com/playlist?list=%s", key, ids[key])
     results.append(playlists())
 
@@ -123,10 +133,19 @@ def main():
         if ch_.get("playlist") in ids:
             results.append(step(f"{vid}: add to {ch_['playlist']} playlist")(
                 lambda v=vid, c=ch_: youtube.add_to_playlist(yt, ids[c["playlist"]], v))())
-        if ch_.get("thumbnail"):
-            results.append(step(f"{vid}: thumbnail")(
-                lambda v=vid, c=ch_: yt.thumbnails().set(videoId=v, media_body=MediaFileUpload(
-                    str(ASSETS / c["thumbnail"]), mimetype="image/jpeg")).execute())())
+        if ch_.get("thumb"):
+            def rethumb(v=vid, c=ch_):
+                text, queries = c["thumb"]
+                wd = ROOT / "out" / "setup" / v
+                wd.mkdir(parents=True, exist_ok=True)
+                found = visuals.find_images([{"heading": text, "narration": text, "image_queries": queries}], wd)
+                img = found[0][0] if found and found[0] else None
+                log.info("%s thumbnail image: %s", v, (img or {}).get("page", "none found"))
+                cuts = render.presenter_cutouts()
+                path = render.thumbnail(text, img, cfg["channel"]["name"], wd / "thumb.jpg",
+                                        presenter=cuts[0] if cuts else None)
+                yt.thumbnails().set(videoId=v, media_body=MediaFileUpload(str(path), mimetype="image/jpeg")).execute()
+            results.append(step(f"{vid}: thumbnail")(rethumb)())
         if ch_.get("tags"):
             def retag(v=vid, c=ch_):
                 sn = yt.videos().list(part="snippet", id=v).execute()["items"][0]["snippet"]

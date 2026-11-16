@@ -408,54 +408,51 @@ def _sticker(cut: Image.Image, height: int, border: int = 9) -> Image.Image:
 
 
 def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: Path | None = None) -> Path:
-    """Bright topic photo, a big two-colour hook (first line on a yellow block), the presenter as a
-    sticker on the right and a tricolour strip: readable at phone size and recognisably this channel."""
+    """Mass-channel thumbnail: the topic photo at full strength, 1-3 huge words in capitals (white, then
+    yellow, heavy black outline), and the presenter's face filling the right third."""
     tw, th = 1280, 720
-    yellow, red = (255, 214, 0), (225, 29, 46)
+    yellow, red = (255, 222, 0), (225, 29, 46)
     bg = background(img["path"] if img else None, 3, (tw, th)).convert("RGB")
     if img:
         try:
-            bg = ImageOps.fit(Image.open(img["path"]).convert("RGB"), (tw, th))
-            bg = ImageEnhance.Contrast(ImageEnhance.Color(bg).enhance(1.35)).enhance(1.15)
+            # the photo sits in the left two thirds; the face covers the right
+            bg = ImageOps.fit(Image.open(img["path"]).convert("RGB"), (tw, th), centering=(0.35, 0.4))
+            bg = ImageEnhance.Contrast(ImageEnhance.Color(bg).enhance(1.4)).enhance(1.18)
         except Exception:
             pass
     bg = bg.convert("RGBA")
     shade = Image.new("RGBA", (tw, th))
     sd = ImageDraw.Draw(shade)
-    for x in range(tw):
-        sd.line([(x, 0), (x, th)], fill=(4, 8, 22, int(240 * max(0.0, 1 - x / (tw * 0.78)) ** 0.8)))
+    for y in range(th):  # darker at the top, where the words sit
+        sd.line([(0, y), (tw, y)], fill=(0, 0, 0, int(150 * max(0.0, 1 - y / (th * 0.62)))))
     bg = Image.alpha_composite(bg, shade)
-    text_w = int(tw * 0.60)
+    text_w = int(tw * 0.92)
     if presenter:
         try:
-            st = _sticker(Image.open(presenter), 560)
-            bg.alpha_composite(st, (tw - st.width + 30, th - st.height + 10))
-            text_w = int(tw * 0.56)
+            st = _sticker(Image.open(presenter), 660, 8)
+            bg.alpha_composite(st, (tw - int(st.width * 0.80), th - st.height + 60))
+            text_w = int(tw * 0.60)
         except Exception as e:
             log.warning("thumbnail presenter skipped: %s", e)
     d = ImageDraw.Draw(bg)
     text = text.upper() if text.isascii() else text
-    size = 150
-    while size > 64:
+    size = 190
+    while size > 70:
         f = font(size, "Bold")
-        lines = wrap(d, text, f, text_w - 30)
-        if len(lines) <= 3 and all(d.textlength(ln, font=f) <= text_w for ln in lines):
+        lines = wrap(d, text, f, text_w)
+        if len(lines) <= (2 if size >= 120 else 3) and all(d.textlength(ln, font=f) <= text_w for ln in lines):
             break
         size -= 8
-    lh = int(size * 1.22)
-    y = max(70, (th - 60 - len(lines) * lh) // 2)
+    lh = int(size * 1.08)
+    y = 34
     for k, line in enumerate(lines):
-        if k == 0:  # first line: black on a yellow block
-            w = d.textlength(line, font=f)
-            d.rounded_rectangle([40, y + int(size * 0.10), 40 + w + 44, y + int(size * 1.22)], 14, fill=yellow)
-            d.text((62, y), line, font=f, fill=(12, 12, 12))
-        else:
-            d.text((56, y), line, font=f, fill="white", stroke_width=8, stroke_fill=(0, 0, 0))
-        y += lh + (10 if k == 0 else 0)
-    bf = font(30, "Bold")
+        d.text((44, y), line, font=f, fill="white" if k % 2 == 0 else yellow,
+               stroke_width=max(8, size // 14), stroke_fill=(0, 0, 0))
+        y += lh
+    bf = font(28, "Bold")
     bw = d.textlength(channel.upper(), font=bf)
-    d.rounded_rectangle([40, 26, 40 + bw + 36, 76], 10, fill=red)
-    d.text((58, 30), channel.upper(), font=bf, fill="white")
+    d.rounded_rectangle([40, th - 86, 40 + bw + 32, th - 38], 10, fill=red)
+    d.text((56, th - 82), channel.upper(), font=bf, fill="white")
     for k, col in enumerate([(255, 153, 51), (255, 255, 255), (19, 136, 8)]):   # tricolour strip
         d.rectangle([0, th - 18 + k * 6, tw, th - 12 + k * 6], fill=col)
     bg.convert("RGB").save(out, "JPEG", quality=92)

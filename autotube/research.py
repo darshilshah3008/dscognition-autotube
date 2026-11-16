@@ -219,7 +219,7 @@ RULES THAT KEEP PEOPLE WATCHING
 Return JSON:
 {{"title": "max 60 characters; a short question or contrast that names the news AND India, e.g. 'SpaceX Caught a Starship. Where Does ISRO Stand?'; accurate, no clickbait the facts don't support",
   "category": "defence or space: whichever this video is mainly about",
-  "thumbnail_text": "2-4 words that make people curious enough to tap: a short question, a surprising number from the evidence, or a contrast (e.g. 'ISRO कब करेगा?', 'सिर्फ़ 1 Light-Day?', 'India vs SpaceX'). Never repeat the title, never a bare topic label, nothing the facts do not support",
+  "thumbnail_text": "1-3 words, ENGLISH in capitals, the way big Hindi explainer channels do it (e.g. 'ISRO NEXT?', 'INDIA VS CHINA', '300 KM RANGE', 'CAUGHT MID-AIR'). The simplest, most striking words about this story: a name, a number from the evidence, or a two-word question. Never a sentence, never a repeat of the title, nothing the facts do not support",
   "description_intro": "2-3 sentence factual summary for the description; the first sentence states the news",
   "tags": ["28-32 search tags, most important first, each 1-4 words, every one true to this video's content. Cover, in this order: (1) the exact subject and its variants (e.g. 'Voyager 1', 'Voyager 1 latest news', 'Voyager 1 explained'); (2) the organisations, programmes and hardware named in the script (ISRO, NASA, DRDO, the specific rocket, missile, aircraft or mission); (3) the India comparison (e.g. 'ISRO vs NASA', 'India vs China defence'); (4) the broad searches for this field (e.g. 'space news India', 'defence news India', 'ISRO news'). No duplicates, no tags about things the video does not cover"],
   "segments": [{{"part": 0,
@@ -330,9 +330,8 @@ def translate_hindi(cfg, script: dict) -> dict | None:
                         "stat_label": (s.get("key_stat") or {}).get("label", "")} for s in script["segments"]]
     user = ("Rewrite this JSON in that Hinglish. Keep the same keys and segment count. "
             "TITLE: Hinglish, the way people type a search, with the key names in English "
-            "(e.g. 'ISRO का नया rocket कितना powerful है?'). "
-            "THUMBNAIL_TEXT: 2-4 very common words anyone can read in one second, English for the key term "
-            "(e.g. 'ISRO कब करेगा?', 'India vs China', 'सिर्फ़ 1 Light-Day?', 'इतना सस्ता Rocket?'). "
+            "(e.g. 'ISRO का नया rocket कितना powerful है?'). Put ONE key word in CAPITALS for emphasis. "
+            "THUMBNAIL_TEXT: copy it unchanged from the source (1-3 English words in capitals). "
             "HEADINGS: short Hinglish questions (e.g. 'Rocket हवा में कैसे पकड़ा?'). "
             "TAGS: return 28-32 tags for Hindi viewers, most important first, covering only what the source tags "
             "cover (add no new subject). Hindi viewers search in three ways, so use all three: (a) the English "

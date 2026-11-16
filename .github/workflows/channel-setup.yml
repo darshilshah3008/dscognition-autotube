@@ -16,10 +16,19 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libraqm0 libfribidi0 libharfbuzz0b
+          pip install -r requirements.txt
       - name: Apply channel settings
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python channel_setup.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: setup-thumbnails
+          path: out/setup/**/thumb.jpg
+          retention-days: 3
+          if-no-files-found: ignore
