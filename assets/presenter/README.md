@@ -16,3 +16,6 @@ Keep each clip generic (a welcome, not today's news) so it fits any topic. 10-20
 
 A `.png` here with a transparent background (same name as the clip, e.g. `01_suit.png`) is placed on the
 thumbnail as the presenter. They rotate by date the same way as the clips.
+
+`02`-`06` are colour variants of the suit photo (suit and tie recoloured) so the thumbnail look changes daily
+even with one source photo. Replace or add to them with real photos in other outfits and expressions when available.
