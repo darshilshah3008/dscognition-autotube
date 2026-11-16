@@ -42,6 +42,9 @@ youtube:
   contains_synthetic_media: true   # AI voice disclosure
   made_for_kids: false
   upload_captions: true
+  playlists:                       # new videos are added to one of these by topic; created if missing
+    defence: "रक्षा समाचार | Defence News Hindi"
+    space: "अंतरिक्ष समाचार | Space News Hindi"
   playlist_ids: {}                 # optional, e.g. {en: "PLxxxx", hi: "PLyyyy"}
 
 models:

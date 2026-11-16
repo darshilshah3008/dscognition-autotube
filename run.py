@@ -128,7 +128,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     cut = cuts[datetime.now(timezone.utc).toordinal() % len(cuts)] if cuts else None
     thumb = render.thumbnail(script["thumbnail_text"], first_img, cfg["channel"]["name"], wd / f"thumb_{lang}.jpg",
                              presenter=cut)
-    meta = {"title": script["title"], "tags": script.get("tags", []),
+    meta = {"title": script["title"], "tags": script.get("tags", []), "category": script.get("category"),
             "description": build_description(lang, script, chapters, evidence, images,
                                                  cfg["channel"].get("description_footer", "")),
             "duration_s": round(t, 1), "presenter": presenter.name if presenter else None}

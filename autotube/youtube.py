@@ -57,6 +57,32 @@ def _tags(tags: list[str], base: list[str] | None = None) -> list[str]:
     return out + base
 
 
+def ensure_playlist(yt, title: str, description: str = "", privacy: str = "public") -> str:
+    """Return the id of the channel's playlist with this title, creating it if it does not exist."""
+    req = yt.playlists().list(part="snippet", mine=True, maxResults=50)
+    while req is not None:
+        resp = req.execute()
+        for it in resp.get("items", []):
+            if it["snippet"]["title"].strip().lower() == title.strip().lower():
+                return it["id"]
+        req = yt.playlists().list_next(req, resp)
+    made = yt.playlists().insert(part="snippet,status", body={
+        "snippet": {"title": title, "description": description}, "status": {"privacyStatus": privacy}}).execute()
+    log.info("created playlist %s (%s)", title, made["id"])
+    return made["id"]
+
+
+def add_to_playlist(yt, playlist: str, vid: str) -> None:
+    req = yt.playlistItems().list(part="contentDetails", playlistId=playlist, maxResults=50)
+    while req is not None:
+        resp = req.execute()
+        if any(it["contentDetails"]["videoId"] == vid for it in resp.get("items", [])):
+            return
+        req = yt.playlistItems().list_next(req, resp)
+    yt.playlistItems().insert(part="snippet", body={"snippet": {
+        "playlistId": playlist, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
+
+
 def upload(cfg: dict, video: Path, thumb: Path | None, srt: Path | None, meta: dict, lang: str,
            playlist: bool = True) -> str:
     yt = service()
@@ -100,10 +126,13 @@ def upload(cfg: dict, video: Path, thumb: Path | None, srt: Path | None, meta: d
         except HttpError as e:
             log.warning("captions upload failed: %s", e)
     pl = (y.get("playlist_ids") or {}).get(lang)
-    if pl and playlist:
-        try:
-            yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": pl,
-                                      "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
+    name = (y.get("playlists") or {}).get(meta.get("category") or "")
+    if playlist:
+        try:  # sort into the Defence or Space playlist by the script's category
+            if not pl and name:
+                pl = ensure_playlist(yt, name)
+            if pl:
+                add_to_playlist(yt, pl, vid)
         except HttpError as e:
             log.warning("playlist add failed: %s", e)
     return vid

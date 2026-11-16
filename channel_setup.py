@@ -1,0 +1,134 @@
+"""One-off channel housekeeping through the YouTube API (run from the "Channel setup" workflow).
+
+Sets the channel description, keywords and banner, creates the Defence and Space playlists and files the
+existing videos in them, and refreshes the thumbnail and tags of already-published videos. Every step is
+independent: a failure is logged and the rest still runs. Safe to run again.
+"""
+import logging
+import sys
+from pathlib import Path
+
+from googleapiclient.errors import HttpError
+from googleapiclient.http import MediaFileUpload
+
+from autotube import youtube
+from autotube.common import load_config
+
+log = logging.getLogger("channel_setup")
+ROOT = Path(__file__).parent
+ASSETS = ROOT / "assets" / "channel"
+
+DESCRIPTION = """नमस्ते दोस्तों! DS Cognition Hub पर आपको मिलती है रक्षा और अंतरिक्ष की हर बड़ी खबर, तथ्यों के साथ और आसान हिंदी में।
+
+हर वीडियो में 3 सवाल: क्या हुआ? भारत कहाँ खड़ा है? भारत को आगे क्या करना चाहिए?
+ISRO, DRDO, भारतीय सेना, वायुसेना, नौसेना और दुनिया की नई तकनीक, सब कुछ स्रोतों के साथ।
+
+हर दिन नया वीडियो। Subscribe करें और घंटी दबाएँ।
+
+Defence and space news for India, explained in Hindi with sources."""
+
+KEYWORDS = ["DS Cognition Hub", "defence news India", "defence news Hindi", "space news Hindi", "ISRO news",
+            "ISRO latest news", "DRDO news", "Indian Army", "Indian Air Force", "Indian Navy",
+            "India vs China defence", "SpaceX vs ISRO", "Gaganyaan", "Chandrayaan", "NASA news Hindi",
+            "defence technology", "Make in India defence", "geopolitics Hindi", "रक्षा समाचार", "अंतरिक्ष समाचार",
+            "इसरो", "डीआरडीओ", "भारतीय सेना", "रक्षा तकनीक"]
+
+# video id -> changes
+VIDEOS = {
+    "uZDlgF1LOLc": {  # SpaceX ने Starship को हवा में पकड़ा (Hindi)
+        "playlist": "space", "thumbnail": "thumbnail_starship_hindi.jpg",
+        "tags": ["SpaceX Starship", "Starship catch", "Starship Hindi", "SpaceX Starship latest news",
+                 "Starship chopsticks catch", "SpaceX news Hindi", "ISRO vs SpaceX", "ISRO reusable rocket",
+                 "ISRO RLV", "reusable launch vehicle", "ISRO news", "ISRO latest news", "space news Hindi",
+                 "space news India", "antriksh samachar", "Starship kya hai",
+                 "Indian space programme", "rocket landing", "science news Hindi", "स्टारशिप", "स्पेसएक्स",
+                 "इसरो", "अंतरिक्ष समाचार"]},
+    "xIN3aDV8lxw": {  # Voyager 1 (Hindi)
+        "playlist": "space",
+        "tags": ["Voyager 1", "Voyager 1 Hindi", "Voyager 1 light day", "Voyager 1 latest news",
+                 "Voyager 1 kahan hai", "NASA Voyager", "NASA news Hindi", "Deep Space Network",
+                 "ISRO Deep Space Network", "ISRO news", "ISRO latest news", "ISRO vs NASA", "space news Hindi",
+                 "space news India", "antriksh samachar", "interstellar space", "Voyager mission explained",
+                 "Indian space programme", "science news Hindi", "वॉयेजर 1", "इसरो", "नासा", "अंतरिक्ष समाचार"]},
+    "aTAIU51zZeM": {"playlist": "space"},  # SpaceX Caught a Starship (English)
+}
+
+
+def step(name):
+    def deco(fn):
+        def run(*a, **k):
+            try:
+                fn(*a, **k)
+                log.info("OK   %s", name)
+                return True
+            except HttpError as e:
+                log.error("FAIL %s: %s", name, e)
+            except Exception as e:  # noqa: BLE001
+                log.error("FAIL %s: %r", name, e)
+            return False
+        return run
+    return deco
+
+
+def main():
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    cfg = load_config()
+    yt = youtube.service()
+    ch = yt.channels().list(part="brandingSettings,snippet", mine=True).execute()["items"][0]
+    log.info("channel: %s (%s)", ch["snippet"]["title"], ch["id"])
+    results = []
+
+    @step("channel description and keywords")
+    def branding():
+        chan = dict(ch.get("brandingSettings", {}).get("channel", {}))
+        chan["description"] = DESCRIPTION
+        chan["keywords"] = " ".join(f'"{k}"' if " " in k else k for k in KEYWORDS)
+        chan.setdefault("defaultLanguage", "hi")
+        yt.channels().update(part="brandingSettings",
+                             body={"id": ch["id"], "brandingSettings": {"channel": chan}}).execute()
+    results.append(branding())
+
+    @step("channel banner")
+    def banner():
+        up = yt.channelBanners().insert(
+            media_body=MediaFileUpload(str(ASSETS / "channel_banner.jpg"), mimetype="image/jpeg")).execute()
+        cur = yt.channels().list(part="brandingSettings", mine=True).execute()["items"][0]["brandingSettings"]
+        yt.channels().update(part="brandingSettings", body={"id": ch["id"], "brandingSettings": {
+            "channel": cur.get("channel", {}), "image": {"bannerExternalUrl": up["url"]}}}).execute()
+    results.append(banner())
+
+    names = cfg["youtube"].get("playlists") or {}
+    ids = {}
+
+    @step("playlists")
+    def playlists():
+        desc = {"defence": "भारत और दुनिया की रक्षा खबरें, तथ्यों और स्रोतों के साथ, हिंदी में।",
+                "space": "ISRO, NASA, SpaceX और अंतरिक्ष की हर बड़ी खबर, तथ्यों और स्रोतों के साथ, हिंदी में।"}
+        for key, title in names.items():
+            ids[key] = youtube.ensure_playlist(yt, title, desc.get(key, ""))
+            log.info("playlist %s: https://www.youtube.com/playlist?list=%s", key, ids[key])
+    results.append(playlists())
+
+    for vid, ch_ in VIDEOS.items():
+        if ch_.get("playlist") in ids:
+            results.append(step(f"{vid}: add to {ch_['playlist']} playlist")(
+                lambda v=vid, c=ch_: youtube.add_to_playlist(yt, ids[c["playlist"]], v))())
+        if ch_.get("thumbnail"):
+            results.append(step(f"{vid}: thumbnail")(
+                lambda v=vid, c=ch_: yt.thumbnails().set(videoId=v, media_body=MediaFileUpload(
+                    str(ASSETS / c["thumbnail"]), mimetype="image/jpeg")).execute())())
+        if ch_.get("tags"):
+            def retag(v=vid, c=ch_):
+                sn = yt.videos().list(part="snippet", id=v).execute()["items"][0]["snippet"]
+                lang = sn.get("defaultLanguage") or "hi"
+                body = {"id": v, "snippet": {k: sn[k] for k in ("title", "description", "categoryId",
+                                                               "defaultLanguage", "defaultAudioLanguage") if k in sn}}
+                body["snippet"]["tags"] = youtube._tags(c["tags"], (cfg["youtube"].get("base_tags") or {}).get(lang))
+                yt.videos().update(part="snippet", body=body).execute()
+            results.append(step(f"{vid}: tags")(retag)())
+    log.info("finished: %d ok, %d failed", sum(results), len(results) - sum(results))
+    sys.exit(0 if all(results) else 1)
+
+
+if __name__ == "__main__":
+    main()
