@@ -105,7 +105,12 @@ def find_images(segments: list[dict], workdir: Path, choose=None, per_segment: i
             if c["url"] in used or len(got) >= per_segment:
                 continue
             try:
-                r = sess.get(c["url"], timeout=40)
+                r = None
+                for wait in (1.0, 6.0, 15.0):  # the image host rate-limits bursts (HTTP 429)
+                    time.sleep(wait)
+                    r = sess.get(c["url"], timeout=40)
+                    if r.status_code != 429:
+                        break
                 r.raise_for_status()
                 if len(r.content) < 30_000:
                     continue
