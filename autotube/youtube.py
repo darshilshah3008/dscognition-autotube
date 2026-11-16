@@ -28,14 +28,33 @@ def _clean(s: str) -> str:
     return s.replace("<", "‹").replace(">", "›")
 
 
-def _tags(tags: list[str]) -> list[str]:
-    out, total = [], 0
-    for t in tags:
-        t = _clean(t).replace(",", " ").strip()[:60]
-        if t and total + len(t) + 2 <= 480:
+TAG_LIMIT = 490   # YouTube allows 500 characters in total; a tag with a space also costs 2 for its quotes
+
+
+def _cost(t: str) -> int:
+    return len(t) + (2 if " " in t else 0) + 1
+
+
+def _tags(tags: list[str], base: list[str] | None = None) -> list[str]:
+    """Video-specific tags first, then the channel's standing tags, de-duplicated and packed to the limit.
+    Room for the standing tags is reserved so they are on every upload."""
+    def clean(xs):
+        seen, out = set(), []
+        for t in xs or []:
+            t = " ".join(_clean(str(t)).replace(",", " ").split())[:60]
+            if t and t.lower() not in seen:
+                seen.add(t.lower())
+                out.append(t)
+        return out
+    base = clean(base)
+    specific = [t for t in clean(tags) if t.lower() not in {b.lower() for b in base}]
+    budget = TAG_LIMIT - sum(_cost(b) for b in base)
+    out, used = [], 0
+    for t in specific:
+        if used + _cost(t) <= budget:
             out.append(t)
-            total += len(t) + 2
-    return out
+            used += _cost(t)
+    return out + base
 
 
 def upload(cfg: dict, video: Path, thumb: Path, srt: Path | None, meta: dict, lang: str) -> str:
@@ -43,7 +62,7 @@ def upload(cfg: dict, video: Path, thumb: Path, srt: Path | None, meta: dict, la
     y = cfg["youtube"]
     body = {
         "snippet": {"title": _clean(meta["title"])[:100], "description": _clean(meta["description"])[:4900],
-                    "tags": _tags(meta["tags"]), "categoryId": y["category_id"],
+                    "tags": _tags(meta["tags"], (y.get("base_tags") or {}).get(lang)), "categoryId": y["category_id"],
                     "defaultLanguage": lang, "defaultAudioLanguage": lang},
         "status": {"privacyStatus": y["privacy"], "selfDeclaredMadeForKids": y["made_for_kids"],
                    "containsSyntheticMedia": y["contains_synthetic_media"], "embeddable": True},

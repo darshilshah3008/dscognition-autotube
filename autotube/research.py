@@ -211,7 +211,7 @@ Return JSON:
 {{"title": "max 60 characters; a short question or contrast that names the news AND India, e.g. 'SpaceX Caught a Starship. Where Does ISRO Stand?'; accurate, no clickbait the facts don't support",
   "thumbnail_text": "2-4 words that make people curious enough to tap: a short question, a surprising number from the evidence, or a contrast (e.g. 'ISRO कब करेगा?', 'सिर्फ़ 1 Light-Day?', 'India vs SpaceX'). Never repeat the title, never a bare topic label, nothing the facts do not support",
   "description_intro": "2-3 sentence factual summary for the description; the first sentence states the news",
-  "tags": ["20-25 search tags: start with broad terms people type (e.g. ISRO, SpaceX, space news India, ISRO vs SpaceX, defence news India), then specific ones; every tag must match the video's content"],
+  "tags": ["28-32 search tags, most important first, each 1-4 words, every one true to this video's content. Cover, in this order: (1) the exact subject and its variants (e.g. 'Voyager 1', 'Voyager 1 latest news', 'Voyager 1 explained'); (2) the organisations, programmes and hardware named in the script (ISRO, NASA, DRDO, the specific rocket, missile, aircraft or mission); (3) the India comparison (e.g. 'ISRO vs NASA', 'India vs China defence'); (4) the broad searches for this field (e.g. 'space news India', 'defence news India', 'ISRO news'). No duplicates, no tags about things the video does not cover"],
   "segments": [{{"part": 0,
                 "heading": "on-screen heading, max 7 words, a question or concrete claim",
                 "narration": "spoken text",
@@ -304,7 +304,13 @@ def translate_hindi(cfg, script: dict) -> dict | None:
     src["segments"] = [{"heading": s["heading"], "narration": s["narration"],
                         "stat_label": (s.get("key_stat") or {}).get("label", "")} for s in script["segments"]]
     user = ("Translate this JSON into Hindi (Devanagari). Keep the same keys and segment count. "
-            "The title should be Hindi with 1-2 key English search terms. Tags: mix of Hindi and English.\n\n"
+            "The title should be Hindi with 1-2 key English search terms. "
+            "TAGS: return 28-32 tags for Hindi viewers, most important first, covering only what the source tags "
+            "cover (add no new subject). Hindi viewers search in three ways, so use all three: (a) the English "
+            "names as they are (ISRO, NASA, Voyager 1) plus '<subject> Hindi' and '<subject> latest news'; "
+            "(b) romanised Hindi the way people type it (e.g. 'antriksh samachar', 'raksha samachar', "
+            "'<subject> kya hai', '<subject> kahan hai'); (c) Devanagari for the main names and the field "
+            "(e.g. 'इसरो', 'नासा', 'अंतरिक्ष समाचार', 'रक्षा समाचार'). Each tag 1-4 words, no duplicates.\n\n"
             + json.dumps(src, ensure_ascii=False))
     en_all = set().union(*[_nums(x["narration"]) for x in script["segments"]]) | _nums(script["title"])
     feedback = ""
