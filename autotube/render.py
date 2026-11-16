@@ -204,6 +204,133 @@ def render_segment(i: int, seg: dict, imgs: list[dict], audio: Path, dur: float,
     return out
 
 
+def short(seg: dict, imgs: list[dict], audio: Path, dur: float, cues: list[dict] | None, hook: str,
+          channel: str, more: str, workdir: Path, shot_len: float = 5.0) -> Path:
+    """Vertical 1080x1920 Short made from the cold-open segment: blurred fill, the photo in the middle with a
+    slow zoom, the thumbnail hook on top, large captions, and a line pointing to the full video."""
+    SW, SH = 1080, 1920
+    yellow = (255, 214, 0)
+    out = workdir / "short.mp4"
+    total = dur + 0.6
+    n_shots = max(1, round(total / shot_len))
+    bounds = [total * k / n_shots for k in range(n_shots + 1)]
+
+    def frame(img: dict | None, k: int) -> Image.Image:
+        base = None
+        if img:
+            try:
+                base = Image.open(img["path"]).convert("RGB")
+            except Exception:
+                base = None
+        if base is None:
+            base = background(None, k, (SW, SH)).convert("RGB")
+        z = 1.2
+        bw, bh = int(SW * z), int(SH * z)
+        bg = ImageOps.fit(base, (bw, bh)).filter(ImageFilter.GaussianBlur(40))
+        bg = ImageEnhance.Brightness(bg).enhance(0.45)
+        pw, ph = int(SW * z), int(SW * z * 0.80)
+        bg.paste(ImageOps.fit(base, (pw, ph)), (0, int(bh * 0.295)))
+        return bg
+
+    def top_layer(credit: str) -> Image.Image:
+        ov = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov)
+        tf = font(34, "Bold")
+        tag = channel.upper()
+        tw = d.textlength(tag, font=tf)
+        d.rounded_rectangle([(SW - tw) / 2 - 22, 150, (SW + tw) / 2 + 22, 208], 10, fill=(*ACCENT, 240))
+        d.text(((SW - tw) / 2, 156), tag, font=tf, fill=NAVY)
+        size = 110
+        while size > 60:
+            hf = font(size, "Bold")
+            lines = wrap(d, hook, hf, SW - 120)
+            if len(lines) <= 2:
+                break
+            size -= 8
+        y = 232
+        for k, ln in enumerate(lines[:2]):
+            lw = d.textlength(ln, font=hf)
+            x = (SW - lw) / 2
+            if k == 0:
+                d.rounded_rectangle([x - 26, y + int(size * .10), x + lw + 26, y + int(size * 1.24)], 14, fill=yellow)
+                d.text((x, y), ln, font=hf, fill=(12, 12, 12))
+            else:
+                d.text((x, y), ln, font=hf, fill="white", stroke_width=7, stroke_fill=(0, 0, 0))
+            y += int(size * 1.28)
+        mf = font(44, "Bold")
+        mw = d.textlength(more, font=mf)
+        d.rounded_rectangle([(SW - mw) / 2 - 30, 1556, (SW + mw) / 2 + 30, 1636], 40, fill=(225, 29, 46, 240))
+        d.text(((SW - mw) / 2, 1564), more, font=mf, fill="white")
+        if credit:
+            cf = font(22, "Medium")
+            c = ("Image: " + credit)[:80]
+            d.text((24, int(SH * 0.295) + 10), c, font=cf, fill=(240, 240, 240, 230), stroke_width=2, stroke_fill=(0, 0, 0, 200))
+        return ov
+
+    def cap(text: str) -> Image.Image:
+        im = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        f = font(58, "Bold")
+        lines = wrap(d, text, f, SW - 110)[:3]
+        lh = int(f.size * 1.4)
+        y = 1290 + (3 - len(lines)) * lh // 2
+        for ln in lines:
+            lw = d.textlength(ln, font=f)
+            x = (SW - lw) / 2
+            d.rounded_rectangle([x - 22, y - 4, x + lw + 22, y + lh - 6], 12, fill=(0, 0, 0, 190))
+            d.text((x, y), ln, font=f, fill="white")
+            y += lh
+        return im
+
+    spans, t = [], 0.0
+    for c in cues or []:
+        a, b = max(t, c["start"]), min(c["end"], total)
+        if b - a < 0.05:
+            continue
+        if a - t > 0.05:
+            spans.append((t, a, None))
+        spans.append((a, b, c["text"]))
+        t = b
+    if total - t > 0.01:
+        spans.append((t, total, None))
+    shots = []
+    for k in range(n_shots):
+        s0, s1 = bounds[k], bounds[k + 1]
+        img = imgs[k % len(imgs)] if imgs else None
+        bg_p = workdir / f"sbg_{k}.jpg"
+        frame(img, k).save(bg_p, quality=90)
+        ov = top_layer(img["credit"] if img else "")
+        frames = max(1, round((s1 - s0) * 30))
+        z = f"1+0.06*on/{frames}" if k % 2 == 0 else f"1.06-0.06*on/{frames}"
+        inputs = ["-loop", "1", "-framerate", "30", "-i", str(bg_p)]
+        vf = f"[0:v]zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={SW}x{SH}:fps=30[v0]"
+        n = 0
+        for (a, b, text) in spans:
+            a2, b2 = max(a, s0), min(b, s1)
+            if b2 - a2 < 0.04:
+                continue
+            fp = workdir / f"sov_{k}_{n}.png"
+            (Image.alpha_composite(ov, cap(text)) if text else ov).save(fp)
+            inputs += ["-loop", "1", "-framerate", "30", "-i", str(fp)]
+            vf += f";[v{n}][{n + 1}:v]overlay=0:0:enable='between(t,{a2 - s0:.3f},{b2 - s0:.3f})'[v{n + 1}]"
+            n += 1
+        vf += f";[v{n}]format=yuv420p[v]"
+        sp = workdir / f"sshot_{k}.mp4"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", vf, "-map", "[v]",
+                        "-frames:v", str(frames), "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-r", "30",
+                        "-g", "60", "-an", str(sp)], check=True)
+        shots.append((sp, frames))
+    lst = workdir / "short.ffconcat"
+    lst.write_text("ffconcat version 1.0\n" + "".join(f"file '{p.resolve().as_posix()}'\n" for p, _ in shots))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(audio),
+                    "-af", "apad", "-t", f"{sum(f for _, f in shots) / 30:.3f}", "-c:v", "copy", "-c:a", "aac",
+                    "-b:a", "160k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(out)], check=True)
+    for pat in ("sshot_*.mp4", "sov_*.png", "sbg_*.jpg", "short.ffconcat"):
+        for fp in workdir.glob(pat):
+            fp.unlink()
+    return out
+
+
 def probe_duration(path: Path) -> float:
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
                        check=True, capture_output=True, text=True)

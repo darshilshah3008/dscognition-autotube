@@ -80,6 +80,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     wd = workdir / lang
     wd.mkdir(parents=True, exist_ok=True)
     parts, chapters, all_cues, t = [], [], [], 0.0
+    short = None
     # Presenter welcome: one clip per outfit in assets/presenter/, rotated daily. It plays AFTER the cold-open
     # segment, never before it: the first 30 seconds must deliver what the title and thumbnail promised.
     clips = render.presenter_clips() if cfg["video"].get("presenter_intro", True) else []
@@ -101,6 +102,14 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
         chapters.append((t, "Intro" if i == 0 and lang == "en" else ("परिचय" if i == 0 else seg["heading"])))
         all_cues += [{**c, "start": c["start"] + t, "end": c["end"] + t} for c in small]
         t += dur + 0.25
+        if i == 0 and cfg["video"].get("shorts", True):
+            try:  # vertical Short from the cold open; made here because the segment audio is deleted later
+                more = "पूरा वीडियो चैनल पर देखें" if lang == "hi" else "Full video on the channel"
+                short = render.short(seg, images[0], mp3, dur, small, script["thumbnail_text"],
+                                     cfg["channel"]["name"], more, wd)
+                log.info("[%s] short rendered (%.0fs)", lang, dur)
+            except Exception as e:
+                log.warning("[%s] short skipped: %s", lang, e)
         if i == 0 and presenter:
             try:
                 intro, intro_dur = render.presenter_intro(presenter, cfg["channel"]["name"], wd)
@@ -123,6 +132,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
             "description": build_description(lang, script, chapters, evidence, images,
                                                  cfg["channel"].get("description_footer", "")),
             "duration_s": round(t, 1), "presenter": presenter.name if presenter else None}
+    meta["short"] = str(short) if short else None
     if presenter:
         note = {"hi": "\nएंकर: चैनल के संस्थापक का AI अवतार (उनकी अनुमति और उनकी अपनी आवाज़ के क्लोन के साथ)।",
                 "en": "\nPresenter: an AI avatar of the channel's founder, made with his consent and a clone of his own voice."}
@@ -236,6 +246,17 @@ def main():
         if not args.dry_run:
             from autotube import youtube
             uploads[lc["code"]] = youtube.upload(cfg, video, thumb, srt, meta, lc["code"])
+            if meta.get("short"):
+                try:  # the Short goes up after the main video so it can link to it; it never blocks the run
+                    link = f"https://youtu.be/{uploads[lc['code']]}"
+                    full = "पूरा वीडियो" if lc["code"] == "hi" else "Full video"
+                    smeta = {"title": meta["title"][:90] + " #Shorts", "tags": meta["tags"],
+                             "description": f"{full}: {link}\n\n{sc.get('description_intro', '')}\n\n"
+                                            f"{full}: {link}\n#Shorts"}
+                    uploads[lc["code"] + "_short"] = youtube.upload(cfg, Path(meta["short"]), None, None, smeta,
+                                                                    lc["code"], playlist=False)
+                except Exception as e:
+                    log.warning("[%s] short upload failed: %s", lc["code"], e)
 
     report.update(uploads=uploads, rendered=made, failed=failed)
     (workdir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -58,6 +58,7 @@ video:
   max_unsupported_ratio: 0.15      # abort if >15% of sentences fail fact-check
   burn_captions: true
   presenter_intro: true            # prepend a clip from assets/presenter/*.mp4 (rotates daily; skipped if folder is empty)
+  shorts: true                     # also upload a vertical Short made from the cold open, linking to the full video
   music_file: assets/music.mp3     # optional; used only if the file exists (royalty-free only!)
   music_volume_db: -24
 

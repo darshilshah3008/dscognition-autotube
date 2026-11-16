@@ -2,7 +2,7 @@ name: Daily video
 
 on:
   schedule:
-    - cron: "17 3 * * *"        # 03:17 UTC = 08:47 IST every day
+    - cron: "7 11 * * *"        # 11:07 UTC = 16:37 IST; the video lands around 17:30 IST, before the evening peak
   workflow_dispatch:
     inputs:
       topic:

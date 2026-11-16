@@ -129,3 +129,11 @@ Every video uses the same structure, chosen from YouTube's own retention guidanc
 
 Segments carry a `part` number (0-3); the renderer shows a "सवाल n/3" chip with progress dots, and headings are
 written as questions so the chapter list reads as a map of the video.
+
+## Shorts, topic choice and schedule
+
+- **Shorts:** each run also renders `short.mp4`, a vertical 1080x1920 cut of the cold open with the thumbnail hook and
+  large captions, and uploads it after the main video with a link to it. Turn off with `video.shorts: false`.
+- **Topic choice:** the picker prefers Indian stories, then foreign stories that involve India, then the biggest world
+  story with a strong India comparison.
+- **Schedule:** the workflow starts at 11:07 UTC (16:37 IST) so the video is public around 17:30 IST.

@@ -57,7 +57,8 @@ def _tags(tags: list[str], base: list[str] | None = None) -> list[str]:
     return out + base
 
 
-def upload(cfg: dict, video: Path, thumb: Path, srt: Path | None, meta: dict, lang: str) -> str:
+def upload(cfg: dict, video: Path, thumb: Path | None, srt: Path | None, meta: dict, lang: str,
+           playlist: bool = True) -> str:
     yt = service()
     y = cfg["youtube"]
     body = {
@@ -85,6 +86,8 @@ def upload(cfg: dict, video: Path, thumb: Path, srt: Path | None, meta: dict, la
     vid = resp["id"]
     log.info("uploaded https://youtu.be/%s (%s)", vid, resp.get("status", {}).get("privacyStatus"))
 
+    if thumb is None:  # Shorts: no custom thumbnail, captions or playlist
+        return vid
     try:
         yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
     except HttpError as e:  # needs a phone-verified channel
@@ -97,7 +100,7 @@ def upload(cfg: dict, video: Path, thumb: Path, srt: Path | None, meta: dict, la
         except HttpError as e:
             log.warning("captions upload failed: %s", e)
     pl = (y.get("playlist_ids") or {}).get(lang)
-    if pl:
+    if pl and playlist:
         try:
             yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": pl,
                                       "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()

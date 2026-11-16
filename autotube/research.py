@@ -49,10 +49,16 @@ def pick_topic(cfg, candidates: list[dict], recent_topics: list[str]):
     sys = ("You are the editor of a YouTube channel. Channel niche: " + cfg["channel"]["niche"])
     user = (f"Candidate news items from the last 48 hours:\n{listing}\n\n"
             f"Topics already covered recently (do not repeat):\n- " + "\n- ".join(recent_topics[-40:] or ["(none)"]) +
-            "\n\nPick the ONE item that would make the most valuable 6-9 minute fact-based explainer for this audience. "
-            "Prefer: the most significant defence or space development worldwide (any country) where a meaningful "
-            "India comparison exists, or a major Indian development; official announcements; concrete technical "
-            "substance. "
+            "\n\nPick the ONE item that would make the most valuable 6-9 minute fact-based explainer for this audience: "
+            "Hindi-speaking Indian viewers who follow India's defence and space programmes. "
+            "ORDER OF PREFERENCE: (1) an Indian story: a concrete development in an Indian system, service, mission "
+            "or deal (ISRO, DRDO, HAL, Army, Navy, Air Force, Indian defence industry or private space firms, "
+            "tests, launches, inductions, contracts, budgets, official reports); (2) a foreign story that directly "
+            "involves or affects India (neighbours' capabilities, deals India is part of, technology India is "
+            "pursuing); (3) only if nothing in 1 or 2 has enough substance, the single biggest world defence or "
+            "space development, chosen for how strong the India comparison is. "
+            "Within a level prefer what many Indians would search for today, official announcements, and concrete "
+            "technical substance. "
             "Avoid: opinion pieces, rumours, items with too little substance, sponsored content. "
             'Return {"index": <int or null if nothing is suitable>, "topic": "<one-line topic>", '
             '"angle": "<what the explainer should cover, incl. India/global comparison if relevant>"}')
