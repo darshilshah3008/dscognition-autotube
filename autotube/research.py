@@ -41,7 +41,7 @@ def ask_json(model: str, system: str, user, max_tokens: int = 8000, tries: int =
 
 
 # ------------------------------------------------------------------ 1. pick
-def pick_topic(cfg, candidates: list[dict], recent_topics: list[str]):
+def pick_topic(cfg, candidates: list[dict], recent_topics: list[str], category: str | None = None):
     if not candidates:
         return None
     listing = "\n".join(f"[{i}] ({c['feed']}, {c['tier']}) {c['title']} — {c['summary'][:250]}"
@@ -51,6 +51,9 @@ def pick_topic(cfg, candidates: list[dict], recent_topics: list[str]):
             f"Topics already covered recently (do not repeat):\n- " + "\n- ".join(recent_topics[-40:] or ["(none)"]) +
             "\n\nPick the ONE item that would make the most valuable 6-9 minute fact-based explainer for this audience: "
             "Hindi-speaking Indian viewers who follow India's defence and space programmes. "
+            + (f"TODAY IS A {category.upper()} DAY (the channel alternates defence and space): pick only a "
+               f"{category} story; return index null if no {category} item has enough substance. "
+               if category else "") +
             "ORDER OF PREFERENCE: (1) an Indian story: a concrete development in an Indian system, service, mission "
             "or deal (ISRO, DRDO, HAL, Army, Navy, Air Force, Indian defence industry or private space firms, "
             "tests, launches, inductions, contracts, budgets, official reports); (2) a foreign story that directly "

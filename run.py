@@ -145,7 +145,24 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     return video, thumb, full_srt, meta
 
 
-def choose_and_research(cfg, hist, forced_topic: str | None):
+SPACE_WORDS = ("isro", "space", "gaganyaan", "chandrayaan", "navic", "lvm3", "pslv", "gslv", "skyroot", "agnikul",
+               "aditya", "rocket", "satellite", "launch vehicle", "falcon", "starship", "nasa", "orbit", "lunar")
+
+
+def is_space(text: str) -> bool:
+    t = text.lower()
+    return any(w in t for w in SPACE_WORDS)
+
+
+def day_category(hist) -> str:
+    """Defence and space alternate: today's video is the opposite of the last published one."""
+    for v in reversed(hist.get("videos", [])):
+        last = v.get("category") or ("space" if is_space(v.get("topic", "")) else "defence")
+        return "defence" if last == "space" else "space"
+    return "defence"
+
+
+def choose_and_research(cfg, hist, forced_topic: str | None, category: str | None = None):
     """Returns (topic, angle, evidence, source_url) or raises."""
     attempts, attempts_news = [], []
     if forced_topic:
@@ -153,10 +170,12 @@ def choose_and_research(cfg, hist, forced_topic: str | None):
     else:
         cands = [c for c in sources.fetch_candidates(cfg)
                  if c["url"] not in hist["used_urls"] and not sources.already_covered(c["title"], hist)]
-        pick = research.pick_topic(cfg, cands, [v["topic"] for v in hist["videos"]])
+        pick = research.pick_topic(cfg, cands, [v["topic"] for v in hist["videos"]], category)
         if pick and pick.get("index") is not None and 0 <= pick["index"] < len(cands):
             attempts.append(("news", pick["topic"], pick["angle"], cands[pick["index"]]))
         for eg in cfg["evergreen_topics"]:
+            if category and is_space(eg) != (category == "space"):
+                continue
             if eg not in hist["used_evergreen"] and not sources.already_covered(eg, hist):
                 attempts.append(("evergreen", eg, "Comprehensive fact-based explainer with India vs global comparison.", None))
                 break
@@ -198,11 +217,15 @@ def main():
         kind, topic, evidence, script, src_url = "offline", data["topic"], data["evidence"], data["script"], None
         hindi = data.get("script_hi")
     else:
-        kind, topic, angle, evidence, src_url = choose_and_research(cfg, hist, args.topic)
+        category = None if args.topic else day_category(hist)
+        log.info("today's category: %s", category or "(forced topic)")
+        kind, topic, angle, evidence, src_url = choose_and_research(cfg, hist, args.topic, category)
         v = cfg["video"]
         for attempt in range(2):
             draft = research.write_script(cfg, topic, angle, evidence)
             script, fc = research.fact_check(cfg, draft, evidence)
+            if category:  # the day's category decides the playlist, whatever the writer labelled it
+                script["category"] = category
             report.update(topic=topic, kind=kind, fact_check=fc)
             if fc["removed_ratio"] <= v["max_unsupported_ratio"] and fc["words"] >= v["min_words"] and len(script["segments"]) >= 5:
                 break
@@ -261,7 +284,8 @@ def main():
     report.update(uploads=uploads, rendered=made, failed=failed)
     (workdir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     if not args.dry_run and uploads:
-        hist["videos"].append({"date": stamp, "topic": topic, "kind": kind, "youtube": uploads})
+        hist["videos"].append({"date": stamp, "topic": topic, "kind": kind, "youtube": uploads,
+                               "category": script.get("category")})
         if src_url:
             hist["used_urls"].append(src_url)
         if kind == "evergreen":

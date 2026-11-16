@@ -137,3 +137,10 @@ written as questions so the chapter list reads as a map of the video.
 - **Topic choice:** the picker prefers Indian stories, then foreign stories that involve India, then the biggest world
   story with a strong India comparison.
 - **Schedule:** the workflow starts at 11:07 UTC (16:37 IST) so the video is public around 17:30 IST.
+
+## Defence and space on alternate days
+
+Each run looks at the last published video in `state/history.json` and makes the opposite kind: after a space video
+comes a defence video, and so on. The picker only considers stories of the day's category (falling back to an
+evergreen topic of that category), and the video is filed in the matching playlist from `youtube.playlists`.
+A topic forced with `--topic` is not affected.
