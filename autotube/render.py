@@ -136,7 +136,7 @@ def render_segment(i: int, seg: dict, imgs: list[dict], audio: Path, dur: float,
     """A segment is cut into ~9 s shots; each shot shows a different image with a slow zoom.
     Heading, sources, the stat card and captions are composited once per caption chunk and overlaid."""
     out = workdir / f"seg_{i:02d}.mp4"
-    total = dur + 0.45  # small breath between segments
+    total = dur + 0.25  # short breath between segments
     n_shots = max(1, round(total / shot_len))
     bounds = [total * k / n_shots for k in range(n_shots + 1)]
     srcs = sorted({domain(u) for u in seg.get("source_urls", []) if u})

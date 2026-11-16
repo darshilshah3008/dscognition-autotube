@@ -18,9 +18,9 @@ def duration(path: Path) -> float:
     return float(json.loads(out)["format"]["duration"])
 
 
-async def _speak(text: str, voice: str, rate: str, mp3: Path) -> list[dict]:
+async def _speak(text: str, voice: str, rate: str, mp3: Path, pitch: str = "+0Hz") -> list[dict]:
     cues = []
-    com = edge_tts.Communicate(text, voice, rate=rate, boundary="SentenceBoundary")
+    com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="SentenceBoundary")
     with open(mp3, "wb") as f:
         async for ch in com.stream():
             if ch["type"] == "audio":
@@ -30,7 +30,7 @@ async def _speak(text: str, voice: str, rate: str, mp3: Path) -> list[dict]:
     return cues
 
 
-def speak(text: str, voice: str, rate: str, mp3: Path, fake: bool = False) -> tuple[float, list[dict]]:
+def speak(text: str, voice: str, rate: str, mp3: Path, fake: bool = False, pitch: str = "+0Hz") -> tuple[float, list[dict]]:
     """Returns (seconds, sentence cues relative to clip start)."""
     if fake:  # offline test mode: silent audio sized to ~150 wpm
         secs = max(3.0, len(text.split()) / 2.5)
@@ -39,7 +39,7 @@ def speak(text: str, voice: str, rate: str, mp3: Path, fake: bool = False) -> tu
         return secs, [{"start": 0.0, "end": secs, "text": text}]
     for attempt in range(6):
         try:
-            cues = asyncio.run(asyncio.wait_for(_speak(text, voice, rate, mp3), timeout=120))
+            cues = asyncio.run(asyncio.wait_for(_speak(text, voice, rate, mp3, pitch), timeout=120))
             if mp3.stat().st_size > 2000:
                 return duration(mp3), cues
             raise RuntimeError("empty audio")

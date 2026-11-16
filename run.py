@@ -82,7 +82,8 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     parts, chapters, all_cues, t = [], [], [], 0.0
     for i, seg in enumerate(script["segments"]):
         mp3 = wd / f"seg_{i:02d}.mp3"
-        dur, cues = tts.speak(seg["narration"], lang_cfg["voice"], lang_cfg.get("rate", "+0%"), mp3, fake=fake_tts)
+        dur, cues = tts.speak(seg["narration"], lang_cfg["voice"], lang_cfg.get("rate", "+0%"), mp3, fake=fake_tts,
+                               pitch=lang_cfg.get("pitch", "+0Hz"))
         small = [c for cue in cues for c in tts.split_cue(cue)]
         heading = script["title"] if i == 0 else seg["heading"]
         log.info("[%s] rendering segment %d/%d (%.0fs)", lang, i + 1, len(script["segments"]), dur)
@@ -91,7 +92,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
                                            cfg["channel"]["name"], wd, title_mode=(i == 0)))
         chapters.append((t, "Intro" if i == 0 and lang == "en" else ("परिचय" if i == 0 else seg["heading"])))
         all_cues += [{**c, "start": c["start"] + t, "end": c["end"] + t} for c in small]
-        t += dur + 0.45
+        t += dur + 0.25
     video = render.concat(parts, wd / f"video_{lang}.mp4", cfg["video"].get("music_file"), cfg["video"]["music_volume_db"])
     full_srt = wd / f"captions_{lang}.srt"
     tts.write_srt(all_cues, full_srt)

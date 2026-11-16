@@ -26,11 +26,12 @@ channel:
 # Hindi only. To add English back, put this entry above the Hindi one:
 #   - code: en
 #     voice: en-IN-PrabhatNeural    # Indian-English male; alt: en-IN-NeerjaNeural
-#     rate: "+0%"
+#     rate: "+12%"
 languages:
   - code: hi
-    voice: hi-IN-MadhurNeural       # Hindi male; alt: hi-IN-SwaraNeural
-    rate: "+0%"
+    voice: hi-IN-MadhurNeural       # Hindi male; alt: hi-IN-SwaraNeural (female)
+    rate: "+16%"                    # speaking speed; raise for more pace (e.g. "+22%"), lower if it feels rushed
+    pitch: "+4Hz"                   # slightly brighter tone
 
 youtube:
   privacy: public                  # public | unlisted | private
