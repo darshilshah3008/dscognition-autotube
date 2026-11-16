@@ -74,11 +74,16 @@ def ensure_playlist(yt, title: str, description: str = "", privacy: str = "publi
 
 def add_to_playlist(yt, playlist: str, vid: str) -> None:
     req = yt.playlistItems().list(part="contentDetails", playlistId=playlist, maxResults=50)
-    while req is not None:
-        resp = req.execute()
-        if any(it["contentDetails"]["videoId"] == vid for it in resp.get("items", [])):
-            return
-        req = yt.playlistItems().list_next(req, resp)
+    try:
+        while req is not None:
+            resp = req.execute()
+            if any(it["contentDetails"]["videoId"] == vid for it in resp.get("items", [])):
+                return
+            req = yt.playlistItems().list_next(req, resp)
+    except HttpError as e:  # a playlist created seconds ago can briefly be unlistable; it is empty, so just add
+        if e.resp.status != 404:
+            raise
+        time.sleep(3)
     yt.playlistItems().insert(part="snippet", body={"snippet": {
         "playlistId": playlist, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
 
