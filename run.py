@@ -17,7 +17,7 @@ from pathlib import Path
 from rapidfuzz import fuzz
 
 from autotube import render, research, sources, tts, visuals
-from autotube.common import OUT, domain, load_config, log, setup_logging
+from autotube.common import OUT, domain, is_official, load_config, log, setup_logging
 
 LABELS = {
     "en": {"ch": "Chapters", "src": "Sources", "img": "Image credits",
@@ -47,19 +47,27 @@ def build_description(lang: str, script: dict, chapters: list[tuple[float, str]]
         for u, t in zip(e["urls"], e["titles"]):
             if u and u not in seen:
                 seen.add(u)
-                src_lines.append(f"• {t[:90] or domain(u)} — {u}")
+                src_lines.append(f"• {(t[:48].strip() or domain(u))} — {u}")
     credits = []
     for im in images:
         if im and im["credit"] not in [c.split(" — ")[0] for c in credits]:
             credits.append(f"{im['credit']} — {im['page']}")
     tags = [t for t in script.get("tags", []) if " " not in t][:3]
-    parts = [script["description_intro"], "",
-             f"⏱ {L['ch']}", *[f"{mmss(t)} {h}" for t, h in chapters], "",
-             f"📚 {L['src']}", *src_lines[:25], ""]
+    head = [script["description_intro"], "", f"⏱ {L['ch']}", *[f"{mmss(t)} {h}" for t, h in chapters], ""]
+    tail = []
     if credits:
-        parts += [f"🖼 {L['img']}", *credits[:15], ""]
-    parts += [f"ℹ️ {L['about']}", "", " ".join(f"#{t}" for t in tags)]
-    return "\n".join(parts)
+        tail += [f"🖼 {L['img']}", *credits[:15], ""]
+    tail += [f"ℹ️ {L['about']}", "", " ".join(f"#{t}" for t in tags)]
+    # YouTube caps descriptions at 5000 characters. Credits and the disclosure always stay;
+    # sources fill the space that is left, official sources first.
+    budget = 4850 - len("\n".join(head + tail)) - len(L["src"]) - 4
+    src_lines.sort(key=lambda l: not is_official(l.rsplit(" — ", 1)[-1]))
+    kept = []
+    for l in src_lines:
+        if len(l) + 1 <= budget:
+            kept.append(l)
+            budget -= len(l) + 1
+    return "\n".join(head + [f"📚 {L['src']}", *kept, ""] + tail)
 
 
 def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bool):

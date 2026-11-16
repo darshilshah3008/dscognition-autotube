@@ -11,7 +11,8 @@ ALLOWED = re.compile(r"^(cc0|cc by(-sa)? ?\d|cc-by(-sa)?-\d|public domain|pd[- ]
 
 
 def _clean(html: str) -> str:
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html or "")).strip()[:80]
+    t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html or "")).strip()
+    return re.sub(r"^(Unknown author)+", "Unknown author", t)[:80]
 
 
 def commons(query: str, n: int = 12) -> list[dict]:
