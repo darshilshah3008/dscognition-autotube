@@ -109,3 +109,10 @@ python run.py --offline tests/sample_script.json --dry-run --fake-tts   # render
 * No automated check is perfect. Every sentence must trace back to a source quote, but the source itself can be wrong.
   The description invites viewers to report errors, and you can pin corrections.
 * Fonts: Poppins (SIL Open Font License), bundled in `assets/fonts`. It covers both Latin and Devanagari.
+
+## Presenter intro (AI avatar)
+
+Drop avatar clips into `assets/presenter/` as `.mp4`, one per outfit. Each daily video opens with one of
+them, picked by date so the outfit changes from day to day. The clip is scaled to 1080p, gets the channel
+bar, and its length is added to the chapter and caption timings. The description notes that the presenter
+is an AI avatar. Set `video.presenter_intro: false` in `config.yaml` to turn it off.

@@ -192,6 +192,38 @@ def render_segment(i: int, seg: dict, imgs: list[dict], audio: Path, dur: float,
     return out
 
 
+def probe_duration(path: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                       check=True, capture_output=True, text=True)
+    return float(r.stdout.strip())
+
+
+def presenter_clips() -> list[Path]:
+    """Presenter (AI avatar) intro clips: assets/presenter/*.mp4, one per outfit."""
+    return sorted((ASSETS / "presenter").glob("*.mp4"))
+
+
+def presenter_intro(clip: Path, channel: str, workdir: Path) -> tuple[Path, float]:
+    """Re-encode a presenter clip to the exact format of the rendered segments so it can be
+    stream-copied in front of them. The frame is scaled to cover 1920x1080 and gets the channel bar."""
+    bar = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(bar)
+    d.rectangle([0, H - 96, W, H], fill=(*NAVY, 235))
+    d.rectangle([0, H - 96, W, H - 90], fill=(*ACCENT, 255))
+    d.text((48, H - 74), channel, font=font(44), fill="white")
+    bar_png = workdir / "presenter_bar.png"
+    bar.save(bar_png)
+    out = workdir / "seg_intro.mp4"
+    vf = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,setsar=1[b];"
+          f"[b][1:v]overlay=0:0,format=yuv420p[v];"
+          f"[0:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,apad=pad_dur=0.25[a]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(clip), "-i", str(bar_png), "-filter_complex", vf,
+                    "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-r", "30",
+                    "-g", "60", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", "-shortest", str(out)],
+                   check=True)
+    return out, probe_duration(out)
+
+
 def concat(parts: list[Path], out: Path, music_file: str | None, music_db: float) -> Path:
     lst = out.with_suffix(".txt")
     lst.write_text("".join(f"file '{p.resolve().as_posix()}'\n" for p in parts))

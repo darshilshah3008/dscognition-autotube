@@ -80,6 +80,19 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     wd = workdir / lang
     wd.mkdir(parents=True, exist_ok=True)
     parts, chapters, all_cues, t = [], [], [], 0.0
+    # Presenter intro: one clip per outfit in assets/presenter/, rotated daily so the look changes every video.
+    clips = render.presenter_clips() if cfg["video"].get("presenter_intro", True) else []
+    presenter = None
+    if clips:
+        presenter = clips[datetime.now(timezone.utc).toordinal() % len(clips)]
+        try:
+            intro, intro_dur = render.presenter_intro(presenter, cfg["channel"]["name"], wd)
+            parts.append(intro)
+            t = intro_dur
+            log.info("[%s] presenter intro: %s (%.1fs)", lang, presenter.name, intro_dur)
+        except Exception as e:  # a bad clip must never block the daily video
+            log.warning("[%s] presenter intro skipped (%s): %s", lang, presenter.name, e)
+            presenter = None
     for i, seg in enumerate(script["segments"]):
         mp3 = wd / f"seg_{i:02d}.mp3"
         dur, cues = tts.speak(seg["narration"], lang_cfg["voice"], lang_cfg.get("rate", "+0%"), mp3, fake=fake_tts,
@@ -90,7 +103,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
         parts.append(render.render_segment(i, {**seg, "heading": heading}, images[i], mp3, dur,
                                            small if cfg["video"]["burn_captions"] else None,
                                            cfg["channel"]["name"], wd, title_mode=(i == 0)))
-        chapters.append((t, "Intro" if i == 0 and lang == "en" else ("परिचय" if i == 0 else seg["heading"])))
+        chapters.append((0.0 if i == 0 else t, "Intro" if i == 0 and lang == "en" else ("परिचय" if i == 0 else seg["heading"])))
         all_cues += [{**c, "start": c["start"] + t, "end": c["end"] + t} for c in small]
         t += dur + 0.25
     video = render.concat(parts, wd / f"video_{lang}.mp4", cfg["video"].get("music_file"), cfg["video"]["music_volume_db"])
@@ -101,9 +114,13 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     meta = {"title": script["title"], "tags": script.get("tags", []),
             "description": build_description(lang, script, chapters, evidence, images,
                                                  cfg["channel"].get("description_footer", "")),
-            "duration_s": round(t, 1)}
+            "duration_s": round(t, 1), "presenter": presenter.name if presenter else None}
+    if presenter:
+        note = {"hi": "\nएंकर: चैनल के संस्थापक का AI अवतार (उनकी अनुमति और उनकी अपनी आवाज़ के क्लोन के साथ)।",
+                "en": "\nPresenter: an AI avatar of the channel's founder, made with his consent and a clone of his own voice."}
+        meta["description"] = (meta["description"] + note.get(lang, note["en"]))[:4990]
     (wd / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-    for pat in ("seg_*.mp4", "seg_*.ffconcat", "seg_*.mp3"):
+    for pat in ("seg_*.mp4", "seg_*.ffconcat", "seg_*.mp3", "presenter_bar.png"):
         for p in wd.glob(pat):
             p.unlink()
     log.info("[%s] %s (%s)", lang, meta["title"], mmss(t))
