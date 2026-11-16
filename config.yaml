@@ -23,10 +23,11 @@ channel:
     Facebook: https://www.facebook.com/DS_Cognition_Hub-428576724630693/
     Twitter: https://twitter.com/darshilshah3008
 
+# Hindi only. To add English back, put this entry above the Hindi one:
+#   - code: en
+#     voice: en-IN-PrabhatNeural    # Indian-English male; alt: en-IN-NeerjaNeural
+#     rate: "+0%"
 languages:
-  - code: en
-    voice: en-IN-PrabhatNeural      # Indian-English male; alt: en-IN-NeerjaNeural
-    rate: "+0%"
   - code: hi
     voice: hi-IN-MadhurNeural       # Hindi male; alt: hi-IN-SwaraNeural
     rate: "+0%"

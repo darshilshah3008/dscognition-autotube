@@ -1,7 +1,7 @@
 # DS Cognition Hub: automated daily videos
 
-Every day at **08:47 IST** this repository runs on GitHub Actions (free) and publishes two videos to
-[@dscognitionhub7968](https://www.youtube.com/@dscognitionhub7968): one in **English** and one in **Hindi**.
+Every day at **08:47 IST** this repository runs on GitHub Actions (free) and publishes one video to
+[@dscognitionhub7968](https://www.youtube.com/@dscognitionhub7968), in **Hindi**. (English can be switched back on in `config.yaml`.)
 There are no manual steps after setup.
 
 ## What each run does
@@ -82,7 +82,7 @@ Once you're happy with it, the daily schedule takes over.
 
 * **Make a video on a specific topic now:** Actions → Daily video → Run workflow → type the topic.
 * **Change the time:** edit `cron` in `.github/workflows/daily-video.yml` (it's in UTC; IST = UTC + 5:30).
-* **English only:** delete the `hi` entry under `languages` in `config.yaml`.
+* **Add English back:** restore the commented-out `en` entry under `languages` in `config.yaml`.
 * **Different voice:** change `voice` (e.g. `en-IN-NeerjaNeural`, `hi-IN-SwaraNeural`).
 * **Background music:** add a royalty-free track as `assets/music.mp3`. Only use music you have the rights to.
 * **Add news sources:** add RSS feeds under `feeds`. Mark government and agency feeds `tier: official`.
