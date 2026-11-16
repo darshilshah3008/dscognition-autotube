@@ -59,7 +59,8 @@ def background(image_path: str | None, seed: int, size=(BW, BH)) -> Image.Image:
     return fill
 
 
-def overlay(heading: str, sources: list[str], credit: str, channel: str, title_mode: bool = False) -> Image.Image:
+def overlay(heading: str, sources: list[str], credit: str, channel: str, title_mode: bool = False,
+            part: tuple[int, int, str] | None = None) -> Image.Image:
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
     # top gradient for legibility
@@ -73,6 +74,17 @@ def overlay(heading: str, sources: list[str], credit: str, channel: str, title_m
     tw = d.textlength(tag, font=tf)
     d.rounded_rectangle([60, 50, 60 + tw + 40, 102], 10, fill=(*ACCENT, 235))
     d.text((80, 55), tag, font=tf, fill=NAVY)
+    if part:  # "सवाल 2/3" chip + progress dots, so viewers always know where they are in the video
+        n, total, label = part
+        chip = f"{label} {n}/{total}"
+        cx = 60 + tw + 40 + 18
+        cw = d.textlength(chip, font=tf)
+        d.rounded_rectangle([cx, 50, cx + cw + 36, 102], 10, fill=(255, 255, 255, 235))
+        d.text((cx + 18, 55), chip, font=tf, fill=NAVY)
+        dx = cx + cw + 36 + 22
+        for k in range(1, total + 1):
+            d.ellipse([dx, 64, dx + 24, 88], fill=(*ACCENT, 255) if k <= n else (255, 255, 255, 90))
+            dx += 36
     # heading
     hf = font(92 if title_mode else 64, "Bold")
     y = 130 if not title_mode else 300
@@ -158,7 +170,7 @@ def render_segment(i: int, seg: dict, imgs: list[dict], audio: Path, dur: float,
         img = imgs[k % len(imgs)] if imgs else None
         bg_p = workdir / f"bg_{i:02d}_{k}.jpg"
         background(img["path"] if img else None, i + k, (BW, BH)).save(bg_p, quality=92)
-        ov = overlay(seg["heading"], srcs, img["credit"] if img else "", channel, title_mode)
+        ov = overlay(seg["heading"], srcs, img["credit"] if img else "", channel, title_mode, seg.get("part_chip"))
         if stat is not None:
             ov = Image.alpha_composite(ov, stat)
         inputs = ["-loop", "1", "-framerate", "30", "-i", str(bg_p)]

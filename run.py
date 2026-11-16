@@ -80,19 +80,12 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     wd = workdir / lang
     wd.mkdir(parents=True, exist_ok=True)
     parts, chapters, all_cues, t = [], [], [], 0.0
-    # Presenter intro: one clip per outfit in assets/presenter/, rotated daily so the look changes every video.
+    # Presenter welcome: one clip per outfit in assets/presenter/, rotated daily. It plays AFTER the cold-open
+    # segment, never before it: the first 30 seconds must deliver what the title and thumbnail promised.
     clips = render.presenter_clips() if cfg["video"].get("presenter_intro", True) else []
-    presenter = None
-    if clips:
-        presenter = clips[datetime.now(timezone.utc).toordinal() % len(clips)]
-        try:
-            intro, intro_dur = render.presenter_intro(presenter, cfg["channel"]["name"], wd)
-            parts.append(intro)
-            t = intro_dur
-            log.info("[%s] presenter intro: %s (%.1fs)", lang, presenter.name, intro_dur)
-        except Exception as e:  # a bad clip must never block the daily video
-            log.warning("[%s] presenter intro skipped (%s): %s", lang, presenter.name, e)
-            presenter = None
+    presenter = clips[datetime.now(timezone.utc).toordinal() % len(clips)] if clips else None
+    part_word = "सवाल" if lang == "hi" else "Question"
+    n_parts = max([int(s.get("part") or 0) for s in script["segments"]] + [0])
     for i, seg in enumerate(script["segments"]):
         mp3 = wd / f"seg_{i:02d}.mp3"
         dur, cues = tts.speak(seg["narration"], lang_cfg["voice"], lang_cfg.get("rate", "+0%"), mp3, fake=fake_tts,
@@ -100,12 +93,23 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
         small = [c for cue in cues for c in tts.split_cue(cue)]
         heading = script["title"] if i == 0 else seg["heading"]
         log.info("[%s] rendering segment %d/%d (%.0fs)", lang, i + 1, len(script["segments"]), dur)
-        parts.append(render.render_segment(i, {**seg, "heading": heading}, images[i], mp3, dur,
+        pn = int(seg.get("part") or 0)
+        chip = (pn, n_parts, part_word) if pn and n_parts >= 2 else None
+        parts.append(render.render_segment(i, {**seg, "heading": heading, "part_chip": chip}, images[i], mp3, dur,
                                            small if cfg["video"]["burn_captions"] else None,
                                            cfg["channel"]["name"], wd, title_mode=(i == 0)))
-        chapters.append((0.0 if i == 0 else t, "Intro" if i == 0 and lang == "en" else ("परिचय" if i == 0 else seg["heading"])))
+        chapters.append((t, "Intro" if i == 0 and lang == "en" else ("परिचय" if i == 0 else seg["heading"])))
         all_cues += [{**c, "start": c["start"] + t, "end": c["end"] + t} for c in small]
         t += dur + 0.25
+        if i == 0 and presenter:
+            try:
+                intro, intro_dur = render.presenter_intro(presenter, cfg["channel"]["name"], wd)
+                parts.append(intro)
+                t += intro_dur
+                log.info("[%s] presenter welcome after the hook: %s (%.1fs)", lang, presenter.name, intro_dur)
+            except Exception as e:  # a bad clip must never block the daily video
+                log.warning("[%s] presenter clip skipped (%s): %s", lang, presenter.name, e)
+                presenter = None
     video = render.concat(parts, wd / f"video_{lang}.mp4", cfg["video"].get("music_file"), cfg["video"]["music_volume_db"])
     full_srt = wd / f"captions_{lang}.srt"
     tts.write_srt(all_cues, full_srt)

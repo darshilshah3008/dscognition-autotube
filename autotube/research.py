@@ -164,38 +164,56 @@ Angle: {angle}
 EVIDENCE (the only facts you may use):
 {_ev_block(evidence)}
 
-Write a ~{words}-word narration split into 8-10 segments (each 60-95 words). Viewers leave quickly, so:
-- Segment 1 is the hook: open with the single most striking fact in one short sentence, then pose the India
-  question the video answers, then one line on what the viewer will learn. No greeting, no "in this video we will".
-- Every segment must earn its place with concrete facts; cut background that the story does not need.
-- Short spoken sentences. One idea per sentence. End most segments with a line that pulls into the next.
-- Make the viewer curious: raise a real question early ("So how do you catch a 50-metre rocket in mid-air?")
-  and answer it later; use at most one simple everyday comparison per segment to make a number or mechanism
-  click, clearly worded as a comparison and never as a new fact.
-- Speak to the viewer as "you" and make the stakes for India concrete: what this changes for Indian missions,
-  jobs, startups or students, using only the evidence.
-- Sound like an enthusiastic, well-prepared teacher: energetic but never exaggerated. No filler, no repetition.
-- Involve the viewer in the story: ask them what they would expect before revealing a result, and invite them
-  once, near the end, to share their view in the comments on a specific question about India's next step.
-- The voice engine takes its energy from punctuation: use short sentences, real questions, and an exclamation
-  mark on the few genuinely striking facts (at most one per segment).
-- In the recap, tease what to watch for next in this story (only officially stated upcoming steps).
-Then, in this order:
-- The news: what happened, how the technology works, key numbers, who is involved, what is planned next.
-- Where India stands: India's programmes and status in this same area.
-- The gap: sourced comparison of India vs the leaders (fair and factual, neither boastful nor dismissive).
-- How India can improve: 1-2 segments presenting recommendations ONLY from the evidence, always attributed
-  ("The Parliamentary Standing Committee on Defence recommended...", "Analysts at MP-IDSA argue...").
-  Never present your own opinion as a recommendation.
-- Opportunities: what this means for Indian engineers, startups and industry, only if the evidence supports it.
-Last segment: 3-point recap + this call to action: "{cfg['channel']['call_to_action']}"
+Write a ~{words}-word narration in 9-10 segments (each 60-95 words) using the channel's FIXED FORMAT below.
+The same format every day is deliberate: viewers learn it, and it lets them follow a hard topic step by step.
+Write the script in English; it is translated into Hindi afterwards. The Hindi phrases below only show the
+intended tone and wording of the final video.
+
+THE FORMAT: "3 सवाल" (3 questions). The whole video answers three questions, in this order:
+  Q1 क्या हुआ, और यह कैसे काम करता है?   (the news and the technology)
+  Q2 भारत आज कहाँ खड़ा है?                (India's programmes, status and the honest gap)
+  Q3 भारत को आगे क्या करना चाहिए?         (attributed recommendations and opportunities)
+
+SEGMENT PLAN (set "part" on every segment exactly as shown)
+1. COLD OPEN, part 0, max 75 words. The first sentence IS the payoff the title and thumbnail promise: the single
+   most striking fact, stated plainly. Second: why it matters to India, as a question. Then the roadmap in one
+   breath: "आज तीन सवाल..." naming the three questions in a few words each. End with one open loop: a specific
+   surprising thing the viewer will learn near the end (it must be answered in Q3 or the recap).
+   No greeting, no channel name, no "in this video", no background. The presenter's welcome plays right after this.
+2-4. Q1, part 1 (2-3 segments). Result first, explanation second: say what happened before how it works.
+   One mechanism or one number per segment. Use one everyday comparison to make the hardest number click.
+5-7. Q2, part 2 (2-3 segments). What India has today, then the gap as a fair, sourced, like-for-like comparison
+   (same unit, same year where the evidence allows). Neither boastful nor dismissive.
+8-9. Q3, part 3 (2 segments). Recommendations ONLY from the evidence and always attributed ("The Parliamentary
+   Standing Committee on Defence recommended...", "Analysts at MP-IDSA argue..."). Then what this opens up for
+   Indian engineers, students, startups or industry, only if the evidence supports it. Close the open loop here.
+Last. RECAP, part 0. Answer the title's question in one plain sentence. Then exactly three takeaways, one per
+   question, each one sentence. Then one upcoming officially stated step to watch for. Then this call to action:
+   "{cfg['channel']['call_to_action']}"
+
+RULES THAT KEEP PEOPLE WATCHING
+- Each question is a small story: SETUP (what we want to know) -> TENSION (why it is hard or surprising)
+  -> PAYOFF (the answer, with the number). Never end a part without its payoff.
+- RE-HOOK at every part change: the first segment of Q2 and of Q3 opens with one short line that banks what we
+  just learned and one line that raises the next question ("तो SpaceX ने यह कर दिखाया. पर भारत? ...").
+- Join ideas with "लेकिन / but" and "इसलिए / so", never a flat list of "and then" facts.
+- Headings are the viewer's map: each "heading" is a short QUESTION or a concrete claim that the segment
+  answers (e.g. "रॉकेट हवा में कैसे पकड़ा?", "ISRO का RLV कहाँ तक पहुँचा?"). No poetic or vague labels.
+- Every segment must earn its place with concrete facts from the evidence; cut background the story does not need.
+- Short spoken sentences. One idea per sentence. Speak to the viewer as "you".
+- Involve the viewer: once in Q1 or Q2 ask what they would expect before revealing a result; once near the end
+  invite a comment on one specific question about India's next step.
+- Sound like an enthusiastic, well-prepared teacher: energetic, never exaggerated. No filler, no repetition.
+- The voice engine takes its energy from punctuation: short sentences, real questions, and an exclamation mark
+  on the few genuinely striking facts (at most one per segment).
 
 Return JSON:
 {{"title": "max 60 characters; a short question or contrast that names the news AND India, e.g. 'SpaceX Caught a Starship. Where Does ISRO Stand?'; accurate, no clickbait the facts don't support",
   "thumbnail_text": "2-4 words that make people curious enough to tap: a short question, a surprising number from the evidence, or a contrast (e.g. 'ISRO कब करेगा?', 'सिर्फ़ 1 Light-Day?', 'India vs SpaceX'). Never repeat the title, never a bare topic label, nothing the facts do not support",
   "description_intro": "2-3 sentence factual summary for the description; the first sentence states the news",
   "tags": ["20-25 search tags: start with broad terms people type (e.g. ISRO, SpaceX, space news India, ISRO vs SpaceX, defence news India), then specific ones; every tag must match the video's content"],
-  "segments": [{{"heading": "on-screen heading, max 6 words",
+  "segments": [{{"part": 0,
+                "heading": "on-screen heading, max 7 words, a question or concrete claim",
                 "narration": "spoken text",
                 "evidence": ["E1", "E4"],
                 "key_stat": {{"value": "ONE number with unit that is spoken in this segment, e.g. '70 m' or 'Rs 8,240 crore' (or null if none stands out)", "label": "max 5 words saying what the number is"}},

@@ -1,33 +1,146 @@
 {
   "topic": "TEST RENDER — Chandrayaan-3 landing explained",
   "evidence": [
-    {"id": "E1", "claim": "Chandrayaan-3 was launched on 14 July 2023 on an LVM3 rocket from Sriharikota.", "quotes": ["Chandrayaan-3 was launched on July 14, 2023 by LVM3-M4"], "urls": ["https://www.isro.gov.in/Chandrayaan3_Details.html"], "titles": ["Chandrayaan-3 — ISRO"]},
-    {"id": "E2", "claim": "The Vikram lander touched down near the lunar south pole on 23 August 2023.", "quotes": ["Vikram lander soft-landed on 23 August 2023"], "urls": ["https://www.isro.gov.in/Chandrayaan3_Details.html"], "titles": ["Chandrayaan-3 — ISRO"]}
+    {
+      "id": "E1",
+      "claim": "Chandrayaan-3 was launched on 14 July 2023 on an LVM3 rocket from Sriharikota.",
+      "quotes": [
+        "Chandrayaan-3 was launched on July 14, 2023 by LVM3-M4"
+      ],
+      "urls": [
+        "https://www.isro.gov.in/Chandrayaan3_Details.html"
+      ],
+      "titles": [
+        "Chandrayaan-3 — ISRO"
+      ]
+    },
+    {
+      "id": "E2",
+      "claim": "The Vikram lander touched down near the lunar south pole on 23 August 2023.",
+      "quotes": [
+        "Vikram lander soft-landed on 23 August 2023"
+      ],
+      "urls": [
+        "https://www.isro.gov.in/Chandrayaan3_Details.html"
+      ],
+      "titles": [
+        "Chandrayaan-3 — ISRO"
+      ]
+    }
   ],
   "script": {
     "title": "Chandrayaan-3: How India Landed Near the Moon's South Pole",
     "thumbnail_text": "India on the Moon",
     "description_intro": "TEST RENDER. A short explainer of Chandrayaan-3's launch and landing.",
-    "tags": ["Chandrayaan3", "ISRO", "space", "India", "Moon"],
+    "tags": [
+      "Chandrayaan3",
+      "ISRO",
+      "space",
+      "India",
+      "Moon"
+    ],
     "segments": [
-      {"heading": "Intro", "narration": "On 23 August 2023, India's Vikram lander touched down near the Moon's south pole. In this video, we look at how the mission worked and why it matters for engineers.", "evidence": ["E2"], "image_query": "Chandrayaan-3"},
-      {"heading": "The launch", "narration": "Chandrayaan-3 lifted off on 14 July 2023 aboard an LVM3 rocket from Sriharikota. Instead of a direct path, the spacecraft raised its orbit step by step before heading to the Moon.", "evidence": ["E1"], "image_query": "LVM3 launch"},
-      {"heading": "The landing", "narration": "The hardest part was the final descent. The lander had to slow down from orbital speed on its own, using sensors and onboard software to pick a safe spot.", "evidence": ["E2"], "image_query": "Vikram lander"},
-      {"heading": "Why it matters", "narration": "Landing softly on another world is something only a few countries have done. For students, it shows the range of skills a mission needs: propulsion, guidance, software and testing.", "evidence": [], "image_query": "ISRO"},
-      {"heading": "Recap", "narration": "Launch on 14 July. Landing on 23 August. A big step for Indian space. Subscribe to DS Cognition Hub for daily defence and space explainers.", "evidence": ["E1", "E2"], "image_query": "Moon south pole"}
+      {
+        "heading": "Intro",
+        "narration": "On 23 August 2023, India's Vikram lander touched down near the Moon's south pole. In this video, we look at how the mission worked and why it matters for engineers.",
+        "evidence": [
+          "E2"
+        ],
+        "image_query": "Chandrayaan-3",
+        "part": 0
+      },
+      {
+        "heading": "The launch",
+        "narration": "Chandrayaan-3 lifted off on 14 July 2023 aboard an LVM3 rocket from Sriharikota. Instead of a direct path, the spacecraft raised its orbit step by step before heading to the Moon.",
+        "evidence": [
+          "E1"
+        ],
+        "image_query": "LVM3 launch",
+        "part": 1
+      },
+      {
+        "heading": "The landing",
+        "narration": "The hardest part was the final descent. The lander had to slow down from orbital speed on its own, using sensors and onboard software to pick a safe spot.",
+        "evidence": [
+          "E2"
+        ],
+        "image_query": "Vikram lander",
+        "part": 2
+      },
+      {
+        "heading": "Why it matters",
+        "narration": "Landing softly on another world is something only a few countries have done. For students, it shows the range of skills a mission needs: propulsion, guidance, software and testing.",
+        "evidence": [],
+        "image_query": "ISRO",
+        "part": 3
+      },
+      {
+        "heading": "Recap",
+        "narration": "Launch on 14 July. Landing on 23 August. A big step for Indian space. Subscribe to DS Cognition Hub for daily defence and space explainers.",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "image_query": "Moon south pole",
+        "part": 0
+      }
     ]
   },
   "script_hi": {
     "title": "Chandrayaan-3: भारत ने चाँद के दक्षिणी ध्रुव के पास कैसे लैंड किया",
     "thumbnail_text": "चाँद पर भारत",
     "description_intro": "टेस्ट रेंडर। Chandrayaan-3 के लॉन्च और लैंडिंग की छोटी व्याख्या।",
-    "tags": ["Chandrayaan3", "ISRO", "अंतरिक्ष", "भारत"],
+    "tags": [
+      "Chandrayaan3",
+      "ISRO",
+      "अंतरिक्ष",
+      "भारत"
+    ],
     "segments": [
-      {"heading": "परिचय", "narration": "23 अगस्त 2023 को भारत का Vikram लैंडर चाँद के दक्षिणी ध्रुव के पास उतरा। इस वीडियो में हम देखेंगे कि मिशन कैसे काम करता था।", "evidence": ["E2"], "image_query": "Chandrayaan-3"},
-      {"heading": "लॉन्च", "narration": "Chandrayaan-3 ने 14 जुलाई 2023 को Sriharikota से LVM3 रॉकेट पर उड़ान भरी। अंतरिक्ष यान ने धीरे-धीरे अपनी कक्षा बढ़ाई।", "evidence": ["E1"], "image_query": "LVM3 launch"},
-      {"heading": "लैंडिंग", "narration": "सबसे कठिन हिस्सा आख़िरी उतरान था। लैंडर को सेंसर और सॉफ़्टवेयर की मदद से सुरक्षित जगह चुननी थी।", "evidence": ["E2"], "image_query": "Vikram lander"},
-      {"heading": "यह क्यों ज़रूरी है", "narration": "किसी दूसरी दुनिया पर सॉफ़्ट लैंडिंग बहुत कम देशों ने की है। इंजीनियरों के लिए यह बड़ा अवसर दिखाता है।", "evidence": [], "image_query": "ISRO"},
-      {"heading": "सारांश", "narration": "14 जुलाई को लॉन्च। 23 अगस्त को लैंडिंग। DS Cognition Hub को सब्सक्राइब करें।", "evidence": ["E1", "E2"], "image_query": "Moon south pole"}
+      {
+        "heading": "परिचय",
+        "narration": "23 अगस्त 2023 को भारत का Vikram लैंडर चाँद के दक्षिणी ध्रुव के पास उतरा। इस वीडियो में हम देखेंगे कि मिशन कैसे काम करता था।",
+        "evidence": [
+          "E2"
+        ],
+        "image_query": "Chandrayaan-3",
+        "part": 0
+      },
+      {
+        "heading": "लॉन्च",
+        "narration": "Chandrayaan-3 ने 14 जुलाई 2023 को Sriharikota से LVM3 रॉकेट पर उड़ान भरी। अंतरिक्ष यान ने धीरे-धीरे अपनी कक्षा बढ़ाई।",
+        "evidence": [
+          "E1"
+        ],
+        "image_query": "LVM3 launch",
+        "part": 1
+      },
+      {
+        "heading": "लैंडिंग",
+        "narration": "सबसे कठिन हिस्सा आख़िरी उतरान था। लैंडर को सेंसर और सॉफ़्टवेयर की मदद से सुरक्षित जगह चुननी थी।",
+        "evidence": [
+          "E2"
+        ],
+        "image_query": "Vikram lander",
+        "part": 2
+      },
+      {
+        "heading": "यह क्यों ज़रूरी है",
+        "narration": "किसी दूसरी दुनिया पर सॉफ़्ट लैंडिंग बहुत कम देशों ने की है। इंजीनियरों के लिए यह बड़ा अवसर दिखाता है।",
+        "evidence": [],
+        "image_query": "ISRO",
+        "part": 3
+      },
+      {
+        "heading": "सारांश",
+        "narration": "14 जुलाई को लॉन्च। 23 अगस्त को लैंडिंग। DS Cognition Hub को सब्सक्राइब करें।",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "image_query": "Moon south pole",
+        "part": 0
+      }
     ]
   }
 }

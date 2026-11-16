@@ -116,3 +116,16 @@ Drop avatar clips into `assets/presenter/` as `.mp4`, one per outfit. Each daily
 them, picked by date so the outfit changes from day to day. The clip is scaled to 1080p, gets the channel
 bar, and its length is added to the chapter and caption timings. The description notes that the presenter
 is an AI avatar. Set `video.presenter_intro: false` in `config.yaml` to turn it off.
+
+## Video format: "3 सवाल"
+
+Every video uses the same structure, chosen from YouTube's own retention guidance and common explainer practice:
+
+1. **Cold open** (first ~25 s): the most striking fact first, why it matters to India, the three questions, one open loop.
+2. **Presenter welcome** (clip from `assets/presenter/`), placed after the hook so the first 30 seconds deliver what the title promised.
+3. **सवाल 1/3** what happened and how it works, **सवाल 2/3** where India stands, **सवाल 3/3** what India should do next.
+   Each part is setup -> tension -> payoff, and each new part starts with a one-line re-hook.
+4. **Recap**: the title's question answered in one sentence, three takeaways, what to watch next, call to action.
+
+Segments carry a `part` number (0-3); the renderer shows a "सवाल n/3" chip with progress dots, and headings are
+written as questions so the chapter list reads as a map of the video.
