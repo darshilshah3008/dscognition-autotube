@@ -8,10 +8,19 @@
         "en": "aTAIU51zZeM",
         "hi": "uZDlgF1LOLc"
       }
+    },
+    {
+      "date": "2026-11-16_1121",
+      "topic": "Voyager 1 nears one light-day from Earth: how a 50-year-old probe still talks to us, and what India's deep-space capability looks like by comparison",
+      "kind": "news",
+      "youtube": {
+        "hi": "xIN3aDV8lxw"
+      }
     }
   ],
   "used_urls": [
-    "https://www.space.com/space-exploration/launches-spacecraft/spacex-chopsticks-catch-starship-upper-stage-flight-14"
+    "https://www.space.com/space-exploration/launches-spacecraft/spacex-chopsticks-catch-starship-upper-stage-flight-14",
+    "https://www.thehindu.com/sci-tech/science/nasas-voyager-1-closes-in-on-a-light-day-in-interstellar-space-for-new-distance-record/article71704036.ece"
   ],
   "used_evergreen": []
 }
