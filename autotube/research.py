@@ -169,6 +169,13 @@ Write a ~{words}-word narration split into 8-10 segments (each 60-95 words). Vie
   question the video answers, then one line on what the viewer will learn. No greeting, no "in this video we will".
 - Every segment must earn its place with concrete facts; cut background that the story does not need.
 - Short spoken sentences. One idea per sentence. End most segments with a line that pulls into the next.
+- Make the viewer curious: raise a real question early ("So how do you catch a 50-metre rocket in mid-air?")
+  and answer it later; use at most one simple everyday comparison per segment to make a number or mechanism
+  click, clearly worded as a comparison and never as a new fact.
+- Speak to the viewer as "you" and make the stakes for India concrete: what this changes for Indian missions,
+  jobs, startups or students, using only the evidence.
+- Sound like an enthusiastic, well-prepared teacher: energetic but never exaggerated. No filler, no repetition.
+- In the recap, tease what to watch for next in this story (only officially stated upcoming steps).
 Then, in this order:
 - The news: what happened, how the technology works, key numbers, who is involved, what is planned next.
 - Where India stands: India's programmes and status in this same area.
