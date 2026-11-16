@@ -30,8 +30,8 @@ channel:
 languages:
   - code: hi
     voice: hi-IN-MadhurNeural       # Hindi male; alt: hi-IN-SwaraNeural (female)
-    rate: "+12%"                    # brisk but unhurried; raise for more pace (e.g. "+18%"), lower if it feels rushed
-    pitch: "-2Hz"                   # natural-to-slightly-deep tone for an authoritative news-anchor sound
+    rate: "+15%"                    # energetic pace; raise for more (e.g. "+20%"), lower if it feels rushed
+    pitch: "+0Hz"                   # natural male tone: lively without sounding thin
 
 youtube:
   privacy: public                  # public | unlisted | private

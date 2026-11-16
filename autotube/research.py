@@ -175,6 +175,10 @@ Write a ~{words}-word narration split into 8-10 segments (each 60-95 words). Vie
 - Speak to the viewer as "you" and make the stakes for India concrete: what this changes for Indian missions,
   jobs, startups or students, using only the evidence.
 - Sound like an enthusiastic, well-prepared teacher: energetic but never exaggerated. No filler, no repetition.
+- Involve the viewer in the story: ask them what they would expect before revealing a result, and invite them
+  once, near the end, to share their view in the comments on a specific question about India's next step.
+- The voice engine takes its energy from punctuation: use short sentences, real questions, and an exclamation
+  mark on the few genuinely striking facts (at most one per segment).
 - In the recap, tease what to watch for next in this story (only officially stated upcoming steps).
 Then, in this order:
 - The news: what happened, how the technology works, key numbers, who is involved, what is planned next.
@@ -271,7 +275,13 @@ def translate_hindi(cfg, script: dict) -> dict | None:
            "YouTube channels: simple Hindi, with common technical terms kept in English (ISRO, satellite, missile, "
            "radar, launch vehicle). Translate faithfully: add NOTHING, remove nothing, keep every number as Western "
            "digits exactly as in the source, keep names and units. Never convert units or currencies (no "
-           "lakh/crore conversion) and never round.")
+           "lakh/crore conversion) and never round. "
+           "DELIVERY: the narration is read aloud by a voice engine whose energy comes from the wording and "
+           "punctuation, so write it the way an excited, credible Hindi presenter speaks to a friend: address the "
+           "viewer directly (आप, सोचिए, ज़रा देखिए), keep sentences short, turn the source's questions into lively "
+           "spoken questions, and use an exclamation mark where the source states a striking fact. Open the first "
+           "segment with 'दोस्तों,' once. You may add such spoken connectors and emphasis words, but never a new "
+           "fact, number, name or claim.")
     src = {k: script[k] for k in ("title", "thumbnail_text", "description_intro", "tags")}
     src["segments"] = [{"heading": s["heading"], "narration": s["narration"],
                         "stat_label": (s.get("key_stat") or {}).get("label", "")} for s in script["segments"]]
