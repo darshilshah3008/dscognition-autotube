@@ -407,16 +407,21 @@ def _sticker(cut: Image.Image, height: int, border: int = 9) -> Image.Image:
     return canvas
 
 
-def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: Path | None = None) -> Path:
-    """Mass-channel thumbnail: the topic photo at full strength, 1-3 huge words in capitals (white, then
-    yellow, heavy black outline), and the presenter's face filling the right third."""
+def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: Path | None = None,
+              variant: int = 0) -> Path:
+    """Mass-channel thumbnail: the topic photo at full strength, 1-3 huge words in capitals (white and
+    yellow, heavy black outline) and the presenter's face. `variant` changes the composition from video to
+    video: face on the right, on the left (mirrored) or in the centre, chest-up or close-up, slightly tilted."""
     tw, th = 1280, 720
     yellow, red = (255, 222, 0), (225, 29, 46)
+    pos = ("right", "left", "center")[variant % 3] if presenter else "none"
+    close = (variant // 3) % 2 == 1
+    tilt = (0, -4, 3, 0, 4, -3)[variant % 6]
+    focus = {"right": 0.35, "left": 0.65, "center": 0.5, "none": 0.5}[pos]
     bg = background(img["path"] if img else None, 3, (tw, th)).convert("RGB")
     if img:
         try:
-            # the photo sits in the left two thirds; the face covers the right
-            bg = ImageOps.fit(Image.open(img["path"]).convert("RGB"), (tw, th), centering=(0.35, 0.4))
+            bg = ImageOps.fit(Image.open(img["path"]).convert("RGB"), (tw, th), centering=(focus, 0.4))
             bg = ImageEnhance.Contrast(ImageEnhance.Color(bg).enhance(1.4)).enhance(1.18)
         except Exception:
             pass
@@ -426,33 +431,63 @@ def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: P
     for y in range(th):  # darker at the top, where the words sit
         sd.line([(0, y), (tw, y)], fill=(0, 0, 0, int(150 * max(0.0, 1 - y / (th * 0.62)))))
     bg = Image.alpha_composite(bg, shade)
-    text_w = int(tw * 0.92)
+    x0, text_w, max_size, align = 44, int(tw * 0.92), 190, "left"
     if presenter:
         try:
-            st = _sticker(Image.open(presenter), 660, 8)
-            bg.alpha_composite(st, (tw - int(st.width * 0.80), th - st.height + 60))
-            text_w = int(tw * 0.60)
+            cut = Image.open(presenter).convert("RGBA")
+            if pos == "left":
+                cut = ImageOps.mirror(cut)
+            hgt = {"right": 660, "left": 660, "center": 500}[pos] + (170 if close else 0)
+            st = _sticker(cut, hgt, 8)
+            if tilt:
+                st = st.rotate(tilt, resample=Image.BICUBIC, expand=True)
+            drop = 60 + (150 if close else 0)          # close-up: more of the chest falls below the frame
+            if pos == "right":
+                bg.alpha_composite(st, (tw - int(st.width * 0.80), th - st.height + drop))
+                text_w = int(tw * 0.60)
+            elif pos == "left":
+                bg.alpha_composite(st, (-int(st.width * 0.20), th - st.height + drop))
+                x0, text_w, align = int(tw * 0.42), int(tw * 0.55), "right"
+            else:
+                bg.alpha_composite(st, ((tw - st.width) // 2, th - st.height + drop))
+                text_w, max_size, align = int(tw * 0.94), 130, "center"
         except Exception as e:
             log.warning("thumbnail presenter skipped: %s", e)
+            pos = "none"
     d = ImageDraw.Draw(bg)
     text = text.upper() if text.isascii() else text
-    size = 190
-    while size > 70:
+    max_lines = 1 if pos == "center" else 2
+    size = max_size
+    while size > 64:
         f = font(size, "Bold")
         lines = wrap(d, text, f, text_w)
-        if len(lines) <= (2 if size >= 120 else 3) and all(d.textlength(ln, font=f) <= text_w for ln in lines):
+        if len(lines) <= (max_lines if size >= 100 else max_lines + 1) and \
+                all(d.textlength(ln, font=f) <= text_w for ln in lines):
             break
         size -= 8
-    lh = int(size * 1.08)
-    y = 34
-    for k, line in enumerate(lines):
-        d.text((44, y), line, font=f, fill="white" if k % 2 == 0 else yellow,
-               stroke_width=max(8, size // 14), stroke_fill=(0, 0, 0))
-        y += lh
+    if pos == "center" and len(lines) == 1 and len(text.split()) >= 2:
+        # one line in two colours: last word yellow
+        words = text.split()
+        head, tail = " ".join(words[:-1]) + " ", words[-1]
+        wh, wt = d.textlength(head, font=f), d.textlength(tail, font=f)
+        x = (tw - wh - wt) / 2
+        sw = max(8, size // 14)
+        d.text((x, 30), head, font=f, fill="white", stroke_width=sw, stroke_fill=(0, 0, 0))
+        d.text((x + wh, 30), tail, font=f, fill=yellow, stroke_width=sw, stroke_fill=(0, 0, 0))
+    else:
+        lh = int(size * 1.08)
+        y = 34
+        for k, line in enumerate(lines):
+            lw = d.textlength(line, font=f)
+            x = {"left": x0, "right": tw - 44 - lw, "center": (tw - lw) / 2}[align]
+            d.text((x, y), line, font=f, fill="white" if k % 2 == 0 else yellow,
+                   stroke_width=max(8, size // 14), stroke_fill=(0, 0, 0))
+            y += lh
     bf = font(28, "Bold")
     bw = d.textlength(channel.upper(), font=bf)
-    d.rounded_rectangle([40, th - 86, 40 + bw + 32, th - 38], 10, fill=red)
-    d.text((56, th - 82), channel.upper(), font=bf, fill="white")
+    bx = tw - 40 - bw - 32 if pos == "left" else 40
+    d.rounded_rectangle([bx, th - 86, bx + bw + 32, th - 38], 10, fill=red)
+    d.text((bx + 16, th - 82), channel.upper(), font=bf, fill="white")
     for k, col in enumerate([(255, 153, 51), (255, 255, 255), (19, 136, 8)]):   # tricolour strip
         d.rectangle([0, th - 18 + k * 6, tw, th - 12 + k * 6], fill=col)
     bg.convert("RGB").save(out, "JPEG", quality=92)

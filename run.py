@@ -125,9 +125,10 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     first_img = next((g for seg_imgs in images for g in seg_imgs), None)
     cuts = render.presenter_cutouts()
     # same rotation as the intro clip, so 01_suit.png goes with 01_suit.mp4
-    cut = cuts[datetime.now(timezone.utc).toordinal() % len(cuts)] if cuts else None
+    day = datetime.now(timezone.utc).toordinal()
+    cut = cuts[day % len(cuts)] if cuts else None   # outfit; the layout shifts by one each full outfit cycle
     thumb = render.thumbnail(script["thumbnail_text"], first_img, cfg["channel"]["name"], wd / f"thumb_{lang}.jpg",
-                             presenter=cut)
+                             presenter=cut, variant=(day + day // max(1, len(cuts))) % 6)
     meta = {"title": script["title"], "tags": script.get("tags", []), "category": script.get("category"),
             "description": build_description(lang, script, chapters, evidence, images,
                                                  cfg["channel"].get("description_footer", "")),
