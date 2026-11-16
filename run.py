@@ -110,7 +110,11 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     full_srt = wd / f"captions_{lang}.srt"
     tts.write_srt(all_cues, full_srt)
     first_img = next((g for seg_imgs in images for g in seg_imgs), None)
-    thumb = render.thumbnail(script["thumbnail_text"], first_img, cfg["channel"]["name"], wd / f"thumb_{lang}.jpg")
+    cuts = render.presenter_cutouts()
+    # same rotation as the intro clip, so 01_suit.png goes with 01_suit.mp4
+    cut = cuts[datetime.now(timezone.utc).toordinal() % len(cuts)] if cuts else None
+    thumb = render.thumbnail(script["thumbnail_text"], first_img, cfg["channel"]["name"], wd / f"thumb_{lang}.jpg",
+                             presenter=cut)
     meta = {"title": script["title"], "tags": script.get("tags", []),
             "description": build_description(lang, script, chapters, evidence, images,
                                                  cfg["channel"].get("description_footer", "")),

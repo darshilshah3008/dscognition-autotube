@@ -4,7 +4,7 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 from .common import ASSETS, FONTS, domain, log
 
@@ -247,35 +247,77 @@ def concat(parts: list[Path], out: Path, music_file: str | None, music_db: float
     return out
 
 
-def thumbnail(text: str, img: dict | None, channel: str, out: Path) -> Path:
+def presenter_cutouts() -> list[Path]:
+    """Background-free presenter photos (assets/presenter/*.png) for thumbnails, one per outfit."""
+    return sorted((ASSETS / "presenter").glob("*.png"))
+
+
+def _sticker(cut: Image.Image, height: int, border: int = 9) -> Image.Image:
+    """Scale a cutout and give it a white outline and a soft shadow so it pops off the background."""
+    cut = cut.convert("RGBA")
+    cut = cut.resize((round(cut.width * height / cut.height), height), Image.LANCZOS)
+    pad = border * 4
+    canvas = Image.new("RGBA", (cut.width + pad * 2, cut.height + pad), (0, 0, 0, 0))
+    alpha = Image.new("L", canvas.size, 0)
+    alpha.paste(cut.getchannel("A"), (pad, pad))
+    shadow = alpha.filter(ImageFilter.MaxFilter(border * 2 + 1)).filter(ImageFilter.GaussianBlur(14))
+    canvas.paste(Image.new("RGBA", canvas.size, (0, 0, 0, 255)), (6, 8), shadow.point(lambda v: int(v * 0.7)))
+    outline = alpha.filter(ImageFilter.MaxFilter(border * 2 + 1)).filter(ImageFilter.GaussianBlur(1))
+    canvas.paste(Image.new("RGBA", canvas.size, (255, 255, 255, 255)), (0, 0), outline)
+    canvas.paste(cut, (pad, pad), cut)
+    return canvas
+
+
+def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: Path | None = None) -> Path:
+    """Bright topic photo, a big two-colour hook (first line on a yellow block), the presenter as a
+    sticker on the right and a tricolour strip: readable at phone size and recognisably this channel."""
     tw, th = 1280, 720
-    bg = background(img["path"] if img else None, 3, (tw, th)).convert("RGBA")
+    yellow, red = (255, 214, 0), (225, 29, 46)
+    bg = background(img["path"] if img else None, 3, (tw, th)).convert("RGB")
     if img:
         try:
-            bg = ImageOps.fit(Image.open(img["path"]).convert("RGB"), (tw, th)).convert("RGBA")
+            bg = ImageOps.fit(Image.open(img["path"]).convert("RGB"), (tw, th))
+            bg = ImageEnhance.Contrast(ImageEnhance.Color(bg).enhance(1.35)).enhance(1.15)
         except Exception:
             pass
+    bg = bg.convert("RGBA")
     shade = Image.new("RGBA", (tw, th))
     sd = ImageDraw.Draw(shade)
     for x in range(tw):
-        sd.line([(x, 0), (x, th)], fill=(5, 10, 25, int(235 * max(0, 1 - x / (tw * 0.85)))))
+        sd.line([(x, 0), (x, th)], fill=(4, 8, 22, int(240 * max(0.0, 1 - x / (tw * 0.78)) ** 0.8)))
     bg = Image.alpha_composite(bg, shade)
+    text_w = int(tw * 0.60)
+    if presenter:
+        try:
+            st = _sticker(Image.open(presenter), 560)
+            bg.alpha_composite(st, (tw - st.width + 30, th - st.height + 10))
+            text_w = int(tw * 0.56)
+        except Exception as e:
+            log.warning("thumbnail presenter skipped: %s", e)
     d = ImageDraw.Draw(bg)
-    size = 120
-    while size > 60:
+    text = text.upper() if text.isascii() else text
+    size = 150
+    while size > 64:
         f = font(size, "Bold")
-        lines = wrap(d, text.upper() if text.isascii() else text, f, int(tw * 0.62))
-        if len(lines) <= 3:
+        lines = wrap(d, text, f, text_w - 30)
+        if len(lines) <= 3 and all(d.textlength(ln, font=f) <= text_w for ln in lines):
             break
         size -= 8
-    y = (th - len(lines) * int(size * 1.2)) // 2
+    lh = int(size * 1.22)
+    y = max(70, (th - 60 - len(lines) * lh) // 2)
     for k, line in enumerate(lines):
-        col = ACCENT if k == 0 else (255, 255, 255)
-        d.text((56, y), line, font=f, fill=col, stroke_width=6, stroke_fill=(0, 0, 0))
-        y += int(size * 1.2)
+        if k == 0:  # first line: black on a yellow block
+            w = d.textlength(line, font=f)
+            d.rounded_rectangle([40, y + int(size * 0.10), 40 + w + 44, y + int(size * 1.22)], 14, fill=yellow)
+            d.text((62, y), line, font=f, fill=(12, 12, 12))
+        else:
+            d.text((56, y), line, font=f, fill="white", stroke_width=8, stroke_fill=(0, 0, 0))
+        y += lh + (10 if k == 0 else 0)
     bf = font(30, "Bold")
     bw = d.textlength(channel.upper(), font=bf)
-    d.rounded_rectangle([50, th - 92, 50 + bw + 36, th - 42], 10, fill=(*ACCENT, 255))
-    d.text((68, th - 88), channel.upper(), font=bf, fill=NAVY)
-    bg.convert("RGB").save(out, "JPEG", quality=90)
+    d.rounded_rectangle([40, 26, 40 + bw + 36, 76], 10, fill=red)
+    d.text((58, 30), channel.upper(), font=bf, fill="white")
+    for k, col in enumerate([(255, 153, 51), (255, 255, 255), (19, 136, 8)]):   # tricolour strip
+        d.rectangle([0, th - 18 + k * 6, tw, th - 12 + k * 6], fill=col)
+    bg.convert("RGB").save(out, "JPEG", quality=92)
     return out

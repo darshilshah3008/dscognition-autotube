@@ -192,7 +192,7 @@ Last segment: 3-point recap + this call to action: "{cfg['channel']['call_to_act
 
 Return JSON:
 {{"title": "max 60 characters; a short question or contrast that names the news AND India, e.g. 'SpaceX Caught a Starship. Where Does ISRO Stand?'; accurate, no clickbait the facts don't support",
-  "thumbnail_text": "2-4 punchy words for the thumbnail",
+  "thumbnail_text": "2-4 words that make people curious enough to tap: a short question, a surprising number from the evidence, or a contrast (e.g. 'ISRO कब करेगा?', 'सिर्फ़ 1 Light-Day?', 'India vs SpaceX'). Never repeat the title, never a bare topic label, nothing the facts do not support",
   "description_intro": "2-3 sentence factual summary for the description; the first sentence states the news",
   "tags": ["20-25 search tags: start with broad terms people type (e.g. ISRO, SpaceX, space news India, ISRO vs SpaceX, defence news India), then specific ones; every tag must match the video's content"],
   "segments": [{{"heading": "on-screen heading, max 6 words",

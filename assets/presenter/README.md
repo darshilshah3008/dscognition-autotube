@@ -11,3 +11,8 @@ several clips the presenter wears something different each day. With no clips th
 exactly as before.
 
 Keep each clip generic (a welcome, not today's news) so it fits any topic. 10-20 seconds works best.
+
+## Thumbnail cutouts
+
+A `.png` here with a transparent background (same name as the clip, e.g. `01_suit.png`) is placed on the
+thumbnail as the presenter. They rotate by date the same way as the clips.
