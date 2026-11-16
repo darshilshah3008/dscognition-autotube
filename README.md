@@ -136,7 +136,7 @@ written as questions so the chapter list reads as a map of the video.
   large captions, and uploads it after the main video with a link to it. Turn off with `video.shorts: false`.
 - **Topic choice:** the picker prefers Indian stories, then foreign stories that involve India, then the biggest world
   story with a strong India comparison.
-- **Schedule:** the workflow starts at 11:07 UTC (16:37 IST) so the video is public around 17:30 IST.
+- **Schedule:** the workflow starts at 13:07 UTC (18:37 IST) so the video is public around 19:30 IST.
 
 ## Defence and space on alternate days
 
