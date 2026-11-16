@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import json
 import subprocess
+import time
 from pathlib import Path
 
 import edge_tts
@@ -36,13 +37,17 @@ def speak(text: str, voice: str, rate: str, mp3: Path, fake: bool = False) -> tu
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
                         "-t", f"{secs:.2f}", "-c:a", "libmp3lame", "-q:a", "6", str(mp3)], check=True)
         return secs, [{"start": 0.0, "end": secs, "text": text}]
-    for attempt in range(4):
+    for attempt in range(6):
         try:
-            cues = asyncio.run(_speak(text, voice, rate, mp3))
-            return duration(mp3), cues
+            cues = asyncio.run(asyncio.wait_for(_speak(text, voice, rate, mp3), timeout=120))
+            if mp3.stat().st_size > 2000:
+                return duration(mp3), cues
+            raise RuntimeError("empty audio")
         except Exception as e:
-            log.warning("tts attempt %d failed: %s", attempt + 1, e)
-    raise RuntimeError("TTS failed")
+            wait = min(90, 8 * 2 ** attempt)
+            log.warning("tts attempt %d failed (%s); retrying in %ds", attempt + 1, e or type(e).__name__, wait)
+            time.sleep(wait)
+    raise RuntimeError("TTS failed after 6 attempts")
 
 
 def split_cue(cue: dict, max_chars: int = 84) -> list[dict]:

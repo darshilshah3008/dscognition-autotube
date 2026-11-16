@@ -87,7 +87,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     meta = {"title": script["title"], "tags": script.get("tags", []),
             "description": build_description(lang, script, chapters, evidence, images), "duration_s": round(t, 1)}
     (wd / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-    for pat in ("seg_*.mp4", "cap_*.png", "seg_*.mp3"):
+    for pat in ("seg_*.mp4", "seg_*.ffconcat", "seg_*.mp3"):
         for p in wd.glob(pat):
             p.unlink()
     log.info("[%s] %s (%s)", lang, meta["title"], mmss(t))
@@ -173,7 +173,7 @@ def main():
     else:
         images = visuals.find_images(script["segments"], workdir)
     langs = [l for l in cfg["languages"] if not args.langs or l["code"] in args.langs.split(",")]
-    uploads = {}
+    uploads, made, failed = {}, [], []
     for lc in langs:
         sc = script
         if lc["code"] == "hi":
@@ -182,12 +182,18 @@ def main():
                 log.error("Hindi translation failed verification — skipping Hindi video today")
                 continue
             (workdir / "script_hi.json").write_text(json.dumps(sc, ensure_ascii=False, indent=2), encoding="utf-8")
-        video, thumb, srt, meta = produce(cfg, lc, sc, evidence, images, workdir, args.fake_tts)
+        try:
+            video, thumb, srt, meta = produce(cfg, lc, sc, evidence, images, workdir, args.fake_tts)
+        except Exception as e:  # one language failing must not block the other
+            log.error("[%s] production failed: %s", lc["code"], e)
+            failed.append(lc["code"])
+            continue
+        made.append(lc["code"])
         if not args.dry_run:
             from autotube import youtube
             uploads[lc["code"]] = youtube.upload(cfg, video, thumb, srt, meta, lc["code"])
 
-    report["uploads"] = uploads
+    report.update(uploads=uploads, rendered=made, failed=failed)
     (workdir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     if not args.dry_run and uploads:
         hist["videos"].append({"date": stamp, "topic": topic, "kind": kind, "youtube": uploads})
@@ -196,7 +202,9 @@ def main():
         if kind == "evergreen":
             hist["used_evergreen"].append(topic)
         sources.save_history(hist)
-    log.info("done: %s", uploads or "(dry run)")
+    log.info("done: rendered %s, uploaded %s", made, uploads or "(dry run)")
+    if not made:
+        sys.exit("No video could be produced in any language.")
 
 
 if __name__ == "__main__":
