@@ -255,22 +255,38 @@ def translate_hindi(cfg, script: dict) -> dict | None:
     sys = ("You translate verified YouTube scripts into natural spoken Hindi as used by popular Indian science/defence "
            "YouTube channels: simple Hindi, with common technical terms kept in English (ISRO, satellite, missile, "
            "radar, launch vehicle). Translate faithfully: add NOTHING, remove nothing, keep every number as Western "
-           "digits exactly as in the source, keep names and units.")
+           "digits exactly as in the source, keep names and units. Never convert units or currencies (no "
+           "lakh/crore conversion) and never round.")
     src = {k: script[k] for k in ("title", "thumbnail_text", "description_intro", "tags")}
     src["segments"] = [{"heading": s["heading"], "narration": s["narration"]} for s in script["segments"]]
     user = ("Translate this JSON into Hindi (Devanagari). Keep the same keys and segment count. "
             "The title should be Hindi with 1-2 key English search terms. Tags: mix of Hindi and English.\n\n"
             + json.dumps(src, ensure_ascii=False))
-    for attempt in range(2):
-        hi = ask_json(cfg["models"]["writer"], sys, user, 12000)
+    en_all = set().union(*[_nums(x["narration"]) for x in script["segments"]]) | _nums(script["title"])
+    feedback = ""
+    for attempt in range(3):
+        hi = ask_json(cfg["models"]["writer"], sys, user + feedback, 12000)
         segs = hi.get("segments", [])
         if len(segs) != len(script["segments"]):
             log.warning("hindi segment count mismatch (attempt %d)", attempt)
+            feedback = f"\n\nYour previous attempt had {len(segs)} segments; there must be exactly {len(script['segments'])}."
             continue
-        bad = [i for i, (a, b) in enumerate(zip(script["segments"], segs)) if _nums(a["narration"]) != _nums(b["narration"])]
-        if bad:
-            log.warning("hindi numbers mismatch in segments %s (attempt %d)", bad, attempt)
+        # Hard rule: Hindi may not contain any number that is absent from the checked English script.
+        invented, dropped = {}, {}
+        for i, (a, b) in enumerate(zip(script["segments"], segs)):
+            en, hn = _nums(a["narration"]), _nums(b["narration"])
+            if hn - en_all:
+                invented[i] = sorted(hn - en_all)
+            if en - hn:
+                dropped[i] = sorted(en - hn)
+        if invented:
+            log.warning("hindi has numbers not in the English script %s (attempt %d)", invented, attempt)
+            feedback = ("\n\nYour previous attempt contained numbers that are not in the source: "
+                        + json.dumps(invented) + " (segment index -> numbers). Do not convert units or currencies "
+                        "(no lakh/crore conversion), do not round, and write every number in the same Western digits as the source.")
             continue
+        if dropped:  # usually digits written as words; not a factual risk, so only logged
+            log.warning("hindi omits or spells out some source numbers: %s", dropped)
         return {**script, **{k: hi[k] for k in ("title", "thumbnail_text", "description_intro", "tags")},
                 "segments": [{**a, "heading": b["heading"], "narration": b["narration"]} for a, b in zip(script["segments"], segs)]}
     return None
