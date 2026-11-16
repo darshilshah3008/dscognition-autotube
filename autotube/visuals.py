@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import time
 from pathlib import Path
 
 from .common import http, log
@@ -16,10 +17,16 @@ def _clean(html: str) -> str:
 def commons(query: str, n: int = 12) -> list[dict]:
     p = {"action": "query", "format": "json", "generator": "search", "gsrsearch": f"{query} filetype:bitmap",
          "gsrnamespace": 6, "gsrlimit": n, "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 2200}
-    try:
-        pages = http().get("https://commons.wikimedia.org/w/api.php", params=p, timeout=25).json().get("query", {}).get("pages", {})
-    except Exception as e:
-        log.warning("commons search failed: %s", e)
+    pages = None
+    for attempt in range(3):  # Commons rate-limits bursts; back off and retry
+        try:
+            time.sleep(1.5 * (attempt + 1))
+            r = http().get("https://commons.wikimedia.org/w/api.php", params=p, timeout=25)
+            pages = r.json().get("query", {}).get("pages", {})
+            break
+        except Exception as e:
+            log.warning("commons search failed (attempt %d): %s", attempt + 1, e)
+    if pages is None:
         return []
     out = []
     for pg in sorted(pages.values(), key=lambda x: x.get("index", 99)):

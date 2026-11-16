@@ -72,6 +72,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
         dur, cues = tts.speak(seg["narration"], lang_cfg["voice"], lang_cfg.get("rate", "+0%"), mp3, fake=fake_tts)
         small = [c for cue in cues for c in tts.split_cue(cue)]
         heading = script["title"] if i == 0 else seg["heading"]
+        log.info("[%s] rendering segment %d/%d (%.0fs)", lang, i + 1, len(script["segments"]), dur)
         parts.append(render.render_segment(i, {**seg, "heading": heading}, images[i], mp3, dur,
                                            small if cfg["video"]["burn_captions"] else None,
                                            cfg["channel"]["name"], wd, title_mode=(i == 0)))
