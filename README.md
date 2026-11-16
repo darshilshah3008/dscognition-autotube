@@ -1,0 +1,111 @@
+# DS Cognition Hub: automated daily videos
+
+Every day at **08:47 IST** this repository runs on GitHub Actions (free) and publishes two videos to
+[@dscognitionhub7968](https://www.youtube.com/@dscognitionhub7968): one in **English** and one in **Hindi**.
+There are no manual steps after setup.
+
+## What each run does
+
+| Step | How |
+|---|---|
+| 1. Find news | Reads RSS from PIB (Govt of India), NASA, ESA, U.S. DoD, SpaceNews, Breaking Defense, Defense News, The Hindu and Space.com. Keeps defence/space items from the last 48 h that haven't been covered yet. |
+| 2. Pick the topic | Claude picks the strongest story for your audience. On a slow news day it uses the next topic from the `evergreen_topics` list in `config.yaml`. |
+| 3. Research with citations | Claude reads the full articles and runs up to 8 web searches to confirm each fact with a second source. **Only facts with a verbatim quote from a source are kept.** |
+| 4. Source gate | The run stops if there are fewer than 15 cited facts, or if there's no official source and fewer than 3 independent sites. |
+| 5. Script | A ~1,100-word script (7–8 min). Each segment lists the evidence IDs it relies on. |
+| 6. Fact-check | A **different model** checks every sentence against the quotes. Sentences that are unsupported or contradicted get deleted, and any number not found in the sources gets deleted too. If more than 15% fails, or fewer than 650 words survive, the script is rewritten once. If it fails again, **nothing is published that day**. |
+| 7. Hindi version | Translated from the checked English script, adding no new facts. If any number differs from the English, the Hindi video is skipped. |
+| 8. Voice | Microsoft neural voices (free): `en-IN-PrabhatNeural` and `hi-IN-MadhurNeural`. |
+| 9. Visuals | Real photos from Wikimedia Commons and NASA, limited to licences that allow reuse (CC0, CC BY, CC BY-SA, public domain). Each one is credited on screen and in the description. Each segment also shows its source sites, a slow pan, captions burned in, and a thumbnail. |
+| 10. Upload | YouTube Data API: video, thumbnail, captions file, chapters, a full **Sources** list, image credits, and the AI-voice disclosure (`containsSyntheticMedia`). |
+
+The video, script, evidence and fact-check report (with every deleted sentence and the reason) are kept as a
+run artifact for 7 days under **Actions → the run → Artifacts**.
+
+---
+
+## One-time setup (about 30 minutes)
+
+### 1. Put this folder in a GitHub repository
+Create a repository (private is fine) and push this folder to it.
+
+### 2. Anthropic API key
+1. Go to https://console.anthropic.com, add billing and create an API key.
+2. In **Console → Settings → Privacy/Tools**, make sure **web search is enabled** for your organisation.
+
+### 3. YouTube API access
+1. Go to https://console.cloud.google.com and create a project, e.g. `dscognition-autotube`.
+2. **APIs & Services → Library**: enable **YouTube Data API v3**.
+3. **OAuth consent screen**: choose External, add your own email as a test user, then click **Publish app**
+   to move it to *In production*. While the app is in *Testing*, the token stops working after 7 days.
+   You can stay unverified for your own use; you'll just see a warning screen once.
+4. **Credentials → Create credentials → OAuth client ID → Desktop app**, then download the JSON as `client_secret.json`.
+5. On your own computer:
+   ```bash
+   pip install google-auth-oauthlib
+   python get_youtube_token.py client_secret.json
+   ```
+   Sign in with the account that owns **DS Cognition Hub** and choose that channel.
+
+### 4. ⚠️ Request the YouTube API audit (required for *public* uploads)
+Google forces every video uploaded through a new, unaudited API project to **private**, whatever the code
+asks for. To publish publicly with no human step, submit the free
+**YouTube API Services – Audit and Quota Extension Form** (search that name, or look under
+*YouTube Data API v3 → Quotas* in Cloud Console). Describe the project as "a single-channel tool that
+uploads my own channel's videos". Approval usually takes a few weeks.
+
+*Until it's approved*, videos upload as private. Open YouTube Studio and switch them to Public;
+that takes a few seconds per video.
+
+### 5. Add GitHub secrets
+In the repository go to **Settings → Secrets and variables → Actions → New repository secret** and add:
+
+| Name | Value |
+|---|---|
+| `ANTHROPIC_API_KEY` | from step 2 |
+| `YT_CLIENT_ID` | printed by `get_youtube_token.py` |
+| `YT_CLIENT_SECRET` | printed by `get_youtube_token.py` |
+| `YT_REFRESH_TOKEN` | printed by `get_youtube_token.py` |
+
+### 6. Check your channel
+* **Verify your phone number** at https://www.youtube.com/verify. Without it, custom thumbnails and videos
+  over 15 minutes are blocked.
+* Optional: create an "English" and a "Hindi" playlist and put their IDs in `config.yaml` → `youtube.playlist_ids`.
+
+### 7. Test, then let it run
+**Actions → Daily video → Run workflow** with *dry_run* ticked. Download the artifact and watch the video.
+Once you're happy with it, the daily schedule takes over.
+
+---
+
+## Everyday controls
+
+* **Make a video on a specific topic now:** Actions → Daily video → Run workflow → type the topic.
+* **Change the time:** edit `cron` in `.github/workflows/daily-video.yml` (it's in UTC; IST = UTC + 5:30).
+* **English only:** delete the `hi` entry under `languages` in `config.yaml`.
+* **Different voice:** change `voice` (e.g. `en-IN-NeerjaNeural`, `hi-IN-SwaraNeural`).
+* **Background music:** add a royalty-free track as `assets/music.mp3`. Only use music you have the rights to.
+* **Add news sources:** add RSS feeds under `feeds`. Mark government and agency feeds `tier: official`.
+* **Stricter or looser fact-checking:** `video.max_unsupported_ratio` and `video.min_words`.
+* **A failed run** means a source or fact-check gate stopped it, or an API error. GitHub emails you, and `report.json` in the artifact says why.
+
+## Running it on your own computer
+```bash
+pip install -r requirements.txt     # also needs ffmpeg installed
+export ANTHROPIC_API_KEY=...
+python run.py --dry-run             # full run without uploading
+python run.py --offline tests/sample_script.json --dry-run --fake-tts   # render test, no API calls
+```
+
+## Costs
+* GitHub Actions: free on public repos. Private repos get 2,000 free minutes a month, and a run takes roughly 15–25 minutes.
+* Voices, images and YouTube API: free.
+* Claude API: research, web searches, writing, an independent check and translation for two videos a day.
+  Expect roughly a few dollars a day. Check **Console → Usage** after the first week.
+
+## Things to know
+* YouTube's monetisation rules penalise "mass-produced, repetitive" content. Daily explainers with real
+  sources, varied topics and a clear point of view are the safest approach. Reply to comments yourself when you can.
+* No automated check is perfect. Every sentence must trace back to a source quote, but the source itself can be wrong.
+  The description invites viewers to report errors, and you can pin corrections.
+* Fonts: Poppins (SIL Open Font License), bundled in `assets/fonts`. It covers both Latin and Devanagari.

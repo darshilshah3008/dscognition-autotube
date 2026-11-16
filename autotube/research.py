@@ -1,0 +1,276 @@
+"""Topic selection, cited research, script writing, fact-check and translation (Claude API)."""
+from __future__ import annotations
+
+import json
+import re
+
+import anthropic
+
+from .common import domain, is_official, log, parse_json
+
+_client = None
+
+
+def client() -> anthropic.Anthropic:
+    global _client
+    if _client is None:
+        _client = anthropic.Anthropic(max_retries=4, timeout=600)
+    return _client
+
+
+def _text(resp) -> str:
+    return "".join(b.text for b in resp.content if b.type == "text")
+
+
+def ask(model: str, system: str, user, max_tokens: int = 8000) -> str:
+    content = user if isinstance(user, list) else [{"type": "text", "text": user}]
+    r = client().messages.create(model=model, max_tokens=max_tokens, system=system,
+                                 messages=[{"role": "user", "content": content}])
+    return _text(r)
+
+
+def ask_json(model: str, system: str, user, max_tokens: int = 8000, tries: int = 3):
+    last = None
+    for _ in range(tries):
+        try:
+            return parse_json(ask(model, system + "\nReply with valid JSON only.", user, max_tokens))
+        except (ValueError, json.JSONDecodeError) as e:
+            last = e
+            log.warning("JSON parse failed, retrying: %s", e)
+    raise RuntimeError(f"model did not return JSON: {last}")
+
+
+# ------------------------------------------------------------------ 1. pick
+def pick_topic(cfg, candidates: list[dict], recent_topics: list[str]):
+    if not candidates:
+        return None
+    listing = "\n".join(f"[{i}] ({c['feed']}, {c['tier']}) {c['title']} — {c['summary'][:250]}"
+                        for i, c in enumerate(candidates[:30]))
+    sys = ("You are the editor of a YouTube channel. Channel niche: " + cfg["channel"]["niche"])
+    user = (f"Candidate news items from the last 48 hours:\n{listing}\n\n"
+            f"Topics already covered recently (do not repeat):\n- " + "\n- ".join(recent_topics[-40:] or ["(none)"]) +
+            "\n\nPick the ONE item that would make the most valuable 6-9 minute fact-based explainer for this audience. "
+            "Prefer: the most significant defence or space development worldwide (any country) where a meaningful "
+            "India comparison exists, or a major Indian development; official announcements; concrete technical "
+            "substance. "
+            "Avoid: opinion pieces, rumours, items with too little substance, sponsored content. "
+            'Return {"index": <int or null if nothing is suitable>, "topic": "<one-line topic>", '
+            '"angle": "<what the explainer should cover, incl. India/global comparison if relevant>"}')
+    return ask_json(cfg["models"]["picker"], sys, user, 1000)
+
+
+# ------------------------------------------------------------------ 2. research
+RESEARCH_SYS = """You are a meticulous defence & space research analyst preparing a fact base for an explainer video.
+Rules:
+- Use the provided source documents and web search. Prefer primary/official sources (government, space agencies,
+  ministries, company filings/press releases) and established outlets. Search to corroborate key facts with a
+  second independent source, and to add accurate background (specifications, history, comparisons).
+- Write the result as a list of short atomic facts, ONE fact per line, each starting with "FACT: ".
+- Every fact MUST be grounded in a citation. Do not state anything you cannot cite.
+- Keep exact numbers, units, dates and names as the sources give them. Note when sources disagree.
+- Do not include speculation, rumours, or unnamed-source claims unless clearly labelled as such by the source.
+- Aim for 40-70 facts in four groups:
+  1. THE NEWS: what happened, key specifications/numbers, who is involved, what comes next (as officially stated).
+  2. INDIA TODAY: India's own programmes, capabilities, budgets, timelines and status in the SAME area
+     (search ISRO, DRDO, MoD, PIB, HAL/BEL and reputable Indian outlets).
+  3. THE GAP: concrete, sourced comparisons between India and the global leaders in this area.
+  4. HOW INDIA CAN IMPROVE: recommendations made by official bodies (CAG reports, Parliamentary Standing
+     Committee on Defence / on Science & Technology, MoD, ISRO, NITI Aayog) and recognised experts or think
+     tanks (MP-IDSA, ORF, Takshashila, Carnegie India, CSIS, RAND, SIPRI, IISS). Each recommendation fact must
+     name who made it. Also any sourced industry/startup/career opportunities.
+- Prefix each fact with its group, e.g. "FACT: [INDIA TODAY] ..."."""
+
+
+def research(cfg, topic: str, angle: str, docs: list[dict]) -> list[dict]:
+    """docs: [{title, url, text}]. Returns evidence items with verbatim cited quotes."""
+    content = []
+    for d in docs:
+        content.append({"type": "document", "source": {"type": "text", "media_type": "text/plain", "data": d["text"][:60000]},
+                        "title": d["title"][:250], "context": d["url"], "citations": {"enabled": True}})
+    content.append({"type": "text", "text": f"Topic: {topic}\nAngle: {angle}\n\nBuild the cited fact base now."})
+    messages = [{"role": "user", "content": content}]
+    tools = [{"type": cfg["models"]["web_search_tool"], "name": "web_search", "max_uses": cfg["models"]["max_web_searches"]}]
+    blocks = []
+    for _ in range(4):  # server tools may pause long turns
+        r = client().messages.create(model=cfg["models"]["research"], max_tokens=16000, system=RESEARCH_SYS,
+                                     messages=messages, tools=tools)
+        blocks.extend(r.content)
+        if r.stop_reason != "pause_turn":
+            break
+        messages = messages + [{"role": "assistant", "content": r.content}]
+
+    evidence = []
+    for b in blocks:
+        if b.type != "text" or not getattr(b, "citations", None):
+            continue
+        claim = re.sub(r"^\s*(FACT:)?\s*(\[[A-Z ]+\])?\s*", "", b.text.strip())
+        if len(claim) < 12:
+            continue
+        quotes, urls, titles = [], [], []
+        for c in b.citations:
+            if c.type == "web_search_result_location":
+                url, title = c.url, c.title or ""
+            else:  # document citation
+                di = getattr(c, "document_index", 0) or 0
+                url, title = (docs[di]["url"], docs[di]["title"]) if di < len(docs) else ("", "")
+            quotes.append(c.cited_text.strip())
+            urls.append(url)
+            titles.append(title)
+        evidence.append({"id": f"E{len(evidence) + 1}", "claim": claim, "quotes": quotes, "urls": urls, "titles": titles})
+    log.info("research produced %d cited facts from %d sources", len(evidence),
+             len({u for e in evidence for u in e["urls"]}))
+    return evidence
+
+
+def evidence_ok(evidence: list[dict]) -> tuple[bool, str]:
+    urls = {u for e in evidence for u in e["urls"] if u}
+    domains = {domain(u) for u in urls}
+    if len(evidence) < 15:
+        return False, f"only {len(evidence)} cited facts"
+    if not any(is_official(u) for u in urls) and len(domains) < 3:
+        return False, f"weak sourcing: {len(domains)} domains, no official source"
+    return True, f"{len(evidence)} facts, {len(domains)} domains"
+
+
+def _ev_block(evidence: list[dict]) -> str:
+    lines = []
+    for e in evidence:
+        srcs = "; ".join(sorted({domain(u) for u in e["urls"] if u}))
+        q = " | ".join(f'"{q[:300]}"' for q in e["quotes"][:3])
+        lines.append(f"{e['id']}: {e['claim']}\n    quotes: {q}\n    sources: {srcs}")
+    return "\n".join(lines)
+
+
+# ------------------------------------------------------------------ 3. write
+WRITER_SYS = """You write scripts for "{name}", a YouTube channel. {niche}
+Style: clear, engaging, confident narrator; short spoken sentences; explain jargon in one line; no hype words
+("shocking", "insane"); no clickbait that the facts don't support. Spoken for an Indian audience.
+
+ABSOLUTE FACT RULES
+- Every specific claim (number, date, name, specification, event, quote, ranking) MUST come from the evidence list,
+  and the segment must list the evidence IDs it uses.
+- You may add connective/explanatory sentences only if they contain no new specific facts.
+- Never invent numbers, comparisons, or predictions. If evidence is missing for something, leave it out.
+- Attribute disputed or estimated figures ("according to the Ministry of Defence", "SpaceNews reports").
+"""
+
+
+def write_script(cfg, topic: str, angle: str, evidence: list[dict]) -> dict:
+    sys = WRITER_SYS.format(name=cfg["channel"]["name"], niche=cfg["channel"]["niche"])
+    words = cfg["video"]["target_words"]
+    user = f"""Topic: {topic}
+Angle: {angle}
+
+EVIDENCE (the only facts you may use):
+{_ev_block(evidence)}
+
+Write a ~{words}-word narration split into 9-14 segments (each 60-120 words).
+Segment 1: a strong hook (the most important fact) + what the viewer will learn. Do not greet with "hello guys".
+Then, in this order:
+- The news: what happened, how the technology works, key numbers, who is involved, what is planned next.
+- Where India stands: India's programmes and status in this same area.
+- The gap: sourced comparison of India vs the leaders (be fair and factual, neither boastful nor dismissive).
+- How India can improve: 2-3 segments presenting recommendations ONLY from the evidence, always attributed
+  ("The Parliamentary Standing Committee on Defence recommended...", "Analysts at MP-IDSA argue...").
+  Never present your own opinion as a recommendation.
+- Opportunities: what this means for Indian engineers, startups and industry, only if the evidence supports it.
+Last segment: 3-point recap + this call to action: "{cfg['channel']['call_to_action']}"
+
+Return JSON:
+{{"title": "YouTube title, max 90 chars, accurate, keyword-rich",
+  "thumbnail_text": "2-5 punchy words for the thumbnail",
+  "description_intro": "2-3 sentence factual summary for the description",
+  "tags": ["10-15 search tags"],
+  "segments": [{{"heading": "on-screen heading, max 6 words",
+                "narration": "spoken text",
+                "evidence": ["E1", "E4"],
+                "image_query": "2-4 word Wikimedia Commons search for a REAL photo of the concrete subject, e.g. 'PSLV launch' or 'HAL Tejas'"}}]}}"""
+    return ask_json(cfg["models"]["writer"], sys, user, 12000)
+
+
+# ------------------------------------------------------------------ 4. fact-check
+NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def _nums(s: str) -> set[str]:
+    return {n.replace(",", "").rstrip(".") for n in NUM.findall(s)}
+
+
+def split_sentences(text: str) -> list[str]:
+    parts = re.split(r"(?<=[.!?।])\s+", text.strip())
+    return [p.strip() for p in parts if p.strip()]
+
+
+def fact_check(cfg, script: dict, evidence: list[dict]) -> tuple[dict, dict]:
+    """Independent model checks every sentence against the evidence it cites. Unsupported sentences are removed."""
+    ev = {e["id"]: e for e in evidence}
+    rows = []
+    for si, seg in enumerate(script["segments"]):
+        for k, sent in enumerate(split_sentences(seg["narration"])):
+            rows.append({"id": f"S{si}.{k}", "seg": si, "text": sent, "evidence": [x for x in seg.get("evidence", []) if x in ev]})
+    listing = "\n".join(f"{r['id']} [cites {','.join(r['evidence']) or 'none'}]: {r['text']}" for r in rows)
+    sys = ("You are a strict, independent fact-checker for a news/explainer channel. You did not write this script. "
+           "Judge each sentence ONLY against the evidence quotes provided (not your own memory).")
+    user = f"""EVIDENCE:
+{_ev_block(evidence)}
+
+SCRIPT SENTENCES:
+{listing}
+
+For every sentence return a verdict:
+- "supported": all specific claims are backed by the evidence quotes (any evidence ID counts, not only the cited ones)
+- "general": no specific factual claim (connective, explanatory, call to action, widely known definition)
+- "unsupported": contains any specific claim (number, date, name, spec, event, comparison) not backed by evidence
+- "contradicted": conflicts with the evidence
+Return JSON: {{"verdicts": [{{"id": "S0.0", "verdict": "...", "reason": "short"}}]}}"""
+    verdicts = {v["id"]: v for v in ask_json(cfg["models"]["checker"], sys, user, 16000)["verdicts"]}
+
+    all_quotes = " ".join(q for e in evidence for q in e["quotes"] + [e["claim"]]).replace(",", "")
+    keep: dict[int, list[str]] = {}
+    report = {"total": len(rows), "removed": []}
+    for r in rows:
+        v = verdicts.get(r["id"], {"verdict": "unsupported", "reason": "no verdict"})
+        ok = v["verdict"] in ("supported", "general")
+        # hard rule: every number spoken must literally appear somewhere in the evidence
+        missing = [n for n in _nums(r["text"]) if n not in all_quotes]
+        if ok and missing:
+            ok, v = False, {"verdict": "unsupported", "reason": f"numbers not in evidence: {missing}"}
+        if ok:
+            keep.setdefault(r["seg"], []).append(r["text"])
+        else:
+            report["removed"].append({"sentence": r["text"], **v})
+    segs = []
+    for si, seg in enumerate(script["segments"]):
+        if keep.get(si):
+            segs.append({**seg, "narration": " ".join(keep[si])})
+    out = {**script, "segments": segs}
+    report["removed_ratio"] = len(report["removed"]) / max(1, report["total"])
+    report["words"] = sum(len(s["narration"].split()) for s in segs)
+    log.info("fact-check: %d/%d sentences removed, %d words remain", len(report["removed"]), report["total"], report["words"])
+    return out, report
+
+
+# ------------------------------------------------------------------ 5. translate
+def translate_hindi(cfg, script: dict) -> dict | None:
+    sys = ("You translate verified YouTube scripts into natural spoken Hindi as used by popular Indian science/defence "
+           "YouTube channels: simple Hindi, with common technical terms kept in English (ISRO, satellite, missile, "
+           "radar, launch vehicle). Translate faithfully: add NOTHING, remove nothing, keep every number as Western "
+           "digits exactly as in the source, keep names and units.")
+    src = {k: script[k] for k in ("title", "thumbnail_text", "description_intro", "tags")}
+    src["segments"] = [{"heading": s["heading"], "narration": s["narration"]} for s in script["segments"]]
+    user = ("Translate this JSON into Hindi (Devanagari). Keep the same keys and segment count. "
+            "The title should be Hindi with 1-2 key English search terms. Tags: mix of Hindi and English.\n\n"
+            + json.dumps(src, ensure_ascii=False))
+    for attempt in range(2):
+        hi = ask_json(cfg["models"]["writer"], sys, user, 12000)
+        segs = hi.get("segments", [])
+        if len(segs) != len(script["segments"]):
+            log.warning("hindi segment count mismatch (attempt %d)", attempt)
+            continue
+        bad = [i for i, (a, b) in enumerate(zip(script["segments"], segs)) if _nums(a["narration"]) != _nums(b["narration"])]
+        if bad:
+            log.warning("hindi numbers mismatch in segments %s (attempt %d)", bad, attempt)
+            continue
+        return {**script, **{k: hi[k] for k in ("title", "thumbnail_text", "description_intro", "tags")},
+                "segments": [{**a, "heading": b["heading"], "narration": b["narration"]} for a, b in zip(script["segments"], segs)]}
+    return None

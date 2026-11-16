@@ -1,0 +1,84 @@
+name: Daily video
+
+on:
+  schedule:
+    - cron: "17 3 * * *"        # 03:17 UTC = 08:47 IST every day
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional: force a topic"
+        required: false
+      dry_run:
+        description: "Render only, do not upload"
+        type: boolean
+        default: false
+
+concurrency:
+  group: daily-video
+  cancel-in-progress: false
+
+permissions:
+  contents: write                # to save state/history.json
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: System packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b
+
+      - name: Python packages
+        run: |
+          pip install -r requirements.txt
+          python -c "from PIL import features; assert features.check('raqm'), 'raqm missing: Hindi text would render incorrectly'"
+
+      - name: Make video(s)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          FORCE_TOPIC: ${{ inputs.topic }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS=""
+          if [ "$DRY_RUN" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ -n "$FORCE_TOPIC" ]; then
+            python run.py $ARGS --topic "$FORCE_TOPIC"
+          else
+            python run.py $ARGS
+          fi
+
+      - name: Keep outputs for 7 days (video, script, evidence, fact-check report)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-${{ github.run_id }}
+          path: |
+            out/**/report.json
+            out/**/evidence.json
+            out/**/script_*.json
+            out/**/meta.json
+            out/**/*.mp4
+            out/**/thumb_*.jpg
+            out/**/captions_*.srt
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Save publish history
+        if: success()
+        run: |
+          git config user.name "autotube-bot"
+          git config user.email "autotube-bot@users.noreply.github.com"
+          git add state/history.json || true
+          git diff --cached --quiet || (git commit -m "history: $(date -u +%F)" && git pull --rebase && git push)

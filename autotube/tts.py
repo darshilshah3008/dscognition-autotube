@@ -1,0 +1,78 @@
+"""Narration with Microsoft Edge neural voices (free, no key) + caption cues."""
+from __future__ import annotations
+
+import asyncio
+import json
+import subprocess
+from pathlib import Path
+
+import edge_tts
+
+from .common import log
+
+
+def duration(path: Path) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(path)],
+                         capture_output=True, text=True, check=True).stdout
+    return float(json.loads(out)["format"]["duration"])
+
+
+async def _speak(text: str, voice: str, rate: str, mp3: Path) -> list[dict]:
+    cues = []
+    com = edge_tts.Communicate(text, voice, rate=rate, boundary="SentenceBoundary")
+    with open(mp3, "wb") as f:
+        async for ch in com.stream():
+            if ch["type"] == "audio":
+                f.write(ch["data"])
+            elif ch["type"] == "SentenceBoundary":
+                cues.append({"start": ch["offset"] / 1e7, "end": (ch["offset"] + ch["duration"]) / 1e7, "text": ch["text"]})
+    return cues
+
+
+def speak(text: str, voice: str, rate: str, mp3: Path, fake: bool = False) -> tuple[float, list[dict]]:
+    """Returns (seconds, sentence cues relative to clip start)."""
+    if fake:  # offline test mode: silent audio sized to ~150 wpm
+        secs = max(3.0, len(text.split()) / 2.5)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
+                        "-t", f"{secs:.2f}", "-c:a", "libmp3lame", "-q:a", "6", str(mp3)], check=True)
+        return secs, [{"start": 0.0, "end": secs, "text": text}]
+    for attempt in range(4):
+        try:
+            cues = asyncio.run(_speak(text, voice, rate, mp3))
+            return duration(mp3), cues
+        except Exception as e:
+            log.warning("tts attempt %d failed: %s", attempt + 1, e)
+    raise RuntimeError("TTS failed")
+
+
+def split_cue(cue: dict, max_chars: int = 84) -> list[dict]:
+    """Break a long sentence cue into caption-sized pieces with proportional timing."""
+    words, chunks, cur = cue["text"].split(), [], []
+    for w in words:
+        if cur and len(" ".join(cur + [w])) > max_chars:
+            chunks.append(" ".join(cur))
+            cur = []
+        cur.append(w)
+    if cur:
+        chunks.append(" ".join(cur))
+    total = sum(len(c) for c in chunks) or 1
+    t, out = cue["start"], []
+    span = cue["end"] - cue["start"]
+    for c in chunks:
+        d = span * len(c) / total
+        out.append({"start": t, "end": t + d, "text": c})
+        t += d
+    return out
+
+
+def _ts(t: float) -> str:
+    h, rem = divmod(max(0.0, t), 3600)
+    m, s = divmod(rem, 60)
+    return f"{int(h):02d}:{int(m):02d}:{int(s):02d},{int(round((s % 1) * 1000)) % 1000:03d}"
+
+
+def write_srt(cues: list[dict], path: Path) -> None:
+    lines = []
+    for i, c in enumerate(cues, 1):
+        lines += [str(i), f"{_ts(c['start'])} --> {_ts(c['end'])}", c["text"], ""]
+    path.write_text("\n".join(lines), encoding="utf-8")

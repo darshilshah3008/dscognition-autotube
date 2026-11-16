@@ -1,0 +1,84 @@
+# DS Cognition Hub — automated video pipeline configuration
+
+channel:
+  name: "DS Cognition Hub"
+  niche: >
+    Daily analysis of the latest WORLD defence and space news from India's point of view:
+    what happened, how the technology works, where India stands today in that same area
+    (programmes, capabilities, budgets, timelines), the gap versus the global leaders, and
+    how India can improve, based only on recommendations from official bodies (CAG,
+    Parliamentary Standing Committees, MoD, ISRO, DRDO) and recognised experts and think
+    tanks (MP-IDSA, ORF, Takshashila, CSIS, RAND, SIPRI, IISS), plus the opportunity areas
+    for Indian engineers, startups and industry. Audience: Indian students, engineers and
+    professionals who want to contribute to India's defence and space sectors.
+  call_to_action: "Subscribe to DS Cognition Hub for daily defence and space explainers."
+
+languages:
+  - code: en
+    voice: en-IN-PrabhatNeural      # Indian-English male; alt: en-IN-NeerjaNeural
+    rate: "+0%"
+  - code: hi
+    voice: hi-IN-MadhurNeural       # Hindi male; alt: hi-IN-SwaraNeural
+    rate: "+0%"
+
+youtube:
+  privacy: public                  # public | unlisted | private
+  category_id: "28"                # 28 = Science & Technology
+  contains_synthetic_media: true   # AI voice disclosure
+  made_for_kids: false
+  upload_captions: true
+  playlist_ids: {}                 # optional, e.g. {en: "PLxxxx", hi: "PLyyyy"}
+
+models:
+  research: claude-sonnet-5-5
+  writer: claude-sonnet-5-5
+  checker: claude-opus-5-5         # independent fact-check pass uses a different model
+  picker: claude-haiku-5-5
+  web_search_tool: web_search_20250305
+  max_web_searches: 8
+
+video:
+  min_words: 650                   # below this (after fact-check) the video is NOT published
+  target_words: 1100               # ~7-8 minutes of narration
+  max_unsupported_ratio: 0.15      # abort if >15% of sentences fail fact-check
+  burn_captions: true
+  music_file: assets/music.mp3     # optional; used only if the file exists (royalty-free only!)
+  music_volume_db: -24
+
+# Discovery feeds. tier "official" = primary source (government/agency).
+feeds:
+  - {name: "PIB (Govt of India)", tier: official, url: "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"}
+  - {name: "NASA",                tier: official, url: "https://www.nasa.gov/news-release/feed/"}
+  - {name: "ESA",                 tier: official, url: "https://www.esa.int/rssfeed/Our_Activities/Space_News"}
+  - {name: "U.S. DoD",            tier: official, url: "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10"}
+  - {name: "SpaceNews",           tier: press,    url: "https://spacenews.com/feed/"}
+  - {name: "Breaking Defense",    tier: press,    url: "https://breakingdefense.com/feed/"}
+  - {name: "Defense News",        tier: press,    url: "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml"}
+  - {name: "The Hindu Sci-Tech",  tier: press,    url: "https://www.thehindu.com/sci-tech/science/feeder/default.rss"}
+  - {name: "Space.com",           tier: press,    url: "https://www.space.com/feeds/all"}
+
+relevance_keywords:
+  [isro, drdo, hal, bel, gaganyaan, chandrayaan, aditya, pslv, gslv, lvm3, sslv,
+   missile, agni, brahmos, prithvi, astra, tejas, amca, rafale, frigate, destroyer,
+   submarine, navy, air force, army, defence, defense, satellite, launch, rocket,
+   spacecraft, orbit, lunar, moon, mars, space station, hypersonic, drone, uav,
+   radar, fighter, jet, armament, iaf, nasa, esa, spacex, blue origin, lockheed,
+   boeing defense, skyroot, agnikul, in-space, nsil, antrix, iadws, s-400]
+
+# Used when the news feeds have nothing new and relevant. Each is used once.
+evergreen_topics:
+  - "Gaganyaan: how India's human spaceflight programme works and where it stands"
+  - "BrahMos vs other supersonic cruise missiles: a fact-based comparison"
+  - "Tejas Mk1A vs JF-17 vs Gripen: specifications compared from official data"
+  - "How India's NavIC compares with GPS, Galileo and BeiDou"
+  - "Inside DRDO: its labs, budget and major programmes"
+  - "Skyroot and Agnikul: India's private rocket companies explained"
+  - "LVM3 vs Falcon 9: payload, cost and reliability compared"
+  - "Agni-V and MIRV technology explained"
+  - "India's space economy: market size, IN-SPACe and opportunities for engineers"
+  - "Project Kusha and India's air defence shield explained"
+  - "HAL: history, products and order book"
+  - "Chandrayaan-3 results: what the lander and rover actually found"
+  - "Aditya-L1: what India's solar observatory has measured so far"
+  - "Indian Navy's submarine fleet: Kalvari class, Arihant class and Project-75I"
+  - "Bharat Electronics (BEL): radars, products and why it matters"

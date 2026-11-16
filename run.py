@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""DS Cognition Hub — daily automated, fact-checked video pipeline.
+
+  python run.py                      # full run: research -> verify -> render EN+HI -> upload
+  python run.py --dry-run            # everything except the upload
+  python run.py --topic "Gaganyaan"  # force a topic (researched via web search)
+  python run.py --offline tests/sample_script.json --dry-run --fake-tts   # render test, no network/APIs
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+from rapidfuzz import fuzz
+
+from autotube import render, research, sources, tts, visuals
+from autotube.common import OUT, domain, load_config, log, setup_logging
+
+LABELS = {
+    "en": {"ch": "Chapters", "src": "Sources", "img": "Image credits",
+           "about": ("About this video: narrated with an AI voice. The script was researched from the sources listed "
+                     "above and every sentence was automatically checked against them before publishing. "
+                     "Spot an error? Comment below and we will pin a correction.")},
+    "hi": {"ch": "अध्याय", "src": "स्रोत (Sources)", "img": "चित्र श्रेय (Image credits)",
+           "about": ("इस वीडियो के बारे में: आवाज़ AI द्वारा बनाई गई है। स्क्रिप्ट ऊपर दिए गए स्रोतों से तैयार की गई है और "
+                     "प्रकाशन से पहले हर वाक्य को इन स्रोतों से स्वचालित रूप से जाँचा गया है। "
+                     "कोई गलती दिखे तो कमेंट करें, हम सुधार पिन करेंगे।")},
+}
+
+
+def mmss(t: float) -> str:
+    t = int(t)
+    return f"{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}" if t >= 3600 else f"{t // 60}:{t % 60:02d}"
+
+
+def build_description(lang: str, script: dict, chapters: list[tuple[float, str]], evidence: list[dict],
+                      images: list[dict | None]) -> str:
+    L = LABELS[lang]
+    used_ids = {x for s in script["segments"] for x in s.get("evidence", [])}
+    seen, src_lines = set(), []
+    for e in evidence:
+        if e["id"] not in used_ids:
+            continue
+        for u, t in zip(e["urls"], e["titles"]):
+            if u and u not in seen:
+                seen.add(u)
+                src_lines.append(f"• {t[:90] or domain(u)} — {u}")
+    credits = []
+    for im in images:
+        if im and im["credit"] not in [c.split(" — ")[0] for c in credits]:
+            credits.append(f"{im['credit']} — {im['page']}")
+    tags = [t for t in script.get("tags", []) if " " not in t][:3]
+    parts = [script["description_intro"], "",
+             f"⏱ {L['ch']}", *[f"{mmss(t)} {h}" for t, h in chapters], "",
+             f"📚 {L['src']}", *src_lines[:25], ""]
+    if credits:
+        parts += [f"🖼 {L['img']}", *credits[:15], ""]
+    parts += [f"ℹ️ {L['about']}", "", " ".join(f"#{t}" for t in tags)]
+    return "\n".join(parts)
+
+
+def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bool):
+    lang = lang_cfg["code"]
+    wd = workdir / lang
+    wd.mkdir(parents=True, exist_ok=True)
+    parts, chapters, all_cues, t = [], [], [], 0.0
+    for i, seg in enumerate(script["segments"]):
+        mp3 = wd / f"seg_{i:02d}.mp3"
+        dur, cues = tts.speak(seg["narration"], lang_cfg["voice"], lang_cfg.get("rate", "+0%"), mp3, fake=fake_tts)
+        small = [c for cue in cues for c in tts.split_cue(cue)]
+        heading = script["title"] if i == 0 else seg["heading"]
+        parts.append(render.render_segment(i, {**seg, "heading": heading}, images[i], mp3, dur,
+                                           small if cfg["video"]["burn_captions"] else None,
+                                           cfg["channel"]["name"], wd, title_mode=(i == 0)))
+        chapters.append((t, "Intro" if i == 0 and lang == "en" else ("परिचय" if i == 0 else seg["heading"])))
+        all_cues += [{**c, "start": c["start"] + t, "end": c["end"] + t} for c in small]
+        t += dur + 0.45
+    video = render.concat(parts, wd / f"video_{lang}.mp4", cfg["video"].get("music_file"), cfg["video"]["music_volume_db"])
+    full_srt = wd / f"captions_{lang}.srt"
+    tts.write_srt(all_cues, full_srt)
+    first_img = next((im for im in images if im), None)
+    thumb = render.thumbnail(script["thumbnail_text"], first_img, cfg["channel"]["name"], wd / f"thumb_{lang}.jpg")
+    meta = {"title": script["title"], "tags": script.get("tags", []),
+            "description": build_description(lang, script, chapters, evidence, images), "duration_s": round(t, 1)}
+    (wd / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    for pat in ("seg_*.mp4", "cap_*.png", "seg_*.mp3"):
+        for p in wd.glob(pat):
+            p.unlink()
+    log.info("[%s] %s (%s)", lang, meta["title"], mmss(t))
+    return video, thumb, full_srt, meta
+
+
+def choose_and_research(cfg, hist, forced_topic: str | None):
+    """Returns (topic, angle, evidence, source_url) or raises."""
+    attempts, attempts_news = [], []
+    if forced_topic:
+        attempts.append(("forced", forced_topic, "Comprehensive fact-based explainer.", None))
+    else:
+        cands = [c for c in sources.fetch_candidates(cfg)
+                 if c["url"] not in hist["used_urls"] and not sources.already_covered(c["title"], hist)]
+        pick = research.pick_topic(cfg, cands, [v["topic"] for v in hist["videos"]])
+        if pick and pick.get("index") is not None and 0 <= pick["index"] < len(cands):
+            attempts.append(("news", pick["topic"], pick["angle"], cands[pick["index"]]))
+        for eg in cfg["evergreen_topics"]:
+            if eg not in hist["used_evergreen"] and not sources.already_covered(eg, hist):
+                attempts.append(("evergreen", eg, "Comprehensive fact-based explainer with India vs global comparison.", None))
+                break
+        attempts_news = cands
+    for kind, topic, angle, cand in attempts:
+        docs = []
+        if cand:
+            for c in [cand] + [x for x in attempts_news if x is not cand and fuzz.token_set_ratio(x["title"], cand["title"]) >= 60][:2]:
+                txt = sources.fetch_article(c["url"]) or c["summary"]
+                if len(txt) > 200:
+                    docs.append({"title": c["title"], "url": c["url"], "text": txt})
+        log.info("researching (%s): %s", kind, topic)
+        ev = research.research(cfg, topic, angle, docs)
+        ok, why = research.evidence_ok(ev)
+        log.info("evidence check: %s (%s)", ok, why)
+        if ok:
+            return kind, topic, angle, ev, (cand or {}).get("url")
+    raise RuntimeError("no topic with strong enough sourcing today — nothing published")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true", help="render but do not upload")
+    ap.add_argument("--fake-tts", action="store_true", help="silent audio (offline render test)")
+    ap.add_argument("--offline", help="JSON with {topic, script, evidence}: skip research + fact-check")
+    ap.add_argument("--topic", help="force a topic")
+    ap.add_argument("--langs", default="", help="comma list, e.g. en or en,hi (default: all in config)")
+    args = ap.parse_args()
+    setup_logging()
+    cfg = load_config()
+    hist = sources.load_history()
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H%M")
+    workdir = OUT / stamp
+    workdir.mkdir(parents=True, exist_ok=True)
+    report = {"started": stamp}
+
+    if args.offline:
+        data = json.loads(Path(args.offline).read_text(encoding="utf-8"))
+        kind, topic, evidence, script, src_url = "offline", data["topic"], data["evidence"], data["script"], None
+        hindi = data.get("script_hi")
+    else:
+        kind, topic, angle, evidence, src_url = choose_and_research(cfg, hist, args.topic)
+        v = cfg["video"]
+        for attempt in range(2):
+            draft = research.write_script(cfg, topic, angle, evidence)
+            script, fc = research.fact_check(cfg, draft, evidence)
+            report.update(topic=topic, kind=kind, fact_check=fc)
+            if fc["removed_ratio"] <= v["max_unsupported_ratio"] and fc["words"] >= v["min_words"] and len(script["segments"]) >= 5:
+                break
+            log.warning("script failed quality gate (attempt %d): removed %.0f%%, %d words",
+                        attempt + 1, fc["removed_ratio"] * 100, fc["words"])
+        else:
+            (workdir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+            sys.exit("Fact-check gate failed twice — nothing published today.")
+        hindi = None
+    (workdir / "evidence.json").write_text(json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
+    (workdir / "script_en.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    ev = {e["id"]: e for e in evidence}
+    for seg in script["segments"]:
+        seg["source_urls"] = [u for x in seg.get("evidence", []) if x in ev for u in ev[x]["urls"]]
+
+    if args.offline and data.get("test_image"):
+        images = [{"path": data["test_image"], "credit": "Test image, CC0", "page": "local"}] * len(script["segments"])
+    else:
+        images = visuals.find_images(script["segments"], workdir)
+    langs = [l for l in cfg["languages"] if not args.langs or l["code"] in args.langs.split(",")]
+    uploads = {}
+    for lc in langs:
+        sc = script
+        if lc["code"] == "hi":
+            sc = hindi or research.translate_hindi(cfg, script)
+            if sc is None:
+                log.error("Hindi translation failed verification — skipping Hindi video today")
+                continue
+            (workdir / "script_hi.json").write_text(json.dumps(sc, ensure_ascii=False, indent=2), encoding="utf-8")
+        video, thumb, srt, meta = produce(cfg, lc, sc, evidence, images, workdir, args.fake_tts)
+        if not args.dry_run:
+            from autotube import youtube
+            uploads[lc["code"]] = youtube.upload(cfg, video, thumb, srt, meta, lc["code"])
+
+    report["uploads"] = uploads
+    (workdir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    if not args.dry_run and uploads:
+        hist["videos"].append({"date": stamp, "topic": topic, "kind": kind, "youtube": uploads})
+        if src_url:
+            hist["used_urls"].append(src_url)
+        if kind == "evergreen":
+            hist["used_evergreen"].append(topic)
+        sources.save_history(hist)
+    log.info("done: %s", uploads or "(dry run)")
+
+
+if __name__ == "__main__":
+    main()
