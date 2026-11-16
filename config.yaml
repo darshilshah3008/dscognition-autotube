@@ -35,7 +35,7 @@ languages:
 
 youtube:
   base_tags:                       # added to EVERY upload (after the video's own tags); keep them true for any video
-    hi: ["DS Cognition Hub", "defence space news Hindi", "India defence and space", "रक्षा और अंतरिक्ष समाचार", "Hindi explainer"]
+    hi: ["DS Cognition Hub", "defence space news Hindi", "India defence and space", "defence aur space news", "Hindi explainer"]
     en: ["DS Cognition Hub", "India defence and space news", "India explainer"]
   privacy: public                  # public | unlisted | private
   category_id: "28"                # 28 = Science & Technology
@@ -43,8 +43,8 @@ youtube:
   made_for_kids: false
   upload_captions: true
   playlists:                       # new videos are added to one of these by topic; created if missing
-    defence: "रक्षा समाचार | Defence News Hindi"
-    space: "अंतरिक्ष समाचार | Space News Hindi"
+    defence: "Defence News हिंदी में | DS Cognition Hub"
+    space: "Space News हिंदी में | DS Cognition Hub"
   playlist_ids: {}                 # optional, e.g. {en: "PLxxxx", hi: "PLyyyy"}
 
 models:

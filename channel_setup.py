@@ -18,14 +18,17 @@ log = logging.getLogger("channel_setup")
 ROOT = Path(__file__).parent
 ASSETS = ROOT / "assets" / "channel"
 
-DESCRIPTION = """नमस्ते दोस्तों! DS Cognition Hub पर आपको मिलती है रक्षा और अंतरिक्ष की हर बड़ी खबर, तथ्यों के साथ और आसान हिंदी में।
+DESCRIPTION = """नमस्कार दोस्तों! DS Cognition Hub पर मिलती है Defence और Space की हर बड़ी खबर, पूरे facts के साथ और बिल्कुल आसान भाषा में।
 
-हर वीडियो में 3 सवाल: क्या हुआ? भारत कहाँ खड़ा है? भारत को आगे क्या करना चाहिए?
-ISRO, DRDO, भारतीय सेना, वायुसेना, नौसेना और दुनिया की नई तकनीक, सब कुछ स्रोतों के साथ।
+हर video में 3 सवाल: क्या हुआ? India कहाँ खड़ा है? India को आगे क्या करना चाहिए?
+ISRO, DRDO, Indian Army, Air Force, Navy और दुनिया की नई technology, सब कुछ sources के साथ।
 
-हर दिन नया वीडियो। Subscribe करें और घंटी दबाएँ।
+हर दिन नया video: एक दिन Defence, एक दिन Space। Subscribe करें और bell icon दबाएँ।
 
-Defence and space news for India, explained in Hindi with sources."""
+Defence and space news for India, explained in simple Hindi with sources."""
+
+# old playlist title -> config key; renamed to the title in config.yaml
+RENAME = {"रक्षा समाचार | Defence News Hindi": "defence", "अंतरिक्ष समाचार | Space News Hindi": "space"}
 
 KEYWORDS = ["DS Cognition Hub", "defence news India", "defence news Hindi", "space news Hindi", "ISRO news",
             "ISRO latest news", "DRDO news", "Indian Army", "Indian Air Force", "Indian Navy",
@@ -102,8 +105,15 @@ def main():
 
     @step("playlists")
     def playlists():
-        desc = {"defence": "भारत और दुनिया की रक्षा खबरें, तथ्यों और स्रोतों के साथ, हिंदी में।",
-                "space": "ISRO, NASA, SpaceX और अंतरिक्ष की हर बड़ी खबर, तथ्यों और स्रोतों के साथ, हिंदी में।"}
+        desc = {"defence": "India और दुनिया की Defence news, पूरे facts और sources के साथ, आसान हिंदी में।",
+                "space": "ISRO, NASA, SpaceX और Space की हर बड़ी खबर, पूरे facts और sources के साथ, आसान हिंदी में।"}
+        mine = yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", [])
+        for it in mine:  # rename playlists created under an earlier title
+            key = RENAME.get(it["snippet"]["title"])
+            if key and key in names:
+                yt.playlists().update(part="snippet", body={"id": it["id"], "snippet": {
+                    "title": names[key], "description": desc[key]}}).execute()
+                log.info("renamed playlist to %s", names[key])
         for key, title in names.items():
             ids[key] = youtube.ensure_playlist(yt, title, desc.get(key, ""))
             log.info("playlist %s: https://www.youtube.com/playlist?list=%s", key, ids[key])

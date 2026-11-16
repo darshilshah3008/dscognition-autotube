@@ -24,10 +24,10 @@ LABELS = {
            "about": ("About this video: narrated with an AI voice. The script was researched from the sources listed "
                      "above and every sentence was automatically checked against them before publishing. "
                      "Spot an error? Comment below and we will pin a correction.")},
-    "hi": {"ch": "अध्याय", "src": "स्रोत (Sources)", "img": "चित्र श्रेय (Image credits)",
-           "about": ("इस वीडियो के बारे में: आवाज़ AI द्वारा बनाई गई है। स्क्रिप्ट ऊपर दिए गए स्रोतों से तैयार की गई है और "
-                     "प्रकाशन से पहले हर वाक्य को इन स्रोतों से स्वचालित रूप से जाँचा गया है। "
-                     "कोई गलती दिखे तो कमेंट करें, हम सुधार पिन करेंगे।")},
+    "hi": {"ch": "Chapters", "src": "Sources", "img": "Image credits",
+           "about": ("इस वीडियो के बारे में: आवाज़ AI से बनाई गई है। Script ऊपर दिए गए sources से तैयार की गई है और "
+                     "publish करने से पहले हर लाइन को इन sources से automatically check किया गया है। "
+                     "कोई गलती दिखे तो comment करें, हम correction pin करेंगे।")},
 }
 
 
@@ -99,7 +99,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
         parts.append(render.render_segment(i, {**seg, "heading": heading, "part_chip": chip}, images[i], mp3, dur,
                                            small if cfg["video"]["burn_captions"] else None,
                                            cfg["channel"]["name"], wd, title_mode=(i == 0)))
-        chapters.append((t, "Intro" if i == 0 and lang == "en" else ("परिचय" if i == 0 else seg["heading"])))
+        chapters.append((t, "Intro" if i == 0 and lang == "en" else ("Intro" if i == 0 else seg["heading"])))
         all_cues += [{**c, "start": c["start"] + t, "end": c["end"] + t} for c in small]
         t += dur + 0.25
         if i == 0 and cfg["video"].get("shorts", True):
@@ -134,7 +134,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
             "duration_s": round(t, 1), "presenter": presenter.name if presenter else None}
     meta["short"] = str(short) if short else None
     if presenter:
-        note = {"hi": "\nएंकर: चैनल के संस्थापक का AI अवतार (उनकी अनुमति और उनकी अपनी आवाज़ के क्लोन के साथ)।",
+        note = {"hi": "\nAnchor: channel के founder का AI avatar (उनकी permission और उनकी अपनी आवाज़ के clone के साथ)।",
                 "en": "\nPresenter: an AI avatar of the channel's founder, made with his consent and a clone of his own voice."}
         meta["description"] = (meta["description"] + note.get(lang, note["en"]))[:4990]
     (wd / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")

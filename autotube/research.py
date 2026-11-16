@@ -299,28 +299,47 @@ Return JSON: {{"verdicts": [{{"id": "S0.0", "verdict": "...", "reason": "short"}
 
 # ------------------------------------------------------------------ 5. translate
 def translate_hindi(cfg, script: dict) -> dict | None:
-    sys = ("You translate verified YouTube scripts into natural spoken Hindi as used by popular Indian science/defence "
-           "YouTube channels: simple Hindi, with common technical terms kept in English (ISRO, satellite, missile, "
-           "radar, launch vehicle). Translate faithfully: add NOTHING, remove nothing, keep every number as Western "
+    sys = ("You rewrite verified YouTube scripts in HINGLISH: the everyday spoken Hindi of urban India that mass "
+           "Hindi explainer channels such as Dhruv Rathee use. It is written in Devanagari, the grammar and "
+           "connecting words are simple Hindi, and every technical, modern or formal word stays in English in Latin "
+           "letters. It must NOT be shuddh (Sanskritised, textbook or news-bulletin) Hindi. "
+           "TEST: would a 16-year-old in Indore, Patna or Jaipur say this word to a friend? If not, use the "
+           "English word or a simpler Hindi one. "
+           "USE ENGLISH for words like: space, defence, launch, rocket, satellite, mission, technology, research, "
+           "test, project, budget, report, government, company, engineer, startup, industry, capability, range, "
+           "speed, target, system, design, problem, solution, comparison, important, successful, record, "
+           "interesting, actually, basically. "
+           "NEVER use: अंतरिक्ष, रक्षा, प्रक्षेपण, उपग्रह, प्रौद्योगिकी, अनुसंधान, परीक्षण, परियोजना, क्षमता, तुलना, "
+           "महत्वपूर्ण, उपलब्धि, संस्थान, सिफ़ारिश, अनुशंसा, विश्लेषण, संभावना, तथापि, अतः, एवं, द्वारा, हेतु, उपरांत, "
+           "प्रकाशन, स्वचालित. Say space, defence, launch, satellite, technology, research, test, project, "
+           "capability, comparison, ज़रूरी / important, achievement, institute, सुझाव / recommendation, analysis, "
+           "chance, लेकिन, इसलिए, और, से, के लिए, के बाद instead. "
+           "Example of the right voice: 'दोस्तों, SpaceX ने 70 मीटर लंबे booster को हवा में ही पकड़ लिया! अब सवाल ये है "
+           "कि ISRO ये technology कब तक ला पाएगा? चलिए, पूरा मामला आसान भाषा में समझते हैं.' "
+           "Translate faithfully: add NOTHING, remove nothing, keep every number as Western "
            "digits exactly as in the source, keep names and units. Never convert units or currencies (no "
            "lakh/crore conversion) and never round. "
            "DELIVERY: the narration is read aloud by a voice engine whose energy comes from the wording and "
-           "punctuation, so write it the way an excited, credible Hindi presenter speaks to a friend: address the "
+           "punctuation, so write it the way an excited, credible presenter speaks to a friend: address the "
            "viewer directly (आप, सोचिए, ज़रा देखिए), keep sentences short, turn the source's questions into lively "
            "spoken questions, and use an exclamation mark where the source states a striking fact. Open the first "
-           "segment with 'दोस्तों,' once. You may add such spoken connectors and emphasis words, but never a new "
-           "fact, number, name or claim.")
+           "segment with 'नमस्कार दोस्तों!' once. You may add such spoken connectors and emphasis words, but never a "
+           "new fact, number, name or claim.")
     src = {k: script[k] for k in ("title", "thumbnail_text", "description_intro", "tags")}
     src["segments"] = [{"heading": s["heading"], "narration": s["narration"],
                         "stat_label": (s.get("key_stat") or {}).get("label", "")} for s in script["segments"]]
-    user = ("Translate this JSON into Hindi (Devanagari). Keep the same keys and segment count. "
-            "The title should be Hindi with 1-2 key English search terms. "
+    user = ("Rewrite this JSON in that Hinglish. Keep the same keys and segment count. "
+            "TITLE: Hinglish, the way people type a search, with the key names in English "
+            "(e.g. 'ISRO का नया rocket कितना powerful है?'). "
+            "THUMBNAIL_TEXT: 2-4 very common words anyone can read in one second, English for the key term "
+            "(e.g. 'ISRO कब करेगा?', 'India vs China', 'सिर्फ़ 1 Light-Day?', 'इतना सस्ता Rocket?'). "
+            "HEADINGS: short Hinglish questions (e.g. 'Rocket हवा में कैसे पकड़ा?'). "
             "TAGS: return 28-32 tags for Hindi viewers, most important first, covering only what the source tags "
             "cover (add no new subject). Hindi viewers search in three ways, so use all three: (a) the English "
             "names as they are (ISRO, NASA, Voyager 1) plus '<subject> Hindi' and '<subject> latest news'; "
             "(b) romanised Hindi the way people type it (e.g. 'antriksh samachar', 'raksha samachar', "
             "'<subject> kya hai', '<subject> kahan hai'); (c) Devanagari for the main names and the field "
-            "(e.g. 'इसरो', 'नासा', 'अंतरिक्ष समाचार', 'रक्षा समाचार'). Each tag 1-4 words, no duplicates.\n\n"
+            "(e.g. 'इसरो', 'नासा', 'अंतरिक्ष समाचार', 'रक्षा समाचार'; formal words are fine in tags only, because some people search with them). Each tag 1-4 words, no duplicates.\n\n"
             + json.dumps(src, ensure_ascii=False))
     en_all = set().union(*[_nums(x["narration"]) for x in script["segments"]]) | _nums(script["title"])
     feedback = ""
