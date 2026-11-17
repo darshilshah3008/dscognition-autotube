@@ -248,7 +248,7 @@ Return JSON:
 {{"title": "max 60 characters; a short question or contrast that names the news AND India, e.g. 'SpaceX Caught a Starship. Where Does ISRO Stand?'; accurate, no clickbait the facts don't support",
   "category": "defence or space: whichever this video is mainly about",
   "comment_question": "one specific, easy-to-answer question for viewers about India's next step in this story; it is posted as the first comment, so it must make sense on its own",
-  "thumbnail_text": "1-3 words, ENGLISH in capitals, the way big Hindi explainer channels do it (e.g. 'ISRO NEXT?', 'INDIA VS CHINA', '300 KM RANGE', 'CAUGHT MID-AIR'). The simplest, most striking words about this story: a name, a number from the evidence, or a two-word question. Never a sentence, never a repeat of the title, nothing the facts do not support",
+  "thumbnail_text": "1-3 words, ENGLISH in capitals, the way big Hindi explainer channels do it. It MUST contain the name of the subject that viewers already know (TEJAS, ISRO, BRAHMOS, AGNI-5, RAFALE, CHANDRAYAAN...) plus one word of tension: e.g. 'TEJAS DELAY', 'ISRO NEXT?', 'INDIA VS CHINA', 'BRAHMOS 800 KM', 'RAFALE DEAL?'. Never only a date, a number or a generic phrase (not 'MARCH 2027', not 'BIG UPDATE'): someone who sees only these words must know what the video is about. Never a sentence, never a repeat of the title, nothing the facts do not support",
   "description_intro": "2-3 sentence factual summary for the description; the first sentence states the news",
   "tags": ["28-32 search tags, most important first, each 1-4 words, every one true to this video's content. Cover, in this order: (1) the exact subject and its variants (e.g. 'Voyager 1', 'Voyager 1 latest news', 'Voyager 1 explained'); (2) the organisations, programmes and hardware named in the script (ISRO, NASA, DRDO, the specific rocket, missile, aircraft or mission); (3) the India comparison (e.g. 'ISRO vs NASA', 'India vs China defence'); (4) the broad searches for this field (e.g. 'space news India', 'defence news India', 'ISRO news'). No duplicates, no tags about things the video does not cover"],
   "segments": [{{"part": 0,
@@ -256,7 +256,7 @@ Return JSON:
                 "narration": "spoken text",
                 "evidence": ["E1", "E4"],
                 "key_stat": {{"value": "ONE number with unit that is spoken in this segment, e.g. '70 m' or 'Rs 8,240 crore' (or null if none stands out)", "label": "max 5 words saying what the number is"}},
-                "image_queries": ["2-3 different Wikimedia Commons searches (2-4 words each) for REAL photos of the concrete subjects of this segment, e.g. 'PSLV launch', 'Satish Dhawan Space Centre', 'HAL Tejas'"]}}]}}"""
+                "image_queries": ["2-3 different Wikimedia Commons searches (2-4 words each) for REAL photos of the concrete subjects of this segment, e.g. 'PSLV launch', 'Satish Dhawan Space Centre', 'HAL Tejas'. In segment 1 the first search must be the main subject of the whole video seen from outside (the aircraft, rocket, ship or missile itself), because that photo becomes the thumbnail"]}}]}}"""
     return ask_json(cfg["models"]["writer"], sys, user, 24000)
 
 

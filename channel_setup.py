@@ -39,7 +39,7 @@ KEYWORDS = ["DS Cognition Hub", "defence news India", "defence news Hindi", "spa
 # video id -> changes
 VIDEOS = {
     "uZDlgF1LOLc": {  # SpaceX ने Starship को हवा में पकड़ा (Hindi)
-        "playlist": "space", "thumb": ("CAUGHT MID-AIR", ["SpaceX Starship Super Heavy", "Starship launch tower"]),
+        "playlist": "space",
         "tags": ["SpaceX Starship", "Starship catch", "Starship Hindi", "SpaceX Starship latest news",
                  "Starship chopsticks catch", "SpaceX news Hindi", "ISRO vs SpaceX", "ISRO reusable rocket",
                  "ISRO RLV", "reusable launch vehicle", "ISRO news", "ISRO latest news", "space news Hindi",
@@ -47,13 +47,15 @@ VIDEOS = {
                  "Indian space programme", "rocket landing", "science news Hindi", "स्टारशिप", "स्पेसएक्स",
                  "इसरो", "अंतरिक्ष समाचार"]},
     "xIN3aDV8lxw": {  # Voyager 1 (Hindi)
-        "playlist": "space", "thumb": ("1 LIGHT-DAY AWAY", ["Voyager spacecraft", "Voyager 1"]),
+        "playlist": "space",
         "tags": ["Voyager 1", "Voyager 1 Hindi", "Voyager 1 light day", "Voyager 1 latest news",
                  "Voyager 1 kahan hai", "NASA Voyager", "NASA news Hindi", "Deep Space Network",
                  "ISRO Deep Space Network", "ISRO news", "ISRO latest news", "ISRO vs NASA", "space news Hindi",
                  "space news India", "antriksh samachar", "interstellar space", "Voyager mission explained",
                  "Indian space programme", "science news Hindi", "वॉयेजर 1", "इसरो", "नासा", "अंतरिक्ष समाचार"]},
-    "aTAIU51zZeM": {"playlist": "space"},  # SpaceX Caught a Starship (English)
+    "aTAIU51zZeM": {"playlist": "space"},
+    "2d6xwIYHQxs": {"playlist": "defence", "thumb": ("TEJAS DELAY", ["HAL Tejas Indian Air Force", "HAL Tejas"]),
+                    "variant": 0, "cut": 1},  # Tejas Mk1A squadron (Hindi)  # SpaceX Caught a Starship (English)
 }
 
 
@@ -143,7 +145,8 @@ def main():
                 log.info("%s thumbnail image: %s", v, (img or {}).get("page", "none found"))
                 cuts = render.presenter_cutouts()
                 path = render.thumbnail(text, img, cfg["channel"]["name"], wd / "thumb.jpg",
-                                        presenter=cuts[0] if cuts else None)
+                                        presenter=cuts[c.get("cut", 0) % len(cuts)] if cuts else None,
+                                        variant=c.get("variant", 0))
                 yt.thumbnails().set(videoId=v, media_body=MediaFileUpload(str(path), mimetype="image/jpeg")).execute()
             results.append(step(f"{vid}: thumbnail")(rethumb)())
         if ch_.get("tags"):
