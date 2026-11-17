@@ -88,6 +88,23 @@ def add_to_playlist(yt, playlist: str, vid: str) -> None:
         "playlistId": playlist, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
 
 
+def video_stats(ids: list[str]) -> dict[str, int]:
+    """View counts of our own videos, used as a light signal for topic choice."""
+    yt = service()
+    out = {}
+    for i in range(0, len(ids), 50):
+        resp = yt.videos().list(part="statistics", id=",".join(ids[i:i + 50])).execute()
+        for it in resp.get("items", []):
+            out[it["id"]] = int(it["statistics"].get("viewCount", 0))
+    return out
+
+
+def post_comment(yt, vid: str, text: str) -> None:
+    """Post the channel's own first comment (the owner pins it by hand; the API cannot pin)."""
+    yt.commentThreads().insert(part="snippet", body={"snippet": {
+        "videoId": vid, "topLevelComment": {"snippet": {"textOriginal": _clean(text)[:1500]}}}}).execute()
+
+
 def upload(cfg: dict, video: Path, thumb: Path | None, srt: Path | None, meta: dict, lang: str,
            playlist: bool = True) -> str:
     yt = service()
@@ -140,4 +157,10 @@ def upload(cfg: dict, video: Path, thumb: Path | None, srt: Path | None, meta: d
                 add_to_playlist(yt, pl, vid)
         except HttpError as e:
             log.warning("playlist add failed: %s", e)
+        if meta.get("comment"):
+            try:
+                more = f"\n\n▶ Playlist: https://www.youtube.com/playlist?list={pl}" if pl else ""
+                post_comment(yt, vid, meta["comment"] + more)
+            except HttpError as e:
+                log.warning("first comment failed: %s", e)
     return vid

@@ -68,13 +68,10 @@ video:
 # Discovery feeds. tier "official" = primary source (government/agency).
 feeds:
   - {name: "PIB (Govt of India)", tier: official, url: "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"}
-  - {name: "PIB Defence",         tier: official, url: "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3&MinId=33"}
   - {name: "The Hindu National",  tier: press,    url: "https://www.thehindu.com/news/national/feeder/default.rss"}
-  - {name: "Indian Express India", tier: press,   url: "https://indianexpress.com/section/india/feed/"}
   - {name: "ThePrint Defence",    tier: press,    url: "https://theprint.in/category/defence/feed/"}
   - {name: "Livefist",            tier: press,    url: "https://www.livefistdefence.com/feed/"}
   - {name: "NASA",                tier: official, url: "https://www.nasa.gov/news-release/feed/"}
-  - {name: "ESA",                 tier: official, url: "https://www.esa.int/rssfeed/Our_Activities/Space_News"}
   - {name: "U.S. DoD",            tier: official, url: "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10"}
   - {name: "SpaceNews",           tier: press,    url: "https://spacenews.com/feed/"}
   - {name: "Breaking Defense",    tier: press,    url: "https://breakingdefense.com/feed/"}

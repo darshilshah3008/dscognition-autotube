@@ -130,6 +130,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     thumb = render.thumbnail(script["thumbnail_text"], first_img, cfg["channel"]["name"], wd / f"thumb_{lang}.jpg",
                              presenter=cut, variant=(day + day // max(1, len(cuts))) % 6)
     meta = {"title": script["title"], "tags": script.get("tags", []), "category": script.get("category"),
+            "comment": script.get("comment_question"),
             "description": build_description(lang, script, chapters, evidence, images,
                                                  cfg["channel"].get("description_footer", "")),
             "duration_s": round(t, 1), "presenter": presenter.name if presenter else None}
@@ -163,6 +164,25 @@ def day_category(hist) -> str:
     return "defence"
 
 
+def performance(hist) -> list[str]:
+    """One line per published video: topic, views and views per day (best effort; empty on any error)."""
+    try:
+        vids = [(v, vid) for v in hist.get("videos", []) for k, vid in (v.get("youtube") or {}).items()
+                if not k.endswith("_short")]
+        stats = youtube.video_stats([vid for _, vid in vids]) if vids else {}
+        out = []
+        for v, vid in vids:
+            if vid in stats:
+                d = datetime.strptime(v["date"][:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+                days = max(1.0, (datetime.now(timezone.utc) - d).total_seconds() / 86400)
+                out.append(f"'{v['topic'][:70]}' ({v.get('category') or '?'}): {stats[vid]} views, "
+                           f"{stats[vid] / days:.0f}/day")
+        return out[-30:]
+    except Exception as e:  # noqa: BLE001
+        log.warning("performance lookup skipped: %s", e)
+        return []
+
+
 def choose_and_research(cfg, hist, forced_topic: str | None, category: str | None = None):
     """Returns (topic, angle, evidence, source_url) or raises."""
     attempts, attempts_news = [], []
@@ -171,7 +191,7 @@ def choose_and_research(cfg, hist, forced_topic: str | None, category: str | Non
     else:
         cands = [c for c in sources.fetch_candidates(cfg)
                  if c["url"] not in hist["used_urls"] and not sources.already_covered(c["title"], hist)]
-        pick = research.pick_topic(cfg, cands, [v["topic"] for v in hist["videos"]], category)
+        pick = research.pick_topic(cfg, cands, [v["topic"] for v in hist["videos"]], category, performance(hist))
         if pick and pick.get("index") is not None and 0 <= pick["index"] < len(cands):
             attempts.append(("news", pick["topic"], pick["angle"], cands[pick["index"]]))
         for eg in cfg["evergreen_topics"]:

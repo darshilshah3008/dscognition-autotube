@@ -29,11 +29,32 @@ def ask(model: str, system: str, user, max_tokens: int = 8000) -> str:
     return _text(r)
 
 
+SUBMIT = {"name": "submit", "description": "Submit the finished result as one JSON object.",
+          "input_schema": {"type": "object", "additionalProperties": True}}
+
+
 def ask_json(model: str, system: str, user, max_tokens: int = 8000, tries: int = 3):
+    """Ask for a JSON object. The reply comes back as the input of a forced tool call, so quotes and
+    newlines inside strings are always escaped correctly; a reply cut off by the token limit is retried
+    with more room. Falls back to parsing plain text if the tool call is missing."""
+    content = user if isinstance(user, list) else [{"type": "text", "text": user}]
     last = None
     for _ in range(tries):
         try:
-            return parse_json(ask(model, system + "\nReply with valid JSON only.", user, max_tokens))
+            r = client().messages.create(
+                model=model, max_tokens=max_tokens, tools=[SUBMIT], tool_choice={"type": "tool", "name": "submit"},
+                system=system + "\nReturn the result by calling the submit tool with exactly the JSON object "
+                                "described (its keys at the top level of the tool input).",
+                messages=[{"role": "user", "content": content}])
+            if r.stop_reason == "max_tokens":
+                last = f"reply cut off at {max_tokens} tokens"
+                log.warning("JSON reply cut off at %d tokens, retrying with more", max_tokens)
+                max_tokens = min(int(max_tokens * 1.6), 32000)
+                continue
+            for blk in r.content:
+                if blk.type == "tool_use" and isinstance(blk.input, dict) and blk.input:
+                    return blk.input
+            return parse_json(_text(r))
         except (ValueError, json.JSONDecodeError) as e:
             last = e
             log.warning("JSON parse failed, retrying: %s", e)
@@ -41,7 +62,8 @@ def ask_json(model: str, system: str, user, max_tokens: int = 8000, tries: int =
 
 
 # ------------------------------------------------------------------ 1. pick
-def pick_topic(cfg, candidates: list[dict], recent_topics: list[str], category: str | None = None):
+def pick_topic(cfg, candidates: list[dict], recent_topics: list[str], category: str | None = None,
+               performance: list[str] | None = None):
     if not candidates:
         return None
     listing = "\n".join(f"[{i}] ({c['feed']}, {c['tier']}) {c['title']} — {c['summary'][:250]}"
@@ -54,6 +76,9 @@ def pick_topic(cfg, candidates: list[dict], recent_topics: list[str], category: 
             + (f"TODAY IS A {category.upper()} DAY (the channel alternates defence and space): pick only a "
                f"{category} story; return index null if no {category} item has enough substance. "
                if category else "") +
+            + ("HOW PAST VIDEOS DID (views so far; a weak signal while there are few videos): "
+               + "; ".join(performance) + ". Between otherwise similar stories, prefer the kind of subject "
+               "that got more views per day. " if performance else "") +
             "ORDER OF PREFERENCE: (1) an Indian story: a concrete development in an Indian system, service, mission "
             "or deal (ISRO, DRDO, HAL, Army, Navy, Air Force, Indian defence industry or private space firms, "
             "tests, launches, inductions, contracts, budgets, official reports); (2) a foreign story that directly "
@@ -219,6 +244,7 @@ RULES THAT KEEP PEOPLE WATCHING
 Return JSON:
 {{"title": "max 60 characters; a short question or contrast that names the news AND India, e.g. 'SpaceX Caught a Starship. Where Does ISRO Stand?'; accurate, no clickbait the facts don't support",
   "category": "defence or space: whichever this video is mainly about",
+  "comment_question": "one specific, easy-to-answer question for viewers about India's next step in this story; it is posted as the first comment, so it must make sense on its own",
   "thumbnail_text": "1-3 words, ENGLISH in capitals, the way big Hindi explainer channels do it (e.g. 'ISRO NEXT?', 'INDIA VS CHINA', '300 KM RANGE', 'CAUGHT MID-AIR'). The simplest, most striking words about this story: a name, a number from the evidence, or a two-word question. Never a sentence, never a repeat of the title, nothing the facts do not support",
   "description_intro": "2-3 sentence factual summary for the description; the first sentence states the news",
   "tags": ["28-32 search tags, most important first, each 1-4 words, every one true to this video's content. Cover, in this order: (1) the exact subject and its variants (e.g. 'Voyager 1', 'Voyager 1 latest news', 'Voyager 1 explained'); (2) the organisations, programmes and hardware named in the script (ISRO, NASA, DRDO, the specific rocket, missile, aircraft or mission); (3) the India comparison (e.g. 'ISRO vs NASA', 'India vs China defence'); (4) the broad searches for this field (e.g. 'space news India', 'defence news India', 'ISRO news'). No duplicates, no tags about things the video does not cover"],
@@ -228,7 +254,7 @@ Return JSON:
                 "evidence": ["E1", "E4"],
                 "key_stat": {{"value": "ONE number with unit that is spoken in this segment, e.g. '70 m' or 'Rs 8,240 crore' (or null if none stands out)", "label": "max 5 words saying what the number is"}},
                 "image_queries": ["2-3 different Wikimedia Commons searches (2-4 words each) for REAL photos of the concrete subjects of this segment, e.g. 'PSLV launch', 'Satish Dhawan Space Centre', 'HAL Tejas'"]}}]}}"""
-    return ask_json(cfg["models"]["writer"], sys, user, 12000)
+    return ask_json(cfg["models"]["writer"], sys, user, 16000)
 
 
 # ------------------------------------------------------------------ 4. fact-check
@@ -326,6 +352,7 @@ def translate_hindi(cfg, script: dict) -> dict | None:
            "segment with 'नमस्कार दोस्तों!' once. You may add such spoken connectors and emphasis words, but never a "
            "new fact, number, name or claim.")
     src = {k: script[k] for k in ("title", "thumbnail_text", "description_intro", "tags")}
+    src["comment_question"] = script.get("comment_question", "")
     src["segments"] = [{"heading": s["heading"], "narration": s["narration"],
                         "stat_label": (s.get("key_stat") or {}).get("label", "")} for s in script["segments"]]
     user = ("Rewrite this JSON in that Hinglish. Keep the same keys and segment count. "
@@ -343,7 +370,7 @@ def translate_hindi(cfg, script: dict) -> dict | None:
     en_all = set().union(*[_nums(x["narration"]) for x in script["segments"]]) | _nums(script["title"])
     feedback = ""
     for attempt in range(3):
-        hi = ask_json(cfg["models"]["writer"], sys, user + feedback, 12000)
+        hi = ask_json(cfg["models"]["writer"], sys, user + feedback, 16000)
         segs = hi.get("segments", [])
         if len(segs) != len(script["segments"]):
             log.warning("hindi segment count mismatch (attempt %d)", attempt)
@@ -366,6 +393,7 @@ def translate_hindi(cfg, script: dict) -> dict | None:
         if dropped:  # usually digits written as words; not a factual risk, so only logged
             log.warning("hindi omits or spells out some source numbers: %s", dropped)
         return {**script, **{k: hi[k] for k in ("title", "thumbnail_text", "description_intro", "tags")},
+                "comment_question": hi.get("comment_question") or script.get("comment_question", ""),
                 "segments": [{**a, "heading": b["heading"], "narration": b["narration"],
                               "key_stat": ({**a["key_stat"], "label": b.get("stat_label") or a["key_stat"]["label"]}
                                            if a.get("key_stat") else None)}
