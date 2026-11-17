@@ -2,6 +2,10 @@ name: Channel setup
 
 on:
   workflow_dispatch:
+    inputs:
+      task:
+        description: "all = full channel setup, links = only fix the Twitter link in video descriptions"
+        default: "all"
 
 permissions:
   contents: read
@@ -24,6 +28,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          SETUP_TASK: ${{ inputs.task }}
         run: python channel_setup.py
       - uses: actions/upload-artifact@v4
         if: always()

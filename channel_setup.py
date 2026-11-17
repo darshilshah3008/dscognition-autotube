@@ -5,6 +5,7 @@ existing videos in them, and refreshes the thumbnail and tags of already-publish
 independent: a failure is logged and the rest still runs. Safe to run again.
 """
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -75,10 +76,52 @@ def step(name):
     return deco
 
 
+OLD_LINKS = ("https://twitter.com/darshilshah3008", "http://twitter.com/darshilshah3008",
+             "twitter.com/darshilshah3008", "https://x.com/darshilshah3008", "x.com/darshilshah3008")
+NEW_LINK = "https://x.com/DSCognitionHub"
+
+
+def fix_links(yt) -> bool:
+    """Replace the old personal Twitter link in the descriptions of the pipeline's videos; report, but do
+    not change, any other upload on the channel that still carries it."""
+    ok = True
+    ch = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]
+    uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids, req = [], yt.playlistItems().list(part="contentDetails", playlistId=uploads, maxResults=50)
+    while req is not None:
+        resp = req.execute()
+        ids += [it["contentDetails"]["videoId"] for it in resp.get("items", [])]
+        req = yt.playlistItems().list_next(req, resp)
+    for i in range(0, len(ids), 50):
+        for it in yt.videos().list(part="snippet", id=",".join(ids[i:i + 50])).execute().get("items", []):
+            sn, vid = it["snippet"], it["id"]
+            desc = sn.get("description", "")
+            if not any(o in desc for o in OLD_LINKS):
+                continue
+            if vid not in VIDEOS:
+                log.info("NOTE %s (%s) still has the old link; not one of the pipeline's videos, left as is",
+                         vid, sn["title"][:50])
+                continue
+            for o in OLD_LINKS:
+                desc = desc.replace(o, NEW_LINK)
+            body = {"id": vid, "snippet": {k: sn[k] for k in ("title", "categoryId", "tags", "defaultLanguage",
+                                                              "defaultAudioLanguage") if k in sn}}
+            body["snippet"]["description"] = desc
+            try:
+                yt.videos().update(part="snippet", body=body).execute()
+                log.info("OK   %s: Twitter link updated", vid)
+            except HttpError as e:
+                ok = False
+                log.error("FAIL %s: %s", vid, e)
+    return ok
+
+
 def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config()
     yt = youtube.service()
+    if os.environ.get("SETUP_TASK") == "links":
+        sys.exit(0 if fix_links(yt) else 1)
     ch = yt.channels().list(part="brandingSettings,snippet", mine=True).execute()["items"][0]
     log.info("channel: %s (%s)", ch["snippet"]["title"], ch["id"])
     results = []
