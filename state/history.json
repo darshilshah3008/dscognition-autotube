@@ -16,11 +16,22 @@
       "youtube": {
         "hi": "xIN3aDV8lxw"
       }
+    },
+    {
+      "date": "2026-11-17_1430",
+      "topic": "IAF says first Tejas Mk1A squadron will be formed by end of March 2027 at the latest, after delayed deliveries",
+      "kind": "news",
+      "youtube": {
+        "hi": "2d6xwIYHQxs",
+        "hi_short": "VzKtUQ-2KdA"
+      },
+      "category": "defence"
     }
   ],
   "used_urls": [
     "https://www.space.com/space-exploration/launches-spacecraft/spacex-chopsticks-catch-starship-upper-stage-flight-14",
-    "https://www.thehindu.com/sci-tech/science/nasas-voyager-1-closes-in-on-a-light-day-in-interstellar-space-for-new-distance-record/article71704036.ece"
+    "https://www.thehindu.com/sci-tech/science/nasas-voyager-1-closes-in-on-a-light-day-in-interstellar-space-for-new-distance-record/article71704036.ece",
+    "https://theprint.in/defence/first-tejas-mk1a-squadron-to-be-formed-by-end-of-march-2027-says-iaf-chief-dixit/3099856/"
   ],
   "used_evergreen": []
 }
