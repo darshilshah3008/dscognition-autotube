@@ -167,6 +167,7 @@ def day_category(hist) -> str:
 def performance(hist) -> list[str]:
     """One line per published video: topic, views and views per day (best effort; empty on any error)."""
     try:
+        from autotube import youtube
         vids = [(v, vid) for v in hist.get("videos", []) for k, vid in (v.get("youtube") or {}).items()
                 if not k.endswith("_short")]
         stats = youtube.video_stats([vid for _, vid in vids]) if vids else {}

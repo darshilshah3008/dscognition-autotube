@@ -75,7 +75,7 @@ def pick_topic(cfg, candidates: list[dict], recent_topics: list[str], category: 
             "Hindi-speaking Indian viewers who follow India's defence and space programmes. "
             + (f"TODAY IS A {category.upper()} DAY (the channel alternates defence and space): pick only a "
                f"{category} story; return index null if no {category} item has enough substance. "
-               if category else "") +
+               if category else "")
             + ("HOW PAST VIDEOS DID (views so far; a weak signal while there are few videos): "
                + "; ".join(performance) + ". Between otherwise similar stories, prefer the kind of subject "
                "that got more views per day. " if performance else "") +
