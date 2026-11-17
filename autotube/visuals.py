@@ -20,7 +20,7 @@ def _clean(html: str) -> str:
 
 def commons(query: str, n: int = 12) -> list[dict]:
     p = {"action": "query", "format": "json", "generator": "search", "gsrsearch": f"{query} filetype:bitmap",
-         "gsrnamespace": 6, "gsrlimit": n, "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 2200}
+         "gsrnamespace": 6, "gsrlimit": n, "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1920}   # a standard Wikimedia thumbnail size; other sizes get rate-limited (429)
     pages = None
     for attempt in range(3):  # Commons rate-limits bursts; back off and retry
         try:
