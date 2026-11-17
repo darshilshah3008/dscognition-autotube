@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import sys
 from datetime import datetime, timezone
@@ -229,6 +230,16 @@ def main():
     setup_logging()
     cfg = load_config()
     hist = sources.load_history()
+    # A scheduled start that arrives after a video already went out today (for example after a manual run
+    # because GitHub's scheduler was late) must not publish a second one.
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and hist.get("videos"):
+        try:
+            last = datetime.strptime(hist["videos"][-1]["date"], "%Y-%m-%d_%H%M").replace(tzinfo=timezone.utc)
+            if (datetime.now(timezone.utc) - last).total_seconds() < 16 * 3600:
+                log.info("a video was published %s UTC; skipping this scheduled run", hist["videos"][-1]["date"])
+                return
+        except ValueError:
+            pass
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H%M")
     workdir = OUT / stamp
     workdir.mkdir(parents=True, exist_ok=True)
