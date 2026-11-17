@@ -144,3 +144,20 @@ Each run looks at the last published video in `state/history.json` and makes the
 comes a defence video, and so on. The picker only considers stories of the day's category (falling back to an
 evergreen topic of that category), and the video is filed in the matching playlist from `youtube.playlists`.
 A topic forced with `--topic` is not affected.
+
+## Facebook Page
+
+When the repository has the secrets `FB_PAGE_ID` and `FB_PAGE_TOKEN`, every run also shares the new video on the
+Page: a link post (English text written with the script, plus the YouTube link and hashtags), the Short as a
+Reel, and a comment on the Reel with the clickable link. Without the secrets nothing is posted.
+
+One-time setup (in the Page owner's Facebook account):
+
+1. developers.facebook.com -> My Apps -> Create App (type "Business"), then add the product "Facebook Login for Business".
+2. Tools -> Graph API Explorer: choose the app, "Get Page Access Token", pick the Page, and add the permissions
+   `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `pages_manage_engagement`.
+3. Tools -> Access Token Debugger: paste the token, "Extend Access Token", then use the extended user token in
+   Graph API Explorer to call `me/accounts`; the `access_token` shown for the Page is a long-lived Page token.
+4. App settings -> Basic: add a privacy policy URL, then switch the app from Development to **Live**. Posts made
+   by an app in Development mode are only visible to people with a role on the app.
+5. GitHub -> Settings -> Secrets and variables -> Actions: add `FB_PAGE_ID` (100064256642115) and `FB_PAGE_TOKEN`.

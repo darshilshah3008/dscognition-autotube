@@ -283,7 +283,7 @@ def main():
     else:
         images = visuals.find_images(script["segments"], workdir, choose=lambda l: research.choose_images(cfg, l))
     langs = [l for l in cfg["languages"] if not args.langs or l["code"] in args.langs.split(",")]
-    uploads, made, failed = {}, [], []
+    uploads, made, failed, social = {}, [], [], {}
     for lc in langs:
         sc = script
         if lc["code"] == "hi":
@@ -313,8 +313,21 @@ def main():
                                                                     lc["code"], playlist=False)
                 except Exception as e:
                     log.warning("[%s] short upload failed: %s", lc["code"], e)
+            try:  # share on the Facebook Page (only when its secrets are set); never blocks the run
+                from autotube import facebook
+                if facebook.enabled():
+                    link = f"https://youtu.be/{uploads[lc['code']]}"
+                    tags = " ".join("#" + "".join(ch for ch in t.title() if ch.isalnum())
+                                    for t in script.get("tags", [])[:5] if t.isascii())
+                    post = (script.get("social_post") or f"{script['title']}\n\n{script.get('description_intro', '')}")
+                    post = f"{post.strip()}\n\n{link}\n\n{tags} #DSCognitionHub"
+                    cap = (script.get("social_caption") or script["title"]).strip()
+                    cap = f"{cap} Full video on YouTube: DS Cognition Hub\n{tags}"
+                    social[lc["code"]] = facebook.share(post, cap, link, meta.get("short"))
+            except Exception as e:
+                log.warning("facebook share failed: %s", e)
 
-    report.update(uploads=uploads, rendered=made, failed=failed)
+    report.update(uploads=uploads, rendered=made, failed=failed, facebook=social)
     (workdir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     if not args.dry_run and uploads:
         hist["videos"].append({"date": stamp, "topic": topic, "kind": kind, "youtube": uploads,

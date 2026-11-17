@@ -247,6 +247,8 @@ RULES THAT KEEP PEOPLE WATCHING
 Return JSON:
 {{"title": "max 60 characters; a short question or contrast that names the news AND India, e.g. 'SpaceX Caught a Starship. Where Does ISRO Stand?'; accurate, no clickbait the facts don't support",
   "category": "defence or space: whichever this video is mainly about",
+  "social_post": "a Facebook post in plain ENGLISH announcing this video, 60-90 words: line 1 the hook as a question with a flag emoji; then '3 questions, answered with sources (video is in Hindi):' and the three questions numbered 1️⃣ 2️⃣ 3️⃣ in a few words each; then one question inviting comments. No link and no hashtags (they are added automatically). Only facts from the evidence",
+  "social_caption": "one short ENGLISH line for the Short/Reel (max 15 words) that names the subject and asks the question, no hashtags",
   "comment_question": "one specific, easy-to-answer question for viewers about India's next step in this story; it is posted as the first comment, so it must make sense on its own",
   "thumbnail_text": "1-3 words, ENGLISH in capitals, the way big Hindi explainer channels do it. It MUST contain the name of the subject that viewers already know (TEJAS, ISRO, BRAHMOS, AGNI-5, RAFALE, CHANDRAYAAN...) plus one word of tension: e.g. 'TEJAS DELAY', 'ISRO NEXT?', 'INDIA VS CHINA', 'BRAHMOS 800 KM', 'RAFALE DEAL?'. Never only a date, a number or a generic phrase (not 'MARCH 2027', not 'BIG UPDATE'): someone who sees only these words must know what the video is about. Never a sentence, never a repeat of the title, nothing the facts do not support",
   "description_intro": "2-3 sentence factual summary for the description; the first sentence states the news",
