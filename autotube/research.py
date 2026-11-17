@@ -33,23 +33,26 @@ SUBMIT = {"name": "submit", "description": "Submit the finished result as one JS
           "input_schema": {"type": "object", "additionalProperties": True}}
 
 
-def ask_json(model: str, system: str, user, max_tokens: int = 8000, tries: int = 3):
-    """Ask for a JSON object. The reply comes back as the input of a forced tool call, so quotes and
-    newlines inside strings are always escaped correctly; a reply cut off by the token limit is retried
-    with more room. Falls back to parsing plain text if the tool call is missing."""
+def ask_json(model: str, system: str, user, max_tokens: int = 8000, tries: int = 4):
+    """Ask for a JSON object. The model is asked to return it through the submit tool, whose input is always
+    well-formed JSON (plain-text JSON broke on unescaped quotes); a plain-text JSON reply is still accepted.
+    A reply cut off by the token limit, which also covers any thinking the model does first, is retried
+    with more room. Streaming is used so long replies do not hit the non-streaming time limit."""
     content = user if isinstance(user, list) else [{"type": "text", "text": user}]
     last = None
     for _ in range(tries):
         try:
-            r = client().messages.create(
-                model=model, max_tokens=max_tokens, tools=[SUBMIT], tool_choice={"type": "tool", "name": "submit"},
-                system=system + "\nReturn the result by calling the submit tool with exactly the JSON object "
-                                "described (its keys at the top level of the tool input).",
-                messages=[{"role": "user", "content": content}])
+            with client().messages.stream(
+                    model=model, max_tokens=max_tokens, tools=[SUBMIT], tool_choice={"type": "auto"},
+                    system=system + "\nReturn the result by calling the submit tool exactly once, with the JSON "
+                                    "object described as the tool input (its keys at the top level). "
+                                    "Do not write the JSON as text.",
+                    messages=[{"role": "user", "content": content}]) as st:
+                r = st.get_final_message()
             if r.stop_reason == "max_tokens":
                 last = f"reply cut off at {max_tokens} tokens"
                 log.warning("JSON reply cut off at %d tokens, retrying with more", max_tokens)
-                max_tokens = min(int(max_tokens * 1.6), 32000)
+                max_tokens = min(int(max_tokens * 1.7), 60000)
                 continue
             for blk in r.content:
                 if blk.type == "tool_use" and isinstance(blk.input, dict) and blk.input:
@@ -90,7 +93,7 @@ def pick_topic(cfg, candidates: list[dict], recent_topics: list[str], category: 
             "Avoid: opinion pieces, rumours, items with too little substance, sponsored content. "
             'Return {"index": <int or null if nothing is suitable>, "topic": "<one-line topic>", '
             '"angle": "<what the explainer should cover, incl. India/global comparison if relevant>"}')
-    return ask_json(cfg["models"]["picker"], sys, user, 1000)
+    return ask_json(cfg["models"]["picker"], sys, user, 3000)
 
 
 # ------------------------------------------------------------------ 2. research
@@ -254,7 +257,7 @@ Return JSON:
                 "evidence": ["E1", "E4"],
                 "key_stat": {{"value": "ONE number with unit that is spoken in this segment, e.g. '70 m' or 'Rs 8,240 crore' (or null if none stands out)", "label": "max 5 words saying what the number is"}},
                 "image_queries": ["2-3 different Wikimedia Commons searches (2-4 words each) for REAL photos of the concrete subjects of this segment, e.g. 'PSLV launch', 'Satish Dhawan Space Centre', 'HAL Tejas'"]}}]}}"""
-    return ask_json(cfg["models"]["writer"], sys, user, 16000)
+    return ask_json(cfg["models"]["writer"], sys, user, 24000)
 
 
 # ------------------------------------------------------------------ 4. fact-check
@@ -292,7 +295,7 @@ For every sentence return a verdict:
 - "unsupported": contains any specific claim (number, date, name, spec, event, comparison) not backed by evidence
 - "contradicted": conflicts with the evidence
 Return JSON: {{"verdicts": [{{"id": "S0.0", "verdict": "...", "reason": "short"}}]}}"""
-    verdicts = {v["id"]: v for v in ask_json(cfg["models"]["checker"], sys, user, 16000)["verdicts"]}
+    verdicts = {v["id"]: v for v in ask_json(cfg["models"]["checker"], sys, user, 24000)["verdicts"]}
 
     all_quotes = " ".join(q for e in evidence for q in e["quotes"] + [e["claim"]]).replace(",", "")
     keep: dict[int, list[str]] = {}
@@ -370,7 +373,7 @@ def translate_hindi(cfg, script: dict) -> dict | None:
     en_all = set().union(*[_nums(x["narration"]) for x in script["segments"]]) | _nums(script["title"])
     feedback = ""
     for attempt in range(3):
-        hi = ask_json(cfg["models"]["writer"], sys, user + feedback, 16000)
+        hi = ask_json(cfg["models"]["writer"], sys, user + feedback, 24000)
         segs = hi.get("segments", [])
         if len(segs) != len(script["segments"]):
             log.warning("hindi segment count mismatch (attempt %d)", attempt)
