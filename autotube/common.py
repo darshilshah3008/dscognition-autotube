@@ -15,7 +15,9 @@ FONTS = ASSETS / "fonts"
 STATE = ROOT / "state"
 OUT = ROOT / "out"
 
-UA = "DSCognitionHub-AutoTube/1.0 (educational YouTube channel; contact via channel)"
+# Wikimedia asks for a descriptive agent with a way to reach the operator; generic agents are throttled first.
+UA = ("DSCognitionHubBot/1.1 (https://www.youtube.com/@dscognitionhub7968; daily educational video, "
+      "about 30 image requests per day) python-requests")
 
 log = logging.getLogger("autotube")
 

@@ -96,6 +96,7 @@ def find_images(segments: list[dict], workdir: Path, choose=None, per_segment: i
         except Exception as e:
             log.warning("image chooser failed, using search order: %s", e)
     used, results, sess = set(), [], http()
+    pause = 1.5
     for i, cs in enumerate(cands):
         order = [k for k in (picks.get(i) or picks.get(str(i)) or []) if isinstance(k, int) and 0 <= k < len(cs)] \
             if picks is not None else list(range(len(cs)))
@@ -106,11 +107,21 @@ def find_images(segments: list[dict], workdir: Path, choose=None, per_segment: i
                 continue
             try:
                 r = None
-                for wait in (1.0, 6.0, 15.0):  # the image host rate-limits bursts (HTTP 429)
+                url = c["url"]
+                # The image host rate-limits bursts (HTTP 429): wait as long as it asks, then fall back to a
+                # smaller standard size, which is served from cache far more often.
+                for attempt, wait in enumerate((pause, 8.0, 25.0)):
                     time.sleep(wait)
-                    r = sess.get(c["url"], timeout=40)
+                    r = sess.get(url, timeout=40)
                     if r.status_code != 429:
                         break
+                    pause = min(pause + 2.0, 8.0)          # slow down for the rest of the run
+                    try:
+                        time.sleep(min(float(r.headers.get("Retry-After", 0)), 60.0))
+                    except ValueError:
+                        pass
+                    if attempt == 0:
+                        url = url.replace("/1920px-", "/1280px-")
                 r.raise_for_status()
                 if len(r.content) < 30_000:
                     continue
