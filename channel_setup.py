@@ -82,8 +82,7 @@ NEW_LINK = "https://x.com/DSCognitionHub"
 
 
 def fix_links(yt) -> bool:
-    """Replace the old personal Twitter link in the descriptions of the pipeline's videos; report, but do
-    not change, any other upload on the channel that still carries it."""
+    """Replace the old personal Twitter link in the description of every upload on the channel."""
     ok = True
     ch = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]
     uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
@@ -97,10 +96,6 @@ def fix_links(yt) -> bool:
             sn, vid = it["snippet"], it["id"]
             desc = sn.get("description", "")
             if not any(o in desc for o in OLD_LINKS):
-                continue
-            if vid not in VIDEOS:
-                log.info("NOTE %s (%s) still has the old link; not one of the pipeline's videos, left as is",
-                         vid, sn["title"][:50])
                 continue
             for o in OLD_LINKS:
                 desc = desc.replace(o, NEW_LINK)
