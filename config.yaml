@@ -11,13 +11,13 @@ channel:
     tanks (MP-IDSA, ORF, Takshashila, CSIS, RAND, SIPRI, IISS), plus the opportunity areas
     for Indian engineers, startups and industry. Audience: Indian students, engineers and
     professionals who want to contribute to India's defence and space sectors.
-  call_to_action: "Subscribe to DS Cognition Hub for daily defence and space explainers."
+  call_to_action: "If this was useful, subscribe to DS Cognition Hub: one day defence, one day space, every day."
   description_footer: |
-    NAMASTE FRIENDS, welcome to DS Cognition Hub.
+    नमस्कार दोस्तों, DS Cognition Hub में आपका स्वागत है।
 
-    Our mission:
-    1) Help you see the opportunity areas in defence and space, so you can build skills there and contribute to India's progress.
-    2) Show that you can contribute to society as a creator and problem-solver, and need not depend only on a job.
+    हमारा mission:
+    1) Defence और Space के opportunity areas आप तक पहुँचाना, ताकि आप वहाँ skills बनाकर India की progress में contribute कर सकें।
+    2) यह दिखाना कि आप एक creator और problem-solver बनकर भी society में contribute कर सकते हैं, सिर्फ़ job पर depend रहना ज़रूरी नहीं।
 
     Telegram: t.me/DS_Cognition_Hub
     Facebook: https://www.facebook.com/DS_Cognition_Hub-428576724630693/
@@ -68,6 +68,11 @@ video:
 # Discovery feeds. tier "official" = primary source (government/agency).
 feeds:
   - {name: "PIB (Govt of India)", tier: official, url: "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"}
+  - {name: "PIB Defence",         tier: official, url: "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3&MinId=33"}
+  - {name: "The Hindu National",  tier: press,    url: "https://www.thehindu.com/news/national/feeder/default.rss"}
+  - {name: "Indian Express India", tier: press,   url: "https://indianexpress.com/section/india/feed/"}
+  - {name: "ThePrint Defence",    tier: press,    url: "https://theprint.in/category/defence/feed/"}
+  - {name: "Livefist",            tier: press,    url: "https://www.livefistdefence.com/feed/"}
   - {name: "NASA",                tier: official, url: "https://www.nasa.gov/news-release/feed/"}
   - {name: "ESA",                 tier: official, url: "https://www.esa.int/rssfeed/Our_Activities/Space_News"}
   - {name: "U.S. DoD",            tier: official, url: "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10"}
