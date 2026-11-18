@@ -16,12 +16,17 @@ from .common import log
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl"]
 
 
-def service():
+def credentials():
     creds = Credentials(None, refresh_token=os.environ["YT_REFRESH_TOKEN"], client_id=os.environ["YT_CLIENT_ID"],
-                        client_secret=os.environ["YT_CLIENT_SECRET"], token_uri="https://oauth2.googleapis.com/token",
-                        scopes=SCOPES)
+                        client_secret=os.environ["YT_CLIENT_SECRET"], token_uri="https://oauth2.googleapis.com/token")
+    # no `scopes=` here: the refresh then returns whatever the login was granted, so adding the analytics
+    # permission later (get_youtube_token.py) needs no change in this file
     creds.refresh(Request())
-    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+    return creds
+
+
+def service():
+    return build("youtube", "v3", credentials=credentials(), cache_discovery=False)
 
 
 def _clean(s: str) -> str:

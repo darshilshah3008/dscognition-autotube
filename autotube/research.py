@@ -192,9 +192,12 @@ ABSOLUTE FACT RULES
 """
 
 
-def write_script(cfg, topic: str, angle: str, evidence: list[dict]) -> dict:
+def write_script(cfg, topic: str, angle: str, evidence: list[dict], lessons: str = "") -> dict:
     sys = WRITER_SYS.format(name=cfg["channel"]["name"], niche=cfg["channel"]["niche"])
     words = cfg["video"]["target_words"]
+    lessons_block = ("LESSONS FROM THIS CHANNEL'S OWN RESULTS (yesterday's analysis; follow them where they fit this "
+                     "topic, but never at the cost of accuracy, sourcing or the format above):\n" + lessons + "\n\n"
+                     ) if lessons else ""
     user = f"""Topic: {topic}
 Angle: {angle}
 
@@ -244,7 +247,7 @@ RULES THAT KEEP PEOPLE WATCHING
 - The voice engine takes its energy from punctuation: short sentences, real questions, and an exclamation mark
   on the few genuinely striking facts (at most one per segment).
 
-Return JSON:
+{lessons_block}Return JSON:
 {{"title": "max 60 characters; a short question or contrast that names the news AND India, e.g. 'SpaceX Caught a Starship. Where Does ISRO Stand?'; accurate, no clickbait the facts don't support",
   "category": "defence or space: whichever this video is mainly about",
   "social_post": "a Facebook post in plain ENGLISH announcing this video, 60-90 words: line 1 the hook as a question with a flag emoji; then '3 questions, answered with sources (video is in Hindi):' and the three questions numbered 1️⃣ 2️⃣ 3️⃣ in a few words each; then one question inviting comments. No link and no hashtags (they are added automatically). Only facts from the evidence",

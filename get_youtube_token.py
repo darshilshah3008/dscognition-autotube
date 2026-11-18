@@ -12,7 +12,8 @@ import sys
 
 from google_auth_oauthlib.flow import InstalledAppFlow
 
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl"]
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl",
+          "https://www.googleapis.com/auth/yt-analytics.readonly"]   # watch time and retention for the daily analysis
 
 path = sys.argv[1] if len(sys.argv) > 1 else "client_secret.json"
 flow = InstalledAppFlow.from_client_secrets_file(path, SCOPES)

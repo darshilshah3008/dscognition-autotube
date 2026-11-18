@@ -1,0 +1,221 @@
+"""The feedback loop: measure how published videos did, write a dated report, and turn it into a short list
+of lessons that the next run's topic choice and script must take into account.
+
+    publish -> measure (this module) -> report + lessons -> next topic and script -> publish ...
+
+Everything it produces is kept in the repository so the channel's history is documented:
+  state/metrics.csv          one row per video per day (views, likes, comments, and retention when available)
+  state/reports/DATE.md      the day's analysis in plain language
+  state/lessons.json         the lessons currently in force (what the next script is told)
+
+It never blocks a video: any failure here is logged and the run continues with the previous lessons.
+"""
+import csv
+import json
+import logging
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
+
+from . import research, youtube
+
+log = logging.getLogger("autotube.analysis")
+STATE = Path(__file__).resolve().parent.parent / "state"
+REPORTS = STATE / "reports"
+LESSONS = STATE / "lessons.json"
+METRICS = STATE / "metrics.csv"
+FIELDS = ["measured", "video_id", "kind", "published", "category", "title", "thumbnail_text", "duration_s",
+          "age_days", "views", "views_per_day", "likes", "comments", "avg_view_s", "avg_view_pct", "subs_gained"]
+
+
+def _iso_seconds(d: str) -> int:
+    """PT7M22S -> 442"""
+    h = m = s = 0
+    num = ""
+    for ch in d.replace("PT", ""):
+        if ch.isdigit():
+            num += ch
+        else:
+            v = int(num or 0)
+            h, m, s = (v, m, s) if ch == "H" else (h, v, s) if ch == "M" else (h, m, v)
+            num = ""
+    return h * 3600 + m * 60 + s
+
+
+def _retention(creds, channel_id: str, ids: list[str]) -> dict:
+    """Average view duration and percentage per video from the YouTube Analytics API. Needs the
+    yt-analytics.readonly permission; returns {} (and says so once) when the login does not have it."""
+    try:
+        ya = build("youtubeAnalytics", "v2", credentials=creds, cache_discovery=False)
+        end = datetime.now(timezone.utc).date()
+        resp = ya.reports().query(
+            ids=f"channel=={channel_id}", startDate=str(end - timedelta(days=90)), endDate=str(end),
+            metrics="views,averageViewDuration,averageViewPercentage,subscribersGained",
+            dimensions="video", filters="video==" + ",".join(ids[:200]), maxResults=200).execute()
+        cols = [c["name"] for c in resp.get("columnHeaders", [])]
+        return {r[0]: dict(zip(cols[1:], r[1:])) for r in resp.get("rows", [])}
+    except HttpError as e:
+        log.info("retention data not available (analytics permission missing or API off): %s", e.resp.status)
+    except Exception as e:  # noqa: BLE001
+        log.info("retention data not available: %s", e)
+    return {}
+
+
+def collect(hist: dict) -> dict:
+    """Current numbers for every video the pipeline has published, plus viewers' comments."""
+    yt = youtube.service()
+    me = yt.channels().list(part="id,statistics", mine=True).execute()["items"][0]
+    entries = []
+    for v in hist.get("videos", [])[-40:]:
+        for key, vid in (v.get("youtube") or {}).items():
+            if isinstance(vid, str):
+                entries.append((v, key, vid))
+    ids = [vid for _, _, vid in entries]
+    stats = {}
+    for i in range(0, len(ids), 50):
+        resp = yt.videos().list(part="statistics,contentDetails,snippet", id=",".join(ids[i:i + 50])).execute()
+        stats.update({it["id"]: it for it in resp.get("items", [])})
+    ret = _retention(youtube.credentials(), me["id"], ids) if ids else {}
+    now = datetime.now(timezone.utc)
+    rows = []
+    for v, key, vid in entries:
+        it = stats.get(vid)
+        if not it:
+            continue
+        pub = datetime.fromisoformat(it["snippet"]["publishedAt"].replace("Z", "+00:00"))
+        age = max(0.04, (now - pub).total_seconds() / 86400)
+        views = int(it["statistics"].get("viewCount", 0))
+        r = ret.get(vid, {})
+        rows.append({
+            "measured": now.strftime("%Y-%m-%d"), "video_id": vid, "kind": "short" if key.endswith("_short") else "video",
+            "published": pub.strftime("%Y-%m-%d %H:%M"), "category": v.get("category") or "",
+            "title": it["snippet"]["title"], "thumbnail_text": v.get("thumbnail_text") or "",
+            "duration_s": _iso_seconds(it["contentDetails"].get("duration", "PT0S")), "age_days": round(age, 2),
+            "views": views, "views_per_day": round(views / max(age, 1.0), 1),
+            "likes": int(it["statistics"].get("likeCount", 0)), "comments": int(it["statistics"].get("commentCount", 0)),
+            "avg_view_s": r.get("averageViewDuration", ""), "avg_view_pct": r.get("averageViewPercentage", ""),
+            "subs_gained": r.get("subscribersGained", ""), "topic": v.get("topic", ""), "hook": v.get("hook", "")})
+    comments = []
+    for row in [r for r in rows if r["comments"]][-8:]:
+        try:
+            resp = yt.commentThreads().list(part="snippet", videoId=row["video_id"], maxResults=20,
+                                            order="relevance", textFormat="plainText").execute()
+            for it in resp.get("items", []):
+                sn = it["snippet"]["topLevelComment"]["snippet"]
+                if sn.get("authorChannelId", {}).get("value") != me["id"]:      # skip the channel's own comments
+                    comments.append({"video": row["title"][:60], "text": sn["textDisplay"][:300],
+                                     "likes": sn.get("likeCount", 0)})
+        except HttpError:
+            pass
+    return {"date": now.strftime("%Y-%m-%d"), "subscribers": int(me["statistics"].get("subscriberCount", 0)),
+            "channel_views": int(me["statistics"].get("viewCount", 0)), "videos": rows, "comments": comments[:40],
+            "has_retention": bool(ret)}
+
+
+def _save_metrics(data: dict) -> None:
+    new = not METRICS.exists()
+    with open(METRICS, "a", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore")
+        if new:
+            w.writeheader()
+        w.writerows(data["videos"])
+
+
+def previous_lessons() -> dict:
+    try:
+        return json.loads(LESSONS.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {"lessons": []}
+
+
+SYS = ("You are the analyst for a small Hindi YouTube channel about India's defence and space programmes. You "
+       "read the channel's own numbers and write a short, honest daily review that the script writer will follow. "
+       "You are strict about evidence: small numbers are noise. With fewer than 300 total views across the videos, "
+       "or fewer than 8 videos, no comparison between videos is reliable; say so plainly, give every lesson "
+       "confidence 'low', and prefer 'keep the format steady and collect data' over changes. Never recommend "
+       "anything that would weaken accuracy, sourcing or attribution, and never recommend clickbait that the "
+       "facts do not support.")
+
+
+def analyse(cfg: dict, data: dict, prev: dict) -> dict:
+    user = (
+        "TODAY'S MEASUREMENTS (JSON):\n" + json.dumps(data, ensure_ascii=False) +
+        "\n\nLESSONS CURRENTLY IN FORCE (from the previous report):\n" + json.dumps(prev.get("lessons", []), ensure_ascii=False) +
+        "\n\nNotes on the data: 'video' rows are the long videos and 'short' rows their Shorts. avg_view_s / "
+        "avg_view_pct / subs_gained are empty when the channel's login lacks the analytics permission; do not "
+        "guess them. views_per_day for a video younger than a day is not comparable with older ones.\n\n"
+        "Return JSON:\n"
+        '{"summary": "3-5 plain sentences: what happened since yesterday and what it means",\n'
+        ' "yesterday": "one or two sentences on the most recent video and Short specifically",\n'
+        ' "observations": ["up to 5 specific observations, each naming the numbers it rests on"],\n'
+        ' "lessons": [{"applies_to": "topic | title | thumbnail | hook | script | short",\n'
+        '              "lesson": "one concrete instruction the next video should follow",\n'
+        '              "evidence": "the numbers or comments behind it",\n'
+        '              "confidence": "low | medium | high",\n'
+        '              "status": "new | kept | changed"}],\n'
+        ' "dropped": ["lessons from the previous list that the data no longer supports, with the reason"],\n'
+        ' "experiment": "ONE small thing to try in the next video so that tomorrow\'s numbers can teach something, '
+        'or null",\n'
+        ' "data_gaps": ["what cannot be judged yet and what would make it possible"]}\n'
+        "At most 6 lessons. Keep a previous lesson unless the data contradicts it. Viewer comments that ask a "
+        "question or point out an error deserve a lesson or an observation.")
+    return research.ask_json(cfg["models"]["writer"], SYS, user, 6000)
+
+
+def _markdown(data: dict, rep: dict) -> str:
+    L = [f"# Daily analysis: {data['date']}", "",
+         f"Subscribers: {data['subscribers']} | Channel views: {data['channel_views']} | "
+         f"Retention data: {'yes' if data['has_retention'] else 'not available (analytics permission missing)'}", "",
+         "## Summary", rep.get("summary", ""), "", "## Yesterday's video", rep.get("yesterday", ""), "",
+         "## Numbers", "", "| Published | Type | Category | Title | Views | /day | Likes | Comments | Avg view |",
+         "|---|---|---|---|---|---|---|---|---|"]
+    for r in data["videos"]:
+        avg = f"{r['avg_view_s']}s ({r['avg_view_pct']}%)" if r["avg_view_s"] != "" else "n/a"
+        L.append(f"| {r['published']} | {r['kind']} | {r['category']} | {r['title'][:60].replace('|', '/')} | "
+                 f"{r['views']} | {r['views_per_day']} | {r['likes']} | {r['comments']} | {avg} |")
+    L += ["", "## Observations"] + [f"- {o}" for o in rep.get("observations", [])]
+    L += ["", "## Lessons passed to the next video", ""]
+    for x in rep.get("lessons", []):
+        L.append(f"- **[{x.get('applies_to')}, {x.get('confidence')} confidence, {x.get('status')}]** "
+                 f"{x.get('lesson')}  \n  Evidence: {x.get('evidence')}")
+    if rep.get("dropped"):
+        L += ["", "## Lessons dropped"] + [f"- {d}" for d in rep["dropped"]]
+    L += ["", "## Experiment for the next video", str(rep.get("experiment") or "None today.")]
+    L += ["", "## What cannot be judged yet"] + [f"- {g}" for g in rep.get("data_gaps", [])]
+    if data["comments"]:
+        L += ["", "## Viewer comments read"] + [f"- ({c['video']}) {c['text']}" for c in data["comments"][:15]]
+    return "\n".join(L) + "\n"
+
+
+def run(cfg: dict, hist: dict) -> dict:
+    """Measure, report, and return the lessons for today's video. Falls back to yesterday's lessons."""
+    prev = previous_lessons()
+    try:
+        data = collect(hist)
+        if not data["videos"]:
+            return prev
+        rep = analyse(cfg, data, prev)
+        REPORTS.mkdir(parents=True, exist_ok=True)
+        (REPORTS / f"{data['date']}.md").write_text(_markdown(data, rep), encoding="utf-8")
+        _save_metrics(data)
+        out = {"date": data["date"], "lessons": rep.get("lessons", [])[:6], "experiment": rep.get("experiment"),
+               "summary": rep.get("summary", "")}
+        LESSONS.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+        log.info("analysis report written: %d lessons, experiment: %s", len(out["lessons"]), out["experiment"])
+        return out
+    except Exception as e:  # noqa: BLE001
+        log.warning("analysis skipped, using previous lessons: %s", e)
+        return prev
+
+
+def as_prompt(lessons: dict, only: tuple[str, ...] | None = None) -> str:
+    """The lessons as text for a prompt; `only` filters by what they apply to."""
+    items = [x for x in lessons.get("lessons", []) if not only or x.get("applies_to") in only]
+    if not items and not lessons.get("experiment"):
+        return ""
+    lines = [f"- ({x.get('applies_to')}, {x.get('confidence')} confidence) {x.get('lesson')}" for x in items]
+    if lessons.get("experiment") and not only:
+        lines.append(f"- EXPERIMENT FOR THIS VIDEO: {lessons['experiment']}")
+    return "\n".join(lines)

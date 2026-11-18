@@ -1,5 +1,7 @@
 # DS Cognition Hub: automated daily videos
 
+> **Full plain-language description of the whole system: [docs/SYSTEM.md](docs/SYSTEM.md).** Daily analysis reports are in [state/reports/](state/reports/).
+
 Every day at **08:47 IST** this repository runs on GitHub Actions (free) and publishes one video to
 [@dscognitionhub7968](https://www.youtube.com/@dscognitionhub7968), in **Hindi**. (English can be switched back on in `config.yaml`.)
 There are no manual steps after setup.

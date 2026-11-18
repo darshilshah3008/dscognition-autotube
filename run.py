@@ -17,7 +17,7 @@ from pathlib import Path
 
 from rapidfuzz import fuzz
 
-from autotube import render, research, sources, tts, visuals
+from autotube import analysis, render, research, sources, tts, visuals
 from autotube.common import OUT, domain, is_official, load_config, log, setup_logging
 
 LABELS = {
@@ -185,7 +185,7 @@ def performance(hist) -> list[str]:
         return []
 
 
-def choose_and_research(cfg, hist, forced_topic: str | None, category: str | None = None):
+def choose_and_research(cfg, hist, forced_topic: str | None, category: str | None = None, lessons: dict | None = None):
     """Returns (topic, angle, evidence, source_url) or raises."""
     attempts, attempts_news = [], []
     if forced_topic:
@@ -193,7 +193,11 @@ def choose_and_research(cfg, hist, forced_topic: str | None, category: str | Non
     else:
         cands = [c for c in sources.fetch_candidates(cfg)
                  if c["url"] not in hist["used_urls"] and not sources.already_covered(c["title"], hist)]
-        pick = research.pick_topic(cfg, cands, [v["topic"] for v in hist["videos"]], category, performance(hist))
+        perf = performance(hist)
+        topic_lessons = analysis.as_prompt(lessons or {}, only=("topic",))
+        if topic_lessons:
+            perf = perf + ["LESSONS ON TOPIC CHOICE FROM YESTERDAY'S ANALYSIS: " + topic_lessons.replace("\n", " ")]
+        pick = research.pick_topic(cfg, cands, [v["topic"] for v in hist["videos"]], category, perf)
         if pick and pick.get("index") is not None and 0 <= pick["index"] < len(cands):
             attempts.append(("news", pick["topic"], pick["angle"], cands[pick["index"]]))
         for eg in cfg["evergreen_topics"]:
@@ -230,6 +234,7 @@ def main():
     setup_logging()
     cfg = load_config()
     hist = sources.load_history()
+    lessons = {"lessons": []}
     # A scheduled start that arrives after a video already went out today (for example after a manual run
     # because GitHub's scheduler was late) must not publish a second one.
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and hist.get("videos"):
@@ -252,10 +257,12 @@ def main():
     else:
         category = None if args.topic else day_category(hist)
         log.info("today's category: %s", category or "(forced topic)")
-        kind, topic, angle, evidence, src_url = choose_and_research(cfg, hist, args.topic, category)
+        # closed loop: measure what is published, write the daily report, carry its lessons into this video
+        lessons = analysis.run(cfg, hist) if os.environ.get("YT_REFRESH_TOKEN") else analysis.previous_lessons()
+        kind, topic, angle, evidence, src_url = choose_and_research(cfg, hist, args.topic, category, lessons)
         v = cfg["video"]
         for attempt in range(2):
-            draft = research.write_script(cfg, topic, angle, evidence)
+            draft = research.write_script(cfg, topic, angle, evidence, analysis.as_prompt(lessons))
             script, fc = research.fact_check(cfg, draft, evidence)
             if category:  # the day's category decides the playlist, whatever the writer labelled it
                 script["category"] = category
@@ -283,7 +290,7 @@ def main():
     else:
         images = visuals.find_images(script["segments"], workdir, choose=lambda l: research.choose_images(cfg, l))
     langs = [l for l in cfg["languages"] if not args.langs or l["code"] in args.langs.split(",")]
-    uploads, made, failed, social = {}, [], [], {}
+    uploads, made, failed, social, titles = {}, [], [], {}, {}
     for lc in langs:
         sc = script
         if lc["code"] == "hi":
@@ -299,6 +306,7 @@ def main():
             failed.append(lc["code"])
             continue
         made.append(lc["code"])
+        titles[lc["code"]] = meta["title"]
         if not args.dry_run:
             from autotube import youtube
             uploads[lc["code"]] = youtube.upload(cfg, video, thumb, srt, meta, lc["code"])
@@ -331,7 +339,11 @@ def main():
     (workdir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     if not args.dry_run and uploads:
         hist["videos"].append({"date": stamp, "topic": topic, "kind": kind, "youtube": uploads,
-                               "category": script.get("category")})
+                               "category": script.get("category"), "title": titles.get("hi") or script.get("title"),
+                               "thumbnail_text": script.get("thumbnail_text"),
+                               "hook": script["segments"][0]["narration"][:240],
+                               "lessons_applied": [x.get("lesson") for x in lessons.get("lessons", [])],
+                               "experiment": lessons.get("experiment")})
         if src_url:
             hist["used_urls"].append(src_url)
         if kind == "evergreen":

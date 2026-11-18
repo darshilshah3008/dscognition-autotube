@@ -1,0 +1,213 @@
+# DS Cognition Hub: how the automated channel works
+
+This is the full description of the system: what runs each day, what it produces, what it learns from, what
+still needs a person, and where everything is kept. It is written for the channel owner, not for a programmer.
+
+Last updated: 18 November 2026.
+
+## 1. What the system does
+
+Once a day it makes and publishes one Hindi (Hinglish) explainer video about India's defence or space
+programmes, plus a vertical Short cut from it. Defence and space alternate day by day. Every factual sentence is
+taken from cited sources and checked before publishing. Before each new video it measures how the earlier ones
+did, writes a report, and passes the lessons to the next script.
+
+| Where | Address |
+|---|---|
+| YouTube channel | https://www.youtube.com/@dscognitionhub7968 |
+| Facebook Page | https://www.facebook.com/profile.php?id=100064256642115 (Page ID 428576724630693) |
+| X (Twitter) | https://x.com/DSCognitionHub |
+| Telegram | https://t.me/DS_Cognition_Hub |
+| Code and records | GitHub, private repository `darshilshah3008/dscognition-autotube` |
+
+## 2. The daily run, step by step
+
+The run starts at 13:07 UTC (18:37 IST) on GitHub Actions and takes about 30 minutes, so the video is public at
+about 19:30 IST. GitHub's scheduler can start late or skip a day; see section 9.
+
+1. **Measure and learn** (`autotube/analysis.py`). Reads views, likes and comments for every published video and
+   Short, writes the day's report, and produces up to six lessons. See section 3.
+2. **Choose the day's category.** The opposite of the last published video: defence, then space, then defence.
+3. **Find news** (`autotube/sources.py`). Reads the feeds listed in `config.yaml` (PIB, The Hindu, ThePrint
+   Defence, Livefist, NASA, SpaceNews, Breaking Defense, Defense News, Space.com and others).
+4. **Pick the topic** (`research.pick_topic`). Prefers, in order: an Indian story; a foreign story that involves
+   India; the biggest world story with a strong India comparison. It sees how past videos performed and
+   yesterday's lessons about topics. If no news item is strong enough it uses a standby topic from `config.yaml`.
+5. **Research** (`research.research`). Searches the web and keeps only facts that come with a quoted source.
+   The video is abandoned if there are fewer than 15 facts or the sources are too thin.
+6. **Write the script** (`research.write_script`) in the fixed "3 सवाल" format, section 4, following the lessons.
+7. **Fact-check** (`research.fact_check`). A second, stronger model checks every sentence against the evidence
+   and removes anything unsupported, including any number that is not in the evidence.
+8. **Rewrite in Hinglish** (`research.translate_hindi`). Everyday Hindi with technical words in English. A
+   version that introduces a number not in the original is rejected.
+9. **Voice** (`autotube/tts.py`). Microsoft's Hindi male voice, slightly faster than normal.
+10. **Pictures** (`autotube/visuals.py`). Freely licensed photos from Wikimedia Commons and NASA, chosen by a
+    model from the candidates, with the credit shown on screen and listed in the description.
+11. **Render** (`autotube/render.py`). Each segment becomes moving photos with the heading, a "सवाल n/3"
+    progress chip, large captions and source labels. The presenter's welcome clip goes in after the opening hook.
+12. **Thumbnail.** One to three English words in capitals over the subject's photo, with the presenter's cut-out.
+    The outfit colour and the layout rotate so consecutive thumbnails look different.
+13. **Short.** A vertical cut of the opening hook with the same headline and large captions.
+14. **Upload to YouTube** (`autotube/youtube.py`). Video, thumbnail, captions, tags packed to YouTube's limit,
+    the Defence or Space playlist, and a first comment with a question for viewers. Then the Short, linking to
+    the full video.
+15. **Share on Facebook** (`autotube/facebook.py`), only when the two Facebook secrets exist: a link post, the
+    Short as a Reel, and a comment on the Reel with the link. See section 8.
+16. **Record.** `state/history.json`, the report, the metrics and the lessons are saved back to the repository.
+
+## 3. The feedback loop
+
+    publish -> measure -> daily report -> lessons -> next topic and script -> publish
+
+**What is measured each day**, for every video and Short: views, views per day, likes, number of comments, and
+the text of viewers' comments. When the YouTube login has the analytics permission it also reads average view
+duration, the percentage of the video watched, and subscribers gained.
+
+**What is written**, all in the `state/` folder:
+
+| File | What it is |
+|---|---|
+| `state/reports/YYYY-MM-DD.md` | The day's analysis in plain language: summary, yesterday's video, a table of numbers, observations, the lessons, anything dropped, one experiment, and what cannot be judged yet. |
+| `state/lessons.json` | The lessons currently in force. This is exactly what the next script is told. |
+| `state/metrics.csv` | One row per video per day. Open it in a spreadsheet to chart growth. |
+| `state/history.json` | Every published video: date, topic, category, title, thumbnail words, opening hook, the lessons and experiment that were applied, and the YouTube IDs. |
+
+**How the lessons are used.** Lessons about topics go to the topic picker. All lessons, and the day's one
+experiment, go to the script writer under the heading "Lessons from this channel's own results".
+
+**Guard rails.** The analyst is told that small numbers are noise: below 300 total views or 8 videos it must mark
+every lesson as low confidence and prefer keeping the format steady. A lesson can never override accuracy,
+sourcing or attribution, and it may not recommend claims the facts do not support.
+
+**Current limit.** Until the YouTube login is renewed with the analytics permission (section 9), the loop sees
+views, likes and comments but not click-through rate or how long people watch. Click-through rate is only
+visible in YouTube Studio, under a video's Analytics, Reach.
+
+## 4. The video format: "3 सवाल"
+
+1. **Cold open**, about 25 seconds: the most striking fact first, why it matters to India, the three questions,
+   and one thing the viewer will learn near the end. No greeting.
+2. **Presenter welcome**, about 5 seconds.
+3. **सवाल 1/3**: what happened and how it works.
+4. **सवाल 2/3**: where India stands, with a fair like-for-like comparison.
+5. **सवाल 3/3**: what India should do next, only from named sources.
+6. **Recap**: the title's question answered in one sentence, three takeaways, what to watch next, call to action.
+
+Each question is built as setup, tension, payoff, and each new part opens with a one-line re-hook. Headings are
+questions, so the chapter list in the description reads as a map of the video.
+
+**Language.** Hinglish in Devanagari: simple Hindi grammar, with words like space, defence, launch, satellite,
+technology and test kept in English. Formal Hindi words such as अंतरिक्ष, प्रक्षेपण and उपग्रह are not used in the
+script. Thumbnail words are English capitals. Social posts are in English and say the video is in Hindi.
+
+## 5. Presenter and thumbnails
+
+- `assets/presenter/*.mp4`: welcome clips, one per outfit. One is used per day in rotation. At present there is
+  one clip (suit), trimmed to the first sentence.
+- `assets/presenter/*.png`: cut-outs of the presenter for thumbnails. Six exist: the original suit photo and five
+  recoloured versions. Adding real photos in other clothes and expressions here adds them to the rotation.
+- The layout rotates through face right, left and centre, chest-up and close-up, with a slight tilt.
+- Each description states that the presenter is an AI avatar of the channel's founder.
+
+## 6. Settings you can change (`config.yaml`)
+
+| Setting | What it controls |
+|---|---|
+| `channel.niche`, `call_to_action`, `description_footer` | What the channel covers, the closing line, the text under every description |
+| `languages` | Voice, speed and pitch. English is present but switched off. |
+| `video.target_words` | Length of the script (750 words is about 7 minutes) |
+| `video.presenter_intro`, `video.shorts` | Turn the welcome clip or the Short on or off |
+| `youtube.privacy`, `youtube.playlists`, `youtube.base_tags` | Public or private upload, playlist names, tags added to every video |
+| `feeds` | News sources |
+| `evergreen_topics` | Standby topics for days without strong news |
+| `models` | Which Claude models pick, write and check |
+
+The start time is in `.github/workflows/daily-video.yml` (`cron`, in UTC).
+
+## 7. Secrets (GitHub, Settings, Secrets and variables, Actions)
+
+| Secret | Purpose | Status |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Research, writing, checking, analysis | Set |
+| `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | Uploading to YouTube | Set; see the expiry note in section 9 |
+| `FB_PAGE_ID`, `FB_PAGE_TOKEN` | Posting to the Facebook Page | Not set yet |
+
+Secrets are never written into the code, the logs or this document.
+
+## 8. Facebook
+
+The Meta developer app "DS Cognition Hub Publisher" (app ID 2354253458711186) exists and is published. Its privacy
+policy is a public Google Doc. It has the permissions to post, read and comment on the Page.
+
+Still to do: generate a long-lived Page token and add `FB_PAGE_TOKEN` and `FB_PAGE_ID` (428576724630693) as
+secrets. During setup the app had only been granted two of the five permissions for the Page; the token must be
+regenerated in Meta's Graph API Explorer with all five approved for DS_Cognition_Hub. Until then, post by hand:
+one link post, and the Short as a Reel with the link in the first comment.
+
+## 9. What needs a person, and known risks
+
+**Every day**
+- Share the new video link on Facebook, X, Telegram and WhatsApp in the first hour.
+- Pin the automatic first comment in YouTube Studio, and reply to viewers' comments.
+- Watch the video once to check quality.
+
+**Soon**
+- **YouTube login expiry.** The Google app is in "Testing", so the login stops working about 7 days after it was
+  created (around 22 November 2026). Publishing the Google app, or renewing the token with
+  `get_youtube_token.py`, fixes it. The renewal should include the analytics permission (already in that script)
+  and the "YouTube Analytics API" must be switched on in the Google Cloud project.
+- **Facebook token**, section 8.
+- **New photos and a real welcome clip.** Eight to ten photos in different clothes and expressions, and a
+  5-second phone recording of the welcome, would replace the recoloured cut-outs and the AI clip.
+
+**Known risks**
+- GitHub's scheduler did not start the run on 17 November; it was started by hand. A late scheduled start now
+  skips if a video already went out that day.
+- Wikimedia sometimes refuses picture downloads; affected segments reuse a neighbouring photo.
+- YouTube does not pay channels it judges to be mass-produced AI content. A real face and voice, original
+  structure and sourced facts reduce that risk; a fully automated channel is closer to the line.
+- End screens cannot be set automatically. Set a default in Studio under Settings, Upload defaults.
+- Multi-language audio tracks are not available on the channel yet (Advanced features pending verification).
+
+## 10. Costs
+
+- GitHub Actions: about 30 minutes a day, within the free allowance for a private repository.
+- Anthropic API: the main running cost, a few model calls per video including the daily analysis.
+- Voice, pictures, YouTube and Facebook access: free.
+- ImagineArt (avatar): a monthly plan was bought once to make the welcome clip; cancel it if not continuing.
+
+## 11. Running things by hand
+
+On GitHub, open Actions, choose the workflow, and click "Run workflow".
+
+- **Daily video**: `dry_run` makes the whole video without uploading; `topic` forces a subject.
+- **Channel setup**: re-applies the channel description, banner, playlists and tags; `task = links` only fixes
+  the X link in descriptions.
+
+## 12. Where to look when something goes wrong
+
+| Symptom | Where to look |
+|---|---|
+| No video today | Actions tab: did "Daily video" run, and is it red? Open it and read the last lines of the log. |
+| Run failed at upload | Most likely the YouTube login expired, section 9. |
+| Video has few pictures | Log lines "image download failed"; Wikimedia was refusing requests. |
+| Strange thumbnail words or picture | `state/history.json` shows the words chosen; the rules are in `research.py`. |
+| What did it learn? | The latest file in `state/reports/`. |
+
+## 13. Record of decisions
+
+| Date | Decision |
+|---|---|
+| 15 Nov 2026 | Daily long-form videos, fully public without review. |
+| 16 Nov | Hindi only. Defence and space news from India's point of view. |
+| 16 Nov | Presenter: AI avatar from the owner's photo with a cloned voice; later trimmed to a 5-second welcome. |
+| 16 Nov | Fixed "3 सवाल" format, question headings, progress chip, after research on viewer retention. |
+| 16 Nov | Hinglish instead of formal Hindi; English capitals on thumbnails. |
+| 16 Nov | Shorts added. India-first topic choice. Defence and space on alternate days with separate playlists. |
+| 16 Nov | No background music, for credibility. |
+| 17 Nov | Publishing time moved to about 19:30 IST. |
+| 17 Nov | Thumbnail words must name the subject; the first photo must show the subject from outside. |
+| 17 Nov | Separate X account @DSCognitionHub; all links moved to it. |
+| 17 Nov | Stay Hindi-only for two to three weeks before judging language; no English dub yet. |
+| 18 Nov | Facebook auto-posting built; waiting for the Page token. |
+| 18 Nov | Daily analysis report and feedback loop added. |
