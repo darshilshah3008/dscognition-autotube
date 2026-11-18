@@ -70,6 +70,7 @@ duration, the percentage of the video watched, and subscribers gained.
 | `state/reports/YYYY-MM-DD.md` | The day's analysis in plain language: summary, yesterday's video, a table of numbers, observations, the lessons, anything dropped, one experiment, and what cannot be judged yet. |
 | `state/lessons.json` | The lessons currently in force. This is exactly what the next script is told. |
 | `state/metrics.csv` | One row per video per day. Open it in a spreadsheet to chart growth. |
+| `state/posts/YYYY-MM-DD.md` | The ready-to-paste Facebook post, Reel caption and X post for that day's video. |
 | `state/history.json` | Every published video: date, topic, category, title, thumbnail words, opening hook, the lessons and experiment that were applied, and the YouTube IDs. |
 
 **How the lessons are used.** Lessons about topics go to the topic picker. All lessons, and the day's one
@@ -115,6 +116,14 @@ The channel has YouTube's Advanced features, so one video can carry more than on
 - Things to know: on-screen text and burned-in captions stay in Hinglish, and YouTube chooses the audio track
   from each viewer's language settings, so viewers with English settings will hear the English track first.
   Settings are under `english_dub` in `config.yaml`.
+
+## 4b. The daily kit
+
+Every run packs what a person needs for the manual steps into one download, the `daily-kit` artifact on the
+run's page in GitHub Actions (kept 14 days): the Facebook post, the Reel caption with its link comment, the X
+post, the full script in Hindi and English as plain text, `short.mp4` for the Facebook Reel, and `audio_en.mp3`
+for the English audio track. The post texts are also saved in `state/posts/` and can be read and copied on
+GitHub, including on a phone, without downloading anything.
 
 ## 5. Presenter and thumbnails
 

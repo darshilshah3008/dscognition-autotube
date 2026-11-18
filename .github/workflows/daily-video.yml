@@ -61,12 +61,12 @@ jobs:
             python run.py $ARGS
           fi
 
-      - name: English audio track (download this and attach it in YouTube Studio)
+      - name: Daily kit (post texts, scripts, the Short and the English audio track)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: english-audio
-          path: out/**/audio_en.mp3
+          name: daily-kit
+          path: out/**/kit/**
           retention-days: 14
           if-no-files-found: ignore
 

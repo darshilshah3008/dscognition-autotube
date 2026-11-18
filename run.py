@@ -166,6 +166,47 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     return video, thumb, full_srt, meta
 
 
+def write_kit(workdir: Path, stamp: str, lang: str, link: str, short_id: str | None, post: str, cap: str, tags: str,
+              sc: dict, script_en: dict, meta: dict) -> None:
+    """The day's ready-to-use pack: post texts, the scripts as plain text, the Short and the English audio.
+    Goes into the run's "daily-kit" artifact; the texts are also saved in state/posts/ so they can be read
+    on GitHub without downloading anything."""
+    import shutil
+    kit = workdir / "kit"
+    kit.mkdir(parents=True, exist_ok=True)
+    short_link = f"https://youtube.com/shorts/{short_id}" if short_id else "(no Short today)"
+    x_text = (script_en.get("social_caption") or script_en["title"]).strip()
+    x_post = f"🇮🇳 {x_text}\n\nVideo (Hindi, English subtitles) 👇\n{link}\n\n{' '.join(tags.split()[:3])}"
+    reel = f"{cap}\n\n--- then add this as the FIRST COMMENT on the Reel ---\nFull video here 👉 {link}"
+
+    def text(script: dict) -> str:
+        out = [script["title"], ""]
+        for i, seg in enumerate(script["segments"]):
+            out += [f"[{i + 1}] {seg.get('heading', '')}", seg["narration"], ""]
+        return "\n".join(out)
+
+    files = {"1_facebook_post.txt": post, "2_facebook_reel_caption.txt": reel, "3_x_post.txt": x_post,
+             "script_hindi.txt": text(sc), "script_english.txt": text(script_en),
+             "README.txt": (f"DS Cognition Hub daily kit, {stamp}\n\nVideo: {link}\nShort: {short_link}\n\n"
+                            "1_facebook_post.txt       paste as a post on the Facebook Page\n"
+                            "2_facebook_reel_caption   upload short.mp4 as a Reel with this caption, then add the comment\n"
+                            "3_x_post.txt              paste on X\n"
+                            "audio_en.mp3              YouTube Studio -> video -> Languages -> Add language -> English -> "
+                            "Audio -> Add\n"
+                            "script_hindi.txt, script_english.txt   the full narration, for reference\n")}
+    for name, body in files.items():
+        (kit / name).write_text(body + "\n", encoding="utf-8")
+    for key, name in (("short", "short.mp4"), ("audio_en", "audio_en.mp3")):
+        if meta.get(key) and Path(meta[key]).exists():
+            shutil.copyfile(meta[key], kit / name)
+    posts = Path(__file__).parent / "state" / "posts"
+    posts.mkdir(parents=True, exist_ok=True)
+    (posts / f"{stamp[:10]}.md").write_text(
+        f"# Posts for {stamp[:10]}\n\nVideo: {link}  \nShort: {short_link}\n\n## Facebook post\n\n```\n{post}\n```\n\n"
+        f"## Facebook Reel (upload the Short)\n\n```\n{reel}\n```\n\n## X post\n\n```\n{x_post}\n```\n",
+        encoding="utf-8")
+
+
 SPACE_WORDS = ("isro", "space", "gaganyaan", "chandrayaan", "navic", "lvm3", "pslv", "gslv", "skyroot", "agnikul",
                "aditya", "rocket", "satellite", "launch vehicle", "falcon", "starship", "nasa", "orbit", "lunar")
 
@@ -354,16 +395,22 @@ def main():
                     log.info("[%s] english title, description and subtitles added", lc["code"])
             except Exception as e:
                 log.warning("english localisation failed: %s", e)
+            # texts for sharing: used by the Facebook step and saved in the daily kit for manual posting
+            link = f"https://youtu.be/{uploads[lc['code']]}"
+            tags = " ".join("#" + "".join(ch for ch in t.title() if ch.isalnum())
+                            for t in script.get("tags", [])[:5] if t.isascii())
+            post = (script.get("social_post") or f"{script['title']}\n\n{script.get('description_intro', '')}")
+            post = f"{post.strip()}\n\n{link}\n\n{tags} #DSCognitionHub"
+            cap = (script.get("social_caption") or script["title"]).strip()
+            cap = f"{cap} Full video on YouTube: DS Cognition Hub\n{tags}"
+            try:
+                write_kit(workdir, stamp, lc["code"], link, uploads.get(lc["code"] + "_short"), post, cap, tags,
+                          sc, script, meta)
+            except Exception as e:
+                log.warning("daily kit not written: %s", e)
             try:  # share on the Facebook Page (only when its secrets are set); never blocks the run
                 from autotube import facebook
                 if facebook.enabled():
-                    link = f"https://youtu.be/{uploads[lc['code']]}"
-                    tags = " ".join("#" + "".join(ch for ch in t.title() if ch.isalnum())
-                                    for t in script.get("tags", [])[:5] if t.isascii())
-                    post = (script.get("social_post") or f"{script['title']}\n\n{script.get('description_intro', '')}")
-                    post = f"{post.strip()}\n\n{link}\n\n{tags} #DSCognitionHub"
-                    cap = (script.get("social_caption") or script["title"]).strip()
-                    cap = f"{cap} Full video on YouTube: DS Cognition Hub\n{tags}"
                     social[lc["code"]] = facebook.share(post, cap, link, meta.get("short"))
             except Exception as e:
                 log.warning("facebook share failed: %s", e)
