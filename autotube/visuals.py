@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 import time
 from pathlib import Path
 
@@ -138,4 +139,170 @@ def find_images(segments: list[dict], workdir: Path, choose=None, per_segment: i
     for i, r in enumerate(results):
         if not r and flat:
             results[i] = [flat[i % len(flat)]]
+    return results
+
+
+# ------------------------------------------------------------------ moving footage
+TALK = re.compile(r"interview|press conference|briefing|podcast|news conference|panel|speech|remarks|q&a|"
+                  r"teleconference|town hall|lecture|webinar|trailer|promo|episode|\blive\b", re.I)
+
+
+def nasa_videos(query: str, n: int = 4) -> list[dict]:
+    """NASA footage is public domain. The file is resolved only when a clip is actually chosen."""
+    try:
+        items = http().get("https://images-api.nasa.gov/search", params={"q": query, "media_type": "video"},
+                           timeout=25).json()["collection"]["items"][:n * 3]
+    except Exception as e:
+        log.warning("nasa video search failed: %s", e)
+        return []
+    out = []
+    for it in items:
+        d = it["data"][0]
+        if TALK.search(d.get("title", "")) or JUNK.search(d.get("title", "")):
+            continue
+        out.append({"src": "nasa", "id": d["nasa_id"], "page": f"https://images.nasa.gov/details/{d['nasa_id']}",
+                    "title": d.get("title", ""), "desc": _clean(d.get("description", "")),
+                    "credit": f"{d.get('center', 'NASA')} / NASA (public domain)"})
+    return out[:n]
+
+
+def commons_videos(query: str, n: int = 4) -> list[dict]:
+    p = {"action": "query", "format": "json", "generator": "search", "gsrsearch": f"{query} filetype:video",
+         "gsrnamespace": 6, "gsrlimit": n * 2, "prop": "videoinfo",
+         "viprop": "url|derivatives|extmetadata|size"}
+    try:
+        time.sleep(2.0)
+        pages = http().get("https://commons.wikimedia.org/w/api.php", params=p, timeout=25).json() \
+            .get("query", {}).get("pages", {})
+    except Exception as e:
+        log.warning("commons video search failed: %s", e)
+        return []
+    out = []
+    for pg in sorted(pages.values(), key=lambda x: x.get("index", 99)):
+        vi = (pg.get("videoinfo") or [{}])[0]
+        md = vi.get("extmetadata", {})
+        lic = md.get("LicenseShortName", {}).get("value", "")
+        if not ALLOWED.match(lic) or re.search(r"\b(nc|nd)\b", lic, re.I):
+            continue
+        dur = float(vi.get("duration") or 0)
+        if not 5 <= dur <= 1500 or vi.get("width", 0) < 640 or vi.get("width", 0) < vi.get("height", 1):
+            continue
+        title = re.sub(r"^File:|\.[A-Za-z0-9]{3,4}$", "", pg.get("title", ""))
+        if TALK.search(title) or JUNK.search(title):
+            continue
+        ders = [d for d in vi.get("derivatives", []) if str(d.get("type", "")).startswith("video/")
+                and 360 <= int(d.get("height") or 0) <= 1080]
+        ders.sort(key=lambda d: abs(int(d["height"]) - 720))
+        out.append({"src": "commons", "url": (ders[0]["src"] if ders else vi.get("url")), "duration": dur,
+                    "page": vi.get("descriptionurl", ""), "title": title,
+                    "desc": _clean(md.get("ImageDescription", {}).get("value", "")),
+                    "credit": f"{_clean(md.get('Artist', {}).get('value', '')) or 'Unknown'} / Wikimedia Commons, {lic}"})
+    return out[:n]
+
+
+def _nasa_file(nasa_id: str) -> str | None:
+    hrefs = [i["href"] for i in http().get(f"https://images-api.nasa.gov/asset/{nasa_id}", timeout=25)
+             .json()["collection"]["items"]]
+    for suffix in ("~medium.mp4", "~large.mp4", "~small.mp4", "~mobile.mp4", "~preview.mp4", "~orig.mp4"):
+        for h in hrefs:
+            if h.endswith(suffix):
+                return h.replace("http://", "https://").replace(" ", "%20")
+    return None
+
+
+def _probe(path: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                       capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
+def _cut(raw: Path, out: Path, start: float, length: float) -> bool:
+    """A silent 1920x1080, 30 fps piece of the source. Sources narrower than 16:9 are cropped to fill."""
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.2f}", "-t", f"{length:.2f}", "-i", str(raw),
+                        "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,setsar=1",
+                        "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", str(out)],
+                       capture_output=True, text=True)
+    return r.returncode == 0 and out.exists() and _probe(out) >= length * 0.8
+
+
+def find_clips(segments: list[dict], workdir: Path, choose=None, max_total: int = 5, piece: float = 9.5,
+               max_bytes: int = 150_000_000) -> list[list[dict]]:
+    """Real footage for the segments: at most one source clip per segment and `max_total` per video, each cut
+    into up to two silent pieces. Returns one list per segment ([] = stills only). Never raises."""
+    results: list[list[dict]] = [[] for _ in segments]
+    try:
+        cands = []
+        for seg in segments:
+            qs = (seg.get("image_queries") or [seg.get("image_query") or seg["heading"]])[:2]
+            found, seen = [], set()
+            for q in qs:
+                for c in nasa_videos(q, 3) + commons_videos(q, 3):
+                    key = c.get("id") or c.get("url")
+                    if key not in seen:
+                        seen.add(key)
+                        found.append(c)
+            cands.append(found[:8])
+        if not any(cands):
+            return results
+        picks = {}
+        if choose:
+            picks = choose([{"segment": i, "heading": s["heading"], "narration": s["narration"][:300],
+                             "candidates": [{"i": k, "title": c["title"], "desc": c["desc"]} for k, c in enumerate(cs)]}
+                            for i, (s, cs) in enumerate(zip(segments, cands)) if cs]) or {}
+        used, total, sess = set(), 0, http()
+        for i, cs in enumerate(cands):
+            if total >= max_total:
+                break
+            order = picks.get(i) or picks.get(str(i)) or ([] if choose else [0])
+            for k in [k for k in order if isinstance(k, int) and 0 <= k < len(cs)][:2]:
+                c = cs[k]
+                key = c.get("id") or c.get("url")
+                if key in used:
+                    continue
+                try:
+                    url = c.get("url") or _nasa_file(c["id"])
+                    if not url:
+                        continue
+                    raw = workdir / f"raw_{i:02d}{Path(url.split('?')[0]).suffix or '.mp4'}"
+                    size = 0
+                    with sess.get(url, timeout=60, stream=True) as r:
+                        r.raise_for_status()
+                        with open(raw, "wb") as fh:
+                            for chunk in r.iter_content(1 << 20):
+                                size += len(chunk)
+                                if size > max_bytes:
+                                    break
+                                fh.write(chunk)
+                    if size > max_bytes or size < 200_000:
+                        raw.unlink(missing_ok=True)
+                        continue
+                    dur = _probe(raw)
+                    if dur < 5:
+                        raw.unlink(missing_ok=True)
+                        continue
+                    length = min(piece, dur - 0.5)
+                    # skip title cards at the start: first piece from 18% in, second from 58%
+                    starts = [max(0.0, min(dur * 0.18, dur - length))]
+                    if dur > length * 3:
+                        starts.append(min(dur * 0.58, dur - length))
+                    got = []
+                    for n, st in enumerate(starts):
+                        out = workdir / f"clip_{i:02d}_{n}.mp4"
+                        if _cut(raw, out, st, length):
+                            got.append({"path": str(out), "credit": c["credit"], "page": c["page"],
+                                        "title": c["title"], "length": length})
+                    raw.unlink(missing_ok=True)
+                    if got:
+                        results[i] = got
+                        used.add(key)
+                        total += 1
+                        break
+                except Exception as e:  # noqa: BLE001
+                    log.warning("clip download failed (%s): %s", c.get("title", "")[:40], e)
+            log.info("segment %d footage: %s", i, "; ".join(g["title"][:40] for g in results[i][:1]) or "none")
+    except Exception as e:  # noqa: BLE001
+        log.warning("footage step skipped: %s", e)
     return results

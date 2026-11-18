@@ -99,7 +99,7 @@ def overlay(heading: str, sources: list[str], credit: str, channel: str, title_m
     if sources:
         lines.append("Source: " + ", ".join(sources[:3]))
     if credit:
-        lines.append("Image: " + credit)
+        lines.append("Credit: " + credit)
     yy = 54
     for ln in lines:
         ln = ln if len(ln) < 95 else ln[:92] + "…"
@@ -143,9 +143,24 @@ def stat_card(stat: dict) -> Image.Image:
     return im
 
 
+def _media_order(imgs: list[dict], clips: list[dict] | None, n_shots: int) -> list[tuple[str, dict | None]]:
+    """What each shot shows: footage and stills alternate, starting with footage; each piece of footage is used once."""
+    clips, out, ci, ii = list(clips or []), [], 0, 0
+    for k in range(n_shots):
+        if ci < len(clips) and (k % 2 == 0 or not imgs):
+            out.append(("clip", clips[ci]))
+            ci += 1
+        else:
+            out.append(("img", imgs[ii % len(imgs)] if imgs else None))
+            ii += 1
+    return out
+
+
 def render_segment(i: int, seg: dict, imgs: list[dict], audio: Path, dur: float, cues: list[dict] | None,
-                   channel: str, workdir: Path, title_mode: bool = False, shot_len: float = 9.0) -> Path:
-    """A segment is cut into ~9 s shots; each shot shows a different image with a slow zoom.
+                   channel: str, workdir: Path, title_mode: bool = False, shot_len: float = 9.0,
+                   clips: list[dict] | None = None) -> Path:
+    """A segment is cut into ~9 s shots; each shot shows real footage (when `clips` has any) or a different
+    image with a slow zoom. Footage and stills alternate, footage first.
     Heading, sources, the stat card and captions are composited once per caption chunk and overlaid."""
     out = workdir / f"seg_{i:02d}.mp4"
     total = dur + 0.25  # short breath between segments
@@ -165,18 +180,24 @@ def render_segment(i: int, seg: dict, imgs: list[dict], audio: Path, dur: float,
     if total - t > 0.01:
         spans.append((t, total, None))
     shots = []
+    media = _media_order(imgs, clips, n_shots)
     for k in range(n_shots):
         s0, s1 = bounds[k], bounds[k + 1]
-        img = imgs[k % len(imgs)] if imgs else None
-        bg_p = workdir / f"bg_{i:02d}_{k}.jpg"
-        background(img["path"] if img else None, i + k, (BW, BH)).save(bg_p, quality=92)
+        kind, img = media[k]
+        frames = max(1, round((s1 - s0) * 30))
         ov = overlay(seg["heading"], srcs, img["credit"] if img else "", channel, title_mode, seg.get("part_chip"))
         if stat is not None:
             ov = Image.alpha_composite(ov, stat)
-        inputs = ["-loop", "1", "-framerate", "30", "-i", str(bg_p)]
-        frames = max(1, round((s1 - s0) * 30))
-        z = "1+0.07*on/{n}".format(n=frames) if k % 2 == 0 else "1.07-0.07*on/{n}".format(n=frames)
-        vf = (f"[0:v]zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps=30[v0]")
+        if kind == "clip":
+            # footage is looped if it is shorter than the shot, and darkened a little so text stays readable
+            inputs = ["-stream_loop", "-1", "-i", img["path"]]
+            vf = f"[0:v]fps=30,scale={W}:{H},setsar=1,eq=brightness=-0.05:saturation=1.05[v0]"
+        else:
+            bg_p = workdir / f"bg_{i:02d}_{k}.jpg"
+            background(img["path"] if img else None, i + k, (BW, BH)).save(bg_p, quality=92)
+            inputs = ["-loop", "1", "-framerate", "30", "-i", str(bg_p)]
+            z = "1+0.07*on/{n}".format(n=frames) if k % 2 == 0 else "1.07-0.07*on/{n}".format(n=frames)
+            vf = (f"[0:v]zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps=30[v0]")
         n = 0
         for (a, b, text) in spans:
             a2, b2 = max(a, s0), min(b, s1)
@@ -205,7 +226,8 @@ def render_segment(i: int, seg: dict, imgs: list[dict], audio: Path, dur: float,
 
 
 def short(seg: dict, imgs: list[dict], audio: Path, dur: float, cues: list[dict] | None, hook: str,
-          channel: str, more: str, workdir: Path, shot_len: float = 5.0, name: str = "short") -> Path:
+          channel: str, more: str, workdir: Path, shot_len: float = 5.0, name: str = "short",
+          clips: list[dict] | None = None) -> Path:
     """Vertical 1080x1920 Short made from the cold-open segment: blurred fill, the photo in the middle with a
     slow zoom, the thumbnail hook on top, large captions, and a line pointing to the full video."""
     SW, SH = 1080, 1920
@@ -263,7 +285,7 @@ def short(seg: dict, imgs: list[dict], audio: Path, dur: float, cues: list[dict]
         d.text(((SW - mw) / 2, 1564), more, font=mf, fill="white")
         if credit:
             cf = font(22, "Medium")
-            c = ("Image: " + credit)[:80]
+            c = ("Credit: " + credit)[:80]
             d.text((24, int(SH * 0.295) + 10), c, font=cf, fill=(240, 240, 240, 230), stroke_width=2, stroke_fill=(0, 0, 0, 200))
         return ov
 
@@ -294,16 +316,26 @@ def short(seg: dict, imgs: list[dict], audio: Path, dur: float, cues: list[dict]
     if total - t > 0.01:
         spans.append((t, total, None))
     shots = []
+    media = _media_order(imgs, clips, n_shots)
     for k in range(n_shots):
         s0, s1 = bounds[k], bounds[k + 1]
-        img = imgs[k % len(imgs)] if imgs else None
-        bg_p = workdir / f"sbg_{k}.jpg"
-        frame(img, k).save(bg_p, quality=90)
+        kind, img = media[k]
         ov = top_layer(img["credit"] if img else "")
         frames = max(1, round((s1 - s0) * 30))
-        z = f"1+0.06*on/{frames}" if k % 2 == 0 else f"1.06-0.06*on/{frames}"
-        inputs = ["-loop", "1", "-framerate", "30", "-i", str(bg_p)]
-        vf = f"[0:v]zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={SW}x{SH}:fps=30[v0]"
+        if kind == "clip":
+            # same layout as the stills: blurred, darkened fill with the footage in the middle band
+            inputs = ["-stream_loop", "-1", "-i", img["path"]]
+            vf = (f"[0:v]fps=30,split[sa][sb];"
+                  f"[sa]scale={SW}:{SH}:force_original_aspect_ratio=increase,crop={SW}:{SH},boxblur=24:2,"
+                  f"eq=brightness=-0.28[sbg];"
+                  f"[sb]scale={SW}:864:force_original_aspect_ratio=increase,crop={SW}:864,setsar=1[sfg];"
+                  f"[sbg][sfg]overlay=0:566[v0]")
+        else:
+            bg_p = workdir / f"sbg_{k}.jpg"
+            frame(img, k).save(bg_p, quality=90)
+            z = f"1+0.06*on/{frames}" if k % 2 == 0 else f"1.06-0.06*on/{frames}"
+            inputs = ["-loop", "1", "-framerate", "30", "-i", str(bg_p)]
+            vf = f"[0:v]zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={SW}x{SH}:fps=30[v0]"
         n = 0
         for (a, b, text) in spans:
             a2, b2 = max(a, s0), min(b, s1)

@@ -68,6 +68,8 @@ video:
   presenter_intro: false           # prepend a clip from assets/presenter/*.mp4 (rotates daily; skipped if folder is empty)
   shorts: true                     # also upload a vertical Short made from the cold open, linking to the full video
   shorts_per_video: 3              # the cold open plus one per question; extras are scheduled for the next day (08:00, 12:30 IST)
+  footage: true                    # cut real NASA / Wikimedia Commons video into the segments and Shorts
+  max_clips: 5                     # source clips per video (each gives up to two 9-second pieces)
   music_file: assets/music.mp3     # optional; used only if the file exists (royalty-free only!)
   music_volume_db: -24
 

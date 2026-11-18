@@ -20,6 +20,8 @@ from rapidfuzz import fuzz
 from autotube import analysis, dub, render, research, sources, tts, visuals
 from autotube.common import OUT, domain, is_official, load_config, log, setup_logging
 
+CLIPS: list[list[dict]] = []   # real footage per segment, filled in main() (empty = stills only)
+
 LABELS = {
     "en": {"ch": "Chapters", "src": "Sources", "img": "Image credits",
            "about": ("About this video: narrated with an AI voice. The script was researched from the sources listed "
@@ -51,7 +53,7 @@ def build_description(lang: str, script: dict, chapters: list[tuple[float, str]]
                 src_lines.append(f"• {(t[:48].strip() or domain(u))} — {u}")
     credits = []
     seen_pages = set()
-    for im in (g for seg_imgs in images for g in seg_imgs):
+    for im in (g for seg_media in list(images) + [c[:1] for c in CLIPS] for g in seg_media):
         if im["page"] not in seen_pages:
             seen_pages.add(im["page"])
             credits.append(f"{im['credit']} — {im['page']}")
@@ -100,7 +102,8 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
         chip = (pn, n_parts, part_word) if pn and n_parts >= 2 else None
         parts.append(render.render_segment(i, {**seg, "heading": heading, "part_chip": chip}, images[i], mp3, dur,
                                            small if cfg["video"]["burn_captions"] else None,
-                                           cfg["channel"]["name"], wd, title_mode=(i == 0)))
+                                           cfg["channel"]["name"], wd, title_mode=(i == 0),
+                                           clips=CLIPS[i] if i < len(CLIPS) else None))
         chapters.append((t, "Intro" if i == 0 and lang == "en" else ("Intro" if i == 0 else seg["heading"])))
         all_cues += [{**c, "start": c["start"] + t, "end": c["end"] + t} for c in small]
         timeline.append(("seg", i, t, dur + 0.25))
@@ -109,7 +112,8 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
             try:  # vertical Short from the cold open; made here because the segment audio is deleted later
                 more = "पूरा वीडियो चैनल पर देखें" if lang == "hi" else "Full video on the channel"
                 short = render.short(seg, images[0], mp3, dur, small, script["thumbnail_text"],
-                                     cfg["channel"]["name"], more, wd)
+                                     cfg["channel"]["name"], more, wd, shot_len=4.0,
+                                     clips=CLIPS[0] if CLIPS else None)
                 log.info("[%s] short rendered (%.0fs)", lang, dur)
             except Exception as e:
                 log.warning("[%s] short skipped: %s", lang, e)
@@ -120,7 +124,8 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
                 try:
                     more = "पूरा वीडियो चैनल पर देखें" if lang == "hi" else "Full video on the channel"
                     sp = render.short(seg, images[i], mp3, dur, small, seg["heading"], cfg["channel"]["name"], more,
-                                      wd, name=f"short_q{pn}")
+                                      wd, name=f"short_q{pn}", shot_len=4.0,
+                                      clips=CLIPS[i] if i < len(CLIPS) else None)
                     extra_shorts.append({"path": str(sp), "heading": seg["heading"], "part": pn})
                     log.info("[%s] short for question %d rendered (%.0fs)", lang, pn, dur)
                 except Exception as e:
@@ -336,6 +341,7 @@ def main():
         v = cfg["video"]
         for attempt in range(2):
             draft = research.write_script(cfg, topic, angle, evidence, analysis.as_prompt(lessons))
+            draft = research.fix_opening(cfg, draft)          # fact first; checked before the fact-check
             script, fc = research.fact_check(cfg, draft, evidence)
             if category:  # the day's category decides the playlist, whatever the writer labelled it
                 script["category"] = category
@@ -370,6 +376,11 @@ def main():
         images = visuals.find_images(script["segments"], workdir)
     else:
         images = visuals.find_images(script["segments"], workdir, choose=lambda l: research.choose_images(cfg, l))
+        if cfg["video"].get("footage", True):
+            CLIPS[:] = visuals.find_clips(script["segments"], workdir,
+                                          choose=lambda l: research.choose_clips(cfg, l),
+                                          max_total=int(cfg["video"].get("max_clips", 5)))
+            log.info("footage: %d of %d segments have real video", sum(1 for c in CLIPS if c), len(CLIPS))
     langs = [l for l in cfg["languages"] if not args.langs or l["code"] in args.langs.split(",")]
     uploads, made, failed, social, titles = {}, [], [], {}, {}
     for lc in langs:
@@ -379,6 +390,7 @@ def main():
             if sc is None:
                 log.error("Hindi translation failed verification — skipping Hindi video today")
                 continue
+            sc = research.fix_opening(cfg, sc, "hi", reference=script["segments"][0]["narration"])
             (workdir / "script_hi.json").write_text(json.dumps(sc, ensure_ascii=False, indent=2), encoding="utf-8")
         try:
             video, thumb, srt, meta = produce(cfg, lc, sc, evidence, images, workdir, args.fake_tts,

@@ -480,3 +480,71 @@ def choose_images(cfg, listing: list[dict]) -> dict:
     user = ("Segments and candidates:\n" + json.dumps(listing, ensure_ascii=False) +
             '\n\nReturn {"picks": {"<segment index>": [candidate i, ...]}} with the best first.')
     return ask_json(cfg["models"]["picker"], sys, user, 3000).get("picks", {})
+
+
+def choose_clips(cfg, listing: list[dict]) -> dict:
+    sys = ("You pick real video footage (b-roll) for a serious defence & space explainer. For each segment choose at "
+           "most 2 candidates whose footage clearly SHOWS the thing discussed: the actual rocket, launch, spacecraft, "
+           "aircraft, ship, test, facility, or a closely related real scene. Reject interviews, press conferences, "
+           "talking heads, podcasts, promos, title-only or text-heavy videos, unrelated missions, and footage of a "
+           "different vehicle or a different country's programme than the one discussed. Wrong footage misleads the "
+           "viewer, so when unsure choose nothing: an empty list is a good answer.")
+    user = ("Segments and candidates:\n" + json.dumps(listing, ensure_ascii=False) +
+            '\n\nReturn {"picks": {"<segment index>": [candidate i, ...]}} with the best first.')
+    return ask_json(cfg["models"]["picker"], sys, user, 3000, need=("picks",)).get("picks", {})
+
+
+# ------------------------------------------------------------------ opening check
+BAD_OPEN_EN = re.compile(r"^\W*(imagine|picture this|suppose|what if|think about|think of|have you ever|did you know|"
+                         r"let'?s|today|in this video|welcome|hello|friends|so,)\b", re.I)
+BAD_OPEN_HI = re.compile(r"^\W*(सोचिए|सोचो|ज़रा सोचिए|जरा सोचिए|कल्पना|मान लीजिए|मान लो|अगर|क्या आप|क्या आपने|नमस्कार|"
+                         r"दोस्तों|आज हम|आज के|इस वीडियो|स्वागत)")
+
+
+def _first_sentence(text: str) -> str:
+    return re.split(r"(?<=[.!?।])\s+", text.strip(), maxsplit=1)[0]
+
+
+def opening_ok(text: str, lang: str = "en") -> bool:
+    """The cold open must start with a plain statement of fact: no 'imagine', no greeting, no question."""
+    first = _first_sentence(text)
+    if first.rstrip().endswith("?") or len(first.split()) > 24:
+        return False
+    if lang == "hi":
+        return not BAD_OPEN_HI.match(first)
+    return not BAD_OPEN_EN.match(first) and bool(re.search(r"\d", first))
+
+
+def fix_opening(cfg, script: dict, lang: str = "en", reference: str = "") -> dict:
+    """If the cold open does not start with the fact, rewrite that one segment (twice at most). Nothing new may
+    be added: only facts already in the script (or, for Hindi, in the English reference) are allowed."""
+    seg = script["segments"][0]
+    for attempt in range(2):
+        if opening_ok(seg["narration"], lang):
+            return script
+        log.warning("cold open does not start with the fact (%s, attempt %d): %s", lang, attempt + 1,
+                    _first_sentence(seg["narration"])[:90])
+        if lang == "hi":
+            rules = ("Rewrite this Hinglish cold open (same conversational Hinglish, Devanagari with common English "
+                     "words in Latin letters). It must say the same things as the ENGLISH REFERENCE and nothing more.")
+            src = f"ENGLISH REFERENCE:\n{reference}\n\nCURRENT HINGLISH:\n{seg['narration']}"
+        else:
+            rules = "Rewrite this cold open. Use only facts and numbers that already appear in the script below."
+            src = ("COLD OPEN:\n" + seg["narration"] + "\n\nREST OF THE SCRIPT (facts you may use):\n" +
+                   "\n".join(x["narration"] for x in script["segments"][1:]))
+        user = (f"{rules}\nRULES: The FIRST sentence states the single most striking fact, with its number, as a "
+                "plain statement in 15 words or fewer. It must not be a question, and must not start with "
+                "'imagine', 'what if', 'think', a greeting, or their Hindi forms (सोचिए, कल्पना, अगर, मान लीजिए, "
+                "दोस्तों, नमस्कार). A question that raises the stakes may come as the second or third sentence. "
+                "Keep it to 55 words at most.\n\n" + src + '\n\nReturn {"narration": "..."}')
+        try:
+            new = ask_json(cfg["models"]["writer"], "You edit the opening of a fact-checked news explainer.", user,
+                           2000, need=("narration",))["narration"].strip()
+            if new:
+                seg["narration"] = new
+        except Exception as e:  # noqa: BLE001
+            log.warning("opening rewrite failed: %s", e)
+            break
+    if not opening_ok(seg["narration"], lang):
+        log.warning("cold open still not fact-first after rewriting (%s)", lang)
+    return script

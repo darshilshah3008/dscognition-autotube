@@ -278,3 +278,19 @@ surprising number, unanswered why, deadline, meaning for an ordinary Indian, fre
 options with a promise score of 9 or 10. It only reads the fact-checked script, so it cannot add a fact. All six
 options and the reason are saved in `report.json` under `packaging`. If the step fails, the writer's own title is
 used. Banned: promises the video does not keep, "shocking/exposed" wording, invented conflict.
+
+## Real footage, fact-first check, stronger Shorts (18 Nov 2026)
+
+Finding on 18 Nov: Shorts brought nearly all views (136 in 48 hours) while the long video got 4 impressions, and
+the videos were still-image slideshows.
+
+- **Footage** (`video.footage`, `video.max_clips`): `visuals.find_clips()` searches NASA (public domain) and
+  Wikimedia Commons (free licences only) for video, `research.choose_clips()` keeps only footage that shows the
+  subject (no interviews or press conferences; "nothing" is an allowed answer), and up to five source clips are cut
+  into silent 9-second pieces. In a segment, footage and stills alternate, footage first. Shorts use the same clips.
+  Credits go on screen and into the description. If the step fails, the video is made from stills as before.
+- **Fact-first opening**: `research.fix_opening()` checks the cold open in English (before the fact-check) and in
+  Hinglish (after translation). The first sentence must be a statement, not a question, and must not begin with
+  "imagine / सोचिए / अगर / दोस्तों" and the like; the English one must contain a number. A failing opening is
+  rewritten up to twice from facts already in the script.
+- **Shorts**: pictures change every 4 seconds instead of 5, and footage is used when available.
