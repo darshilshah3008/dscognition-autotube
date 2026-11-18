@@ -74,7 +74,7 @@ def pick_topic(cfg, candidates: list[dict], recent_topics: list[str], category: 
     sys = ("You are the editor of a YouTube channel. Channel niche: " + cfg["channel"]["niche"])
     user = (f"Candidate news items from the last 48 hours:\n{listing}\n\n"
             f"Topics already covered recently (do not repeat):\n- " + "\n- ".join(recent_topics[-40:] or ["(none)"]) +
-            "\n\nPick the ONE item that would make the most valuable 6-9 minute fact-based explainer for this audience: "
+            "\n\nPick the ONE item that would make the most valuable 4-5 minute fact-based explainer for this audience: "
             "Hindi-speaking Indian viewers who follow India's defence and space programmes. "
             + (f"TODAY IS A {category.upper()} DAY (the channel alternates defence and space): pick only a "
                f"{category} story; return index null if no {category} item has enough substance. "
@@ -204,7 +204,7 @@ Angle: {angle}
 EVIDENCE (the only facts you may use):
 {_ev_block(evidence)}
 
-Write a ~{words}-word narration in 9-10 segments (each 60-95 words) using the channel's FIXED FORMAT below.
+Write a ~{words}-word narration in 7-8 segments (each 55-85 words) using the channel's FIXED FORMAT below.
 The same format every day is deliberate: viewers learn it, and it lets them follow a hard topic step by step.
 Write the script in English; it is translated into Hindi afterwards. The Hindi phrases below only show the
 intended tone and wording of the final video.
@@ -215,19 +215,22 @@ THE FORMAT: "3 सवाल" (3 questions). The whole video answers three questi
   Q3 भारत को आगे क्या करना चाहिए?         (attributed recommendations and opportunities)
 
 SEGMENT PLAN (set "part" on every segment exactly as shown)
-1. COLD OPEN, part 0, max 75 words. The first sentence IS the payoff the title and thumbnail promise: the single
-   most striking fact, stated plainly. Second: why it matters to India, as a question. Then the roadmap in one
+1. COLD OPEN, part 0, max 55 words. The first sentence IS the payoff the title and thumbnail promise: the single
+   most striking, verifiable fact, with its number, in 15 words or fewer, so it is fully spoken within the first
+   8 seconds. Retention data shows most viewers leave in the first half minute; nothing may delay this fact. Second: why it matters to India, as a question. Then the roadmap in one
    breath: "आज तीन सवाल..." naming the three questions in a few words each. End with one open loop: a specific
    surprising thing the viewer will learn near the end (it must be answered in Q3 or the recap).
-   No greeting, no channel name, no "in this video", no background. The presenter's welcome plays right after this.
-2-4. Q1, part 1 (2-3 segments). Result first, explanation second: say what happened before how it works.
+   No greeting, no channel name, no "in this video", no background.
+2-3. Q1, part 1 (2 segments). Result first, explanation second: say what happened before how it works.
    One mechanism or one number per segment. Use one everyday comparison to make the hardest number click.
-5-7. Q2, part 2 (2-3 segments). What India has today, then the gap as a fair, sourced, like-for-like comparison
+4-5. Q2, part 2 (2 segments). What India has today, then the gap as a fair, sourced, like-for-like comparison
    (same unit, same year where the evidence allows). Neither boastful nor dismissive.
-8-9. Q3, part 3 (2 segments). Recommendations ONLY from the evidence and always attributed ("The Parliamentary
+6-7. Q3, part 3 (1-2 segments). Recommendations ONLY from the evidence and always attributed ("The Parliamentary
    Standing Committee on Defence recommended...", "Analysts at MP-IDSA argue..."). Then what this opens up for
    Indian engineers, students, startups or industry, only if the evidence supports it. Close the open loop here.
-Last. RECAP, part 0. Answer the title's question in one plain sentence. Then exactly three takeaways, one per
+Every segment after the cold open starts with its most concrete sentence, never with a lead-in such as "let us
+understand" or "now the question is". Cut any sentence that repeats an earlier one.
+Last. RECAP, part 0, max 70 words. Answer the title's question in one plain sentence. Then exactly three takeaways, one per
    question, each one sentence. Then one upcoming officially stated step to watch for. Then this call to action:
    "{cfg['channel']['call_to_action']}"
 

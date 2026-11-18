@@ -260,3 +260,12 @@ AutoTube. That is expected for a private app with under 100 users.
 GitHub's own timer is unreliable (17 Nov: it fired 8.5 hours late). A scheduled task on Claude's side checks every
 evening at 18:50 IST and starts the workflow if no run has started since 18:30 IST. Scheduled GitHub runs skip
 themselves if a video went out in the last 16 hours, so a late timer cannot publish a second video.
+
+
+## Shorter videos and a faster opening (18 Nov 2026)
+
+First retention data: viewers watched 23% of the Hindi Starship video (110 s) and 12.6% of the English one (52 s).
+Changes: target length 580 words (about 4 to 5 minutes, was 750), 7-8 segments, cold open max 55 words with the
+key fact spoken in the first 8 seconds, no lead-in sentences, recap max 70 words. The AI welcome clip is switched
+off (`video.presenter_intro: false`) until a real recording replaces it; the presenter stays on the thumbnails.
+Review rule: when average view percentage passes 40% for a week, raise `video.target_words` again.
