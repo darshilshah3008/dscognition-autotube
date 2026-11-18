@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "all = full channel setup, links = only fix the Twitter link in video descriptions"
+        description: "all = full channel setup, links = only fix the X link in descriptions, analysis = print the daily analysis"
         default: "all"
 
 permissions:
@@ -28,6 +28,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SETUP_TASK: ${{ inputs.task }}
         run: python channel_setup.py
       - uses: actions/upload-artifact@v4

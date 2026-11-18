@@ -115,6 +115,12 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config()
     yt = youtube.service()
+    if os.environ.get("SETUP_TASK") == "analysis":   # run only the daily analysis and print the report
+        from autotube import analysis, sources
+        out = analysis.run(cfg, sources.load_history())
+        latest = sorted(analysis.REPORTS.glob("2*.md"))
+        print(latest[-1].read_text(encoding="utf-8") if latest else "no report written")
+        sys.exit(0 if out.get("date") else 1)
     if os.environ.get("SETUP_TASK") == "links":
         sys.exit(0 if fix_links(yt) else 1)
     ch = yt.channels().list(part="brandingSettings,snippet", mine=True).execute()["items"][0]
