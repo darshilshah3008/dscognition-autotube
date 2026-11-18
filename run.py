@@ -62,6 +62,9 @@ def build_description(lang: str, script: dict, chapters: list[tuple[float, str]]
     tail = []
     if credits:
         tail += [f"🖼 {L['img']}", *credits[:30], ""]
+    if any("DVIDS" in c for c in credits):
+        tail += ["The appearance of U.S. Department of Defense (DoD) visual information does not imply or "
+                 "constitute DoD endorsement.", ""]
     tail += [f"ℹ️ {L['about']}", ""]
     if footer:
         tail += ["──────────", footer.strip(), ""]

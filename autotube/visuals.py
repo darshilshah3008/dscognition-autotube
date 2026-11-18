@@ -1,6 +1,7 @@
 """Freely licensed images (Wikimedia Commons, NASA) with attribution records."""
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import time
@@ -200,6 +201,56 @@ def commons_videos(query: str, n: int = 4) -> list[dict]:
     return out[:n]
 
 
+DVIDS = "https://api.dvidshub.net"
+
+
+def _dvids_get(path: str, params: dict) -> dict:
+    """One DVIDS API call. The key travels in the query string, so errors are reported without the URL."""
+    origin = os.environ.get("DVIDS_ORIGIN", "https://www.youtube.com")
+    try:
+        r = http().get(f"{DVIDS}{path}", params={**params, "api_key": os.environ["DVIDS_API_KEY"]}, timeout=25,
+                       headers={"Origin": origin, "Referer": origin + "/"})
+    except Exception as e:  # noqa: BLE001
+        raise RuntimeError(f"DVIDS request failed ({type(e).__name__})") from None
+    if r.status_code != 200:
+        raise RuntimeError(f"DVIDS answered HTTP {r.status_code}")
+    return r.json()
+
+
+def dvids_videos(query: str, n: int = 4) -> list[dict]:
+    """U.S. military b-roll from DVIDS (public domain unless marked otherwise). Needs the DVIDS_API_KEY secret;
+    without it this source is silently skipped."""
+    if not os.environ.get("DVIDS_API_KEY"):
+        return []
+    try:
+        res = _dvids_get("/search", {"q": query, "type": "video", "category[]": "B-Roll", "aspect_ratio": "16:9",
+                                     "from_duration": 8, "to_duration": 900, "sort": "score", "max_results": n * 2,
+                                     "short_description_length": 300}).get("results", [])
+    except Exception as e:  # noqa: BLE001
+        log.warning("dvids search failed: %s", e)
+        return []
+    out = []
+    for it in res:
+        title = it.get("title", "")
+        if TALK.search(title) or JUNK.search(title):
+            continue
+        who = " ".join(x for x in (it.get("credit") or "", ) if x and x != "Courtesy").strip()
+        branch = it.get("branch") or "military"
+        out.append({"src": "dvids", "id": it["id"], "page": it.get("url", ""), "title": title,
+                    "desc": _clean(it.get("short_description", "")), "duration": float(it.get("duration") or 0),
+                    "credit": f"U.S. {branch} video{' by ' + who if who else ''} / DVIDS"})
+    return out[:n]
+
+
+def _dvids_file(asset_id: str) -> str | None:
+    files = [f for f in _dvids_get("/asset", {"id": asset_id}).get("results", {}).get("files", [])
+             if f.get("type") == "video/mp4" and f.get("src")]
+    # 720p at a moderate bitrate is plenty for a 9-second background piece; never the huge original
+    good = [f for f in files if int(f.get("height") or 0) >= 400 and int(f.get("size") or 0) <= 150_000_000]
+    good.sort(key=lambda f: (abs(int(f["height"]) - 720), -int(f.get("bitrate") or 0)))
+    return good[0]["src"] if good else None
+
+
 def _nasa_file(nasa_id: str) -> str | None:
     hrefs = [i["href"] for i in http().get(f"https://images-api.nasa.gov/asset/{nasa_id}", timeout=25)
              .json()["collection"]["items"]]
@@ -239,7 +290,7 @@ def find_clips(segments: list[dict], workdir: Path, choose=None, max_total: int 
             qs = (seg.get("image_queries") or [seg.get("image_query") or seg["heading"]])[:2]
             found, seen = [], set()
             for q in qs:
-                for c in nasa_videos(q, 3) + commons_videos(q, 3):
+                for c in dvids_videos(q, 3) + nasa_videos(q, 3) + commons_videos(q, 3):
                     key = c.get("id") or c.get("url")
                     if key not in seen:
                         seen.add(key)
@@ -263,7 +314,7 @@ def find_clips(segments: list[dict], workdir: Path, choose=None, max_total: int 
                 if key in used:
                     continue
                 try:
-                    url = c.get("url") or _nasa_file(c["id"])
+                    url = c.get("url") or (_dvids_file(c["id"]) if c["src"] == "dvids" else _nasa_file(c["id"]))
                     if not url:
                         continue
                     raw = workdir / f"raw_{i:02d}{Path(url.split('?')[0]).suffix or '.mp4'}"

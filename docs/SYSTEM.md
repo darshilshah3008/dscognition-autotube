@@ -294,3 +294,19 @@ the videos were still-image slideshows.
   "imagine / सोचिए / अगर / दोस्तों" and the like; the English one must contain a number. A failing opening is
   rewritten up to twice from facts already in the script.
 - **Shorts**: pictures change every 4 seconds instead of 5, and footage is used when available.
+
+## DVIDS footage and AI-content compliance (18 Nov 2026)
+
+- **DVIDS** (`visuals.dvids_videos`): U.S. military B-roll, searched before NASA and Commons. Needs the
+  `DVIDS_API_KEY` repository secret (free account at dvidshub.net, then an API key at api.dvidshub.net; if the key
+  is tied to an origin, set repository variable `DVIDS_ORIGIN` to that site). Without the secret the source is
+  skipped silently. Only B-Roll category, 16:9, 8s-15min; the ~720p rendition is downloaded, never the original.
+  DVIDS terms: free for commercial use, attribution required (we credit "U.S. <branch> video by <name> / DVIDS" on
+  screen and in the description), and the description carries the DoD no-endorsement line whenever DVIDS footage
+  is used. DVIDS content is U.S. government work (public domain unless marked otherwise).
+- **YouTube AI rules**: every upload has always set `status.containsSyntheticMedia: true` (the "altered or
+  synthetic content" disclosure; config `youtube.contains_synthetic_media`). YouTube states the label does not
+  affect reach or monetisation; what is penalised is realistic AI content left undisclosed. The description footer
+  now carries a transparency note (AI narration, human-checked facts). The AI welcome clip is off. For
+  monetisation, the risk to manage is the "repetitious content" policy: real footage, cited sources and the
+  presenter's own recordings are the mitigations.
