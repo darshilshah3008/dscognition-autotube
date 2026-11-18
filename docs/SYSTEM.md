@@ -269,3 +269,12 @@ Changes: target length 580 words (about 4 to 5 minutes, was 750), 7-8 segments, 
 key fact spoken in the first 8 seconds, no lead-in sentences, recap max 70 words. The AI welcome clip is switched
 off (`video.presenter_intro: false`) until a real recording replaces it; the presenter stays on the thumbnails.
 Review rule: when average view percentage passes 40% for a week, raise `video.target_words` again.
+
+## Packaging step: title and thumbnail words (18 Nov 2026)
+
+After the fact-check, `research.package()` writes six title + thumbnail pairs from different angles (rival gap,
+surprising number, unanswered why, deadline, meaning for an ordinary Indian, free choice), scores each for
+"would a curious viewer tap this" and "does the video keep this promise", and keeps the highest click score among
+options with a promise score of 9 or 10. It only reads the fact-checked script, so it cannot add a fact. All six
+options and the reason are saved in `report.json` under `packaging`. If the step fails, the writer's own title is
+used. Banned: promises the video does not keep, "shocking/exposed" wording, invented conflict.

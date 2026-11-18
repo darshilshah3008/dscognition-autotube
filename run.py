@@ -348,6 +348,14 @@ def main():
             (workdir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
             sys.exit("Fact-check gate failed twice — nothing published today.")
         hindi = None
+        try:  # title and thumbnail words get their own pass: six angles, scored, best one kept
+            pk = research.package(cfg, script, analysis.as_prompt(lessons))
+            log.info("packaging: '%s' / '%s' (was '%s' / '%s'): %s", pk["title"], pk["thumbnail_text"],
+                     script.get("title"), script.get("thumbnail_text"), pk.get("why"))
+            report["packaging"] = {"was": [script.get("title"), script.get("thumbnail_text")], **pk}
+            script["title"], script["thumbnail_text"] = pk["title"], pk["thumbnail_text"]
+        except Exception as e:  # never blocks the video; the writer's own title stays
+            log.warning("packaging step skipped: %s", e)
     (workdir / "evidence.json").write_text(json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
     (workdir / "script_en.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
 

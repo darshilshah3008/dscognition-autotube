@@ -268,6 +268,57 @@ RULES THAT KEEP PEOPLE WATCHING
     return ask_json(cfg["models"]["writer"], sys, user, 24000)
 
 
+# ------------------------------------------------------------------ 3b. packaging (title + thumbnail words)
+PACKAGE_SYS = """You package fact-checked Hindi explainer videos about defence and space for an Indian audience.
+Your only job is the title and the 1-3 thumbnail words: together they decide whether anyone clicks.
+The viewer sees the thumbnail first and the title second, for about one second, on a phone.
+
+WHAT MAKES PEOPLE CLICK (and still trust the channel afterwards)
+1. A curiosity gap: raise ONE specific question the viewer now wants answered, and do not answer it in the title.
+   "Tejas has 83 jets on order. Why has the IAF received so few?" beats "Tejas Mk1A delivery update".
+2. A name they already know, early: the subject (TEJAS, ISRO, BRAHMOS, RAFALE, CHANDRAYAAN, AGNI...) or the
+   rival (China, Pakistan, SpaceX, NASA) within the first 30 characters.
+3. Stakes or contrast for India: a gap, a race, a deadline, a first, a surprising number. One concrete number
+   from the script is stronger than any adjective.
+4. Thumbnail words and title do different jobs. Thumbnail = the feeling in 1-3 capital words that names the
+   subject ("TEJAS LATE?", "ISRO VS SPACEX", "BRAHMOS 800 KM"). Title = the specific question. Never repeat
+   the same words in both.
+5. Simple words a class-10 student knows. No jargon, no programme codes unless they are famous.
+
+HARD LIMITS
+- Every word must be true to the script below. No promise the video does not keep, no invented conflict,
+  no "shocking", "exposed", "you won't believe", no fear-mongering. If the script says "planned", do not
+  say "done". A click that disappoints lowers retention and the video gets shown less.
+- Title max 60 characters, written in English (it is turned into Hinglish later; keep its question and its
+  number so they survive). Thumbnail text 1-3 words, ENGLISH capitals, must contain the subject's name,
+  never only a date or a number.
+"""
+
+
+def package(cfg, script: dict, lessons: str = "") -> dict:
+    """Write six title + thumbnail pairs from different angles, score them, and return the best one.
+    The script itself is not changed, so nothing here can add a fact."""
+    body = "\n".join(f"- {s['heading']}: {s['narration']}" for s in script["segments"])
+    user = (f"SCRIPT (fact-checked; the only facts you may use):\n{body}\n\n"
+            f"Current title: {script.get('title')}\nCurrent thumbnail words: {script.get('thumbnail_text')}\n\n"
+            f"{lessons}\n"
+            "Write 6 title + thumbnail pairs, each from a DIFFERENT angle: (a) the gap or race with a rival, "
+            "(b) the surprising number, (c) the unanswered why, (d) the deadline or what happens next, "
+            "(e) what it means for an ordinary Indian, (f) your own best idea. Score each 1-10 for "
+            "'would a curious 18-35 year old Indian tap this in a feed of other videos' and 1-10 for "
+            "'the video fully keeps this promise'. Then choose the pair with the highest click score among "
+            "those whose promise score is 9 or 10.\n"
+            'Return JSON: {"options": [{"angle": "...", "title": "...", "thumbnail_text": "...", "click": 0, '
+            '"promise": 0}], "best": 0, "why": "one sentence"}  ("best" is the index of the chosen option)')
+    out = ask_json(cfg["models"]["writer"], PACKAGE_SYS, user, 6000)
+    opts = out.get("options") or []
+    pick = opts[int(out.get("best", 0))] if opts else {}
+    title, thumb = (pick.get("title") or "").strip(), (pick.get("thumbnail_text") or "").strip().upper()
+    if not (8 <= len(title) <= 70 and 1 <= len(thumb.split()) <= 3 and int(pick.get("promise", 0)) >= 9):
+        raise ValueError(f"no usable option: {pick}")
+    return {"title": title, "thumbnail_text": thumb, "why": out.get("why"), "options": opts}
+
+
 # ------------------------------------------------------------------ 4. fact-check
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
@@ -366,7 +417,8 @@ def translate_hindi(cfg, script: dict) -> dict | None:
     src["segments"] = [{"heading": s["heading"], "narration": s["narration"],
                         "stat_label": (s.get("key_stat") or {}).get("label", "")} for s in script["segments"]]
     user = ("Rewrite this JSON in that Hinglish. Keep the same keys and segment count. "
-            "TITLE: Hinglish, the way people type a search, with the key names in English "
+            "TITLE: Hinglish, the way people type a search, with the key names in English; keep the source "
+            "title's question, its number and its curiosity (do not answer the question or flatten it) "
             "(e.g. 'ISRO का नया rocket कितना powerful है?'). Put ONE key word in CAPITALS for emphasis. "
             "THUMBNAIL_TEXT: copy it unchanged from the source (1-3 English words in capitals). "
             "HEADINGS: short Hinglish questions (e.g. 'Rocket हवा में कैसे पकड़ा?'). "
