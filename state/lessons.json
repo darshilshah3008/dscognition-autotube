@@ -3,19 +3,26 @@
   "lessons": [
     {
       "applies_to": "script",
-      "lesson": "Keep the current format steady (topic, 'where does ISRO stand' comparison, sourced facts and attribution) and do not make changes based on these numbers. Keep collecting data until there are at least 8 videos and 300 views.",
-      "evidence": "5 videos, 140 total views; both reliability thresholds are not met.",
+      "lesson": "Keep the current format steady: the topic, the 'where does ISRO stand' comparison, sourced facts and attribution. Do not change anything because of these numbers, and keep collecting data.",
+      "evidence": "9 videos but only 180 total views; the 300-view threshold is not met.",
       "confidence": "low",
-      "status": "new"
+      "status": "kept"
     },
     {
       "applies_to": "title",
-      "lesson": "Do not conclude that the Hindi or the English title style works better yet. Keep using titles that match what the video actually shows and sources, with no exaggeration.",
-      "evidence": "Starship English title 41 views/12.58% retention vs Hindi title 20 views/23.12% retention; the videos differ in length and publish time, and the sample is tiny.",
+      "lesson": "Do not conclude yet that Hindi, English or mixed titles work better. Keep titles that match what the video shows and sources, with no exaggeration.",
+      "evidence": "Starship English title 43 views/12.58% retention vs Hindi title 20 views/23.12% retention; the videos differ in length and publish time, and the sample is tiny.",
+      "confidence": "low",
+      "status": "kept"
+    },
+    {
+      "applies_to": "short",
+      "lesson": "Do not treat Shorts as better than long videos yet. Keep publishing a Short beside each long video and compare them only at the same age, such as 48 hours.",
+      "evidence": "Tejas Short 39 vs long 31 views at 1.16 days; Vulcan Short 32 vs long 3 at 0.2 days; two of the three Vulcan Shorts are at 0 views.",
       "confidence": "low",
       "status": "new"
     }
   ],
-  "experiment": "For the next video, change only one thing: write a one-sentence opening hook that states the single most concrete fact in the story, and record it in the hook field along with the thumbnail text. Keep length, format and publish time close to the Tejas video, so that later retention numbers can be compared against a known baseline.",
-  "summary": "The channel has 5 videos with 140 views in total (the channel-wide figure is 429, 22 subscribers). That is below both thresholds (300 views, 8 videos), so no comparison between videos is reliable today. Nothing has clearly worked or failed yet. The sensible move is to keep the format steady, keep the sourcing standards, and collect data. No viewer comments have arrived, so there are no questions or error reports to act on."
+  "experiment": "Do not change the video itself. Read the Vulcan package again at 48 hours and compare the long video and the three Shorts at the same age. Note which Short framing gets views: the main-story Short or the 'what ULA said' and 'redundancy' ones. Do this so the next report has a fair comparison.",
+  "summary": "The nine videos and Shorts together have 180 views, which is below the 300-view line. Nine videos does clear the 8-video line, but the views do not, so no comparison between videos is reliable yet. Since the last report the channel added the Tejas Mk1A long video and Short, the Voyager video, and a Vulcan package of one long video and three Shorts published today. The Shorts and the Tejas videos lead on views per day, but the sample is tiny and the ages differ. The right move is to keep the format steady and keep collecting data."
 }
