@@ -359,8 +359,7 @@ def translate_hindi(cfg, script: dict) -> dict | None:
            "DELIVERY: the narration is read aloud by a voice engine whose energy comes from the wording and "
            "punctuation, so write it the way an excited, credible presenter speaks to a friend: address the "
            "viewer directly (आप, सोचिए, ज़रा देखिए), keep sentences short, turn the source's questions into lively "
-           "spoken questions, and use an exclamation mark where the source states a striking fact. Open the first "
-           "segment with 'नमस्कार दोस्तों!' once. You may add such spoken connectors and emphasis words, but never a "
+           "spoken questions, and use an exclamation mark where the source states a striking fact. Do NOT open with a greeting: the first words of the first segment are the striking fact itself. Open the SECOND segment with 'दोस्तों,' once. You may add such spoken connectors and emphasis words, but never a "
            "new fact, number, name or claim.")
     src = {k: script[k] for k in ("title", "thumbnail_text", "description_intro", "tags")}
     src["comment_question"] = script.get("comment_question", "")
