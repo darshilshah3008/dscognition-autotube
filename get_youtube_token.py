@@ -24,6 +24,13 @@ path = args[0] if args else "client_secret.json"
 flow = InstalledAppFlow.from_client_secrets_file(path, SCOPES)
 creds = flow.run_local_server(port=0, access_type="offline", prompt="consent")
 info = json.load(open(path))["installed"]
+granted = set(getattr(creds, "granted_scopes", None) or creds.scopes or [])
+print("\nPermissions granted:")
+for sc in SCOPES:
+    print("  [x]" if sc in granted else "  [ ] MISSING", sc.rsplit("/", 1)[-1])
+if not all(sc in granted for sc in SCOPES):
+    print("\nNot all boxes were ticked on Google's permission page. Run this again and tick every box.")
+    sys.exit(1)
 if "--save" in sys.argv:
     import subprocess
     repo = "darshilshah3008/dscognition-autotube"
