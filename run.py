@@ -17,7 +17,7 @@ from pathlib import Path
 
 from rapidfuzz import fuzz
 
-from autotube import analysis, render, research, sources, tts, visuals
+from autotube import analysis, dub, render, research, sources, tts, visuals
 from autotube.common import OUT, domain, is_official, load_config, log, setup_logging
 
 LABELS = {
@@ -76,12 +76,12 @@ def build_description(lang: str, script: dict, chapters: list[tuple[float, str]]
     return "\n".join(head + [f"📚 {L['src']}", *kept, ""] + tail)
 
 
-def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bool):
+def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bool, script_en: dict | None = None):
     lang = lang_cfg["code"]
     wd = workdir / lang
     wd.mkdir(parents=True, exist_ok=True)
     parts, chapters, all_cues, t = [], [], [], 0.0
-    short = None
+    short, timeline = None, []
     # Presenter welcome: one clip per outfit in assets/presenter/, rotated daily. It plays AFTER the cold-open
     # segment, never before it: the first 30 seconds must deliver what the title and thumbnail promised.
     clips = render.presenter_clips() if cfg["video"].get("presenter_intro", True) else []
@@ -102,6 +102,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
                                            cfg["channel"]["name"], wd, title_mode=(i == 0)))
         chapters.append((t, "Intro" if i == 0 and lang == "en" else ("Intro" if i == 0 else seg["heading"])))
         all_cues += [{**c, "start": c["start"] + t, "end": c["end"] + t} for c in small]
+        timeline.append(("seg", i, t, dur + 0.25))
         t += dur + 0.25
         if i == 0 and cfg["video"].get("shorts", True):
             try:  # vertical Short from the cold open; made here because the segment audio is deleted later
@@ -115,6 +116,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
             try:
                 intro, intro_dur = render.presenter_intro(presenter, cfg["channel"]["name"], wd)
                 parts.append(intro)
+                timeline.append(("clip", intro, t, intro_dur))
                 t += intro_dur
                 log.info("[%s] presenter welcome after the hook: %s (%.1fs)", lang, presenter.name, intro_dur)
             except Exception as e:  # a bad clip must never block the daily video
@@ -136,6 +138,22 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
                                                  cfg["channel"].get("description_footer", "")),
             "duration_s": round(t, 1), "presenter": presenter.name if presenter else None}
     meta["short"] = str(short) if short else None
+    meta["chapter_times"] = [c[0] for c in chapters]
+    # English audio track + English subtitles for the same video (attached as a second language on YouTube)
+    if script_en and lang != "en" and (cfg.get("english_dub") or {}).get("enabled") \
+            and len(script_en["segments"]) == len(script["segments"]):
+        try:
+            # use each part's real length so the English track cannot drift from the picture
+            real, pos = [], 0.0
+            for (kind, ref, _s, _l), part in zip(timeline, parts):
+                length = render.probe_duration(part)
+                real.append((kind, ref, pos, length))
+                pos += length
+            audio_en, srt_en = dub.build(cfg, script_en, real, wd, fake_tts)
+            meta["audio_en"], meta["srt_en"] = str(audio_en), str(srt_en)
+            log.info("[%s] english audio track built (%s)", lang, mmss(pos))
+        except Exception as e:
+            log.warning("[%s] english audio track skipped: %s", lang, e)
     if presenter:
         note = {"hi": "\nAnchor: channel के founder का AI avatar (उनकी permission और उनकी अपनी आवाज़ के clone के साथ)।",
                 "en": "\nPresenter: an AI avatar of the channel's founder, made with his consent and a clone of his own voice."}
@@ -300,7 +318,8 @@ def main():
                 continue
             (workdir / "script_hi.json").write_text(json.dumps(sc, ensure_ascii=False, indent=2), encoding="utf-8")
         try:
-            video, thumb, srt, meta = produce(cfg, lc, sc, evidence, images, workdir, args.fake_tts)
+            video, thumb, srt, meta = produce(cfg, lc, sc, evidence, images, workdir, args.fake_tts,
+                                              script_en=script if lc["code"] != "en" else None)
         except Exception as e:  # one language failing must not block the other
             log.error("[%s] production failed: %s", lc["code"], e)
             failed.append(lc["code"])
@@ -321,6 +340,20 @@ def main():
                                                                     lc["code"], playlist=False)
                 except Exception as e:
                     log.warning("[%s] short upload failed: %s", lc["code"], e)
+            try:  # English for the same video: translated title and description, and English subtitles
+                if meta.get("srt_en"):
+                    from autotube import youtube as _yt
+                    heads = ["Intro"] + [seg["heading"] for seg in script["segments"][1:]]
+                    ch_en = list(zip(meta.get("chapter_times", []), heads))
+                    desc_en = build_description("en", script, ch_en, evidence, images,
+                                                "Audio: Hindi. English subtitles are available, and an English audio "
+                                                "track where offered (player settings -> Audio track).\n"
+                                                "Facebook: https://www.facebook.com/profile.php?id=100064256642115\n"
+                                                "X: https://x.com/DSCognitionHub\nTelegram: https://t.me/DS_Cognition_Hub")
+                    _yt.add_english(uploads[lc["code"]], script["title"], desc_en, Path(meta["srt_en"]))
+                    log.info("[%s] english title, description and subtitles added", lc["code"])
+            except Exception as e:
+                log.warning("english localisation failed: %s", e)
             try:  # share on the Facebook Page (only when its secrets are set); never blocks the run
                 from autotube import facebook
                 if facebook.enabled():

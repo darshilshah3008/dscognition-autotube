@@ -33,6 +33,11 @@ languages:
     rate: "+15%"                    # energetic pace; raise for more (e.g. "+20%"), lower if it feels rushed
     pitch: "+0Hz"                   # natural male tone: lively without sounding thin
 
+english_dub:                       # English audio track and subtitles for the same Hindi video
+  enabled: true
+  voice: en-IN-PrabhatNeural       # Indian English male
+  rate: "+10%"
+
 youtube:
   base_tags:                       # added to EVERY upload (after the video's own tags); keep them true for any video
     hi: ["DS Cognition Hub", "defence space news Hindi", "India defence and space", "defence aur space news", "Hindi explainer"]

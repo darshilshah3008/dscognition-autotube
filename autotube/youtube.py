@@ -110,6 +110,17 @@ def post_comment(yt, vid: str, text: str) -> None:
         "videoId": vid, "topLevelComment": {"snippet": {"textOriginal": _clean(text)[:1500]}}}}).execute()
 
 
+def add_english(vid: str, title: str, description: str, srt: Path | None) -> None:
+    """Give a Hindi video an English title and description (shown to viewers whose YouTube is set to English)
+    and an English subtitle track. The English audio track itself can only be attached in Studio."""
+    yt = service()
+    yt.videos().update(part="localizations", body={"id": vid, "localizations": {
+        "en": {"title": _clean(title)[:100], "description": _clean(description)[:4990]}}}).execute()
+    if srt and Path(srt).exists():
+        yt.captions().insert(part="snippet", body={"snippet": {"videoId": vid, "language": "en", "name": "English"}},
+                             media_body=MediaFileUpload(str(srt), mimetype="application/octet-stream")).execute()
+
+
 def upload(cfg: dict, video: Path, thumb: Path | None, srt: Path | None, meta: dict, lang: str,
            playlist: bool = True) -> str:
     yt = service()

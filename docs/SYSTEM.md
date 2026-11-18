@@ -100,6 +100,22 @@ questions, so the chapter list in the description reads as a map of the video.
 technology and test kept in English. Formal Hindi words such as अंतरिक्ष, प्रक्षेपण and उपग्रह are not used in the
 script. Thumbnail words are English capitals. Social posts are in English and say the video is in Hindi.
 
+## 4a. English on the same video
+
+The channel has YouTube's Advanced features, so one video can carry more than one language.
+
+- **English subtitles**: built from the English script and uploaded automatically.
+- **English title and description**: added automatically as a translation; viewers whose YouTube is set to
+  English see them.
+- **English audio track** (`audio_en.mp3`): an Indian-English narration fitted to the Hindi video's timing. The
+  presenter clip keeps its own sound. YouTube does not allow attaching audio tracks automatically, so this is a
+  manual step: on GitHub open Actions, the day's "Daily video" run, download the `english-audio` artifact and
+  unzip it; in YouTube Studio open the video, Languages, Add language, English, Audio, Add, choose the file,
+  Publish.
+- Things to know: on-screen text and burned-in captions stay in Hinglish, and YouTube chooses the audio track
+  from each viewer's language settings, so viewers with English settings will hear the English track first.
+  Settings are under `english_dub` in `config.yaml`.
+
 ## 5. Presenter and thumbnails
 
 - `assets/presenter/*.mp4`: welcome clips, one per outfit. One is used per day in rotation. At present there is
@@ -167,7 +183,6 @@ one link post, and the Short as a Reel with the link in the first comment.
 - YouTube does not pay channels it judges to be mass-produced AI content. A real face and voice, original
   structure and sourced facts reduce that risk; a fully automated channel is closer to the line.
 - End screens cannot be set automatically. Set a default in Studio under Settings, Upload defaults.
-- Multi-language audio tracks are not available on the channel yet (Advanced features pending verification).
 
 ## 10. Costs
 
@@ -211,3 +226,4 @@ On GitHub, open Actions, choose the workflow, and click "Run workflow".
 | 17 Nov | Stay Hindi-only for two to three weeks before judging language; no English dub yet. |
 | 18 Nov | Facebook auto-posting built; waiting for the Page token. |
 | 18 Nov | Daily analysis report and feedback loop added. |
+| 18 Nov | Advanced features approved. English subtitles, English title and description, and an English audio file added to each run. |

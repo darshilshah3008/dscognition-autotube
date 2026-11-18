@@ -61,6 +61,15 @@ jobs:
             python run.py $ARGS
           fi
 
+      - name: English audio track (download this and attach it in YouTube Studio)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: english-audio
+          path: out/**/audio_en.mp3
+          retention-days: 14
+          if-no-files-found: ignore
+
       - name: Keep outputs for 7 days (video, script, evidence, fact-check report)
         if: always()
         uses: actions/upload-artifact@v4
@@ -74,6 +83,7 @@ jobs:
             out/**/*.mp4
             out/**/thumb_*.jpg
             out/**/captions_*.srt
+            out/**/audio_en.mp3
           retention-days: 7
           if-no-files-found: ignore
 
