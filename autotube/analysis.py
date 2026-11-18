@@ -145,7 +145,10 @@ def analyse(cfg: dict, data: dict, prev: dict) -> dict:
         "\n\nLESSONS CURRENTLY IN FORCE (from the previous report):\n" + json.dumps(prev.get("lessons", []), ensure_ascii=False) +
         "\n\nNotes on the data: 'video' rows are the long videos and 'short' rows their Shorts. avg_view_s / "
         "avg_view_pct / subs_gained are empty when the channel's login lacks the analytics permission; do not "
-        "guess them. views_per_day for a video younger than a day is not comparable with older ones.\n\n"
+        "guess them. views_per_day for a video younger than a day is not comparable with older ones. The "
+        "'comments' list holds viewers' comments only: the channel's own automatic first comment is counted in "
+        "a video's comment number but left out of the list, so a comment with no text here is the channel's "
+        "own. thumbnail_text and hook are empty for videos published before 18 Nov 2026.\n\n"
         "Return JSON:\n"
         '{"summary": "3-5 plain sentences: what happened since yesterday and what it means",\n'
         ' "yesterday": "one or two sentences on the most recent video and Short specifically",\n'
