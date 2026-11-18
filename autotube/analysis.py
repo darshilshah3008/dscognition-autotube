@@ -164,7 +164,7 @@ def analyse(cfg: dict, data: dict, prev: dict) -> dict:
         ' "data_gaps": ["what cannot be judged yet and what would make it possible"]}\n'
         "At most 6 lessons. Keep a previous lesson unless the data contradicts it. Viewer comments that ask a "
         "question or point out an error deserve a lesson or an observation.")
-    return research.ask_json(cfg["models"]["writer"], SYS, user, 6000)
+    return research.ask_json(cfg["models"]["writer"], SYS, user, 8000, need=("summary", "lessons"))
 
 
 def _markdown(data: dict, rep: dict) -> str:

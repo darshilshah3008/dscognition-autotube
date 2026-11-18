@@ -33,7 +33,7 @@ SUBMIT = {"name": "submit", "description": "Submit the finished result as one JS
           "input_schema": {"type": "object", "additionalProperties": True}}
 
 
-def ask_json(model: str, system: str, user, max_tokens: int = 8000, tries: int = 4):
+def ask_json(model: str, system: str, user, max_tokens: int = 8000, tries: int = 4, need: tuple = ()):
     """Ask for a JSON object. The model is asked to return it through the submit tool, whose input is always
     well-formed JSON (plain-text JSON broke on unescaped quotes); a plain-text JSON reply is still accepted.
     A reply cut off by the token limit, which also covers any thinking the model does first, is retried
@@ -54,10 +54,17 @@ def ask_json(model: str, system: str, user, max_tokens: int = 8000, tries: int =
                 log.warning("JSON reply cut off at %d tokens, retrying with more", max_tokens)
                 max_tokens = min(int(max_tokens * 1.7), 60000)
                 continue
-            for blk in r.content:
-                if blk.type == "tool_use" and isinstance(blk.input, dict) and blk.input:
-                    return blk.input
-            return parse_json(_text(r))
+            out = next((blk.input for blk in r.content
+                        if blk.type == "tool_use" and isinstance(blk.input, dict) and blk.input), None)
+            if out is None:
+                out = parse_json(_text(r))
+            # the object sometimes arrives wrapped in one extra key ({"result": {...}}): unwrap it
+            if need and isinstance(out, dict) and not all(k in out for k in need):
+                inner = [v for v in out.values() if isinstance(v, dict) and all(k in v for k in need)]
+                if not inner:
+                    raise ValueError(f"reply lacks {need}; got keys {list(out)[:8]}")
+                out = inner[0]
+            return out
         except (ValueError, json.JSONDecodeError) as e:
             last = e
             log.warning("JSON parse failed, retrying: %s", e)
@@ -265,7 +272,7 @@ RULES THAT KEEP PEOPLE WATCHING
                 "evidence": ["E1", "E4"],
                 "key_stat": {{"value": "ONE number with unit that is spoken in this segment, e.g. '70 m' or 'Rs 8,240 crore' (or null if none stands out)", "label": "max 5 words saying what the number is"}},
                 "image_queries": ["2-3 different Wikimedia Commons searches (2-4 words each) for REAL photos of the concrete subjects of this segment, e.g. 'PSLV launch', 'Satish Dhawan Space Centre', 'HAL Tejas'. In segment 1 the first search must be the main subject of the whole video seen from outside (the aircraft, rocket, ship or missile itself), because that photo becomes the thumbnail"]}}]}}"""
-    return ask_json(cfg["models"]["writer"], sys, user, 24000)
+    return ask_json(cfg["models"]["writer"], sys, user, 24000, need=("title", "segments"))
 
 
 # ------------------------------------------------------------------ 3b. packaging (title + thumbnail words)
@@ -310,7 +317,7 @@ def package(cfg, script: dict, lessons: str = "") -> dict:
             "those whose promise score is 9 or 10.\n"
             'Return JSON: {"options": [{"angle": "...", "title": "...", "thumbnail_text": "...", "click": 0, '
             '"promise": 0}], "best": 0, "why": "one sentence"}  ("best" is the index of the chosen option)')
-    out = ask_json(cfg["models"]["writer"], PACKAGE_SYS, user, 6000)
+    out = ask_json(cfg["models"]["writer"], PACKAGE_SYS, user, 6000, need=("options",))
     opts = out.get("options") or []
     pick = opts[int(out.get("best", 0))] if opts else {}
     title, thumb = (pick.get("title") or "").strip(), (pick.get("thumbnail_text") or "").strip().upper()
