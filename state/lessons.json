@@ -1,6 +1,21 @@
 {
   "date": "2026-11-18",
-  "lessons": [],
-  "experiment": null,
-  "summary": ""
+  "lessons": [
+    {
+      "applies_to": "script",
+      "lesson": "Keep the current format steady (topic, 'where does ISRO stand' comparison, sourced facts and attribution) and do not make changes based on these numbers. Keep collecting data until there are at least 8 videos and 300 views.",
+      "evidence": "5 videos, 140 total views; both reliability thresholds are not met.",
+      "confidence": "low",
+      "status": "new"
+    },
+    {
+      "applies_to": "title",
+      "lesson": "Do not conclude that the Hindi or the English title style works better yet. Keep using titles that match what the video actually shows and sources, with no exaggeration.",
+      "evidence": "Starship English title 41 views/12.58% retention vs Hindi title 20 views/23.12% retention; the videos differ in length and publish time, and the sample is tiny.",
+      "confidence": "low",
+      "status": "new"
+    }
+  ],
+  "experiment": "For the next video, change only one thing: write a one-sentence opening hook that states the single most concrete fact in the story, and record it in the hook field along with the thumbnail text. Keep length, format and publish time close to the Tejas video, so that later retention numbers can be compared against a known baseline.",
+  "summary": "The channel has 5 videos with 140 views in total (the channel-wide figure is 429, 22 subscribers). That is below both thresholds (300 views, 8 videos), so no comparison between videos is reliable today. Nothing has clearly worked or failed yet. The sensible move is to keep the format steady, keep the sourcing standards, and collect data. No viewer comments have arrived, so there are no questions or error reports to act on."
 }

@@ -26,12 +26,33 @@
         "hi_short": "VzKtUQ-2KdA"
       },
       "category": "defence"
+    },
+    {
+      "date": "2026-11-18_1324",
+      "topic": "ULA Vulcan Centaur loses 40 Amazon satellites on Nov 15 launch: what went wrong with the first stage, and what it means for launch reliability and India's launch capacity",
+      "kind": "news",
+      "youtube": {
+        "hi": "R-zWBYr22mM",
+        "hi_short": "WCG9ASdqm_Y",
+        "hi_short2": "WSPmkkD-L_I",
+        "hi_short3": "2lJZSinwhlc"
+      },
+      "category": "space",
+      "title": "US rocket ने 10 मिनट में 40 satellites खो दिए, आखिर क्या FAIL हुआ?",
+      "thumbnail_text": "VULCAN LOSS",
+      "hook": "Vulcan lost 40 Amazon satellites about 10 minutes after launch! What if an Indian rocket carrying a defence satellite failed? Today, three questions: what happened and how a launcher works, where India stands, and what India should do. And ",
+      "lessons_applied": [
+        "Keep the current format steady (topic, 'where does ISRO stand' comparison, sourced facts and attribution) and do not make changes based on these numbers. Keep collecting data until there are at least 8 videos and 300 views.",
+        "Do not conclude that the Hindi or the English title style works better yet. Keep using titles that match what the video actually shows and sources, with no exaggeration."
+      ],
+      "experiment": "For the next video, change only one thing: write a one-sentence opening hook that states the single most concrete fact in the story, and record it in the hook field along with the thumbnail text. Keep length, format and publish time close to the Tejas video, so that later retention numbers can be compared against a known baseline."
     }
   ],
   "used_urls": [
     "https://www.space.com/space-exploration/launches-spacecraft/spacex-chopsticks-catch-starship-upper-stage-flight-14",
     "https://www.thehindu.com/sci-tech/science/nasas-voyager-1-closes-in-on-a-light-day-in-interstellar-space-for-new-distance-record/article71704036.ece",
-    "https://theprint.in/defence/first-tejas-mk1a-squadron-to-be-formed-by-end-of-march-2027-says-iaf-chief-dixit/3099856/"
+    "https://theprint.in/defence/first-tejas-mk1a-squadron-to-be-formed-by-end-of-march-2027-says-iaf-chief-dixit/3099856/",
+    "https://www.space.com/space-exploration/launches-spacecraft/ula-lost-a-vulcan-centaur-rocket-carrying-40-amazon-satellites-10-minutes-after-launch-but-the-failure-began-just-after-liftoff"
   ],
   "used_evergreen": []
 }
