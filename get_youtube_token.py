@@ -56,3 +56,10 @@ print("\nAdd these as GitHub Actions secrets:\n")
 print("YT_CLIENT_ID     =", info["client_id"])
 print("YT_CLIENT_SECRET =", info["client_secret"])
 print("YT_REFRESH_TOKEN =", creds.refresh_token)
+try:  # Windows: put the refresh token on the clipboard, so a long wrapped line cannot be copied wrongly
+    import subprocess
+    subprocess.run("clip", input=creds.refresh_token, text=True, check=True, shell=True)
+    print("\nThe YT_REFRESH_TOKEN value is now on your clipboard: in GitHub open the YT_REFRESH_TOKEN secret,\n"
+          "click in the box, press Ctrl+V, then Update secret. Do not copy it from this window.")
+except Exception:
+    pass
