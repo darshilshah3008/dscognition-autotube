@@ -47,9 +47,10 @@ print("Correct channel.")
 if "--save" in sys.argv:
     import subprocess
     repo = "darshilshah3008/dscognition-autotube"
-    subprocess.run(["gh", "secret", "set", "YT_REFRESH_TOKEN", "-R", repo], input=creds.refresh_token, text=True,
-                   check=True)
-    print("\nYT_REFRESH_TOKEN saved in", repo, "- nothing else to do.")
+    for key, val in (("YT_CLIENT_ID", info["client_id"]), ("YT_CLIENT_SECRET", info["client_secret"]),
+                     ("YT_REFRESH_TOKEN", creds.refresh_token)):
+        subprocess.run(["gh", "secret", "set", key, "-R", repo], input=val, text=True, check=True)
+    print("\nAll three secrets saved in", repo, "- nothing else to do.")
     sys.exit(0)
 print("\nAdd these as GitHub Actions secrets:\n")
 print("YT_CLIENT_ID     =", info["client_id"])
