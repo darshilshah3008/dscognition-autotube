@@ -12,7 +12,7 @@ import argparse
 import os
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from rapidfuzz import fuzz
@@ -81,7 +81,8 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     wd = workdir / lang
     wd.mkdir(parents=True, exist_ok=True)
     parts, chapters, all_cues, t = [], [], [], 0.0
-    short, timeline = None, []
+    short, timeline, extra_shorts, seen_parts = None, [], [], set()
+    max_shorts = int(cfg["video"].get("shorts_per_video", 3)) if cfg["video"].get("shorts", True) else 0
     # Presenter welcome: one clip per outfit in assets/presenter/, rotated daily. It plays AFTER the cold-open
     # segment, never before it: the first 30 seconds must deliver what the title and thumbnail promised.
     clips = render.presenter_clips() if cfg["video"].get("presenter_intro", True) else []
@@ -112,6 +113,18 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
                 log.info("[%s] short rendered (%.0fs)", lang, dur)
             except Exception as e:
                 log.warning("[%s] short skipped: %s", lang, e)
+        # one more Short per question (the first segment of each part), until shorts_per_video is reached
+        if i > 0 and pn and pn not in seen_parts:
+            seen_parts.add(pn)
+            if 1 + len(extra_shorts) < max_shorts and 12 <= dur <= 58:
+                try:
+                    more = "पूरा वीडियो चैनल पर देखें" if lang == "hi" else "Full video on the channel"
+                    sp = render.short(seg, images[i], mp3, dur, small, seg["heading"], cfg["channel"]["name"], more,
+                                      wd, name=f"short_q{pn}")
+                    extra_shorts.append({"path": str(sp), "heading": seg["heading"], "part": pn})
+                    log.info("[%s] short for question %d rendered (%.0fs)", lang, pn, dur)
+                except Exception as e:
+                    log.warning("[%s] short for question %d skipped: %s", lang, pn, e)
         if i == 0 and presenter:
             try:
                 intro, intro_dur = render.presenter_intro(presenter, cfg["channel"]["name"], wd)
@@ -138,6 +151,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
                                                  cfg["channel"].get("description_footer", "")),
             "duration_s": round(t, 1), "presenter": presenter.name if presenter else None}
     meta["short"] = str(short) if short else None
+    meta["shorts_extra"] = extra_shorts
     meta["chapter_times"] = [c[0] for c in chapters]
     # English audio track + English subtitles for the same video (attached as a second language on YouTube)
     if script_en and lang != "en" and (cfg.get("english_dub") or {}).get("enabled") \
@@ -229,7 +243,7 @@ def performance(hist) -> list[str]:
     try:
         from autotube import youtube
         vids = [(v, vid) for v in hist.get("videos", []) for k, vid in (v.get("youtube") or {}).items()
-                if not k.endswith("_short")]
+                if "_short" not in k]
         stats = youtube.video_stats([vid for _, vid in vids]) if vids else {}
         out = []
         for v, vid in vids:
@@ -381,6 +395,24 @@ def main():
                                                                     lc["code"], playlist=False)
                 except Exception as e:
                     log.warning("[%s] short upload failed: %s", lc["code"], e)
+            # the question Shorts are scheduled for the next morning and midday (IST), so the channel
+            # has something new between two evening videos
+            slots = [(2, 30), (7, 0), (10, 30)]   # UTC = 08:00, 12:30, 16:00 IST
+            for n, ex in enumerate(meta.get("shorts_extra") or []):
+                try:
+                    link = f"https://youtu.be/{uploads[lc['code']]}"
+                    full = "पूरा वीडियो" if lc["code"] == "hi" else "Full video"
+                    hh, mm = slots[n % len(slots)]
+                    when = (datetime.now(timezone.utc) + timedelta(days=1)).replace(hour=hh, minute=mm, second=0,
+                                                                                    microsecond=0)
+                    smeta = {"title": ex["heading"][:88] + " #Shorts", "tags": meta["tags"],
+                             "description": f"{full}: {link}\n\n{meta['title']}\n\n{full}: {link}\n#Shorts"}
+                    uploads[f"{lc['code']}_short{n + 2}"] = youtube.upload(
+                        cfg, Path(ex["path"]), None, None, smeta, lc["code"], playlist=False,
+                        publish_at=when.strftime("%Y-%m-%dT%H:%M:%S.000Z"))
+                    log.info("[%s] question short scheduled for %s UTC", lc["code"], when.strftime("%F %H:%M"))
+                except Exception as e:
+                    log.warning("[%s] question short upload failed: %s", lc["code"], e)
             try:  # English for the same video: translated title and description, and English subtitles
                 if meta.get("srt_en"):
                     from autotube import youtube as _yt

@@ -122,7 +122,8 @@ def add_english(vid: str, title: str, description: str, srt: Path | None) -> Non
 
 
 def upload(cfg: dict, video: Path, thumb: Path | None, srt: Path | None, meta: dict, lang: str,
-           playlist: bool = True) -> str:
+           playlist: bool = True, publish_at: str | None = None) -> str:
+    """publish_at (ISO time, UTC): upload as private and let YouTube make it public at that time."""
     yt = service()
     y = cfg["youtube"]
     body = {
@@ -132,6 +133,8 @@ def upload(cfg: dict, video: Path, thumb: Path | None, srt: Path | None, meta: d
         "status": {"privacyStatus": y["privacy"], "selfDeclaredMadeForKids": y["made_for_kids"],
                    "containsSyntheticMedia": y["contains_synthetic_media"], "embeddable": True},
     }
+    if publish_at:
+        body["status"].update(privacyStatus="private", publishAt=publish_at)
     req = yt.videos().insert(part="snippet,status", body=body,
                              media_body=MediaFileUpload(str(video), chunksize=16 * 1024 * 1024, resumable=True,
                                                         mimetype="video/mp4"))

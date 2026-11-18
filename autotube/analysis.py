@@ -89,7 +89,7 @@ def collect(hist: dict) -> dict:
         views = int(it["statistics"].get("viewCount", 0))
         r = ret.get(vid, {})
         rows.append({
-            "measured": now.strftime("%Y-%m-%d"), "video_id": vid, "kind": "short" if key.endswith("_short") else "video",
+            "measured": now.strftime("%Y-%m-%d"), "video_id": vid, "kind": "short" if "_short" in key else "video",
             "published": pub.strftime("%Y-%m-%d %H:%M"), "category": v.get("category") or "",
             "title": it["snippet"]["title"], "thumbnail_text": v.get("thumbnail_text") or "",
             "duration_s": _iso_seconds(it["contentDetails"].get("duration", "PT0S")), "age_days": round(age, 2),

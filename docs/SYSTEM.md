@@ -236,3 +236,27 @@ On GitHub, open Actions, choose the workflow, and click "Run workflow".
 | 18 Nov | Facebook auto-posting built; waiting for the Page token. |
 | 18 Nov | Daily analysis report and feedback loop added. |
 | 18 Nov | Advanced features approved. English subtitles, English title and description, and an English audio file added to each run. |
+
+
+## Shorts per video (added 18 Nov 2026)
+
+Each run now makes up to `video.shorts_per_video` Shorts (default 3): the cold open, uploaded right after the
+video, and the first segment of question 1 and question 2 (12 to 58 seconds each). The question Shorts are uploaded
+as private with a publish time of 08:00 and 12:30 IST the next day, so the channel shows activity between two
+evening videos. Three, not four, because every upload costs 1,600 of the 10,000 daily YouTube API units.
+History keys: `hi_short`, `hi_short2`, `hi_short3`.
+
+## YouTube login (changed 18 Nov 2026)
+
+The Google OAuth app "DS Cognition Hub AutoTube" is now "In production" (it was "Testing", where a login lasts only
+7 days). A login made after this change does not expire on a timer. The YouTube Analytics API is enabled, and
+`get_youtube_token.py` asks for the analytics scope, which the daily analysis needs for watch time and retention.
+Renew: `python get_youtube_token.py client_secret.json --save` (or without --save, then paste YT_REFRESH_TOKEN into
+the repository secret). Google shows a "Google hasn't verified this app" page: Advanced -> Go to DS Cognition Hub
+AutoTube. That is expected for a private app with under 100 users.
+
+## Daily start
+
+GitHub's own timer is unreliable (17 Nov: it fired 8.5 hours late). A scheduled task on Claude's side checks every
+evening at 18:50 IST and starts the workflow if no run has started since 18:30 IST. Scheduled GitHub runs skip
+themselves if a video went out in the last 16 hours, so a late timer cannot publish a second video.
