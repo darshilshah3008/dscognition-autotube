@@ -31,6 +31,19 @@ for sc in SCOPES:
 if not all(sc in granted for sc in SCOPES):
     print("\nNot all boxes were ticked on Google's permission page. Run this again and tick every box.")
     sys.exit(1)
+# Make sure this login is for the right channel before anything is printed.
+CHANNEL_ID = "UCN1ljyGTYUKyV6dLJNY3xyA"   # DS Cognition Hub
+from google.auth.transport.requests import AuthorizedSession
+items = AuthorizedSession(creds).get("https://www.googleapis.com/youtube/v3/channels",
+                                     params={"part": "snippet", "mine": "true"}).json().get("items", [])
+names = [(i["snippet"]["title"], i["id"]) for i in items]
+print("\nThis login controls the channel:", ", ".join(n for n, _ in names) or "(no channel)")
+if CHANNEL_ID not in [i for _, i in names]:
+    print("\nWRONG ACCOUNT: this is not DS Cognition Hub. Nothing to copy. Run the command again and choose the\n"
+          "other Google account (or, on the channel list, the DS Cognition Hub channel).")
+    sys.exit(1)
+print("Correct channel.")
+
 if "--save" in sys.argv:
     import subprocess
     repo = "darshilshah3008/dscognition-autotube"
