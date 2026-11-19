@@ -12,7 +12,12 @@
       "thumbnail_text": "WAYMO RECALL",
       "hook": "Waymo recalled 3,871 robotaxis that could drive into freeway construction zones. Why care if you never ride one? Because California just shut them out of its freeways. Three levels: the simple version, how it works, and the engineer's view.",
       "lessons_applied": [],
-      "experiment": null
+      "experiment": null,
+      "thumb_queries": [
+        "Waymo Jaguar I-Pace",
+        "Waymo robotaxi",
+        "Waymo autonomous car"
+      ]
     }
   ],
   "used_urls": [],

@@ -513,6 +513,7 @@ def main():
         hist["videos"].append({"date": stamp, "topic": topic, "kind": kind, "youtube": uploads,
                                "category": script.get("category"), "title": titles.get("hi") or script.get("title"),
                                "thumbnail_text": script.get("thumbnail_text"),
+                               "thumb_queries": script["segments"][0].get("image_queries"),
                                "hook": script["segments"][0]["narration"][:240],
                                "lessons_applied": [x.get("lesson") for x in lessons.get("lessons", [])],
                                "experiment": lessons.get("experiment")})

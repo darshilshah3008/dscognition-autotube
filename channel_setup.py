@@ -125,6 +125,33 @@ def main():
         sys.exit(0 if out.get("date") else 1)
     if os.environ.get("SETUP_TASK") == "links":
         sys.exit(0 if fix_links(yt) else 1)
+    if os.environ.get("SETUP_TASK") == "thumbs":   # put the custom thumbnail on recent videos (e.g. after the
+        if not CHANNEL:                            # channel was phone-verified, which custom thumbnails need)
+            sys.exit("thumbs is for channel profiles; DS Cognition Hub thumbnails are set per video above")
+        from autotube import sources
+        ok = True
+        for v in sources.load_history().get("videos", [])[-5:]:
+            vid = next((x for k, x in (v.get("youtube") or {}).items() if "_short" not in k), None)
+            text = v.get("thumbnail_text")
+            if not vid or not text:
+                continue
+            try:
+                wd = ROOT / "out" / "setup" / vid
+                wd.mkdir(parents=True, exist_ok=True)
+                queries = v.get("thumb_queries") or [text.split()[0].title()]
+                found = visuals.find_images([{"heading": text, "narration": v.get("topic", text),
+                                              "image_queries": queries}], wd)
+                img = found[0][0] if found and found[0] else None
+                cuts = render.presenter_cutouts() if cfg["video"].get("presenter_thumbnail", True) else []
+                path = render.thumbnail(text, img, cfg["channel"]["name"], wd / "thumb.jpg",
+                                        presenter=cuts[0] if cuts else None,
+                                        tricolour=cfg["video"].get("thumbnail_tricolour", True))
+                yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(path), mimetype="image/jpeg")).execute()
+                log.info("OK   %s thumbnail '%s' (%s)", vid, text, (img or {}).get("page", "no photo found"))
+            except Exception as e:  # noqa: BLE001
+                ok = False
+                log.error("FAIL %s thumbnail: %s", vid, e)
+        sys.exit(0 if ok else 1)
     ch = yt.channels().list(part="brandingSettings,snippet", mine=True).execute()["items"][0]
     log.info("channel: %s (%s)", ch["snippet"]["title"], ch["id"])
     results = []
@@ -148,6 +175,10 @@ def main():
             "channel": cur.get("channel", {}), "image": {"bannerExternalUrl": up["url"]}}}).execute()
     if (ASSETS / CHANNEL / "channel_banner.jpg").exists() if CHANNEL else True:   # a profile's banner is optional
         results.append(banner())
+
+    if os.environ.get("SETUP_TASK") == "branding":   # description, keywords and banner only
+        log.info("finished: %d ok, %d failed", sum(results), len(results) - sum(results))
+        sys.exit(0 if all(results) else 1)
 
     names = cfg["youtube"].get("playlists") or {}
     ids = {}
