@@ -97,7 +97,6 @@ feeds:
   - {name: "NVIDIA Blog",              tier: official, url: "https://blogs.nvidia.com/feed/"}
   - {name: "Embedded.com",             tier: press,    url: "https://www.embedded.com/feed/"}
   - {name: "EE Times",                 tier: press,    url: "https://www.eetimes.com/feed/"}
-  - {name: "CNX Software",             tier: press,    url: "https://www.cnx-software.com/feed/"}
   - {name: "Electrek",                 tier: press,    url: "https://electrek.co/feed/"}
   - {name: "Ars Technica Cars",        tier: press,    url: "https://arstechnica.com/cars/feed/"}
   - {name: "TechCrunch Transportation", tier: press,   url: "https://techcrunch.com/category/transportation/feed/"}

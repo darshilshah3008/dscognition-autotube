@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "all = full channel setup, links = only fix the X link in descriptions, analysis = print the daily analysis"
+        description: "all = full channel setup, branding = description, keywords and banner only, thumbs = set thumbnails on recent videos (channel edge), links = only fix the X link in descriptions, analysis = print the daily analysis"
         default: "all"
       channel:
         description: "Leave empty for DS Cognition Hub. Type edge for Edge Cognition (replaces that channel's description and keywords)."

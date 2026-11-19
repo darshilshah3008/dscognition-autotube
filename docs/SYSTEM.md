@@ -382,3 +382,14 @@ channel. No Claude-side evening check yet; GitHub's two timers are the only star
 
 **Running it by hand.** Actions, "Daily video (Edge Cognition)", Run workflow. `dry_run` is ticked by default
 there: it makes the whole video and keeps it as a download without uploading. Untick it to publish.
+
+## Edge Cognition: first video, channel art, thumbnails (19 Nov 2026)
+
+- First public video: https://youtu.be/RnYT_5CYe_U (Waymo recall and freeway ban).
+- Channel art is in `assets/channel/edge/`: `channel_banner.jpg` is applied by the "Channel setup" workflow
+  (channel = `edge`, task = `branding` or `all`); `channel_profile_picture.png` must be uploaded by hand in
+  YouTube Studio, Customization, because the API cannot set a profile picture.
+- Custom thumbnails need a phone-verified channel (youtube.com/verify). Until then the upload still succeeds and
+  YouTube shows a frame from the video. After verifying, run "Channel setup" with channel = `edge` and task =
+  `thumbs` to put the designed thumbnail on the last five videos.
+- CNX Software's feed refuses GitHub's servers (403) and was removed.
