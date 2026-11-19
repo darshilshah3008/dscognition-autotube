@@ -13,7 +13,7 @@ from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
 from autotube import render, visuals, youtube
-from autotube.common import load_config
+from autotube.common import CHANNEL, load_config
 
 log = logging.getLogger("channel_setup")
 ROOT = Path(__file__).parent
@@ -114,7 +114,9 @@ def fix_links(yt) -> bool:
 def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config()
+    youtube.check_channel(cfg)      # a profile that names its handle is never applied to another channel
     yt = youtube.service()
+    setup = cfg.get("setup") or {}  # a channel profile carries its own description, keywords and playlist texts
     if os.environ.get("SETUP_TASK") == "analysis":   # run only the daily analysis and print the report
         from autotube import analysis, sources
         out = analysis.run(cfg, sources.load_history())
@@ -130,9 +132,9 @@ def main():
     @step("channel description and keywords")
     def branding():
         chan = dict(ch.get("brandingSettings", {}).get("channel", {}))
-        chan["description"] = DESCRIPTION
-        chan["keywords"] = " ".join(f'"{k}"' if " " in k else k for k in KEYWORDS)
-        chan.setdefault("defaultLanguage", "hi")
+        chan["description"] = setup.get("description") or DESCRIPTION
+        chan["keywords"] = " ".join(f'"{k}"' if " " in k else k for k in setup.get("keywords") or KEYWORDS)
+        chan.setdefault("defaultLanguage", setup.get("language") or "hi")
         yt.channels().update(part="brandingSettings",
                              body={"id": ch["id"], "brandingSettings": {"channel": chan}}).execute()
     results.append(branding())
@@ -140,11 +142,12 @@ def main():
     @step("channel banner")
     def banner():
         up = yt.channelBanners().insert(
-            media_body=MediaFileUpload(str(ASSETS / "channel_banner.jpg"), mimetype="image/jpeg")).execute()
+            media_body=MediaFileUpload(str(ASSETS / CHANNEL / "channel_banner.jpg"), mimetype="image/jpeg")).execute()
         cur = yt.channels().list(part="brandingSettings", mine=True).execute()["items"][0]["brandingSettings"]
         yt.channels().update(part="brandingSettings", body={"id": ch["id"], "brandingSettings": {
             "channel": cur.get("channel", {}), "image": {"bannerExternalUrl": up["url"]}}}).execute()
-    results.append(banner())
+    if (ASSETS / CHANNEL / "channel_banner.jpg").exists() if CHANNEL else True:   # a profile's banner is optional
+        results.append(banner())
 
     names = cfg["youtube"].get("playlists") or {}
     ids = {}
@@ -153,6 +156,8 @@ def main():
     def playlists():
         desc = {"defence": "India और दुनिया की Defence news, पूरे facts और sources के साथ, आसान हिंदी में।",
                 "space": "ISRO, NASA, SpaceX और Space की हर बड़ी खबर, पूरे facts और sources के साथ, आसान हिंदी में।"}
+        if CHANNEL:
+            desc = setup.get("playlist_descriptions") or {}
         mine = yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", [])
         for it in mine:  # rename playlists created under an earlier title
             key = RENAME.get(it["snippet"]["title"])
@@ -175,7 +180,7 @@ def main():
             log.info("playlist %s: https://www.youtube.com/playlist?list=%s", key, ids[key])
     results.append(playlists())
 
-    for vid, ch_ in VIDEOS.items():
+    for vid, ch_ in ({} if CHANNEL else VIDEOS).items():   # the per-video fixes below belong to DS Cognition Hub
         if ch_.get("playlist") in ids:
             results.append(step(f"{vid}: add to {ch_['playlist']} playlist")(
                 lambda v=vid, c=ch_: youtube.add_to_playlist(yt, ids[c["playlist"]], v))())

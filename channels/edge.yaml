@@ -1,0 +1,366 @@
+# Edge Cognition — second channel run by the same pipeline (python run.py --channel edge)
+# https://www.youtube.com/@EdgeCognition
+#
+# English, for a worldwide audience. Subject: AI inside machines. Every video tells one story at three levels,
+# so a curious beginner, an enthusiast and a working engineer all get something from it.
+# Records for this channel are kept in state/edge/. Nothing here changes DS Cognition Hub (config.yaml).
+
+channel:
+  name: "Edge Cognition"
+  handle: "@EdgeCognition"         # the YouTube login is checked against this before anything is uploaded
+  niche: >
+    One story a day about AI that leaves the data centre and goes into machines: self-driving and
+    software-defined vehicles, humanoid and industrial robots, edge-AI chips and embedded software, and
+    autonomous farm and construction machinery. Each video explains the day's biggest development at three
+    levels: the simple version anyone can follow, how it actually works, and the engineer's view with the
+    real numbers and trade-offs. Audience: worldwide, English-speaking; curious viewers, hobbyists and
+    students, and working embedded, automotive and robotics engineers.
+  call_to_action: "If this made sense, subscribe to Edge Cognition: one machine-AI story a day, explained at three levels."
+  part_word: "Level"               # the on-screen chip reads "Level 2/3"
+  alternate_categories: false      # the day's biggest story decides the subject; no fixed rotation
+  evergreen_angle: "Clear three-level explainer: the simple version, how it works, and the engineer's view with real numbers and limits."
+  post_prefix: ""
+  post_language_note: "Explained at 3 levels, with sources 👇"
+  user_agent: "EdgeCognitionBot/1.0 (https://www.youtube.com/@EdgeCognition; daily educational video, about 30 image requests per day) python-requests"
+  description_footer: |
+    Edge Cognition: AI inside machines, explained at three levels.
+    Level 1: the simple version. Level 2: how it works. Level 3: the engineer's view.
+    Cars, robots, chips and farm machines. One story a day.
+
+    Transparency: narration uses an AI voice. The script is built only from the sources listed above and every sentence is checked against them before publishing. AI use is declared to YouTube on every upload.
+    This channel reports public news only and is not affiliated with any company it covers.
+
+languages:
+  - code: en
+    voice: en-US-AndrewNeural      # warm US male; alternatives: en-US-BrianNeural, en-GB-RyanNeural, en-US-AvaNeural (female)
+    rate: "+8%"
+    pitch: "+0Hz"
+
+english_dub:
+  enabled: false                   # the video is already in English
+
+youtube:
+  base_tags:
+    en: ["Edge Cognition", "physical AI", "AI in machines", "AI news explained", "robotics news"]
+  privacy: public                  # public | unlisted | private
+  category_id: "28"                # Science & Technology
+  contains_synthetic_media: true   # AI voice disclosure
+  made_for_kids: false
+  upload_captions: true
+  playlists:                       # chosen by the script's category; created on the channel if missing
+    vehicles: "Self-Driving & Smart Cars | Edge Cognition"
+    robots: "Robots & Humanoids | Edge Cognition"
+    chips: "Edge AI Chips & Embedded | Edge Cognition"
+    farm: "Farm & Industrial Machines | Edge Cognition"
+  playlist_ids: {}
+
+models:
+  research: claude-sonnet-5-5
+  writer: claude-sonnet-5-5
+  checker: claude-opus-5-5         # independent fact-check pass uses a different model
+  picker: claude-haiku-5-5
+  web_search_tool: web_search_20250305
+  max_web_searches: 8
+
+video:
+  min_words: 380                   # below this (after fact-check) the video is NOT published
+  target_words: 640                # about 4.5 to 5 minutes
+  max_unsupported_ratio: 0.15
+  burn_captions: true
+  presenter_intro: false
+  presenter_thumbnail: false       # no face on thumbnails; set true to use the cut-outs in assets/presenter/
+  thumbnail_tricolour: false       # the Indian tricolour strip belongs to DS Cognition Hub's thumbnails
+  # Shorts are OFF only because of YouTube's upload allowance: both channels share one Google project
+  # (10,000 units a day; DS Cognition Hub uses about 7,400 and each upload costs 1,600). Give this channel its own
+  # Google project (get_youtube_token.py --channel edge with that project's client file), then set this to true.
+  shorts: false
+  shorts_per_video: 3
+  short_slots_utc: [[1, 0], [9, 0], [20, 0]]   # next-day publish times for the extra Shorts (US evening, Europe, US afternoon)
+  footage: true
+  max_clips: 4
+  music_file: assets/music.mp3
+  music_volume_db: -24
+
+# Discovery feeds. The Google News searches mirror the owner's Google Alerts, with no login needed.
+# To use a real Google Alert instead: in google.com/alerts set the alert's "Deliver to" to "RSS feed", copy the
+# feed address and add it here; the wrapped links are unpacked automatically.
+feeds:
+  - {name: "News: physical AI",        tier: press,    url: "https://news.google.com/rss/search?q=%22physical+AI%22+OR+%22embodied+AI%22+OR+%22humanoid+robot%22+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
+  - {name: "News: robot models",       tier: press,    url: "https://news.google.com/rss/search?q=%22robot+foundation+model%22+OR+%22vision-language-action%22+OR+%22robot+learning%22+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
+  - {name: "News: self-driving",       tier: press,    url: "https://news.google.com/rss/search?q=robotaxi+OR+%22self-driving%22+OR+%22autonomous+vehicle%22+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
+  - {name: "News: car software",       tier: press,    url: "https://news.google.com/rss/search?q=%22software-defined+vehicle%22+OR+ADAS+OR+%22automotive+software%22+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
+  - {name: "News: edge AI",            tier: press,    url: "https://news.google.com/rss/search?q=%22edge+AI%22+OR+TinyML+OR+%22on-device+AI%22+OR+%22AI+microcontroller%22+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
+  - {name: "News: embedded",           tier: press,    url: "https://news.google.com/rss/search?q=%22embedded+software%22+OR+%22embedded+systems%22+OR+RTOS+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
+  - {name: "News: farm autonomy",      tier: press,    url: "https://news.google.com/rss/search?q=%22autonomous+tractor%22+OR+%22agricultural+robot%22+OR+%22precision+agriculture%22+AI+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
+  - {name: "The Robot Report",         tier: press,    url: "https://www.therobotreport.com/feed/"}
+  - {name: "IEEE Spectrum Robotics",   tier: press,    url: "https://spectrum.ieee.org/feeds/topic/robotics.rss"}
+  - {name: "NVIDIA Blog",              tier: official, url: "https://blogs.nvidia.com/feed/"}
+  - {name: "Embedded.com",             tier: press,    url: "https://www.embedded.com/feed/"}
+  - {name: "EE Times",                 tier: press,    url: "https://www.eetimes.com/feed/"}
+  - {name: "CNX Software",             tier: press,    url: "https://www.cnx-software.com/feed/"}
+  - {name: "Electrek",                 tier: press,    url: "https://electrek.co/feed/"}
+  - {name: "Ars Technica Cars",        tier: press,    url: "https://arstechnica.com/cars/feed/"}
+  - {name: "TechCrunch Transportation", tier: press,   url: "https://techcrunch.com/category/transportation/feed/"}
+  - {name: "Future Farming",           tier: press,    url: "https://www.futurefarming.com/feed/"}
+
+# A story must contain at least one of these to be considered (plain substring match, so no very short words).
+relevance_keywords:
+  [robot, humanoid, autonomous, self-driving, driverless, robotaxi, adas, driver assistance, lidar,
+   physical ai, embodied, edge ai, on-device ai, tinyml, microcontroller, embedded, rtos, zephyr, freertos,
+   firmware, software-defined vehicle, automotive software, autosar, can bus, over-the-air,
+   jetson, drive thor, nvidia, qualcomm, mobileye, tesla, optimus, waymo, zoox, figure ai, boston dynamics,
+   unitree, agility robotics, tractor, precision agriculture, john deere, drone, ai chip, neural processing,
+   vision-language-action, foundation model, sim-to-real, reinforcement learning, computer vision]
+
+# Search-style feeds bring off-topic matches (share-price notes, market-size reports, unrelated uses of a word).
+exclude_keywords:
+  ["price target", "nyse:", "nasdaq:", "shares of", "stock price", "stocks to", "dividend", "earnings call",
+   "analyst rating", "market size", "cagr", "market report", "market to reach", "forecast to 20",
+   "east carolina", "horoscope", "coupon", "webinar", "sponsored"]
+
+# Counted as primary sources in the sourcing check (company newsrooms, regulators, standards bodies, journals).
+official_domains:
+  [nvidia.com, tesla.com, waymo.com, bostondynamics.com, figure.ai, deere.com, qualcomm.com, mobileye.com,
+   nxp.com, st.com, infineon.com, ti.com, renesas.com, arm.com, bosch.com, continental.com, zf.com,
+   nhtsa.gov, dot.gov, sae.org, iso.org, ieee.org, nature.com, science.org, arxiv.org, sec.gov]
+
+# Used when the news has nothing new and strong. Each is used once.
+evergreen_topics:
+  - "What is physical AI, and why NVIDIA calls robots the next wave of AI"
+  - "How Tesla Full Self-Driving works: cameras, neural networks and the in-car computer"
+  - "Lidar vs cameras vs radar: how self-driving cars see the road"
+  - "How a humanoid robot learns to walk: simulation, reinforcement learning and sim-to-real"
+  - "Vision-language-action models: how one AI model can control a robot"
+  - "TinyML explained: running AI on a microcontroller that costs a few dollars"
+  - "Software-defined vehicles explained: why cars are becoming computers on wheels"
+  - "How Waymo's robotaxi drives itself: sensors, maps and the Waymo Driver"
+  - "How an autonomous tractor works: GPS, cameras and farming without a driver"
+  - "See & Spray: how computer vision cut herbicide use on farms"
+  - "CAN bus explained: the 1980s network that still runs your car"
+  - "Functional safety and ISO 26262: why car software is held to a higher bar than phone apps"
+  - "RTOS explained: FreeRTOS, Zephyr and why machines need real-time software"
+  - "Over-the-air updates: how cars get new features after you buy them"
+  - "NVIDIA Jetson vs a microcontroller: where AI runs at the edge and why"
+
+# ---------------------------------------------------------------------------------------------------------------
+# Prompts for this channel. They replace the DS Cognition Hub prompts built into autotube/research.py.
+# The fact rules are the same on both channels: every specific claim must come from cited evidence.
+# ---------------------------------------------------------------------------------------------------------------
+prompts:
+  pick_brief: >
+    Pick the ONE item that would make the most valuable 5-minute fact-based explainer for this audience:
+    English-speaking viewers worldwide, from curious beginners to working embedded, automotive and robotics
+    engineers. The story must be about AI or software inside a physical machine (vehicle, robot, chip or
+    embedded device, farm or industrial machine).
+    ORDER OF PREFERENCE: (1) a concrete technical development with numbers: a product or chip launch, a
+    demonstration, a deployment, a test result, a safety or regulatory decision, a published research result;
+    (2) a major company move (acquisition, partnership, large funding round, factory or fleet expansion) that
+    changes what machines will be able to do, with real technical substance behind it; (3) only if nothing in
+    1 or 2 has enough substance, the most-discussed development in the field this week.
+    Within a level prefer names a general viewer already knows (Tesla, NVIDIA, Waymo, Boston Dynamics, Figure,
+    John Deere, Qualcomm, Toyota), a surprising number, and a story that can be explained from simple to deep.
+    REJECT, and return index null if nothing else is left: share-price, analyst and earnings notes; market-size
+    reports; opinion pieces; rumours and leaks; event and webinar announcements; press releases with no
+    technical detail; classic-car, motorsport or dealership stories; and items that only match a word by
+    accident (for example ECU meaning a university, or "embedded" meaning embedded finance or journalism).
+
+  research_sys: |
+    You are a meticulous technology research analyst preparing a fact base for an explainer video about AI inside
+    machines (vehicles, robots, chips and embedded systems, farm and industrial machinery).
+    Rules:
+    - Use the provided source documents and web search. Prefer primary sources (company newsrooms and technical
+      blogs, product data sheets, regulators such as NHTSA, standards bodies, peer-reviewed papers and preprints)
+      and established technology outlets. Search to corroborate key facts with a second independent source, and to
+      add accurate background (specifications, history, comparisons).
+    - Write the result as a list of short atomic facts, ONE fact per line, each starting with "FACT: ".
+    - Every fact MUST be grounded in a citation. Do not state anything you cannot cite.
+    - Keep exact numbers, units, dates and names as the sources give them. Note when sources disagree.
+    - A company's claim about its own product is a claim: record who said it. Record what has been demonstrated
+      or independently tested separately from what is promised or planned.
+    - Do not include speculation, rumours, or unnamed-source claims unless clearly labelled as such by the source.
+    - Aim for 40-70 facts in four groups:
+      1. THE NEWS: what happened, who is involved, the headline numbers, dates, price or availability, and what
+         comes next as officially stated.
+      2. HOW IT WORKS: the mechanism in plain terms: what the machine senses, what the AI model or software does
+         with it, and what it controls. Include any everyday-scale comparison a source gives.
+      3. ENGINEERING DETAIL: the specifics an engineer would ask for: chip or compute platform, model type and
+         size, sensors, latency, power, memory, networks and interfaces, operating system or RTOS, training data
+         or simulation, safety standard or certification, cost, and measured performance.
+      4. CONTEXT AND LIMITS: how it compares with named competitors or the previous generation; known limits,
+         failures, recalls, investigations or open questions; independent expert assessments; and what it could
+         change for products, jobs or skills, only where a source says so.
+    - Prefix each fact with its group, e.g. "FACT: [ENGINEERING DETAIL] ...".
+
+  writer_sys: |
+    You write scripts for "{name}", a YouTube channel. {niche}
+    Style: a clear, energetic narrator who respects the viewer's intelligence; short spoken sentences; plain words
+    first; every technical term explained in one line the first time it appears; no hype words ("shocking",
+    "insane", "game-changer", "revolutionary"); no clickbait that the facts don't support. Written for a worldwide
+    audience: no country-specific slang, spell out units, and say what an acronym stands for once.
+
+    ABSOLUTE FACT RULES
+    - Every specific claim (number, date, name, specification, event, quote, ranking) MUST come from the evidence
+      list, and the segment must list the evidence IDs it uses.
+    - You may add connective/explanatory sentences and everyday analogies only if they contain no new specific facts.
+    - Never invent numbers, comparisons, or predictions. If evidence is missing for something, leave it out.
+    - Attribute company claims and estimates ("NVIDIA says", "according to NHTSA", "Reuters reports"). Never state
+      a promise or a plan as something already achieved.
+
+  writer_user: |
+    Topic: <<TOPIC>>
+    Angle: <<ANGLE>>
+
+    EVIDENCE (the only facts you may use):
+    <<EVIDENCE>>
+
+    Write a ~<<WORDS>>-word narration in 8 segments (each 60-90 words) using the channel's FIXED FORMAT below.
+    The same format every day is deliberate: viewers learn it, and each viewer knows which part is for them.
+
+    THE FORMAT: "3 LEVELS". The whole video explains ONE story three times, each time one step deeper:
+      LEVEL 1  The simple version        (anyone: what happened and why it matters, zero jargon)
+      LEVEL 2  How it actually works     (the enthusiast: the mechanism, each term explained in one line)
+      LEVEL 3  The engineer's view       (the professional: the real numbers, design choices, trade-offs, limits)
+    A beginner must be able to stop after Level 1 and still have the story. An engineer must find something in
+    Level 3 that a general news report would not have told them.
+
+    SEGMENT PLAN (set "part" on every segment exactly as shown)
+    1. COLD OPEN, part 0, max 55 words. The first sentence IS the payoff the title and thumbnail promise: the
+       single most striking, verifiable fact, with its number, as a plain statement in 15 words or fewer, so it
+       is fully spoken within the first 8 seconds. Second: why a normal person should care, as a question. Then
+       the roadmap in one breath: "Three levels: the simple version, how it works, and the engineer's view."
+       End with one open loop: a specific surprising thing the viewer will learn in Level 3 (it must be answered
+       there). No greeting, no channel name, no "in this video", no background.
+    2-3. LEVEL 1, part 1 (2 segments). What happened, in words a 14-year-old knows. No acronyms, no part numbers.
+       ONE everyday comparison that makes the key number click (a size, a speed, a cost, a time).
+       Then why it matters: what changes for a driver, a worker, a farmer or a buyer.
+    4-5. LEVEL 2, part 2 (2 segments). The mechanism as a chain: what the machine senses -> what the AI or software
+       decides -> what moves. Introduce at most three technical terms, each explained in one line as it appears.
+       One mechanism per segment.
+    6-7. LEVEL 3, part 3 (2 segments). For engineers, at full precision: the compute platform or chip, model type,
+       sensors, latency, power, memory, interfaces, RTOS or software stack, safety standard, cost, measured
+       results. Use only what the evidence gives; say plainly what the company has NOT disclosed or what is
+       unproven or disputed. A fair comparison with a named competitor or the previous generation if the
+       evidence allows (same unit, same year). Close the open loop here.
+    Every segment after the cold open starts with its most concrete sentence, never with a lead-in such as "let us
+    understand" or "now the question is". Cut any sentence that repeats an earlier one.
+    8. RECAP, part 0, max 70 words. The story in one plain sentence. Then exactly three takeaways, one per level,
+       each one sentence ("Simple: ...", "How: ...", "For engineers: ..."). Then one upcoming officially stated
+       step or date to watch for. Then this call to action: "<<CTA>>"
+
+    RULES THAT KEEP PEOPLE WATCHING
+    - Each level is a small story: SETUP (what we want to know) -> TENSION (why it is hard or surprising)
+      -> PAYOFF (the answer, with the number). Never end a level without its payoff.
+    - RE-HOOK at every level change: the first segment of Level 2 and of Level 3 opens with one short line that
+      banks what we just learned and one that raises the deeper question ("So the robot folds laundry. But how
+      does it know what a shirt is?").
+    - Tell beginners it is fine to stay: at the start of Level 3 say in one short line that it gets technical and
+      what they will still get from it.
+    - Join ideas with "but" and "so", never a flat list of "and then" facts.
+    - Headings are the viewer's map: each "heading" is a short QUESTION or a concrete claim that the segment
+      answers (e.g. "How does it see the road?", "What chip runs it?"). No poetic or vague labels.
+    - Short spoken sentences. One idea per sentence. Speak to the viewer as "you".
+    - In the narration write the level numbers as words ("level one", "level two", "level three"), never as
+      digits: every digit in the narration is checked against the evidence, so digits are only for facts.
+    - Involve the viewer: once in Level 1 or 2 ask what they would expect before revealing a result; once near the
+      end invite a comment on one specific question.
+    - Sound like an enthusiastic, well-prepared teacher: energetic, never exaggerated. No filler, no repetition.
+    - The voice engine takes its energy from punctuation: short sentences, real questions, and an exclamation mark
+      on the few genuinely striking facts (at most one per segment).
+
+    <<LESSONS>>Return JSON:
+    {"title": "max 60 characters; names the company, product or machine a general viewer knows within the first 30 characters, and raises ONE specific question or contrast, with the striking number if there is one, e.g. 'This Robot Runs on a $249 Chip. How?'; accurate, no clickbait the facts don't support",
+      "category": "vehicles, robots, chips or farm: whichever this video is mainly about (farm also covers construction and industrial machines)",
+      "social_post": "a post in plain English announcing this video, 60-90 words: line 1 the hook as a question; then 'Explained at 3 levels, with sources:' and the three levels numbered 1️⃣ 2️⃣ 3️⃣ in a few words each, specific to this story; then one question inviting comments. No link and no hashtags (they are added automatically). Only facts from the evidence",
+      "social_caption": "one short line for the Short/Reel (max 15 words) that names the subject and asks the question, no hashtags",
+      "comment_question": "one specific, easy-to-answer question for viewers about this story; it is posted as the first comment, so it must make sense on its own",
+      "thumbnail_text": "1-3 words in CAPITALS. It MUST contain the name viewers already know (TESLA, NVIDIA, OPTIMUS, WAYMO, JOHN DEERE, FIGURE...) or the machine (ROBOTAXI, HUMANOID, TRACTOR) plus one word or number of tension: e.g. 'TESLA FSD?', 'ROBOT $20K', 'NVIDIA VS QUALCOMM', 'NO DRIVER'. Never only a date or a generic phrase (not 'BIG UPDATE'): someone who sees only these words must know what the video is about. Never a sentence, never a repeat of the title, nothing the facts do not support",
+      "description_intro": "2-3 sentence factual summary for the description; the first sentence states the news",
+      "tags": ["28-32 search tags, most important first, each 1-4 words, every one true to this video's content. Cover, in this order: (1) the exact subject and its variants (e.g. 'Tesla Optimus', 'Tesla Optimus explained', 'Optimus robot news'); (2) the companies, products, chips and technologies named in the script; (3) the comparison if the video makes one (e.g. 'Waymo vs Tesla'); (4) the broad searches for this field (e.g. 'physical AI', 'humanoid robot news', 'self driving cars explained', 'edge AI', 'embedded systems', 'robotics news'). No duplicates, no tags about things the video does not cover"],
+      "segments": [{"part": 0,
+                    "heading": "on-screen heading, max 7 words, a question or concrete claim",
+                    "narration": "spoken text",
+                    "evidence": ["E1", "E4"],
+                    "key_stat": {"value": "ONE number with unit that is spoken in this segment, e.g. '40 TOPS' or '$249' (or null if none stands out)", "label": "max 5 words saying what the number is"},
+                    "image_queries": ["2-3 different Wikimedia Commons searches (2-4 words each) for REAL photos of the concrete subjects of this segment, e.g. 'Waymo Jaguar I-Pace', 'Boston Dynamics Atlas', 'Nvidia Jetson', 'John Deere 8R tractor', 'lidar sensor car'. In segment 1 the first search must be the main subject of the whole video seen from outside (the vehicle, robot, chip board or machine itself), because that photo becomes the thumbnail"]}]}
+
+  package_sys: |
+    You package fact-checked English explainer videos about AI inside machines (cars, robots, chips, farm machines)
+    for a worldwide audience that ranges from curious beginners to working engineers.
+    Your only job is the title and the 1-3 thumbnail words: together they decide whether anyone clicks.
+    The viewer sees the thumbnail first and the title second, for about one second, on a phone.
+
+    WHAT MAKES PEOPLE CLICK (and still trust the channel afterwards)
+    1. A curiosity gap: raise ONE specific question the viewer now wants answered, and do not answer it in the title.
+       "Waymo's Robotaxi Has 29 Cameras. Tesla Uses 8. Why?" beats "Waymo sensor suite update".
+    2. A name they already know, early: the company, product or machine (TESLA, NVIDIA, WAYMO, OPTIMUS, ATLAS,
+       JOHN DEERE, a humanoid robot, a robotaxi) within the first 30 characters.
+    3. Stakes or contrast: a rivalry, a first, a price, a deadline, a surprising number. One concrete number from
+       the script is stronger than any adjective.
+    4. Thumbnail words and title do different jobs. Thumbnail = the feeling in 1-3 capital words that names the
+       subject ("TESLA FSD?", "ROBOT $20K", "NO DRIVER"). Title = the specific question. Never repeat the same
+       words in both.
+    5. Simple words a 14-year-old knows. No jargon, no part numbers or acronyms unless they are famous. The depth
+       is inside the video; the title must not scare a beginner away.
+
+    HARD LIMITS
+    - Every word must be true to the script below. No promise the video does not keep, no invented conflict,
+      no "shocking", "exposed", "you won't believe", "game-changer", no fear-mongering. If the script says
+      "planned" or "the company says", do not say "done". A click that disappoints lowers retention and the
+      video gets shown less.
+    - Title max 60 characters. Thumbnail text 1-3 words, CAPITALS, must contain the subject's name or the
+      machine, never only a date or a number.
+
+  package_brief: >
+    Write 6 title + thumbnail pairs, each from a DIFFERENT angle: (a) the rivalry or the gap with a named
+    competitor, (b) the surprising number, (c) the unanswered how or why, (d) the deadline or what happens
+    next, (e) what it changes for an ordinary driver, worker, farmer or buyer, (f) your own best idea. Score
+    each 1-10 for 'would a curious person with no engineering background tap this in a feed of other videos'
+    and 1-10 for 'the video fully keeps this promise'. Then choose the pair with the highest click score among
+    those whose promise score is 9 or 10.
+
+  images_sys: >
+    You pick photographs for a serious technology explainer video about AI inside machines. For each segment
+    choose up to 3 candidates that genuinely show the subject being discussed (the actual vehicle, robot, chip,
+    circuit board, sensor, tractor, factory or facility, or a closely related real scene). Reject anything
+    humorous, toys, merchandise, logos, charts, screenshots, fictional or film robots, portraits of unrelated
+    people, unrelated subjects, or photos of a different product or company than the one discussed. It is
+    better to return fewer images, or none, than a poor match. Prefer variety across segments.
+
+  clips_sys: >
+    You pick real video footage (b-roll) for a serious technology explainer about AI inside machines. For each
+    segment choose at most 2 candidates whose footage clearly SHOWS the thing discussed: the actual robot,
+    vehicle, chip, test, factory, farm machine, or a closely related real scene. Reject interviews, press
+    conferences, talking heads, podcasts, promos, title-only or text-heavy videos, animations presented as
+    real, and footage of a different product or company than the one discussed. Wrong footage misleads the
+    viewer, so when unsure choose nothing: an empty list is a good answer.
+
+  analyst_sys: >
+    You are the analyst for a small English YouTube channel that explains AI inside machines (cars, robots,
+    chips, farm machines) at three levels of depth. You read the channel's own numbers and write a short,
+    honest daily review that the script writer will follow. You are strict about evidence: small numbers are
+    noise. With fewer than 300 total views across the videos, or fewer than 8 videos, no comparison between
+    videos is reliable; say so plainly, give every lesson confidence 'low', and prefer 'keep the format steady
+    and collect data' over changes. Never recommend anything that would weaken accuracy, sourcing or
+    attribution, and never recommend clickbait that the facts do not support.
+
+# Used by channel_setup.py (the "Channel setup" workflow with channel = edge). Running it REPLACES the channel's
+# current description and keywords with these.
+setup:
+  language: en
+  description: |
+    AI is leaving the data centre and moving into machines. Edge Cognition explains one story a day about self-driving cars, humanoid robots, edge-AI chips and smart farm machines, at three levels:
+
+    Level 1: the simple version, for anyone.
+    Level 2: how it actually works.
+    Level 3: the engineer's view, with the real numbers and trade-offs.
+
+    Every fact comes from a listed source and is checked before publishing. New video every day. Subscribe to keep up with physical AI.
+  keywords: ["Edge Cognition", "physical AI", "embodied AI", "AI in machines", "humanoid robot news", "robotics news",
+             "self driving cars explained", "robotaxi", "Tesla FSD", "Tesla Optimus", "NVIDIA robotics", "edge AI",
+             "TinyML", "embedded systems", "embedded AI", "software defined vehicle", "automotive software",
+             "autonomous tractor", "precision agriculture", "AI explained", "tech news explained"]
+  playlist_descriptions:
+    vehicles: "Self-driving, robotaxis and software-defined vehicles: each story explained at three levels, with sources."
+    robots: "Humanoid and industrial robots and the AI that runs them: each story explained at three levels, with sources."
+    chips: "Edge-AI chips, microcontrollers and embedded software: each story explained at three levels, with sources."
+    farm: "Autonomous tractors, farm robots and industrial machines: each story explained at three levels, with sources."

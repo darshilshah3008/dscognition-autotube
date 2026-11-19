@@ -20,9 +20,9 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
 from . import research, youtube
+from .common import STATE, prompt
 
 log = logging.getLogger("autotube.analysis")
-STATE = Path(__file__).resolve().parent.parent / "state"
 REPORTS = STATE / "reports"
 LESSONS = STATE / "lessons.json"
 METRICS = STATE / "metrics.csv"
@@ -164,7 +164,8 @@ def analyse(cfg: dict, data: dict, prev: dict) -> dict:
         ' "data_gaps": ["what cannot be judged yet and what would make it possible"]}\n'
         "At most 6 lessons. Keep a previous lesson unless the data contradicts it. Viewer comments that ask a "
         "question or point out an error deserve a lesson or an observation.")
-    return research.ask_json(cfg["models"]["writer"], SYS, user, 8000, need=("summary", "lessons"))
+    return research.ask_json(cfg["models"]["writer"], prompt(cfg, "analyst_sys", SYS), user, 8000,
+                             need=("summary", "lessons"))
 
 
 def _markdown(data: dict, rep: dict) -> str:

@@ -319,3 +319,66 @@ themselves via the 16-hour guard). Three layers now ensure one on-time video:
 no run since 12:30 UTC that day). The `concurrency: daily-video` group serialises runs and the guard makes any
 extra scheduled run exit without publishing, so no combination can publish twice. On 18 Nov layer 3 published the
 video at 19:25 IST.
+
+## Second channel: Edge Cognition (added 19 Nov 2026)
+
+The same pipeline now runs a second, separate channel: https://www.youtube.com/@EdgeCognition. It is in English, for
+a worldwide audience, about AI inside machines: self-driving and software-defined vehicles, robots, edge-AI chips
+and embedded software, and farm and industrial machines. Nothing about DS Cognition Hub changed: its prompts,
+settings file, records and daily kit were checked to be identical before and after.
+
+**How a channel is selected.** `python run.py --channel edge` (or the environment variable `AUTOTUBE_CHANNEL=edge`)
+loads `channels/edge.yaml` instead of `config.yaml` and keeps that channel's records in `state/edge/`. With no
+channel given, everything is DS Cognition Hub as before.
+
+| What | DS Cognition Hub | Edge Cognition |
+|---|---|---|
+| Settings | `config.yaml` | `channels/edge.yaml` (also holds this channel's prompts) |
+| Records | `state/` | `state/edge/` |
+| Workflow | Daily video, 13:07 UTC | Daily video (Edge Cognition), 15:07 UTC |
+| Language and voice | Hinglish, hi-IN-MadhurNeural | English, en-US-AndrewNeural |
+| Format | "3 सवाल" | "3 Levels" |
+| YouTube login secret | `YT_REFRESH_TOKEN` | `YT_REFRESH_TOKEN_EDGE` |
+
+**The format: "3 Levels".** One story, told three times, one step deeper each time, so every kind of viewer has a
+part made for them: Level 1, the simple version (no jargon, one everyday comparison); Level 2, how it actually
+works (sense, decide, act, each term explained once); Level 3, the engineer's view (chip, sensors, latency, power,
+safety standard, cost, what is not disclosed or not proven). Cold open with the striking number first, recap with
+one takeaway per level. The on-screen chip reads "Level 2/3". Fact rules are the same as on DS Cognition Hub, with
+one addition: a company's claim about its own product is always attributed, and a plan is never told as done.
+
+**News sources.** Seven Google News searches that mirror the owner's Google Alerts (physical AI, robot models,
+self-driving, car software, edge AI, embedded, farm autonomy), plus The Robot Report, IEEE Spectrum, NVIDIA Blog,
+Embedded.com, EE Times, CNX Software, Electrek, Ars Technica, TechCrunch and Future Farming. Search feeds bring
+off-topic matches, so `exclude_keywords` drops share-price and market-report items and the topic picker is told to
+reject accidental word matches. A real Google Alert can be added too: set its "Deliver to" to "RSS feed" in
+google.com/alerts and paste the feed address under `feeds`. To see what the feeds return without making a video:
+Actions, "Daily video (Edge Cognition)", Run workflow, tick `check_feeds` (free).
+
+**To switch it on** (once, on the owner's computer):
+
+    cd ~/dscognition-autotube && git pull
+    python get_youtube_token.py "E:/client_secret.json.json" --channel edge --save
+
+In the browser choose the Google account that owns Edge Cognition, then the Edge Cognition channel, and tick every
+box. The script must print `Correct channel.` It stores `YT_CLIENT_ID_EDGE`, `YT_CLIENT_SECRET_EDGE` and
+`YT_REFRESH_TOKEN_EDGE`. Until that secret exists, the scheduled run stops at its first step and spends nothing.
+
+**Wrong-channel protection.** `channels/edge.yaml` names the handle `@EdgeCognition`. Before any paid step, and
+before channel setup, the login is checked against it; a login for another channel stops the run with nothing
+uploaded. The setup workflow never falls back from one channel's login to the other's.
+
+**Shorts and the YouTube allowance.** Both channels currently share one Google project, which allows 10,000 units a
+day; an upload costs 1,600. DS Cognition Hub uses about 7,400 (one video and three Shorts), which leaves room for
+one Edge Cognition video (about 2,200) and nothing else. So Shorts are off for Edge Cognition (`video.shorts:
+false`). To turn them on, create a second Google Cloud project with the YouTube Data API and its own OAuth client,
+run `get_youtube_token.py` with that project's client file and `--channel edge --save`, then set `shorts: true`.
+The Edge run is scheduled after the DS run so that, if the allowance ever runs short, DS Cognition Hub is not the
+one that fails.
+
+**Still manual / not done.** Channel description and keywords: Actions, "Channel setup", channel = `edge`
+(this replaces what the channel has now; there is no banner for this channel yet). No Facebook posting for this
+channel. No Claude-side evening check yet; GitHub's two timers are the only start.
+
+**Running it by hand.** Actions, "Daily video (Edge Cognition)", Run workflow. `dry_run` is ticked by default
+there: it makes the whole video and keeps it as a download without uploading. Untick it to publish.

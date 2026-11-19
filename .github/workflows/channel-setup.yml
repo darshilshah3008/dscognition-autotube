@@ -6,6 +6,9 @@ on:
       task:
         description: "all = full channel setup, links = only fix the X link in descriptions, analysis = print the daily analysis"
         default: "all"
+      channel:
+        description: "Leave empty for DS Cognition Hub. Type edge for Edge Cognition (replaces that channel's description and keywords)."
+        default: ""
 
 permissions:
   contents: read
@@ -25,9 +28,11 @@ jobs:
           pip install -r requirements.txt
       - name: Apply channel settings
         env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          AUTOTUBE_CHANNEL: ${{ inputs.channel }}
+          YT_CLIENT_ID: ${{ inputs.channel == 'edge' && secrets.YT_CLIENT_ID_EDGE || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ inputs.channel == 'edge' && secrets.YT_CLIENT_SECRET_EDGE || secrets.YT_CLIENT_SECRET }}
+          # each channel has its own login and there is no fallback from one to the other
+          YT_REFRESH_TOKEN: ${{ inputs.channel == 'edge' && secrets.YT_REFRESH_TOKEN_EDGE || inputs.channel == '' && secrets.YT_REFRESH_TOKEN || '' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SETUP_TASK: ${{ inputs.task }}
         run: python channel_setup.py

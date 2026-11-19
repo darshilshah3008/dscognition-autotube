@@ -1,0 +1,126 @@
+name: Daily video (Edge Cognition)
+
+# Second channel: https://www.youtube.com/@EdgeCognition (English, AI inside machines, "3 levels" format).
+# Settings: channels/edge.yaml. Records: state/edge/. It runs AFTER the DS Cognition Hub video on purpose:
+# both channels share one Google project's daily YouTube allowance, so if that ever runs short, it is this
+# run that stops, not the DS Cognition Hub one.
+
+on:
+  schedule:
+    - cron: "7 15 * * *"         # 15:07 UTC = 10:07 New York, 15:07 London, 20:37 IST; public about 30 minutes later
+    - cron: "37 15 * * *"        # retry in case GitHub's timer is late; the 16-hour guard in run.py skips the extra one
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional: force a topic"
+        required: false
+      dry_run:
+        description: "Render only, do not upload"
+        type: boolean
+        default: true
+      check_feeds:
+        description: "Only list what the news feeds return (free, no video)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: daily-video-edge
+  cancel-in-progress: false
+
+permissions:
+  contents: write                # to save state/edge/
+
+env:
+  AUTOTUBE_CHANNEL: edge
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Is the channel's YouTube login in place?
+        id: ready
+        env:
+          TOKEN: ${{ secrets.YT_REFRESH_TOKEN_EDGE }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          CHECK_FEEDS: ${{ inputs.check_feeds }}
+        run: |
+          if [ -z "$TOKEN" ] && [ "$DRY_RUN" != "true" ] && [ "$CHECK_FEEDS" != "true" ]; then
+            echo "::notice::YT_REFRESH_TOKEN_EDGE is not set, so nothing can be uploaded. Skipping before any paid step. Run: python get_youtube_token.py client_secret.json --channel edge --save"
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.ready.outputs.go == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.ready.outputs.go == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: System packages
+        if: steps.ready.outputs.go == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b
+
+      - name: Python packages
+        if: steps.ready.outputs.go == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Make video
+        if: steps.ready.outputs.go == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # the login is this channel's own; the Google app may be shared with DS Cognition Hub or separate
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_EDGE || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_EDGE || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_EDGE }}
+          FORCE_TOPIC: ${{ inputs.topic }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          CHECK_FEEDS: ${{ inputs.check_feeds }}
+        run: |
+          if [ "$CHECK_FEEDS" = "true" ]; then python run.py --check-feeds; exit 0; fi
+          ARGS=""
+          if [ "$DRY_RUN" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ -n "$FORCE_TOPIC" ]; then
+            python run.py $ARGS --topic "$FORCE_TOPIC"
+          else
+            python run.py $ARGS
+          fi
+
+      - name: Daily kit (post texts, script and the Short)
+        if: always() && steps.ready.outputs.go == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-kit-edge
+          path: out/**/kit/**
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Keep outputs for 7 days (video, script, evidence, fact-check report)
+        if: always() && steps.ready.outputs.go == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: edge-run-${{ github.run_id }}
+          path: |
+            out/**/report.json
+            out/**/evidence.json
+            out/**/script_*.json
+            out/**/meta.json
+            out/**/*.mp4
+            out/**/thumb_*.jpg
+            out/**/captions_*.srt
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Save publish history
+        if: success() && steps.ready.outputs.go == 'true'
+        run: |
+          git config user.name "autotube-bot"
+          git config user.email "autotube-bot@users.noreply.github.com"
+          git add state/edge/ || true
+          git diff --cached --quiet || (git commit -m "history (edge): $(date -u +%F)" && git pull --rebase && git push)

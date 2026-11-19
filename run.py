@@ -5,6 +5,7 @@
   python run.py --dry-run            # everything except the upload
   python run.py --topic "Gaganyaan"  # force a topic (researched via web search)
   python run.py --offline tests/sample_script.json --dry-run --fake-tts   # render test, no network/APIs
+  python run.py --channel edge       # a second channel: settings in channels/edge.yaml, records in state/edge/
 """
 from __future__ import annotations
 
@@ -17,8 +18,11 @@ from pathlib import Path
 
 from rapidfuzz import fuzz
 
-from autotube import analysis, dub, render, research, sources, tts, visuals
-from autotube.common import OUT, domain, is_official, load_config, log, setup_logging
+if "--channel" in sys.argv[:-1]:   # before autotube is imported: the channel decides the settings file and state folder
+    os.environ["AUTOTUBE_CHANNEL"] = sys.argv[sys.argv.index("--channel") + 1]
+
+from autotube import analysis, dub, render, research, sources, tts, visuals  # noqa: E402
+from autotube.common import OUT, STATE, domain, is_official, load_config, log, setup_logging  # noqa: E402
 
 CLIPS: list[list[dict]] = []   # real footage per segment, filled in main() (empty = stills only)
 
@@ -92,7 +96,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     # segment, never before it: the first 30 seconds must deliver what the title and thumbnail promised.
     clips = render.presenter_clips() if cfg["video"].get("presenter_intro", True) else []
     presenter = clips[datetime.now(timezone.utc).toordinal() % len(clips)] if clips else None
-    part_word = "सवाल" if lang == "hi" else "Question"
+    part_word = cfg["channel"].get("part_word") or ("सवाल" if lang == "hi" else "Question")
     n_parts = max([int(s.get("part") or 0) for s in script["segments"]] + [0])
     for i, seg in enumerate(script["segments"]):
         mp3 = wd / f"seg_{i:02d}.mp3"
@@ -147,12 +151,13 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     full_srt = wd / f"captions_{lang}.srt"
     tts.write_srt(all_cues, full_srt)
     first_img = next((g for seg_imgs in images for g in seg_imgs), None)
-    cuts = render.presenter_cutouts()
+    cuts = render.presenter_cutouts() if cfg["video"].get("presenter_thumbnail", True) else []
     # same rotation as the intro clip, so 01_suit.png goes with 01_suit.mp4
     day = datetime.now(timezone.utc).toordinal()
     cut = cuts[day % len(cuts)] if cuts else None   # outfit; the layout shifts by one each full outfit cycle
     thumb = render.thumbnail(script["thumbnail_text"], first_img, cfg["channel"]["name"], wd / f"thumb_{lang}.jpg",
-                             presenter=cut, variant=(day + day // max(1, len(cuts))) % 6)
+                             presenter=cut, variant=(day + day // max(1, len(cuts))) % 6,
+                             tricolour=cfg["video"].get("thumbnail_tricolour", True))
     meta = {"title": script["title"], "tags": script.get("tags", []), "category": script.get("category"),
             "comment": script.get("comment_question"),
             "description": build_description(lang, script, chapters, evidence, images,
@@ -188,8 +193,8 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     return video, thumb, full_srt, meta
 
 
-def write_kit(workdir: Path, stamp: str, lang: str, link: str, short_id: str | None, post: str, cap: str, tags: str,
-              sc: dict, script_en: dict, meta: dict) -> None:
+def write_kit(cfg: dict, workdir: Path, stamp: str, lang: str, link: str, short_id: str | None, post: str, cap: str,
+              tags: str, sc: dict, script_en: dict, meta: dict) -> None:
     """The day's ready-to-use pack: post texts, the scripts as plain text, the Short and the English audio.
     Goes into the run's "daily-kit" artifact; the texts are also saved in state/posts/ so they can be read
     on GitHub without downloading anything."""
@@ -198,7 +203,10 @@ def write_kit(workdir: Path, stamp: str, lang: str, link: str, short_id: str | N
     kit.mkdir(parents=True, exist_ok=True)
     short_link = f"https://youtube.com/shorts/{short_id}" if short_id else "(no Short today)"
     x_text = (script_en.get("social_caption") or script_en["title"]).strip()
-    x_post = f"🇮🇳 {x_text}\n\nVideo (Hindi, English subtitles) 👇\n{link}\n\n{' '.join(tags.split()[:3])}"
+    ch = cfg["channel"]
+    x_post = (f"{ch.get('post_prefix', '🇮🇳 ')}{x_text}\n\n"
+              f"{ch.get('post_language_note', 'Video (Hindi, English subtitles) 👇')}\n{link}\n\n"
+              f"{' '.join(tags.split()[:3])}")
     reel = f"{cap}\n\n--- then add this as the FIRST COMMENT on the Reel ---\nFull video here 👉 {link}"
 
     def text(script: dict) -> str:
@@ -209,19 +217,26 @@ def write_kit(workdir: Path, stamp: str, lang: str, link: str, short_id: str | N
 
     files = {"1_facebook_post.txt": post, "2_facebook_reel_caption.txt": reel, "3_x_post.txt": x_post,
              "script_hindi.txt": text(sc), "script_english.txt": text(script_en),
-             "README.txt": (f"DS Cognition Hub daily kit, {stamp}\n\nVideo: {link}\nShort: {short_link}\n\n"
+             "README.txt": (f"{ch['name']} daily kit, {stamp}\n\nVideo: {link}\nShort: {short_link}\n\n"
                             "1_facebook_post.txt       paste as a post on the Facebook Page\n"
                             "2_facebook_reel_caption   upload short.mp4 as a Reel with this caption, then add the comment\n"
                             "3_x_post.txt              paste on X\n"
                             "audio_en.mp3              YouTube Studio -> video -> Languages -> Add language -> English -> "
                             "Audio -> Add\n"
                             "script_hindi.txt, script_english.txt   the full narration, for reference\n")}
+    if lang == "en":   # an English channel has one script and no separate English audio track
+        files.pop("script_hindi.txt")
+        files["README.txt"] = (f"{ch['name']} daily kit, {stamp}\n\nVideo: {link}\nShort: {short_link}\n\n"
+                               "1_facebook_post.txt       paste as a post on Facebook or LinkedIn\n"
+                               "2_facebook_reel_caption   upload short.mp4 as a Reel with this caption, then add the comment\n"
+                               "3_x_post.txt              paste on X\n"
+                               "script_english.txt        the full narration, for reference\n")
     for name, body in files.items():
         (kit / name).write_text(body + "\n", encoding="utf-8")
     for key, name in (("short", "short.mp4"), ("audio_en", "audio_en.mp3")):
         if meta.get(key) and Path(meta[key]).exists():
             shutil.copyfile(meta[key], kit / name)
-    posts = Path(__file__).parent / "state" / "posts"
+    posts = STATE / "posts"
     posts.mkdir(parents=True, exist_ok=True)
     (posts / f"{stamp[:10]}.md").write_text(
         f"# Posts for {stamp[:10]}\n\nVideo: {link}  \nShort: {short_link}\n\n## Facebook post\n\n```\n{post}\n```\n\n"
@@ -281,11 +296,13 @@ def choose_and_research(cfg, hist, forced_topic: str | None, category: str | Non
         pick = research.pick_topic(cfg, cands, [v["topic"] for v in hist["videos"]], category, perf)
         if pick and pick.get("index") is not None and 0 <= pick["index"] < len(cands):
             attempts.append(("news", pick["topic"], pick["angle"], cands[pick["index"]]))
+        eg_angle = cfg["channel"].get("evergreen_angle",
+                                      "Comprehensive fact-based explainer with India vs global comparison.")
         for eg in cfg["evergreen_topics"]:
             if category and is_space(eg) != (category == "space"):
                 continue
             if eg not in hist["used_evergreen"] and not sources.already_covered(eg, hist):
-                attempts.append(("evergreen", eg, "Comprehensive fact-based explainer with India vs global comparison.", None))
+                attempts.append(("evergreen", eg, eg_angle, None))
                 break
         attempts_news = cands
     for kind, topic, angle, cand in attempts:
@@ -311,9 +328,26 @@ def main():
     ap.add_argument("--offline", help="JSON with {topic, script, evidence}: skip research + fact-check")
     ap.add_argument("--topic", help="force a topic")
     ap.add_argument("--langs", default="", help="comma list, e.g. en or en,hi (default: all in config)")
+    ap.add_argument("--channel", default="", help="channel profile, e.g. edge (default: DS Cognition Hub)")
+    ap.add_argument("--check-feeds", action="store_true", help="list what each news feed returns, then stop (free)")
     args = ap.parse_args()
     setup_logging()
     cfg = load_config()
+    log.info("channel: %s", cfg["channel"]["name"])
+    if args.check_feeds:   # no model calls and no upload: only shows which feeds answer and what passes the filter
+        every = []
+        for f in cfg["feeds"]:
+            got = sources.fetch_candidates({**cfg, "feeds": [f]})
+            every += got
+            print(f"{len(got):3d} relevant  {f['name']}")
+        every.sort(key=lambda c: c["score"], reverse=True)
+        print("\nTop candidates the topic picker would see:")
+        for c in every[:30]:
+            print(f"  [{c['score']}] ({c['feed']}) {c['title'][:110]}")
+        return
+    if not args.dry_run and not args.offline and cfg["channel"].get("handle"):
+        from autotube import youtube   # stop now, before any paid step, if the login is for another channel
+        youtube.check_channel(cfg)
     hist = sources.load_history()
     lessons = {"lessons": []}
     # A scheduled start that arrives after a video already went out today (for example after a manual run
@@ -336,7 +370,9 @@ def main():
         kind, topic, evidence, script, src_url = "offline", data["topic"], data["evidence"], data["script"], None
         hindi = data.get("script_hi")
     else:
-        category = None if args.topic else day_category(hist)
+        # DS Cognition Hub alternates defence and space; a profile can switch that off and let the news decide
+        alternate = cfg["channel"].get("alternate_categories", True)
+        category = None if args.topic or not alternate else day_category(hist)
         log.info("today's category: %s", category or "(forced topic)")
         # closed loop: measure what is published, write the daily report, carry its lessons into this video
         lessons = analysis.run(cfg, hist) if os.environ.get("YT_REFRESH_TOKEN") else analysis.previous_lessons()
@@ -420,7 +456,8 @@ def main():
                     log.warning("[%s] short upload failed: %s", lc["code"], e)
             # the question Shorts are scheduled for the next morning and midday (IST), so the channel
             # has something new between two evening videos
-            slots = [(2, 30), (7, 0), (10, 30)]   # UTC = 08:00, 12:30, 16:00 IST
+            slots = [tuple(s) for s in cfg["video"].get("short_slots_utc") or []] \
+                or [(2, 30), (7, 0), (10, 30)]    # UTC = 08:00, 12:30, 16:00 IST
             for n, ex in enumerate(meta.get("shorts_extra") or []):
                 try:
                     link = f"https://youtu.be/{uploads[lc['code']]}"
@@ -455,11 +492,11 @@ def main():
             tags = " ".join("#" + "".join(ch for ch in t.title() if ch.isalnum())
                             for t in script.get("tags", [])[:5] if t.isascii())
             post = (script.get("social_post") or f"{script['title']}\n\n{script.get('description_intro', '')}")
-            post = f"{post.strip()}\n\n{link}\n\n{tags} #DSCognitionHub"
+            post = f"{post.strip()}\n\n{link}\n\n{tags} #{cfg['channel']['name'].replace(' ', '')}"
             cap = (script.get("social_caption") or script["title"]).strip()
-            cap = f"{cap} Full video on YouTube: DS Cognition Hub\n{tags}"
+            cap = f"{cap} Full video on YouTube: {cfg['channel']['name']}\n{tags}"
             try:
-                write_kit(workdir, stamp, lc["code"], link, uploads.get(lc["code"] + "_short"), post, cap, tags,
+                write_kit(cfg, workdir, stamp, lc["code"], link, uploads.get(lc["code"] + "_short"), post, cap, tags,
                           sc, script, meta)
             except Exception as e:
                 log.warning("daily kit not written: %s", e)

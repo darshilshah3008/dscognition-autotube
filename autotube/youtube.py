@@ -29,6 +29,20 @@ def service():
     return build("youtube", "v3", credentials=credentials(), cache_discovery=False)
 
 
+def check_channel(cfg: dict) -> None:
+    """With more than one channel in this repository, a login saved under the wrong secret would publish one
+    channel's video on the other. A profile that names its handle is checked against the login first."""
+    want = (cfg["channel"].get("handle") or "").lstrip("@").lower()
+    if not want:
+        return
+    items = service().channels().list(part="snippet", mine=True).execute().get("items", [])
+    got = [(i["snippet"].get("customUrl") or "").lstrip("@").lower() for i in items]
+    if want not in got:
+        raise RuntimeError(f"this YouTube login controls {got or 'no channel'}, not @{want}: nothing was uploaded. "
+                           "Renew the login with get_youtube_token.py --channel and choose the right channel.")
+    log.info("YouTube login checked: @%s", want)
+
+
 def _clean(s: str) -> str:
     return s.replace("<", "‹").replace(">", "›")
 

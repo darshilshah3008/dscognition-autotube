@@ -6,7 +6,7 @@ import re
 
 import anthropic
 
-from .common import domain, is_official, log, parse_json
+from .common import domain, is_official, log, parse_json, prompt
 
 _client = None
 
@@ -79,6 +79,19 @@ def pick_topic(cfg, candidates: list[dict], recent_topics: list[str], category: 
     listing = "\n".join(f"[{i}] ({c['feed']}, {c['tier']}) {c['title']} — {c['summary'][:250]}"
                         for i, c in enumerate(candidates[:30]))
     sys = ("You are the editor of a YouTube channel. Channel niche: " + cfg["channel"]["niche"])
+    brief = prompt(cfg, "pick_brief", "")
+    if brief:   # channel profile: its own audience and order of preference
+        user = (f"Candidate news items from the last 48 hours:\n{listing}\n\n"
+                f"Topics already covered recently (do not repeat):\n- " + "\n- ".join(recent_topics[-40:] or ["(none)"]) +
+                "\n\n" + brief.strip() + " "
+                + (f"TODAY IS A {category.upper()} DAY: pick only a {category} story; return index null if no "
+                   f"{category} item has enough substance. " if category else "")
+                + ("HOW PAST VIDEOS DID (views so far; a weak signal while there are few videos): "
+                   + "; ".join(performance) + ". Between otherwise similar stories, prefer the kind of subject "
+                   "that got more views per day. " if performance else "") +
+                'Return {"index": <int or null if nothing is suitable>, "topic": "<one-line topic>", '
+                '"angle": "<what the explainer should cover>"}')
+        return ask_json(cfg["models"]["picker"], sys, user, 3000)
     user = (f"Candidate news items from the last 48 hours:\n{listing}\n\n"
             f"Topics already covered recently (do not repeat):\n- " + "\n- ".join(recent_topics[-40:] or ["(none)"]) +
             "\n\nPick the ONE item that would make the most valuable 4-5 minute fact-based explainer for this audience: "
@@ -136,7 +149,8 @@ def research(cfg, topic: str, angle: str, docs: list[dict]) -> list[dict]:
     tools = [{"type": cfg["models"]["web_search_tool"], "name": "web_search", "max_uses": cfg["models"]["max_web_searches"]}]
     blocks = []
     for _ in range(4):  # server tools may pause long turns
-        r = client().messages.create(model=cfg["models"]["research"], max_tokens=16000, system=RESEARCH_SYS,
+        r = client().messages.create(model=cfg["models"]["research"], max_tokens=16000,
+                                     system=prompt(cfg, "research_sys", RESEARCH_SYS),
                                      messages=messages, tools=tools)
         blocks.extend(r.content)
         if r.stop_reason != "pause_turn":
@@ -200,7 +214,7 @@ ABSOLUTE FACT RULES
 
 
 def write_script(cfg, topic: str, angle: str, evidence: list[dict], lessons: str = "") -> dict:
-    sys = WRITER_SYS.format(name=cfg["channel"]["name"], niche=cfg["channel"]["niche"])
+    sys = prompt(cfg, "writer_sys", WRITER_SYS).format(name=cfg["channel"]["name"], niche=cfg["channel"]["niche"])
     words = cfg["video"]["target_words"]
     lessons_block = ("LESSONS FROM THIS CHANNEL'S OWN RESULTS (yesterday's analysis; follow them where they fit this "
                      "topic, but never at the cost of accuracy, sourcing or the format above):\n" + lessons + "\n\n"
@@ -272,6 +286,13 @@ RULES THAT KEEP PEOPLE WATCHING
                 "evidence": ["E1", "E4"],
                 "key_stat": {{"value": "ONE number with unit that is spoken in this segment, e.g. '70 m' or 'Rs 8,240 crore' (or null if none stands out)", "label": "max 5 words saying what the number is"}},
                 "image_queries": ["2-3 different Wikimedia Commons searches (2-4 words each) for REAL photos of the concrete subjects of this segment, e.g. 'PSLV launch', 'Satish Dhawan Space Centre', 'HAL Tejas'. In segment 1 the first search must be the main subject of the whole video seen from outside (the aircraft, rocket, ship or missile itself), because that photo becomes the thumbnail"]}}]}}"""
+    custom = prompt(cfg, "writer_user", "")
+    if custom:   # channel profile: its own format; <<TOKENS>> are filled in here (the text contains JSON braces)
+        user = custom
+        for token, value in (("<<TOPIC>>", topic), ("<<ANGLE>>", angle), ("<<EVIDENCE>>", _ev_block(evidence)),
+                             ("<<WORDS>>", str(words)), ("<<CTA>>", cfg["channel"]["call_to_action"]),
+                             ("<<LESSONS>>", lessons_block)):
+            user = user.replace(token, value)
     return ask_json(cfg["models"]["writer"], sys, user, 24000, need=("title", "segments"))
 
 
@@ -302,6 +323,14 @@ HARD LIMITS
 """
 
 
+PACKAGE_BRIEF = ("Write 6 title + thumbnail pairs, each from a DIFFERENT angle: (a) the gap or race with a rival, "
+                 "(b) the surprising number, (c) the unanswered why, (d) the deadline or what happens next, "
+                 "(e) what it means for an ordinary Indian, (f) your own best idea. Score each 1-10 for "
+                 "'would a curious 18-35 year old Indian tap this in a feed of other videos' and 1-10 for "
+                 "'the video fully keeps this promise'. Then choose the pair with the highest click score among "
+                 "those whose promise score is 9 or 10.\n")
+
+
 def package(cfg, script: dict, lessons: str = "") -> dict:
     """Write six title + thumbnail pairs from different angles, score them, and return the best one.
     The script itself is not changed, so nothing here can add a fact."""
@@ -309,15 +338,10 @@ def package(cfg, script: dict, lessons: str = "") -> dict:
     user = (f"SCRIPT (fact-checked; the only facts you may use):\n{body}\n\n"
             f"Current title: {script.get('title')}\nCurrent thumbnail words: {script.get('thumbnail_text')}\n\n"
             f"{lessons}\n"
-            "Write 6 title + thumbnail pairs, each from a DIFFERENT angle: (a) the gap or race with a rival, "
-            "(b) the surprising number, (c) the unanswered why, (d) the deadline or what happens next, "
-            "(e) what it means for an ordinary Indian, (f) your own best idea. Score each 1-10 for "
-            "'would a curious 18-35 year old Indian tap this in a feed of other videos' and 1-10 for "
-            "'the video fully keeps this promise'. Then choose the pair with the highest click score among "
-            "those whose promise score is 9 or 10.\n"
+            + prompt(cfg, "package_brief", PACKAGE_BRIEF) +
             'Return JSON: {"options": [{"angle": "...", "title": "...", "thumbnail_text": "...", "click": 0, '
             '"promise": 0}], "best": 0, "why": "one sentence"}  ("best" is the index of the chosen option)')
-    out = ask_json(cfg["models"]["writer"], PACKAGE_SYS, user, 6000, need=("options",))
+    out = ask_json(cfg["models"]["writer"], prompt(cfg, "package_sys", PACKAGE_SYS), user, 6000, need=("options",))
     opts = out.get("options") or []
     pick = opts[int(out.get("best", 0))] if opts else {}
     title, thumb = (pick.get("title") or "").strip(), (pick.get("thumbnail_text") or "").strip().upper()
@@ -479,7 +503,7 @@ def choose_images(cfg, listing: list[dict]) -> dict:
            "It is better to return fewer images, or none, than a poor match. Prefer variety across segments.")
     user = ("Segments and candidates:\n" + json.dumps(listing, ensure_ascii=False) +
             '\n\nReturn {"picks": {"<segment index>": [candidate i, ...]}} with the best first.')
-    return ask_json(cfg["models"]["picker"], sys, user, 3000).get("picks", {})
+    return ask_json(cfg["models"]["picker"], prompt(cfg, "images_sys", sys), user, 3000).get("picks", {})
 
 
 def choose_clips(cfg, listing: list[dict]) -> dict:
@@ -491,7 +515,7 @@ def choose_clips(cfg, listing: list[dict]) -> dict:
            "viewer, so when unsure choose nothing: an empty list is a good answer.")
     user = ("Segments and candidates:\n" + json.dumps(listing, ensure_ascii=False) +
             '\n\nReturn {"picks": {"<segment index>": [candidate i, ...]}} with the best first.')
-    return ask_json(cfg["models"]["picker"], sys, user, 3000, need=("picks",)).get("picks", {})
+    return ask_json(cfg["models"]["picker"], prompt(cfg, "clips_sys", sys), user, 3000, need=("picks",)).get("picks", {})
 
 
 # ------------------------------------------------------------------ opening check
