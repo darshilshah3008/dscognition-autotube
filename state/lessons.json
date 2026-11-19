@@ -1,28 +1,35 @@
 {
-  "date": "2026-11-18",
+  "date": "2026-11-19",
   "lessons": [
     {
       "applies_to": "script",
       "lesson": "Keep the current format steady: the topic, the 'where does ISRO stand' comparison, sourced facts and attribution. Do not change anything because of these numbers, and keep collecting data.",
-      "evidence": "9 videos but only 180 total views; the 300-view threshold is not met.",
+      "evidence": "9 videos but only 261 total views; the 300-view threshold is not met.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "title",
       "lesson": "Do not conclude yet that Hindi, English or mixed titles work better. Keep titles that match what the video shows and sources, with no exaggeration.",
-      "evidence": "Starship English title 43 views/12.58% retention vs Hindi title 20 views/23.12% retention; the videos differ in length and publish time, and the sample is tiny.",
+      "evidence": "Starship English title 43 views/12.13% retention vs Hindi title 20 views/19.74% retention; Voyager mixed title 18 views/3%. The videos differ in length and publish time, and the sample is tiny.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "short",
       "lesson": "Do not treat Shorts as better than long videos yet. Keep publishing a Short beside each long video and compare them only at the same age, such as 48 hours.",
-      "evidence": "Tejas Short 39 vs long 31 views at 1.16 days; Vulcan Short 32 vs long 3 at 0.2 days; two of the three Vulcan Shorts are at 0 views.",
+      "evidence": "Tejas Short 53 vs long 33 views at about 1.9 days; Vulcan Short 67 vs long 16 at 0.98 days. The later Vulcan Shorts have 5 and 6 views at 0.57 and 0.33 days, so Short results vary widely.",
+      "confidence": "low",
+      "status": "kept"
+    },
+    {
+      "applies_to": "hook",
+      "lesson": "Do not judge the new thumbnail text ('VULCAN LOSS') or the question-style hook yet. Keep them factual and supported by the video, and re-check once 48-hour views and retention are available.",
+      "evidence": "Thumbnail text and hook exist only for the 4 Vulcan videos, which are 0.33 to 0.98 days old and have no retention data.",
       "confidence": "low",
       "status": "new"
     }
   ],
-  "experiment": "Do not change the video itself. Read the Vulcan package again at 48 hours and compare the long video and the three Shorts at the same age. Note which Short framing gets views: the main-story Short or the 'what ULA said' and 'redundancy' ones. Do this so the next report has a fair comparison.",
-  "summary": "The nine videos and Shorts together have 180 views, which is below the 300-view line. Nine videos does clear the 8-video line, but the views do not, so no comparison between videos is reliable yet. Since the last report the channel added the Tejas Mk1A long video and Short, the Voyager video, and a Vulcan package of one long video and three Shorts published today. The Shorts and the Tejas videos lead on views per day, but the sample is tiny and the ages differ. The right move is to keep the format steady and keep collecting data."
+  "experiment": "In the next long video, state the concrete answer to the title's question in the first 15 seconds, using only sourced facts and no exaggeration. Then compare its average view duration at 48 hours with Starship (50s and 93s) and Voyager (14s). Treat the result as a hint only, since the sample is tiny.",
+  "summary": "The nine videos now total 261 views (up from 180 in the last report), which is still under the 300-view minimum, so no comparison between videos is reliable. The channel has 23 subscribers, and the videos we can check gained none. The newest Vulcan Short (67 views in under a day) is the biggest number, but it is one case on a tiny base. The right move is to keep the format steady and keep collecting data."
 }

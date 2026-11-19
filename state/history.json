@@ -46,13 +46,36 @@
         "Do not conclude that the Hindi or the English title style works better yet. Keep using titles that match what the video actually shows and sources, with no exaggeration."
       ],
       "experiment": "For the next video, change only one thing: write a one-sentence opening hook that states the single most concrete fact in the story, and record it in the hook field along with the thumbnail text. Keep length, format and publish time close to the Tejas video, so that later retention numbers can be compared against a known baseline."
+    },
+    {
+      "date": "2026-11-19_1325",
+      "topic": "Astra missile to be integrated on Rafale: IAF's demand for freedom to fit weapons and its own network link for 114 Rafale jets",
+      "kind": "news",
+      "youtube": {
+        "hi": "Xt0E8GWYzxc",
+        "hi_short": "b7G6dabiPdU",
+        "hi_short2": "rE_og6ra2I8",
+        "hi_short3": "BxjcfR8Ife8"
+      },
+      "category": "defence",
+      "title": "Rs 2.7 Lakh Crore Rafale Deal: weapons पर CONTROL किसका होगा?",
+      "thumbnail_text": "ASTRA ON 114?",
+      "hook": "The IAF reportedly wants India's Astra missile on 114 more Rafales, without foreign approval. Who controls a fighter's weapons? Three questions today: what the IAF wants, where India stands, what to do next. Stay to the end: one thing the I",
+      "lessons_applied": [
+        "Keep the current format steady: the topic, the 'where does ISRO stand' comparison, sourced facts and attribution. Do not change anything because of these numbers, and keep collecting data.",
+        "Do not conclude yet that Hindi, English or mixed titles work better. Keep titles that match what the video shows and sources, with no exaggeration.",
+        "Do not treat Shorts as better than long videos yet. Keep publishing a Short beside each long video and compare them only at the same age, such as 48 hours.",
+        "Do not judge the new thumbnail text ('VULCAN LOSS') or the question-style hook yet. Keep them factual and supported by the video, and re-check once 48-hour views and retention are available."
+      ],
+      "experiment": "In the next long video, state the concrete answer to the title's question in the first 15 seconds, using only sourced facts and no exaggeration. Then compare its average view duration at 48 hours with Starship (50s and 93s) and Voyager (14s). Treat the result as a hint only, since the sample is tiny."
     }
   ],
   "used_urls": [
     "https://www.space.com/space-exploration/launches-spacecraft/spacex-chopsticks-catch-starship-upper-stage-flight-14",
     "https://www.thehindu.com/sci-tech/science/nasas-voyager-1-closes-in-on-a-light-day-in-interstellar-space-for-new-distance-record/article71704036.ece",
     "https://theprint.in/defence/first-tejas-mk1a-squadron-to-be-formed-by-end-of-march-2027-says-iaf-chief-dixit/3099856/",
-    "https://www.space.com/space-exploration/launches-spacecraft/ula-lost-a-vulcan-centaur-rocket-carrying-40-amazon-satellites-10-minutes-after-launch-but-the-failure-began-just-after-liftoff"
+    "https://www.space.com/space-exploration/launches-spacecraft/ula-lost-a-vulcan-centaur-rocket-carrying-40-amazon-satellites-10-minutes-after-launch-but-the-failure-began-just-after-liftoff",
+    "https://theprint.in/defence/exclusive-astra-to-go-on-rafale-as-iaf-insists-on-freedom-to-fit-weapons-own-network-link-for-114-jets/3102401/"
   ],
   "used_evergreen": []
 }
