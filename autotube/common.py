@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 from pathlib import Path
 
@@ -12,7 +13,12 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 FONTS = ASSETS / "fonts"
-STATE = ROOT / "state"
+# One repository can run more than one channel. AUTOTUBE_CHANNEL (or `run.py --channel NAME`) selects a profile:
+# its settings are channels/NAME.yaml and its records live in state/NAME/. Empty = DS Cognition Hub, the original
+# channel, which keeps config.yaml and state/ exactly as before.
+CHANNEL = os.environ.get("AUTOTUBE_CHANNEL", "").strip().lower()
+STATE = ROOT / "state" / CHANNEL if CHANNEL else ROOT / "state"
+CONFIG = ROOT / "channels" / f"{CHANNEL}.yaml" if CHANNEL else ROOT / "config.yaml"
 OUT = ROOT / "out"
 
 # Wikimedia asks for a descriptive agent with a way to reach the operator; generic agents are throttled first.
@@ -27,8 +33,19 @@ def setup_logging() -> None:
 
 
 def load_config(path: Path | None = None) -> dict:
-    with open(path or ROOT / "config.yaml", encoding="utf-8") as f:
-        return yaml.safe_load(f)
+    global UA, OFFICIAL_DOMAINS
+    with open(path or CONFIG, encoding="utf-8") as f:
+        cfg = yaml.safe_load(f)
+    if cfg["channel"].get("user_agent"):          # each channel identifies itself to Wikimedia and the feeds
+        UA = cfg["channel"]["user_agent"]
+    if cfg.get("official_domains"):               # primary sources for this channel's subject
+        OFFICIAL_DOMAINS = tuple(OFFICIAL_DOMAINS) + tuple(d.lower() for d in cfg["official_domains"])
+    return cfg
+
+
+def prompt(cfg: dict, key: str, default: str) -> str:
+    """A channel profile may replace a built-in prompt under `prompts:` in its settings file."""
+    return (cfg.get("prompts") or {}).get(key) or default
 
 
 def http() -> requests.Session:

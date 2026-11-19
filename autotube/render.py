@@ -440,7 +440,7 @@ def _sticker(cut: Image.Image, height: int, border: int = 9) -> Image.Image:
 
 
 def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: Path | None = None,
-              variant: int = 0) -> Path:
+              variant: int = 0, tricolour: bool = True) -> Path:
     """Mass-channel thumbnail: the topic photo at full strength, 1-3 huge words in capitals (white and
     yellow, heavy black outline) and the presenter's face. `variant` changes the composition from video to
     video: face on the right, on the left (mirrored) or in the centre, chest-up or close-up, slightly tilted."""
@@ -520,7 +520,7 @@ def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: P
     bx = tw - 40 - bw - 32 if pos == "left" else 40
     d.rounded_rectangle([bx, th - 86, bx + bw + 32, th - 38], 10, fill=red)
     d.text((bx + 16, th - 82), channel.upper(), font=bf, fill="white")
-    for k, col in enumerate([(255, 153, 51), (255, 255, 255), (19, 136, 8)]):   # tricolour strip
+    for k, col in enumerate([(255, 153, 51), (255, 255, 255), (19, 136, 8)] if tricolour else []):   # tricolour strip
         d.rectangle([0, th - 18 + k * 6, tw, th - 12 + k * 6], fill=col)
     bg.convert("RGB").save(out, "JPEG", quality=92)
     return out

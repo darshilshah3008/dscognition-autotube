@@ -1,0 +1,71 @@
+{
+  "topic": "TEST RENDER — TinyML: running AI on a microcontroller",
+  "evidence": [
+    {
+      "id": "E1",
+      "claim": "The Arduino Nano 33 BLE Sense has 256 KB of RAM and 1 MB of flash memory.",
+      "quotes": ["256KB SRAM, 1MB flash"],
+      "urls": ["https://docs.arduino.cc/hardware/nano-33-ble-sense"],
+      "titles": ["Nano 33 BLE Sense — Arduino Docs"]
+    },
+    {
+      "id": "E2",
+      "claim": "TensorFlow Lite for Microcontrollers is designed to run machine learning models on devices with only a few kilobytes of memory; its core runtime fits in 16 KB on an Arm Cortex-M3.",
+      "quotes": ["The core runtime just fits in 16 KB on an Arm Cortex M3"],
+      "urls": ["https://www.tensorflow.org/lite/microcontrollers"],
+      "titles": ["TensorFlow Lite for Microcontrollers"]
+    }
+  ],
+  "script": {
+    "title": "This Board Runs AI in 256 KB of Memory. How?",
+    "category": "chips",
+    "thumbnail_text": "AI IN 256 KB",
+    "description_intro": "TEST RENDER. A microcontroller board with 256 KB of RAM can run a small machine learning model. This sample checks the three-level format.",
+    "comment_question": "What would you build with AI on a microcontroller?",
+    "social_post": "TEST RENDER post text.",
+    "social_caption": "AI in 256 KB of memory. How?",
+    "tags": ["TinyML", "TinyML explained", "edge AI", "microcontroller AI", "embedded systems"],
+    "segments": [
+      {
+        "part": 0,
+        "heading": "This Board Runs AI in 256 KB of Memory. How?",
+        "narration": "This board runs AI with just 256 KB of memory. So why does that matter to you? Three levels: the simple version, how it works, and the engineer's view. Stay for level three, where a 16 KB number explains everything.",
+        "evidence": ["E1", "E2"],
+        "key_stat": {"value": "256 KB", "label": "RAM on the board"},
+        "image_queries": ["Arduino Nano 33 BLE", "microcontroller board"]
+      },
+      {
+        "part": 1,
+        "heading": "What is AI on a tiny chip?",
+        "narration": "Most AI you have used lives in giant data centres. This is the opposite. A board smaller than your thumb listens, decides and reacts by itself. No internet. No cloud. It has 256 KB of memory, far less than a single phone photo needs.",
+        "evidence": ["E1"],
+        "key_stat": {"value": "256 KB", "label": "total working memory"},
+        "image_queries": ["Arduino Nano 33 BLE", "data center servers"]
+      },
+      {
+        "part": 2,
+        "heading": "How does it fit?",
+        "narration": "So the board thinks for itself. But how does a model fit in there? The answer is a slimmed-down runtime. A runtime is the small program that actually executes the model. Google's version is called TensorFlow Lite for Microcontrollers.",
+        "evidence": ["E2"],
+        "key_stat": null,
+        "image_queries": ["microcontroller circuit board", "Arm Cortex-M"]
+      },
+      {
+        "part": 3,
+        "heading": "What does the runtime cost in memory?",
+        "narration": "This part gets technical, but you will still get the headline number. The core runtime fits in 16 KB on an Arm Cortex-M3! That leaves most of the board's 1 MB of flash for the model itself. That is the 16 KB number from the start.",
+        "evidence": ["E1", "E2"],
+        "key_stat": {"value": "16 KB", "label": "core runtime size"},
+        "image_queries": ["Arm Cortex-M", "embedded system board"]
+      },
+      {
+        "part": 0,
+        "heading": "Three levels, one story",
+        "narration": "AI can run on a chip with 256 KB of memory. Simple: it works without the cloud. How: a tiny runtime executes the model. For engineers: the runtime needs 16 KB. If this made sense, subscribe to Edge Cognition: one machine-AI story a day, explained at three levels.",
+        "evidence": ["E1", "E2"],
+        "key_stat": null,
+        "image_queries": ["Arduino Nano 33 BLE"]
+      }
+    ]
+  }
+}

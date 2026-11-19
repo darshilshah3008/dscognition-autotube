@@ -163,3 +163,12 @@ One-time setup (in the Page owner's Facebook account):
 4. App settings -> Basic: add a privacy policy URL, then switch the app from Development to **Live**. Posts made
    by an app in Development mode are only visible to people with a role on the app.
 5. GitHub -> Settings -> Secrets and variables -> Actions: add `FB_PAGE_ID` (100064256642115) and `FB_PAGE_TOKEN`.
+
+## A second channel: Edge Cognition
+
+`python run.py --channel edge` runs the same pipeline for https://www.youtube.com/@EdgeCognition (English, AI inside
+machines, "3 Levels" format). Its settings and prompts are in `channels/edge.yaml`, its records in `state/edge/`,
+its workflow is "Daily video (Edge Cognition)". See the last sections of `docs/SYSTEM.md`.
+
+    python run.py --channel edge --offline tests/sample_edge.json --dry-run --fake-tts   # render test
+    python run.py --channel edge --check-feeds                                           # what the news feeds return
