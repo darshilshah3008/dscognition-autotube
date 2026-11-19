@@ -1,5 +1,20 @@
 {
-  "videos": [],
+  "videos": [
+    {
+      "date": "2026-11-19_1851",
+      "topic": "Waymo pauses robotaxi freeway rides after a California ban, following a May recall over highway construction zones",
+      "kind": "forced",
+      "youtube": {
+        "en": "RnYT_5CYe_U"
+      },
+      "category": "vehicles",
+      "title": "3,871 Robotaxis Recalled. What Did the Software Get Wrong?",
+      "thumbnail_text": "WAYMO RECALL",
+      "hook": "Waymo recalled 3,871 robotaxis that could drive into freeway construction zones. Why care if you never ride one? Because California just shut them out of its freeways. Three levels: the simple version, how it works, and the engineer's view.",
+      "lessons_applied": [],
+      "experiment": null
+    }
+  ],
   "used_urls": [],
   "used_evergreen": []
 }
