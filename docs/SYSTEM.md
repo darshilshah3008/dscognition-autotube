@@ -310,3 +310,12 @@ the videos were still-image slideshows.
   now carries a transparency note (AI narration, human-checked facts). The AI welcome clip is off. For
   monetisation, the risk to manage is the "repetitious content" policy: real footage, cited sources and the
   presenter's own recordings are the mitigations.
+
+## Scheduler reliability (19 Nov 2026)
+
+GitHub's cron fired about 8 hours late on both 17 and 18 Nov (a GitHub-side delay; the late runs skipped
+themselves via the 16-hour guard). Three layers now ensure one on-time video:
+1. cron 13:07 UTC, 2. retry cron 13:37 UTC, 3. Claude's scheduled check at 18:50 IST (starts the workflow only if
+no run since 12:30 UTC that day). The `concurrency: daily-video` group serialises runs and the guard makes any
+extra scheduled run exit without publishing, so no combination can publish twice. On 18 Nov layer 3 published the
+video at 19:25 IST.
