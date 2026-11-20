@@ -138,7 +138,8 @@ def one_video(cfg, yt, vid: str) -> dict:
         sys.exit(f"{vid}: unusable thumbnail text {text!r}")
     log.info("%s: thumbnail text '%s', photo searches %s", vid, text, out.get("thumb_queries"))
     return {"youtube": {"en": vid}, "thumbnail_text": text, "topic": sn["title"],
-            "thumb_queries": out.get("thumb_queries") or []}
+            # find_images only tries three searches: the most specific one, then the two broad ones
+            "thumb_queries": [q for i, q in enumerate(out.get("thumb_queries") or []) if i in (0, 3, 4)]}
 
 
 def main():
