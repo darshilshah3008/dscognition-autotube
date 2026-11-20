@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-20",
+  "lessons": [
+    {
+      "applies_to": "script",
+      "lesson": "Keep the current format steady: the three-level structure (simple, how it works, engineer's view) with factual, sourced claims. Do not make big changes yet. Keep accuracy, sourcing and attribution on the recall details, such as the 3,871 figure and the California freeway ban, at the current standard.",
+      "evidence": "Only 1 video with 8 views, well below the 300-view and 8-video thresholds. There is no basis to change anything.",
+      "confidence": "low",
+      "status": "new"
+    },
+    {
+      "applies_to": "title",
+      "lesson": "Keep titles factual and specific, using concrete numbers and claims the sources support. Do not escalate to sensational wording to chase views.",
+      "evidence": "The current title uses a verifiable figure (3,871 robotaxis), but its effect cannot be measured from 8 views.",
+      "confidence": "low",
+      "status": "new"
+    }
+  ],
+  "experiment": "In the next video, keep the same structure and change one thing only: open the hook with a single plain-language question (for example \"What did the software get wrong?\") before any numbers. Record the thumbnail text and hook used, so that once there are enough videos the effect can be checked.",
+  "summary": "The channel has one video, published about 19 hours ago, with 8 views, 2 likes and 1 comment. Channel views read 0 and there is 1 subscriber. That is far below the 300-view and 8-video thresholds, so no comparison between videos is possible and nothing here counts as evidence about what works. The one comment is the channel's own automatic first comment, so no viewer has said anything yet. The sensible plan is to keep the format steady and collect more data."
+}
