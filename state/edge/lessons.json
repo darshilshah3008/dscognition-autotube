@@ -3,19 +3,19 @@
   "lessons": [
     {
       "applies_to": "script",
-      "lesson": "Keep the current format steady: the three-level structure (simple, how it works, engineer's view) with factual, sourced claims. Do not make big changes yet. Keep accuracy, sourcing and attribution on the recall details, such as the 3,871 figure and the California freeway ban, at the current standard.",
-      "evidence": "Only 1 video with 8 views, well below the 300-view and 8-video thresholds. There is no basis to change anything.",
+      "lesson": "Keep the current format steady: the three-level structure (simple, how it works, engineer's view) with factual, sourced claims. Keep accuracy, sourcing and attribution on details like the 3,871 figure and the California freeway ban at the current standard.",
+      "evidence": "1 video, 8 views, well below the 300-view and 8-video thresholds. Nothing supports a change.",
       "confidence": "low",
-      "status": "new"
+      "status": "kept"
     },
     {
       "applies_to": "title",
       "lesson": "Keep titles factual and specific, using concrete numbers and claims the sources support. Do not escalate to sensational wording to chase views.",
       "evidence": "The current title uses a verifiable figure (3,871 robotaxis), but its effect cannot be measured from 8 views.",
       "confidence": "low",
-      "status": "new"
+      "status": "kept"
     }
   ],
-  "experiment": "In the next video, keep the same structure and change one thing only: open the hook with a single plain-language question (for example \"What did the software get wrong?\") before any numbers. Record the thumbnail text and hook used, so that once there are enough videos the effect can be checked.",
-  "summary": "The channel has one video, published about 19 hours ago, with 8 views, 2 likes and 1 comment. Channel views read 0 and there is 1 subscriber. That is far below the 300-view and 8-video thresholds, so no comparison between videos is possible and nothing here counts as evidence about what works. The one comment is the channel's own automatic first comment, so no viewer has said anything yet. The sensible plan is to keep the format steady and collect more data."
+  "experiment": "Keep the same three-level format and factual title style for the next video, and change only one small thing: open the hook with the single most concrete, sourced fact, and state the source by name in the first 15 seconds. This is not a claim that it will perform better. It is meant to keep the next video comparable once more data exists.",
+  "summary": "The channel has one video, published about 22 hours ago, with 8 views, 2 likes and 1 comment. The channel shows 1 subscriber and 0 channel views. That is far below the 300-view and 8-video thresholds, so no comparison between videos is possible and nothing here says what works. The single comment is the channel's own automatic first comment, so no viewer has said anything yet. The sensible plan is to keep the format steady and collect data."
 }

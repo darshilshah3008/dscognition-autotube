@@ -18,8 +18,32 @@
         "Waymo robotaxi",
         "Waymo autonomous car"
       ]
+    },
+    {
+      "date": "2026-11-20_1710",
+      "topic": "Pony AI says its robotaxi fleet has reached 2,768 vehicles, ahead of Tesla's robotaxi count",
+      "kind": "news",
+      "youtube": {
+        "en": "QqavizOae8k"
+      },
+      "category": "vehicles",
+      "title": "Pony AI Has 2,768 Robotaxis. What Can't That Tell You?",
+      "thumbnail_text": "TAXI FLEET?",
+      "thumb_queries": [
+        "Pony.ai robotaxi",
+        "Pony.ai Gen-7",
+        "robotaxi lidar car"
+      ],
+      "hook": "Pony AI's own earnings release says its robotaxi fleet reached 2,768 vehicles. Why should you care how many cars a taxi company has? Three levels: the simple version, how it works, and the engineer's view. Level three shows what that number",
+      "lessons_applied": [
+        "Keep the current format steady: the three-level structure (simple, how it works, engineer's view) with factual, sourced claims. Keep accuracy, sourcing and attribution on details like the 3,871 figure and the California freeway ban at the current standard.",
+        "Keep titles factual and specific, using concrete numbers and claims the sources support. Do not escalate to sensational wording to chase views."
+      ],
+      "experiment": "Keep the same three-level format and factual title style for the next video, and change only one small thing: open the hook with the single most concrete, sourced fact, and state the source by name in the first 15 seconds. This is not a claim that it will perform better. It is meant to keep the next video comparable once more data exists."
     }
   ],
-  "used_urls": [],
+  "used_urls": [
+    "https://news.google.com/rss/articles/CBMihgFBVV95cUxQcFdhb2g4WTREUmVwUHNkOGdpS3pEOWxMdlozU1hHdnZGcTN4QmI3M0RMdHdOQWlTT1MwXzhYLUxMSUhNMVBITWlHeHM3Nkl4c1kzVWc5bmtIbzFZbFBldDdQdWh6NnFGcHBNZnU5TVhYdDg1SlpTWG56ZGZKcENQV3dTQXBfQQ?oc=5"
+  ],
   "used_evergreen": []
 }
