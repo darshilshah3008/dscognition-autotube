@@ -1,35 +1,49 @@
 {
-  "date": "2026-11-19",
+  "date": "2026-11-20",
   "lessons": [
     {
       "applies_to": "script",
-      "lesson": "Keep the current format steady: the topic, the 'where does ISRO stand' comparison, sourced facts and attribution. Do not change anything because of these numbers, and keep collecting data.",
-      "evidence": "9 videos but only 261 total views; the 300-view threshold is not met.",
+      "lesson": "Keep the core format: a sourced, attributed fact, then the 'where does India stand' comparison. Use 'reportedly' or name the source for anything not confirmed, as the Astra/Rafale script does. Do not trade any accuracy for reach.",
+      "evidence": "About 1,880 views over 13 items (6 long videos, 7 Shorts), but results come from one standout topic cluster published within the last day.",
+      "confidence": "low",
+      "status": "changed"
+    },
+    {
+      "applies_to": "topic",
+      "lesson": "Do another 'who controls India's weapons / sovereignty in defence procurement' topic soon, sticking strictly to reported facts, to see whether the Rafale result repeats on a different story.",
+      "evidence": "Rafale/Astra Shorts: 834, 314, 250 views at about 0.95 days. Vulcan Shorts at the same age: 67 (and 124 at 1.98 days). One topic, so it may be partly the news cycle.",
+      "confidence": "medium",
+      "status": "new"
+    },
+    {
+      "applies_to": "short",
+      "lesson": "Keep publishing a Short beside each long video, compared only at the same age. Keep making the long video too: its low views (4) may reflect time of release, not weakness of the format, and it is not yet comparable.",
+      "evidence": "Short vs long: Tejas 53 vs 37, Vulcan 124 vs 23, Rafale 834 vs 4. The Rafale long video is under a day old.",
+      "confidence": "low",
+      "status": "changed"
+    },
+    {
+      "applies_to": "title",
+      "lesson": "Do not conclude that Hindi, English or mixed titles work better. Make sure the opening 30 seconds delivers exactly what the title promises, and check the Voyager opening for a mismatch with its 'light-day' title.",
+      "evidence": "Voyager (mixed title) averaged 12 s / 2.6%, against 50 s / 12.13% for the English Starship title, 89 s / 18.73% for the Hindi Starship title, and 56 s / 12.86% for Tejas. Length and publish time differ too.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "title",
-      "lesson": "Do not conclude yet that Hindi, English or mixed titles work better. Keep titles that match what the video shows and sources, with no exaggeration.",
-      "evidence": "Starship English title 43 views/12.13% retention vs Hindi title 20 views/19.74% retention; Voyager mixed title 18 views/3%. The videos differ in length and publish time, and the sample is tiny.",
+      "lesson": "When a title carries a figure like 'Rs 2.7 Lakh Crore', say in the video where the figure comes from and that it is reported. The title should not read as a confirmed contract value unless it is.",
+      "evidence": "The Rafale title leads with a number while the topic is the Astra integration demand, which is described as 'reportedly'. There is no viewer comment on it yet.",
       "confidence": "low",
-      "status": "kept"
-    },
-    {
-      "applies_to": "short",
-      "lesson": "Do not treat Shorts as better than long videos yet. Keep publishing a Short beside each long video and compare them only at the same age, such as 48 hours.",
-      "evidence": "Tejas Short 53 vs long 33 views at about 1.9 days; Vulcan Short 67 vs long 16 at 0.98 days. The later Vulcan Shorts have 5 and 6 views at 0.57 and 0.33 days, so Short results vary widely.",
-      "confidence": "low",
-      "status": "kept"
+      "status": "new"
     },
     {
       "applies_to": "hook",
-      "lesson": "Do not judge the new thumbnail text ('VULCAN LOSS') or the question-style hook yet. Keep them factual and supported by the video, and re-check once 48-hour views and retention are available.",
-      "evidence": "Thumbnail text and hook exist only for the 4 Vulcan videos, which are 0.33 to 0.98 days old and have no retention data.",
+      "lesson": "Keep hooks and thumbnail text factual and backed by the video. Do not judge the 'VULCAN LOSS' or 'ASTRA ON 114?' text yet. Re-check at 48 hours, once retention appears for the newer items.",
+      "evidence": "The 8 items with thumbnail text and hook have no retention data. Views range from 4 to 834 and are confounded by topic.",
       "confidence": "low",
-      "status": "new"
+      "status": "kept"
     }
   ],
-  "experiment": "In the next long video, state the concrete answer to the title's question in the first 15 seconds, using only sourced facts and no exaggeration. Then compare its average view duration at 48 hours with Starship (50s and 93s) and Voyager (14s). Treat the result as a hint only, since the sample is tiny.",
-  "summary": "The nine videos now total 261 views (up from 180 in the last report), which is still under the 300-view minimum, so no comparison between videos is reliable. The channel has 23 subscribers, and the videos we can check gained none. The newest Vulcan Short (67 views in under a day) is the biggest number, but it is one case on a tiny base. The right move is to keep the format steady and keep collecting data."
+  "experiment": "On the next long video and its Short, end the Short with one spoken line pointing to the full video, and note the long video's views at 48 hours beside the Short's. Change nothing else in the script or sourcing.",
+  "summary": "The Rafale/Astra Shorts, published on 19 Nov, took off. One Short has 834 views, and two more have 314 and 250 in under a day. That is more than the other 10 items combined, and most of the channel's total. The Rafale long video, published at the same moment, has only 4 views. The data now clears the 300-view mark (about 1,880 views across 13 items, though the channel total reads 1,316). The sample is still one topic cluster and only 6 long videos, so I treat the findings as early signals, not firm rules. The right move is still to keep accuracy, sourcing and attribution unchanged. The only thing to adjust is which angles to test."
 }
