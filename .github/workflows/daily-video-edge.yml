@@ -2,16 +2,16 @@ name: Daily video (Edge Cognition)
 
 # Second channel: https://www.youtube.com/@EdgeCognition (English, AI inside machines, "3 levels" format).
 # Settings: channels/edge.yaml. Records: state/edge/. It starts at the same time as the DS Cognition Hub video
-# (06:30 IST). Both channels may share one Google project's daily YouTube allowance; that is a daily total,
+# (18:30 IST). Both channels may share one Google project's daily YouTube allowance; that is a daily total,
 # so starting together uses no more of it than starting one after the other.
 
 on:
-  # Starts at 06:30 IST together with DS Cognition Hub. Both are also started again when a DS Cognition
+  # Starts at 18:30 IST together with DS Cognition Hub. Both are also started again when a DS Cognition
   # Hub "Daily video" run finishes (workflow_run), in case GitHub's timer was late or skipped; any extra
   # start skips itself through the 16-hour guard in run.py.
   schedule:
-    - cron: "0 1 * * *"          # 01:00 UTC = 06:30 IST (20:00 New York, 01:00 London)
-    - cron: "30 1 * * *"         # retry 30 minutes later in case GitHub's timer is late
+    - cron: "0 13 * * *"         # 13:00 UTC = 18:30 IST (08:00 New York, 13:00 London)
+    - cron: "30 13 * * *"        # retry 30 minutes later in case GitHub's timer is late
   workflow_run:
     workflows: ["Daily video"]
     types: [completed]
