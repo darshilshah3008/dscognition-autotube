@@ -9,6 +9,10 @@ on:
     - cron: "30 1 * * *"        # retry 30 minutes later (07:00 IST) in case the first attempt is delayed
   workflow_dispatch:
     inputs:
+      force:
+        description: "Publish even if a video went out in the last 16 hours"
+        type: boolean
+        default: false
       topic:
         description: "Optional: force a topic"
         required: false
@@ -58,6 +62,7 @@ jobs:
           DVIDS_ORIGIN: ${{ vars.DVIDS_ORIGIN }}
           FORCE_TOPIC: ${{ inputs.topic }}
           DRY_RUN: ${{ inputs.dry_run }}
+          FORCE: ${{ inputs.force }}
         run: |
           ARGS=""
           if [ "$DRY_RUN" = "true" ]; then ARGS="$ARGS --dry-run"; fi

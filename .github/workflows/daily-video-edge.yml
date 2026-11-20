@@ -17,6 +17,10 @@ on:
     types: [completed]
   workflow_dispatch:
     inputs:
+      force:
+        description: "Publish even if a video went out in the last 16 hours"
+        type: boolean
+        default: false
       topic:
         description: "Optional: force a topic"
         required: false
@@ -49,6 +53,7 @@ jobs:
         env:
           TOKEN: ${{ secrets.YT_REFRESH_TOKEN_EDGE }}
           DRY_RUN: ${{ inputs.dry_run }}
+          FORCE: ${{ inputs.force }}
           CHECK_FEEDS: ${{ inputs.check_feeds }}
         run: |
           if [ -z "$TOKEN" ] && [ "$DRY_RUN" != "true" ] && [ "$CHECK_FEEDS" != "true" ]; then
@@ -91,6 +96,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_EDGE }}
           FORCE_TOPIC: ${{ inputs.topic }}
           DRY_RUN: ${{ inputs.dry_run }}
+          FORCE: ${{ inputs.force }}
           CHECK_FEEDS: ${{ inputs.check_feeds }}
         run: |
           if [ "$CHECK_FEEDS" = "true" ]; then python run.py --check-feeds; exit 0; fi

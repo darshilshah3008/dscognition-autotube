@@ -364,12 +364,16 @@ def main():
     lessons = {"lessons": []}
     # A scheduled start that arrives after a video already went out today (for example after a manual run
     # because GitHub's scheduler was late) must not publish a second one.
-    # The same holds for a start chained after the DS Cognition Hub run (workflow_run).
-    if os.environ.get("GITHUB_EVENT_NAME") in ("schedule", "workflow_run") and hist.get("videos"):
+    # The same holds for a start chained after the DS Cognition Hub run (workflow_run) and for a manual start
+    # (e.g. Claude's backup check), unless it is a dry run or "force" was ticked.
+    event = os.environ.get("GITHUB_EVENT_NAME")
+    guarded = event in ("schedule", "workflow_run") or (
+        event == "workflow_dispatch" and not args.dry_run and os.environ.get("FORCE", "").lower() != "true")
+    if guarded and hist.get("videos"):
         try:
             last = datetime.strptime(hist["videos"][-1]["date"], "%Y-%m-%d_%H%M").replace(tzinfo=timezone.utc)
             if (datetime.now(timezone.utc) - last).total_seconds() < 16 * 3600:
-                log.info("a video was published %s UTC; skipping this scheduled run", hist["videos"][-1]["date"])
+                log.info("a video was published %s UTC; skipping this run (tick force to publish anyway)", hist["videos"][-1]["date"])
                 return
         except ValueError:
             pass
