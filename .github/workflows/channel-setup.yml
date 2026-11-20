@@ -9,6 +9,9 @@ on:
       channel:
         description: "Leave empty for DS Cognition Hub. Type edge for Edge Cognition (replaces that channel's description and keywords)."
         default: ""
+      video:
+        description: "Only with task thumbs: one video id (e.g. uploaded by hand) to give a new thumbnail"
+        default: ""
 
 permissions:
   contents: read
@@ -35,6 +38,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ inputs.channel == 'edge' && secrets.YT_REFRESH_TOKEN_EDGE || inputs.channel == '' && secrets.YT_REFRESH_TOKEN || '' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SETUP_TASK: ${{ inputs.task }}
+          VIDEO_ID: ${{ inputs.video }}
         run: python channel_setup.py
       - uses: actions/upload-artifact@v4
         if: always()

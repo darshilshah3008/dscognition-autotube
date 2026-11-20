@@ -111,6 +111,34 @@ def fix_links(yt) -> bool:
     return ok
 
 
+def one_video(cfg, yt, vid: str) -> dict:
+    """Thumbnail words and photo searches for a video that is not in the history, written from its title and
+    description on YouTube with the same rules the daily run uses."""
+    from autotube import research
+    items = yt.videos().list(part="snippet,contentDetails", id=vid).execute().get("items", [])
+    if not items:
+        sys.exit(f"{vid}: not found on this channel's login")
+    sn = items[0]["snippet"]
+    log.info("%s: '%s' (%s)", vid, sn["title"], items[0]["contentDetails"].get("duration"))
+    out = research.ask_json(
+        cfg["models"]["writer"],
+        "You write YouTube thumbnails for the channel " + cfg["channel"]["name"] + ". Return JSON only.",
+        f"TITLE: {sn['title']}\nDESCRIPTION:\n{sn.get('description', '')[:3000]}\n\n"
+        "Write the thumbnail text: 1-3 words in ENGLISH CAPITALS that name the subject viewers already know "
+        "(a company, product, machine or place in the video) plus one word of tension, like 'WAYMO RECALL', "
+        "'TESLA FSD FAIL?', 'ROBOT ARMY?'. It must make a curious 18-35 year old tap it in a feed, and the "
+        "video must keep that promise: nothing the title and description do not support. Also give 3 "
+        "photo searches for a real photo of that subject (most specific first, e.g. 'Waymo Jaguar I-Pace').\n"
+        'Return JSON: {"thumbnail_text": "...", "thumb_queries": ["...", "...", "..."]}',
+        2000, need=("thumbnail_text",))
+    text = (out.get("thumbnail_text") or "").strip().upper()
+    if not 1 <= len(text.split()) <= 3:
+        sys.exit(f"{vid}: unusable thumbnail text {text!r}")
+    log.info("%s: thumbnail text '%s', photo searches %s", vid, text, out.get("thumb_queries"))
+    return {"youtube": {"en": vid}, "thumbnail_text": text, "topic": sn["title"],
+            "thumb_queries": out.get("thumb_queries") or []}
+
+
 def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config()
@@ -130,7 +158,10 @@ def main():
             sys.exit("thumbs is for channel profiles; DS Cognition Hub thumbnails are set per video above")
         from autotube import sources
         ok = True
-        for v in sources.load_history().get("videos", [])[-5:]:
+        videos = sources.load_history().get("videos", [])[-5:]
+        if os.environ.get("VIDEO_ID"):             # one video that is not in the history, e.g. uploaded by hand
+            videos = [one_video(cfg, yt, os.environ["VIDEO_ID"].strip())]
+        for v in videos:
             vid = next((x for k, x in (v.get("youtube") or {}).items() if "_short" not in k), None)
             text = v.get("thumbnail_text")
             if not vid or not text:
