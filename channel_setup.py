@@ -127,9 +127,11 @@ def one_video(cfg, yt, vid: str) -> dict:
         "Write the thumbnail text: 1-3 words in ENGLISH CAPITALS that name the subject viewers already know "
         "(a company, product, machine or place in the video) plus one word of tension, like 'WAYMO RECALL', "
         "'TESLA FSD FAIL?', 'ROBOT ARMY?'. It must make a curious 18-35 year old tap it in a feed, and the "
-        "video must keep that promise: nothing the title and description do not support. Also give 3 "
-        "photo searches for a real photo of that subject (most specific first, e.g. 'Waymo Jaguar I-Pace').\n"
-        'Return JSON: {"thumbnail_text": "...", "thumb_queries": ["...", "...", "..."]}',
+        "video must keep that promise: nothing the title and description do not support. Also give 5 "
+        "photo searches for a free photo (Wikimedia Commons) of that subject: the first three specific "
+        "(e.g. 'Waymo Jaguar I-Pace'), the last two broad enough to always find something (just the company "
+        "or product name, then the kind of machine, e.g. 'Waymo', 'robotaxi').\n"
+        'Return JSON: {"thumbnail_text": "...", "thumb_queries": ["...", "...", "...", "...", "..."]}',
         2000, need=("thumbnail_text",))
     text = (out.get("thumbnail_text") or "").strip().upper()
     if not 1 <= len(text.split()) <= 3:
