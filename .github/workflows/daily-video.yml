@@ -4,9 +4,9 @@ on:
   schedule:
     # GitHub's shared cron is best-effort and has been hours late for this repo, so there are two attempts.
     # The concurrency group serialises them and the 16-hour guard in run.py makes the extra one skip itself,
-    # so two entries can never publish two videos. Claude's 18:50 IST check is the final safety net.
-    - cron: "7 13 * * *"        # 13:07 UTC = 18:37 IST; the video lands around 19:30 IST
-    - cron: "37 13 * * *"       # retry 30 minutes later in case the first attempt is delayed
+    # so two entries can never publish two videos. Claude's 06:50 IST check is the final safety net.
+    - cron: "0 1 * * *"         # 01:00 UTC = 06:30 IST; the video lands about 40-60 minutes later
+    - cron: "30 1 * * *"        # retry 30 minutes later (07:00 IST) in case the first attempt is delayed
   workflow_dispatch:
     inputs:
       topic:

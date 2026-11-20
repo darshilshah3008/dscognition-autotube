@@ -1,20 +1,20 @@
 name: Daily video (Edge Cognition)
 
 # Second channel: https://www.youtube.com/@EdgeCognition (English, AI inside machines, "3 levels" format).
-# Settings: channels/edge.yaml. Records: state/edge/. It runs AFTER the DS Cognition Hub video on purpose:
-# both channels share one Google project's daily YouTube allowance, so if that ever runs short, it is this
-# run that stops, not the DS Cognition Hub one.
+# Settings: channels/edge.yaml. Records: state/edge/. It starts at the same time as the DS Cognition Hub video
+# (06:30 IST). Both channels may share one Google project's daily YouTube allowance; that is a daily total,
+# so starting together uses no more of it than starting one after the other.
 
 on:
-  # Main start: right after every DS Cognition Hub "Daily video" run finishes (scheduled, retried or started
-  # by hand), whatever its result, so both channels publish every day. Extra starts are skipped by the
-  # 16-hour guard in run.py. The two timers below stay as a backup.
+  # Starts at 06:30 IST together with DS Cognition Hub. Both are also started again when a DS Cognition
+  # Hub "Daily video" run finishes (workflow_run), in case GitHub's timer was late or skipped; any extra
+  # start skips itself through the 16-hour guard in run.py.
+  schedule:
+    - cron: "0 1 * * *"          # 01:00 UTC = 06:30 IST (20:00 New York, 01:00 London)
+    - cron: "30 1 * * *"         # retry 30 minutes later in case GitHub's timer is late
   workflow_run:
     workflows: ["Daily video"]
     types: [completed]
-  schedule:
-    - cron: "7 15 * * *"         # 15:07 UTC = 10:07 New York, 15:07 London, 20:37 IST; public about 30 minutes later
-    - cron: "37 15 * * *"        # retry in case GitHub's timer is late; the 16-hour guard in run.py skips the extra one
   workflow_dispatch:
     inputs:
       topic:
