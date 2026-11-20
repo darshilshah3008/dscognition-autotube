@@ -6,6 +6,12 @@ name: Daily video (Edge Cognition)
 # run that stops, not the DS Cognition Hub one.
 
 on:
+  # Main start: right after every DS Cognition Hub "Daily video" run finishes (scheduled, retried or started
+  # by hand), whatever its result, so both channels publish every day. Extra starts are skipped by the
+  # 16-hour guard in run.py. The two timers below stay as a backup.
+  workflow_run:
+    workflows: ["Daily video"]
+    types: [completed]
   schedule:
     - cron: "7 15 * * *"         # 15:07 UTC = 10:07 New York, 15:07 London, 20:37 IST; public about 30 minutes later
     - cron: "37 15 * * *"        # retry in case GitHub's timer is late; the 16-hour guard in run.py skips the extra one
@@ -54,6 +60,10 @@ jobs:
 
       - uses: actions/checkout@v4
         if: steps.ready.outputs.go == 'true'
+        with:
+          # automatic starts take the newest main, so a start that waited in the queue behind another one
+          # sees the history that run just saved and its 16-hour guard skips it (no second video)
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}
 
       - uses: actions/setup-python@v5
         if: steps.ready.outputs.go == 'true'

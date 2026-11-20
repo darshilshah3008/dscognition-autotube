@@ -135,6 +135,25 @@ def add_english(vid: str, title: str, description: str, srt: Path | None) -> Non
                              media_body=MediaFileUpload(str(srt), mimetype="application/octet-stream")).execute()
 
 
+def set_thumbnail(yt, vid: str, thumb: Path, waits=(30, 60, 120, 180, 300, 300)) -> bool:
+    """Set the custom thumbnail. Right after an upload YouTube often answers 403 "The thumbnail can't be set
+    for the specified video" while it is still processing the video, so that is retried for about 16 minutes.
+    "doesn't have permissions" means the channel is not phone-verified, and retrying cannot help."""
+    for attempt in range(len(waits) + 1):
+        try:
+            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
+            log.info("thumbnail set on %s%s", vid, f" (attempt {attempt + 1})" if attempt else "")
+            return True
+        except HttpError as e:
+            if "permissions" in str(e) or attempt == len(waits):
+                log.warning("thumbnail not set on %s (custom thumbnails need a phone-verified channel; "
+                            "re-apply with the Channel setup task thumbs): %s", vid, e)
+                return False
+            log.info("thumbnail not accepted yet on %s (%s); retrying in %ds", vid, e.resp.status, waits[attempt])
+            time.sleep(waits[attempt])
+    return False
+
+
 def upload(cfg: dict, video: Path, thumb: Path | None, srt: Path | None, meta: dict, lang: str,
            playlist: bool = True, publish_at: str | None = None) -> str:
     """publish_at (ISO time, UTC): upload as private and let YouTube make it public at that time."""
@@ -169,10 +188,7 @@ def upload(cfg: dict, video: Path, thumb: Path | None, srt: Path | None, meta: d
 
     if thumb is None:  # Shorts: no custom thumbnail, captions or playlist
         return vid
-    try:
-        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
-    except HttpError as e:  # needs a phone-verified channel
-        log.warning("thumbnail not set (verify your channel phone number to enable custom thumbnails): %s", e)
+    set_thumbnail(yt, vid, thumb)
     if srt and y.get("upload_captions"):
         try:
             yt.captions().insert(part="snippet", body={"snippet": {"videoId": vid, "language": lang,

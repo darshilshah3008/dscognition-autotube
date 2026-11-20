@@ -85,6 +85,18 @@ def build_description(lang: str, script: dict, chapters: list[tuple[float, str]]
     return "\n".join(head + [f"📚 {L['src']}", *kept, ""] + tail)
 
 
+def thumbnail_photo(script: dict, images: list[list[dict]]) -> dict | None:
+    """The photo for the thumbnail: the first one whose title or description names the thumbnail's subject
+    (a Pony.ai car for 'PONY AI 2,768?', not a generic robotaxi), else the first photo of the video."""
+    flat = [g for seg_imgs in images for g in seg_imgs]
+    want = research._stems(script.get("thumbnail_text") or "") | research._stems(script.get("title") or "")
+    for words in (research._stems(script.get("thumbnail_text") or ""), want):
+        for g in flat:
+            if words & research._stems(f"{g.get('title', '')} {g.get('desc', '')}"):
+                return g
+    return flat[0] if flat else None
+
+
 def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bool, script_en: dict | None = None):
     lang = lang_cfg["code"]
     wd = workdir / lang
@@ -150,7 +162,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     video = render.concat(parts, wd / f"video_{lang}.mp4", cfg["video"].get("music_file"), cfg["video"]["music_volume_db"])
     full_srt = wd / f"captions_{lang}.srt"
     tts.write_srt(all_cues, full_srt)
-    first_img = next((g for seg_imgs in images for g in seg_imgs), None)
+    first_img = thumbnail_photo(script, images)
     cuts = render.presenter_cutouts() if cfg["video"].get("presenter_thumbnail", True) else []
     # same rotation as the intro clip, so 01_suit.png goes with 01_suit.mp4
     day = datetime.now(timezone.utc).toordinal()
@@ -352,7 +364,8 @@ def main():
     lessons = {"lessons": []}
     # A scheduled start that arrives after a video already went out today (for example after a manual run
     # because GitHub's scheduler was late) must not publish a second one.
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and hist.get("videos"):
+    # The same holds for a start chained after the DS Cognition Hub run (workflow_run).
+    if os.environ.get("GITHUB_EVENT_NAME") in ("schedule", "workflow_run") and hist.get("videos"):
         try:
             last = datetime.strptime(hist["videos"][-1]["date"], "%Y-%m-%d_%H%M").replace(tzinfo=timezone.utc)
             if (datetime.now(timezone.utc) - last).total_seconds() < 16 * 3600:

@@ -343,11 +343,40 @@ def package(cfg, script: dict, lessons: str = "") -> dict:
             '"promise": 0}], "best": 0, "why": "one sentence"}  ("best" is the index of the chosen option)')
     out = ask_json(cfg["models"]["writer"], prompt(cfg, "package_sys", PACKAGE_SYS), user, 6000, need=("options",))
     opts = out.get("options") or []
-    pick = opts[int(out.get("best", 0))] if opts else {}
-    title, thumb = (pick.get("title") or "").strip(), (pick.get("thumbnail_text") or "").strip().upper()
-    if not (8 <= len(title) <= 70 and 1 <= len(thumb.split()) <= 3 and int(pick.get("promise", 0)) >= 9):
-        raise ValueError(f"no usable option: {pick}")
+    best = int(out.get("best", 0) or 0)
+
+    def usable(o: dict) -> bool:
+        t, th = (o.get("title") or "").strip(), (o.get("thumbnail_text") or "").strip().upper()
+        try:
+            promise = int(o.get("promise", 0))
+        except (TypeError, ValueError):
+            promise = 0
+        # the thumbnail must name what the video is about ('TAXI FLEET?' for a Pony AI video does not)
+        return (8 <= len(t) <= 70 and 1 <= len(th.split()) <= 3 and promise >= 9
+                and names_subject(th, f"{t} {script.get('title') or ''}", body))
+
+    ok = [o for o in opts if usable(o)]
+    if not ok:
+        raise ValueError(f"no usable option: {opts[best] if 0 <= best < len(opts) else opts}")
+    pick = opts[best] if 0 <= best < len(opts) and usable(opts[best]) else \
+        max(ok, key=lambda o: int(o.get("click", 0) or 0))
+    title, thumb = pick["title"].strip(), pick["thumbnail_text"].strip().upper()
     return {"title": title, "thumbnail_text": thumb, "why": out.get("why"), "options": opts}
+
+
+def _stems(text: str) -> set[str]:
+    words = re.findall(r"[a-z][a-z0-9.\-]*[a-z0-9]|[a-z]", text.lower().replace("'s", ""))
+    words += [part for w in words for part in re.split(r"[.\-]", w)]   # 'pony.ai' also counts as 'pony'
+    return {w.rstrip("s") for w in words if len(w) >= 3} - {"the", "and", "for", "you", "can", "what", "why",
+                                                           "how", "who", "new", "has", "that", "this", "not"}
+
+
+def names_subject(thumb: str, title: str, body: str = "") -> bool:
+    """True when the thumbnail words name what the video is about: a word of the title, or a name the script
+    uses (a capitalised word inside a sentence, such as Waymo, Tejas or Astra). 'TAXI FLEET?' on a Pony AI
+    video names neither."""
+    names = " ".join(re.findall(r"(?<=[a-z0-9,;:] )[A-Z][A-Za-z0-9.\-]+", body))
+    return bool(_stems(thumb) & (_stems(title) | _stems(names)))
 
 
 # ------------------------------------------------------------------ 4. fact-check
