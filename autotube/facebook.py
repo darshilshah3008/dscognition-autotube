@@ -20,8 +20,23 @@ def enabled() -> bool:
     return bool(os.environ.get("FB_PAGE_ID") and os.environ.get("FB_PAGE_TOKEN"))
 
 
+_PAGE_TOKEN: str | None = None
+
+
 def _page() -> tuple[str, str]:
-    return os.environ["FB_PAGE_ID"].strip(), os.environ["FB_PAGE_TOKEN"].strip()
+    """(page id, Page access token). FB_PAGE_TOKEN may be a Page token or a user / system-user token with access
+    to the Page (e.g. a never-expiring system-user token from Business Settings); the latter is exchanged once for
+    the Page's own token, which is what posting as the Page needs."""
+    global _PAGE_TOKEN
+    page, token = os.environ["FB_PAGE_ID"].strip(), os.environ["FB_PAGE_TOKEN"].strip()
+    if _PAGE_TOKEN is None:
+        _PAGE_TOKEN = token
+        try:
+            r = requests.get(f"{GRAPH}/{page}", params={"fields": "access_token", "access_token": token}, timeout=60)
+            _PAGE_TOKEN = (r.json() or {}).get("access_token") or token
+        except Exception:  # noqa: BLE001  keep the token as given
+            pass
+    return page, _PAGE_TOKEN
 
 
 def _check(r: requests.Response) -> dict:

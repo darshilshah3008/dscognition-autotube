@@ -438,7 +438,7 @@ def main():
                                           max_total=int(cfg["video"].get("max_clips", 5)))
             log.info("footage: %d of %d segments have real video", sum(1 for c in CLIPS if c), len(CLIPS))
     langs = [l for l in cfg["languages"] if not args.langs or l["code"] in args.langs.split(",")]
-    uploads, made, failed, social, titles = {}, [], [], {}, {}
+    uploads, made, failed, social, insta, titles = {}, [], [], {}, {}, {}
     for lc in langs:
         sc = script
         if lc["code"] == "hi":
@@ -523,11 +523,22 @@ def main():
                     social[lc["code"]] = facebook.share(post, cap, link, meta.get("short"))
             except Exception as e:
                 log.warning("facebook share failed: %s", e)
+            try:  # the Short as an Instagram Reel with a YouTube end card (only when set up); never blocks the run
+                from autotube import instagram
+                if instagram.enabled(cfg):
+                    ig_text = (script.get("social_caption") or script["title"]).strip()
+                    ig_tags = [t for t in script.get("tags", []) if t.isascii()][:6]
+                    insta[lc["code"]] = instagram.share(cfg, Path(meta["short"]) if meta.get("short") else None,
+                                                        ig_text, ig_tags, link, workdir / lc["code"])
+            except Exception as e:
+                log.warning("instagram share failed: %s", e)
 
-    report.update(uploads=uploads, rendered=made, failed=failed, facebook=social)
+    report.update(uploads=uploads, rendered=made, failed=failed, facebook=social, instagram=insta)
     (workdir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     if not args.dry_run and uploads:
+        ig_ids = {k: v["reel"] for k, v in insta.items() if v.get("reel")}
         hist["videos"].append({"date": stamp, "topic": topic, "kind": kind, "youtube": uploads,
+                               **({"instagram": ig_ids} if ig_ids else {}),
                                "category": script.get("category"), "title": titles.get("hi") or script.get("title"),
                                "thumbnail_text": script.get("thumbnail_text"),
                                "thumb_queries": script["segments"][0].get("image_queries"),

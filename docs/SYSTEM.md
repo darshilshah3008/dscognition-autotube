@@ -53,6 +53,9 @@ about 19:15 IST. GitHub's scheduler can start late or skip a day; see section 9.
     the full video.
 15. **Share on Facebook** (`autotube/facebook.py`), only when the two Facebook secrets exist: a link post, the
     Short as a Reel, and a comment on the Reel with the link. See section 8.
+15a. **Post on Instagram** (`autotube/instagram.py`), only when Instagram is set up: the Short with a 3-second
+    YouTube end card as a Reel on @dscognitionhub, a caption pointing to @dscognitionhub7968, and a first
+    comment with the full video's link. Setup in README, "Instagram".
 16. **Record.** `state/history.json`, the report, the metrics and the lessons are saved back to the repository.
 
 ## 3. The feedback loop
@@ -155,7 +158,8 @@ The start time is in `.github/workflows/daily-video.yml` (`cron`, in UTC).
 |---|---|---|
 | `ANTHROPIC_API_KEY` | Research, writing, checking, analysis | Set |
 | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | Uploading to YouTube | Set; see the expiry note in section 9 |
-| `FB_PAGE_ID`, `FB_PAGE_TOKEN` | Posting to the Facebook Page | Not set yet |
+| `FB_PAGE_ID`, `FB_PAGE_TOKEN` | Posting to the Facebook Page (and to Instagram, when the token has the Instagram permissions) | Not set yet |
+| `IG_ACCESS_TOKEN`, `IG_USER_ID` | Optional: a separate Instagram token / account ID | Not needed if the Page token covers Instagram |
 
 Secrets are never written into the code, the logs or this document.
 
