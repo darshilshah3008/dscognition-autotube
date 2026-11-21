@@ -37,17 +37,28 @@ def speak(text: str, voice: str, rate: str, mp3: Path, fake: bool = False, pitch
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
                         "-t", f"{secs:.2f}", "-c:a", "libmp3lame", "-q:a", "6", str(mp3)], check=True)
         return secs, [{"start": 0.0, "end": secs, "text": text}]
-    for attempt in range(6):
+    # Microsoft's free voice service sometimes refuses requests for minutes at a time ("No audio was received";
+    # on 21 Nov one segment failed 6 tries in 4.5 minutes and the day's Edge video was lost). So: 10 tries over
+    # about 15 minutes, and from the 4th try on, plain settings (normal rate and pitch, same voice) in case the
+    # service is rejecting the prosody parameters rather than the request.
+    tries = 10
+    for attempt in range(tries):
+        plain = attempt >= 3
         try:
-            cues = asyncio.run(asyncio.wait_for(_speak(text, voice, rate, mp3, pitch), timeout=120))
+            cues = asyncio.run(asyncio.wait_for(
+                _speak(text, voice, "+0%" if plain else rate, mp3, "+0Hz" if plain else pitch), timeout=120))
             if mp3.stat().st_size > 2000:
+                if plain:
+                    log.warning("tts worked with plain settings (normal rate and pitch) on try %d", attempt + 1)
                 return duration(mp3), cues
             raise RuntimeError("empty audio")
         except Exception as e:
-            wait = min(90, 8 * 2 ** attempt)
+            if attempt == tries - 1:
+                break
+            wait = min(150, 10 * 2 ** attempt)
             log.warning("tts attempt %d failed (%s); retrying in %ds", attempt + 1, e or type(e).__name__, wait)
             time.sleep(wait)
-    raise RuntimeError("TTS failed after 6 attempts")
+    raise RuntimeError(f"TTS failed after {tries} attempts")
 
 
 def split_cue(cue: dict, max_chars: int = 84) -> list[dict]:

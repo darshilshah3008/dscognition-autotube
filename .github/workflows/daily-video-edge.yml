@@ -28,7 +28,7 @@ on:
       dry_run:
         description: "Render only, do not upload"
         type: boolean
-        default: true
+        default: false   # a start without inputs (backup check, outside timer, gh workflow run) must publish
       check_feeds:
         description: "Only list what the news feeds return (free, no video)"
         type: boolean
