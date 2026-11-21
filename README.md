@@ -225,3 +225,12 @@ channels.
 The Page is in the DARSHIL SHAH business portfolio and assigned to the system user autotube-publisher, so the same
 never-expiring `FB_PAGE_TOKEN` posts to both Pages; the Edge workflow uses Page ID 1370056349532221 unless
 `FB_PAGE_ID_EDGE` / `FB_PAGE_TOKEN_EDGE` are set. To confirm both Pages: Actions -> "Facebook check" -> Run workflow.
+
+### Edge Cognition on Instagram
+
+`instagram:` in `channels/edge.yaml` posts each video's first Short as a Reel with an English end card ("Link in
+bio") and a comment with the full-video link. The account is found through the Edge Facebook Page, so it needs:
+an Instagram Professional (Creator) account, linked to the Edge Cognition Page, added to the DARSHIL SHAH business
+portfolio and assigned to the system user autotube-publisher (Content, Community activity, Insights). No new
+secret or token. To confirm: Actions -> "Instagram check" (it checks both channels).
+

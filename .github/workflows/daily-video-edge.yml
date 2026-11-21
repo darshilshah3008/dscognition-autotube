@@ -97,6 +97,9 @@ jobs:
           # Edge Cognition's own Facebook Page; the never-expiring system-user token is shared with DS Cognition Hub
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID_EDGE || '1370056349532221' }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN_EDGE || secrets.FB_PAGE_TOKEN }}
+          # Instagram: the account linked to the Edge Page is looked up automatically; these only override it
+          IG_USER_ID: ${{ secrets.IG_USER_ID_EDGE }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN_EDGE }}
           FORCE_TOPIC: ${{ inputs.topic }}
           DRY_RUN: ${{ inputs.dry_run }}
           FORCE: ${{ inputs.force }}

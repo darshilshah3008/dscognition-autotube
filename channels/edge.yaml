@@ -92,6 +92,23 @@ facebook:
     footer: "Link in the comments"
     arrow: false                   # the up-arrow suits "Link in bio" on Instagram, not Facebook comments
 
+# Instagram (Professional account linked to the Edge Cognition Facebook Page; found through FB_PAGE_ID, posted with
+# the same system-user token). Each video's first Short becomes a Reel with this end card and a link comment.
+# Until an Instagram account is linked to the Page the step logs a warning and the run carries on.
+instagram:
+  enabled: true
+  youtube_handle: "@EdgeCognition"
+  share_to_feed: true
+  end_card:
+    headline: "Watch the full video"
+    badge: "on YouTube"
+    handle: "@EdgeCognition"
+    footer: "Link in bio"
+  caption_cta: "▶️ The full 3-level explainer is on YouTube: {handle} (link in bio) 🔔 Subscribe for one machine-AI story a day"
+  comment: "▶️ Full video on YouTube: {link}"
+  hashtags: ["Shorts", "Reels", "PhysicalAI", "Robotics", "SelfDrivingCars", "EdgeAI", "EmbeddedSystems", "AI", "Tech"]
+  max_hashtags: 12
+
 # Discovery feeds. The Google News searches mirror the owner's Google Alerts, with no login needed.
 # To use a real Google Alert instead: in google.com/alerts set the alert's "Deliver to" to "RSS feed", copy the
 # feed address and add it here; the wrapped links are unpacked automatically.
