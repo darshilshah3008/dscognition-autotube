@@ -97,6 +97,50 @@
         "Keep hooks and thumbnail text factual and backed by the video. Do not judge the 'VULCAN LOSS' or 'ASTRA ON 114?' text yet. Re-check at 48 hours, once retention appears for the newer items."
       ],
       "experiment": "On the next long video and its Short, end the Short with one spoken line pointing to the full video, and note the long video's views at 48 hours beside the Short's. Change nothing else in the script or sourcing."
+    },
+    {
+      "date": "2026-11-21_1446",
+      "topic": "Private sector to build 3 of the 8 Next Generation Corvettes for the Indian Navy as public shipyards outsource part of the Rs 54,000 crore order",
+      "kind": "news",
+      "youtube": {
+        "hi": "F5Dv5Vol_Wk",
+        "hi_short": "kwjx90i1DBI",
+        "hi_short2": "c4uJ2HWuhQ4",
+        "hi_short3": "iD39XH-PI-M"
+      },
+      "instagram": {
+        "hi": "18116895842101522"
+      },
+      "facebook_scheduled": [
+        {
+          "reel": "2164545540817013",
+          "at": 1795314600,
+          "link": "https://youtu.be/F5Dv5Vol_Wk"
+        },
+        {
+          "reel": "1806659430624353",
+          "at": 1795330800,
+          "link": "https://youtu.be/F5Dv5Vol_Wk"
+        }
+      ],
+      "category": "defence",
+      "title": "Navy को 2035 तक 175-200 ships चाहिए, क्या private yards HELP कर सकते हैं?",
+      "thumbnail_text": "CORVETTE FLEET?",
+      "thumb_queries": [
+        "Indian Navy corvette",
+        "Garden Reach Shipbuilders",
+        "Indian Navy warship"
+      ],
+      "hook": "Reportedly, India's new corvettes could generate 460 lakh person-days of work outside shipyards. One source says private yards may build three of the eight corvettes under a Rs 53,866.50 crore order. Why would that order need outside help? ",
+      "lessons_applied": [
+        "Keep the core format: a sourced, attributed fact, then the 'where does India stand' comparison. Say 'reportedly' or name the source for anything unconfirmed. Do not trade any accuracy for reach.",
+        "Do not conclude that 'who controls India's weapons' is the winning angle. Gaganyaan, a space story that compares China and India, reached almost the same level as Rafale. Keep choosing timely stories with a clear India comparison, and note which one is the lead Short and which are follow-ups.",
+        "Keep making a Short beside each long video, and compare items only at the same age. Do not assume the extra follow-up Shorts help, since two of three Gaganyaan follow-ups got about 30 views. Make the long video too, but don't judge it yet.",
+        "Do not conclude that Hindi, English or mixed titles work better. Make sure the first 30 seconds deliver exactly what the title promises, and check the Voyager opening against its 'light-day' title.",
+        "When a title carries a figure like 'Rs 2.7 Lakh Crore', say in the video where the figure comes from and that it is reported. The title must not read as a confirmed contract value unless it is.",
+        "Keep hooks and thumbnail text factual and backed by the video. Judge 'VULCAN LOSS', 'ASTRA ON 114?' and 'GAGANYAAN TEST FIRST' only when retention appears for the newest items. Make sure the text is supported by sources."
+      ],
+      "experiment": "In the next lead Short, add one spoken line pointing viewers to the full explainer on the channel, and change nothing else in the format. Then compare the long video's views with Gaganyaan's 28 and Rafale's 8 at the same age."
     }
   ],
   "used_urls": [
@@ -105,7 +149,8 @@
     "https://theprint.in/defence/first-tejas-mk1a-squadron-to-be-formed-by-end-of-march-2027-says-iaf-chief-dixit/3099856/",
     "https://www.space.com/space-exploration/launches-spacecraft/ula-lost-a-vulcan-centaur-rocket-carrying-40-amazon-satellites-10-minutes-after-launch-but-the-failure-began-just-after-liftoff",
     "https://theprint.in/defence/exclusive-astra-to-go-on-rafale-as-iaf-insists-on-freedom-to-fit-weapons-own-network-link-for-114-jets/3102401/",
-    "https://www.space.com/space-exploration/human-spaceflight/china-rolls-out-rocket-for-launch-of-1st-international-astronaut-to-tiangong-space-station-video"
+    "https://www.space.com/space-exploration/human-spaceflight/china-rolls-out-rocket-for-launch-of-1st-international-astronaut-to-tiangong-space-station-video",
+    "https://theprint.in/defence/exclusive-pvt-sector-set-to-build-3-indian-navy-corvettes-as-dpsus-outsource-part-of-rs-54k-cr-order/3104226/"
   ],
   "used_evergreen": []
 }
