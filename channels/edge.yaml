@@ -70,11 +70,12 @@ video:
   presenter_intro: false
   presenter_thumbnail: false       # no face on thumbnails; set true to use the cut-outs in assets/presenter/
   thumbnail_tricolour: false       # the Indian tricolour strip belongs to DS Cognition Hub's thumbnails
-  # Shorts are OFF only because of YouTube's upload allowance: both channels share one Google project
-  # (10,000 units a day; DS Cognition Hub uses about 7,400 and each upload costs 1,600). Give this channel its own
-  # Google project (get_youtube_token.py --channel edge with that project's client file), then set this to true.
-  shorts: false
-  reel: true                       # still render the vertical cold-open video for the Facebook Reel (not uploaded to YouTube)
+  # Shorts: on once this channel has its own Google project (its own 10,000-unit daily YouTube allowance).
+  # Until the YT_CLIENT_ID_EDGE secret exists the run turns them off by itself, because the shared project's
+  # allowance is used up by DS Cognition Hub (about 7,400 of 10,000; each upload costs 1,600).
+  shorts: true
+  shorts_need_own_project: true
+  reel: true                       # the vertical cold-open video is made even with Shorts off (for the Facebook Reel)
   shorts_per_video: 3
   short_slots_utc: [[1, 0], [9, 0], [20, 0]]   # next-day publish times for the extra Shorts (US evening, Europe, US afternoon)
   footage: true

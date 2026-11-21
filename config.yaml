@@ -54,6 +54,17 @@ youtube:
     space: "Space News हिंदी में | DS Cognition Hub"
   playlist_ids: {}                 # optional, e.g. {en: "PLxxxx", hi: "PLyyyy"}
 
+# Facebook Page DS_Cognition_Hub (FB_PAGE_ID / FB_PAGE_TOKEN). Each video: a link post, the first Short as a Reel and the
+# two question Shorts as Reels scheduled at their YouTube times, each with this end card and a comment with the link.
+facebook:
+  youtube_handle: "@dscognitionhub7968"
+  end_card:
+    headline: "पूरा वीडियो देखें"
+    badge: "YouTube पर"
+    handle: "@dscognitionhub7968"
+    footer: "लिंक कमेंट में"
+    arrow: false
+
 instagram:                         # the day's Short as a Reel on https://www.instagram.com/dscognitionhub/
   enabled: true                    # posts only when the secrets exist too (README, "Instagram")
   youtube_handle: "@dscognitionhub7968"

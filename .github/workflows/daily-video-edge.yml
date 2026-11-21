@@ -94,6 +94,8 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_EDGE || secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_EDGE || secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_EDGE }}
+          # Shorts only once Edge Cognition has its own Google project (channels/edge.yaml: shorts_need_own_project)
+          YT_OWN_PROJECT: ${{ secrets.YT_CLIENT_ID_EDGE != '' && 'true' || 'false' }}
           # Edge Cognition's own Facebook Page; the never-expiring system-user token is shared with DS Cognition Hub
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID_EDGE || '1370056349532221' }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN_EDGE || secrets.FB_PAGE_TOKEN }}

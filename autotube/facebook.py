@@ -60,8 +60,9 @@ def link_post(message: str, link: str) -> str:
     return data["id"]
 
 
-def reel(video: Path, description: str) -> str:
-    """Publish a vertical video as a Reel: start a session, upload the bytes, finish as PUBLISHED."""
+def reel(video: Path, description: str, publish_at: int | None = None) -> str:
+    """Publish a vertical video as a Reel: start a session, upload the bytes, finish as PUBLISHED, or as
+    SCHEDULED for `publish_at` (Unix time, 10 minutes to 29 days ahead)."""
     page, token = _page()
     start = _check(requests.post(f"{GRAPH}/{page}/video_reels",
                                  data={"upload_phase": "start", "access_token": token}, timeout=60))
@@ -70,10 +71,50 @@ def reel(video: Path, description: str) -> str:
     with open(video, "rb") as fh:
         _check(requests.post(url, data=fh, timeout=900, headers={
             "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)}))
-    _check(requests.post(f"{GRAPH}/{page}/video_reels", timeout=120, data={
-        "upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
-        "description": description, "access_token": token}))
+    finish = {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+              "description": description, "access_token": token}
+    if publish_at:
+        finish.update(video_state="SCHEDULED", scheduled_publish_time=str(int(publish_at)))
+    _check(requests.post(f"{GRAPH}/{page}/video_reels", timeout=120, data=finish))
     return vid
+
+
+def _commented(object_id: str, link: str) -> bool:
+    """True when the Page already left a comment with this link (so a repeated run never posts it twice)."""
+    page, token = _page()
+    try:
+        data = _check(requests.get(f"{GRAPH}/{object_id}/comments", timeout=60, params={
+            "fields": "message,from", "limit": 50, "access_token": token}))
+    except RuntimeError:
+        return False
+    return any(link in (c.get("message") or "") and (c.get("from") or {}).get("id") == page
+               for c in data.get("data", []))
+
+
+def comment_due(hist: dict, now: float | None = None) -> int:
+    """Scheduled Reels cannot take comments until they are live, so each run adds the full-video link to the
+    Reels from earlier runs whose time has passed. Marks them done in the history; returns how many."""
+    if not enabled():
+        return 0
+    now = now or time.time()
+    done = 0
+    for v in hist.get("videos", []):
+        for r in v.get("facebook_scheduled") or []:
+            if r.get("commented") or r.get("at", 0) > now - 300:
+                continue
+            if r.get("at", 0) < now - 14 * 86400:      # too old to matter; stop trying
+                r["commented"] = "skipped"
+                continue
+            msg = f"{r.get('cta') or 'Full video here 👉'} {r['link']}"
+            try:
+                if _commented(r["reel"], r["link"]) or comment(r["reel"], msg, tries=2):
+                    r["commented"] = True
+                    done += 1
+            except Exception as e:  # noqa: BLE001
+                log.warning("facebook comment on scheduled reel %s failed: %s", r.get("reel"), e)
+    if done:
+        log.info("facebook: link comment added to %d scheduled reel(s)", done)
+    return done
 
 
 def comment(object_id: str, message: str, tries: int = 6) -> bool:
@@ -92,8 +133,10 @@ def comment(object_id: str, message: str, tries: int = 6) -> bool:
     return False
 
 
-def share(post_text: str, reel_caption: str, link: str, short: Path | None) -> dict:
-    """Everything for one video. Each step is independent; a failure is logged and the rest still runs."""
+def share(post_text: str, reel_caption: str, link: str, short: Path | None,
+          extras: list[tuple] | None = None) -> dict:
+    """Everything for one video. Each step is independent; a failure is logged and the rest still runs.
+    `extras`: (video, heading, publish_at) for more Shorts, published as scheduled Reels."""
     out = {}
     if not enabled():
         return out
@@ -109,6 +152,21 @@ def share(post_text: str, reel_caption: str, link: str, short: Path | None) -> d
             out["reel_comment"] = comment(out["reel"], f"Full video here 👉 {link}")
         except Exception as e:  # noqa: BLE001
             log.warning("facebook reel failed: %s", e)
+    for video, heading, at in extras or []:
+        if not video or not Path(video).exists():
+            continue
+        try:
+            if at - time.time() < 900:      # Facebook needs at least 10 minutes' notice; publish now instead
+                vid = reel(Path(video), f"{heading}\n\nFull video: {link}")
+                comment(vid, f"Full video here 👉 {link}", tries=4)
+                out.setdefault("extra_reels", []).append(vid)
+            else:
+                vid = reel(Path(video), f"{heading}\n\nFull video: {link}", publish_at=at)
+                out.setdefault("scheduled", []).append({"reel": vid, "at": int(at)})
+            log.info("facebook reel for '%s' %s", heading, "published" if at - time.time() < 900 else
+                     time.strftime("scheduled for %Y-%m-%d %H:%M UTC", time.gmtime(at)))
+        except Exception as e:  # noqa: BLE001
+            log.warning("facebook reel for '%s' failed: %s", heading, e)
     return out
 
 

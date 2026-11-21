@@ -209,9 +209,18 @@ its workflow is "Daily video (Edge Cognition)". See the last sections of `docs/S
 
 Every Edge video is also shared on the Edge Cognition Page (https://www.facebook.com/profile.php?id=1370056349532221):
 a link post, the vertical cold-open video as a Reel with an English "Watch the full video on YouTube" end card, and a
-comment on the Reel with the clickable link. YouTube Shorts stay off for this channel (`video.shorts: false`);
-`video.reel: true` renders the vertical video for Facebook only. The end card texts are under `facebook:` in
-`channels/edge.yaml`.
+comment on the Reel with the clickable link. The end card texts are under `facebook:` in `channels/edge.yaml`
+(and in `config.yaml` for DS Cognition Hub, in Hindi).
+
+**All three Shorts go to Facebook.** On both channels the first Short is posted as a Reel straight away and the
+two question Shorts as Reels scheduled for the same times as on YouTube. Facebook does not allow comments before a
+scheduled Reel is live, so the next daily run adds the full-video link comment to every scheduled Reel whose time
+has passed (recorded as `facebook_scheduled` in the history; a link already commented is never posted twice).
+Set `facebook: {question_reels: false}` to post only the first one.
+
+**Edge Cognition YouTube Shorts** switch on by themselves once the channel has its own Google project
+(`shorts_need_own_project: true`): the workflow sees the `YT_CLIENT_ID_EDGE` secret. Until then the run makes the
+vertical video for Facebook only, so DS Cognition Hub's shared allowance is never touched.
 
 The Page is in the DARSHIL SHAH business portfolio and assigned to the system user autotube-publisher, so the same
 never-expiring `FB_PAGE_TOKEN` posts to both Pages; the Edge workflow uses Page ID 1370056349532221 unless
