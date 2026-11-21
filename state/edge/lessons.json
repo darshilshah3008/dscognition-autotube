@@ -1,21 +1,21 @@
 {
-  "date": "2026-11-20",
+  "date": "2026-11-21",
   "lessons": [
     {
       "applies_to": "script",
-      "lesson": "Keep the current format steady: the three-level structure (simple, how it works, engineer's view) with factual, sourced claims. Keep accuracy, sourcing and attribution on details like the 3,871 figure and the California freeway ban at the current standard.",
-      "evidence": "1 video, 8 views, well below the 300-view and 8-video thresholds. Nothing supports a change.",
+      "lesson": "Keep the three-level format (simple, how it works, engineer's view) steady, with sourced and attributed claims. Name the source for each figure, for example Pony AI's own earnings release for 2,768 and the recall filing for 3,871. Say so plainly where a number is a company's self-reported claim.",
+      "evidence": "2 videos, 20 views in total, far below the 300-view and 8-video thresholds. Nothing supports a format change.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "title",
-      "lesson": "Keep titles factual and specific, using concrete numbers and claims the sources support. Do not escalate to sensational wording to chase views.",
-      "evidence": "The current title uses a verifiable figure (3,871 robotaxis), but its effect cannot be measured from 8 views.",
+      "lesson": "Keep titles factual and specific, using verifiable numbers and question framing that the sources support. Do not escalate to sensational wording.",
+      "evidence": "Both titles use a sourced figure (3,871 and 2,768) and get 10 views each. The difference in views/day (5.5 vs 10.0) is not reliable at this size and the videos have different ages.",
       "confidence": "low",
       "status": "kept"
     }
   ],
-  "experiment": "Keep the same three-level format and factual title style for the next video, and change only one small thing: open the hook with the single most concrete, sourced fact, and state the source by name in the first 15 seconds. This is not a claim that it will perform better. It is meant to keep the next video comparable once more data exists.",
-  "summary": "The channel has one video, published about 22 hours ago, with 8 views, 2 likes and 1 comment. The channel shows 1 subscriber and 0 channel views. That is far below the 300-view and 8-video thresholds, so no comparison between videos is possible and nothing here says what works. The single comment is the channel's own automatic first comment, so no viewer has said anything yet. The sensible plan is to keep the format steady and collect data."
+  "experiment": "Keep the next video's format identical and change only one thing: put the single sourced number in the first spoken sentence, as both recent hooks do, but write the thumbnail text as a plain statement of the claim (for example \"2,768 = REPORTED\") rather than a question. Record this, but expect it to teach little until there are about 8 videos and 300 views.",
+  "summary": "The channel now has 2 videos, 20 views in total, and 1 subscriber. Both numbers are far below the thresholds of 300 views and 8 videos, so no comparison between videos is reliable. The new Pony AI video has 10 views in under a day, and the Waymo video has 10 views in 1.8 days. The gap between them is noise. The advice is to keep the format steady, keep accuracy and sourcing at the current standard, and collect more data."
 }
