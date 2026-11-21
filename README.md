@@ -138,7 +138,7 @@ written as questions so the chapter list reads as a map of the video.
   large captions, and uploads it after the main video with a link to it. Turn off with `video.shorts: false`.
 - **Topic choice:** the picker prefers Indian stories, then foreign stories that involve India, then the biggest world
   story with a strong India comparison.
-- **Schedule:** both channels start at 13:00 UTC (18:30 IST), so the videos are public around 19:15-19:30 IST.
+- **Schedule:** both channels are released at exactly 18:30 IST. The runs start about 16:40 IST, upload the video as private with YouTube's scheduled publish at 18:30, and post Facebook and Instagram once it is public (`youtube.publish_at_ist` in each channel's settings).
 
 ## Defence and space on alternate days
 

@@ -205,6 +205,43 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     return video, thumb, full_srt, meta
 
 
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def release_time(cfg: dict, now: datetime | None = None) -> datetime | None:
+    """Today's fixed release time (youtube.publish_at_ist, e.g. "18:30") in UTC, if this run is early enough to
+    wait for it. None means publish now: no fixed time is set, it is less than 3 minutes away or already past,
+    or it is further away than youtube.max_wait_minutes (a run started by hand at another time of day)."""
+    at = str((cfg.get("youtube") or {}).get("publish_at_ist") or "").strip()
+    if not at:
+        return None
+    now = now or datetime.now(timezone.utc)
+    hh, mm = (int(x) for x in at.split(":"))
+    target = now.astimezone(IST).replace(hour=hh, minute=mm, second=0, microsecond=0).astimezone(timezone.utc)
+    lead = (target - now).total_seconds()
+    if lead < 180 or lead > float(cfg["youtube"].get("max_wait_minutes", 110)) * 60:
+        return None
+    return target
+
+
+def wait_for_release(cfg: dict, target: datetime | None, vid: str) -> None:
+    """Hold the Facebook and Instagram posts until the scheduled YouTube video is actually public, so their links
+    never point at a private video."""
+    if not target:
+        return
+    import time as _time
+    left = (target - datetime.now(timezone.utc)).total_seconds()
+    if left > 0:
+        log.info("waiting %.0f minutes for the %s IST release before posting on Facebook and Instagram",
+                 left / 60, target.astimezone(IST).strftime("%H:%M"))
+        _time.sleep(left + 20)
+    from autotube import youtube
+    if youtube.wait_public(vid):
+        log.info("video %s is public; posting on Facebook and Instagram", vid)
+    else:
+        log.warning("video %s is still not public 15 minutes after the release time; posting anyway", vid)
+
+
 def write_kit(cfg: dict, workdir: Path, stamp: str, lang: str, link: str, short_id: str | None, post: str, cap: str,
               tags: str, sc: dict, script_en: dict, meta: dict) -> None:
     """The day's ready-to-use pack: post texts, the scripts as plain text, the Short and the English audio.
@@ -465,7 +502,13 @@ def main():
         titles[lc["code"]] = meta["title"]
         if not args.dry_run:
             from autotube import youtube
-            uploads[lc["code"]] = youtube.upload(cfg, video, thumb, srt, meta, lc["code"])
+            # fixed release (e.g. 18:30 IST): uploaded as private, YouTube makes it public at that minute
+            release = release_time(cfg)
+            rel_iso = release.strftime("%Y-%m-%dT%H:%M:%S.000Z") if release else None
+            if release:
+                log.info("[%s] video scheduled for %s IST (%s UTC)", lc["code"],
+                         release.astimezone(IST).strftime("%Y-%m-%d %H:%M"), rel_iso)
+            uploads[lc["code"]] = youtube.upload(cfg, video, thumb, srt, meta, lc["code"], publish_at=rel_iso)
             if meta.get("short") and cfg["video"].get("shorts", True):
                 try:  # the Short goes up after the main video so it can link to it; it never blocks the run
                     link = f"https://youtu.be/{uploads[lc['code']]}"
@@ -474,7 +517,7 @@ def main():
                              "description": f"{full}: {link}\n\n{sc.get('description_intro', '')}\n\n"
                                             f"{full}: {link}\n#Shorts"}
                     uploads[lc["code"] + "_short"] = youtube.upload(cfg, Path(meta["short"]), None, None, smeta,
-                                                                    lc["code"], playlist=False)
+                                                                    lc["code"], playlist=False, publish_at=rel_iso)
                 except Exception as e:
                     log.warning("[%s] short upload failed: %s", lc["code"], e)
             # the question Shorts are scheduled for the next morning and midday (IST), so the channel
@@ -524,6 +567,11 @@ def main():
                           sc, script, meta)
             except Exception as e:
                 log.warning("daily kit not written: %s", e)
+            try:
+                wait_for_release(cfg, release, uploads[lc["code"]])
+                youtube.post_deferred_comment(uploads[lc["code"]], meta)
+            except Exception as e:
+                log.warning("release wait failed: %s", e)
             try:  # share on the Facebook Page (only when its secrets are set); never blocks the run
                 from autotube import facebook
                 if facebook.enabled():

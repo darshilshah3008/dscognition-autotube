@@ -124,6 +124,25 @@ def post_comment(yt, vid: str, text: str) -> None:
         "videoId": vid, "topLevelComment": {"snippet": {"textOriginal": _clean(text)[:1500]}}}}).execute()
 
 
+def is_public(vid: str) -> bool:
+    items = service().videos().list(part="status", id=vid).execute().get("items") or []
+    return bool(items) and items[0].get("status", {}).get("privacyStatus") == "public"
+
+
+def wait_public(vid: str, timeout: int = 900, every: int = 30) -> bool:
+    """After a scheduled release, wait until YouTube really shows the video as public (1 unit per check)."""
+    end = time.time() + timeout
+    while True:
+        try:
+            if is_public(vid):
+                return True
+        except Exception as e:  # noqa: BLE001  a failed check is retried
+            log.warning("could not read the status of %s: %s", vid, e)
+        if time.time() >= end:
+            return False
+        time.sleep(every)
+
+
 def add_english(vid: str, title: str, description: str, srt: Path | None) -> None:
     """Give a Hindi video an English title and description (shown to viewers whose YouTube is set to English)
     and an English subtitle track. The English audio track itself can only be attached in Studio."""
@@ -207,9 +226,22 @@ def upload(cfg: dict, video: Path, thumb: Path | None, srt: Path | None, meta: d
         except HttpError as e:
             log.warning("playlist add failed: %s", e)
         if meta.get("comment"):
-            try:
-                more = f"\n\n▶ Playlist: https://www.youtube.com/playlist?list={pl}" if pl else ""
-                post_comment(yt, vid, meta["comment"] + more)
-            except HttpError as e:
-                log.warning("first comment failed: %s", e)
+            more = f"\n\n▶ Playlist: https://www.youtube.com/playlist?list={pl}" if pl else ""
+            if publish_at:   # a private (scheduled) video takes no comments: run.py posts it once it is public
+                meta["deferred_comment"] = meta["comment"] + more
+            else:
+                try:
+                    post_comment(yt, vid, meta["comment"] + more)
+                except HttpError as e:
+                    log.warning("first comment failed: %s", e)
     return vid
+
+
+def post_deferred_comment(vid: str, meta: dict) -> None:
+    """The first comment of a scheduled video, posted after the release."""
+    if meta.get("deferred_comment"):
+        try:
+            post_comment(service(), vid, meta.pop("deferred_comment"))
+            log.info("first comment posted on %s", vid)
+        except HttpError as e:
+            log.warning("first comment failed: %s", e)
