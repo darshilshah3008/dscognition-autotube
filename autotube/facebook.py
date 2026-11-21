@@ -110,3 +110,22 @@ def share(post_text: str, reel_caption: str, link: str, short: Path | None) -> d
         except Exception as e:  # noqa: BLE001
             log.warning("facebook reel failed: %s", e)
     return out
+
+
+def check() -> dict:
+    """Which Page the secrets point at and whether the token can post as it. Never prints a token."""
+    if not enabled():
+        return {"enabled": False, "note": "FB_PAGE_ID or FB_PAGE_TOKEN is not set"}
+    page, token = os.environ["FB_PAGE_ID"].strip(), os.environ["FB_PAGE_TOKEN"].strip()
+    data = _check(requests.get(f"{GRAPH}/{page}", timeout=60, params={
+        "fields": "id,name,link,followers_count,access_token", "access_token": token}))
+    can_post = bool(data.pop("access_token", None))
+    return {**data, "can_post_as_page": can_post}
+
+
+if __name__ == "__main__":
+    import json
+    import sys
+
+    if "--check" in sys.argv:
+        print(json.dumps(check(), ensure_ascii=False, indent=2))

@@ -74,12 +74,24 @@ video:
   # (10,000 units a day; DS Cognition Hub uses about 7,400 and each upload costs 1,600). Give this channel its own
   # Google project (get_youtube_token.py --channel edge with that project's client file), then set this to true.
   shorts: false
+  reel: true                       # still render the vertical cold-open video for the Facebook Reel (not uploaded to YouTube)
   shorts_per_video: 3
   short_slots_utc: [[1, 0], [9, 0], [20, 0]]   # next-day publish times for the extra Shorts (US evening, Europe, US afternoon)
   footage: true
   max_clips: 4
   music_file: assets/music.mp3
   music_volume_db: -24
+
+# Facebook Page: https://www.facebook.com/profile.php?id=1370056349532221 (FB_PAGE_ID_EDGE / FB_PAGE_TOKEN in the
+# workflow). Each video gets a link post, the vertical video as a Reel with this end card, and a comment with the link.
+facebook:
+  youtube_handle: "@EdgeCognition"
+  end_card:
+    headline: "Watch the full video"
+    badge: "on YouTube"
+    handle: "@EdgeCognition"
+    footer: "Link in the comments"
+    arrow: false                   # the up-arrow suits "Link in bio" on Instagram, not Facebook comments
 
 # Discovery feeds. The Google News searches mirror the owner's Google Alerts, with no login needed.
 # To use a real Google Alert instead: in google.com/alerts set the alert's "Deliver to" to "RSS feed", copy the

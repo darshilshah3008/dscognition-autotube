@@ -204,3 +204,15 @@ its workflow is "Daily video (Edge Cognition)". See the last sections of `docs/S
 
     python run.py --channel edge --offline tests/sample_edge.json --dry-run --fake-tts   # render test
     python run.py --channel edge --check-feeds                                           # what the news feeds return
+
+### Edge Cognition on Facebook
+
+Every Edge video is also shared on the Edge Cognition Page (https://www.facebook.com/profile.php?id=1370056349532221):
+a link post, the vertical cold-open video as a Reel with an English "Watch the full video on YouTube" end card, and a
+comment on the Reel with the clickable link. YouTube Shorts stay off for this channel (`video.shorts: false`);
+`video.reel: true` renders the vertical video for Facebook only. The end card texts are under `facebook:` in
+`channels/edge.yaml`.
+
+The Page is in the DARSHIL SHAH business portfolio and assigned to the system user autotube-publisher, so the same
+never-expiring `FB_PAGE_TOKEN` posts to both Pages; the Edge workflow uses Page ID 1370056349532221 unless
+`FB_PAGE_ID_EDGE` / `FB_PAGE_TOKEN_EDGE` are set. To confirm both Pages: Actions -> "Facebook check" -> Run workflow.

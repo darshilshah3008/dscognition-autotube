@@ -127,8 +127,8 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
         all_cues += [{**c, "start": c["start"] + t, "end": c["end"] + t} for c in small]
         timeline.append(("seg", i, t, dur + 0.25))
         t += dur + 0.25
-        if i == 0 and cfg["video"].get("shorts", True):
-            try:  # vertical Short from the cold open; made here because the segment audio is deleted later
+        if i == 0 and (cfg["video"].get("shorts", True) or cfg["video"].get("reel")):
+            try:  # vertical Short / Reel from the cold open; made here because the segment audio is deleted later
                 more = "पूरा वीडियो चैनल पर देखें" if lang == "hi" else "Full video on the channel"
                 short = render.short(seg, images[0], mp3, dur, small, script["thumbnail_text"],
                                      cfg["channel"]["name"], more, wd, shot_len=4.0,
@@ -460,7 +460,7 @@ def main():
         if not args.dry_run:
             from autotube import youtube
             uploads[lc["code"]] = youtube.upload(cfg, video, thumb, srt, meta, lc["code"])
-            if meta.get("short"):
+            if meta.get("short") and cfg["video"].get("shorts", True):
                 try:  # the Short goes up after the main video so it can link to it; it never blocks the run
                     link = f"https://youtu.be/{uploads[lc['code']]}"
                     full = "पूरा वीडियो" if lc["code"] == "hi" else "Full video"
@@ -520,7 +520,12 @@ def main():
             try:  # share on the Facebook Page (only when its secrets are set); never blocks the run
                 from autotube import facebook
                 if facebook.enabled():
-                    social[lc["code"]] = facebook.share(post, cap, link, meta.get("short"))
+                    fb_reel, fbc = meta.get("short"), cfg.get("facebook") or {}
+                    if fb_reel and fbc.get("end_card"):  # optional "full video on YouTube" end card
+                        from autotube import instagram
+                        fb_reel = instagram.end_card(Path(fb_reel), {**cfg, "instagram": fbc},
+                                                     workdir / lc["code"] / "facebook_reel.mp4")
+                    social[lc["code"]] = facebook.share(post, cap, link, fb_reel)
             except Exception as e:
                 log.warning("facebook share failed: %s", e)
             try:  # the Short as an Instagram Reel with a YouTube end card (only when set up); never blocks the run
