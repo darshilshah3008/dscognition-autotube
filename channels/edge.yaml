@@ -70,9 +70,10 @@ video:
   presenter_intro: false
   presenter_thumbnail: false       # no face on thumbnails; set true to use the cut-outs in assets/presenter/
   thumbnail_tricolour: false       # the Indian tricolour strip belongs to DS Cognition Hub's thumbnails
-  # Shorts: on once this channel has its own Google project (its own 10,000-unit daily YouTube allowance).
-  # Until the YT_CLIENT_ID_EDGE secret exists the run turns them off by itself, because the shared project's
-  # allowance is used up by DS Cognition Hub (about 7,400 of 10,000; each upload costs 1,600).
+  # Shorts: on once the YouTube allowance has room. The shared Google project allows 10,000 units a day and DS
+  # Cognition Hub uses about 7,400 (each upload costs 1,600); Edge with 3 Shorts needs about 7,000 more. A quota
+  # increase was requested from Google. Once approved, set the repository variable EDGE_SHORTS to true
+  # (Settings -> Secrets and variables -> Actions -> Variables). Until then the run turns Shorts off by itself.
   shorts: true
   shorts_need_own_project: true
   reel: true                       # the vertical cold-open video is made even with Shorts off (for the Facebook Reel)
