@@ -218,11 +218,9 @@ scheduled Reel is live, so the next daily run adds the full-video link comment t
 has passed (recorded as `facebook_scheduled` in the history; a link already commented is never posted twice).
 Set `facebook: {question_reels: false}` to post only the first one.
 
-**Edge Cognition YouTube Shorts** need about 7,000 more units a day than the shared project's 10,000 allow, so a
-quota increase was requested from Google (YouTube API Services audit and quota extension form). When Google
-approves it, add the repository variable `EDGE_SHORTS` = `true` (Settings -> Secrets and variables -> Actions ->
-Variables). Until then the run makes the vertical video for Facebook only, so DS Cognition Hub is never short of
-quota. A separate Google project for the channel (`YT_CLIENT_ID_EDGE`) also switches them on.
+**Edge Cognition YouTube Shorts** are on: the video plus three Shorts a day, like DS Cognition Hub. Since June 2026
+YouTube counts uploads separately (100 a day per Google project, 1 unit each), so one shared project covers both
+channels.
 
 The Page is in the DARSHIL SHAH business portfolio and assigned to the system user autotube-publisher, so the same
 never-expiring `FB_PAGE_TOKEN` posts to both Pages; the Edge workflow uses Page ID 1370056349532221 unless

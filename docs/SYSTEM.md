@@ -248,7 +248,8 @@ On GitHub, open Actions, choose the workflow, and click "Run workflow".
 Each run now makes up to `video.shorts_per_video` Shorts (default 3): the cold open, uploaded right after the
 video, and the first segment of question 1 and question 2 (12 to 58 seconds each). The question Shorts are uploaded
 as private with a publish time of 08:00 and 12:30 IST the next day, so the channel shows activity between two
-evening videos. Three, not four, because every upload costs 1,600 of the 10,000 daily YouTube API units.
+evening videos. Since June 2026 uploads have their own YouTube allowance (100 a day per Google project, 1 unit each), so the
+number of Shorts is a content choice, not a quota limit.
 History keys: `hi_short`, `hi_short2`, `hi_short3`.
 
 ## YouTube login (changed 18 Nov 2026)
@@ -374,17 +375,14 @@ box. The script must print `Correct channel.` It stores `YT_CLIENT_ID_EDGE`, `YT
 before channel setup, the login is checked against it; a login for another channel stops the run with nothing
 uploaded. The setup workflow never falls back from one channel's login to the other's.
 
-**Shorts and the YouTube allowance.** Both channels currently share one Google project, which allows 10,000 units a
-day; an upload costs 1,600. DS Cognition Hub uses about 7,400 (one video and three Shorts), which leaves room for
-one Edge Cognition video (about 2,200) and nothing else. So Shorts are off for Edge Cognition (`video.shorts:
-false`). To turn them on, create a second Google Cloud project with the YouTube Data API and its own OAuth client,
-run `get_youtube_token.py` with that project's client file and `--channel edge --save`, then set `shorts: true`.
-The Edge run is scheduled after the DS run so that, if the allowance ever runs short, DS Cognition Hub is not the
-one that fails.
+**Shorts and the YouTube allowance.** Both channels share one Google project. Since June 1, 2026 YouTube bills
+uploads (videos.insert) to their own bucket: 100 uploads a day per project, 1 unit each. Everything else
+(thumbnails, captions, playlists, comments) shares 10,000 units a day; both channels together use about 1,300.
+So Edge Cognition makes three Shorts a day too (`video.shorts: true`), and each one is also posted on its Facebook
+Page as a Reel (the question Shorts scheduled at their YouTube times).
 
 **Still manual / not done.** Channel description and keywords: Actions, "Channel setup", channel = `edge`
-(this replaces what the channel has now; there is no banner for this channel yet). No Facebook posting for this
-channel. No Claude-side evening check yet; GitHub's two timers are the only start.
+(this replaces what the channel has now; there is no banner for this channel yet). Facebook: its own Page (see README). No Claude-side evening check yet; GitHub's two timers are the only start.
 
 **Running it by hand.** Actions, "Daily video (Edge Cognition)", Run workflow. `dry_run` is ticked by default
 there: it makes the whole video and keeps it as a download without uploading. Untick it to publish.

@@ -345,12 +345,6 @@ def main():
     args = ap.parse_args()
     setup_logging()
     cfg = load_config()
-    if cfg["video"].get("shorts") and cfg["video"].get("shorts_need_own_project") \
-            and os.environ.get("YT_SHORTS_ALLOWED", "").lower() != "true":
-        # this channel's Shorts don't fit in the shared project's daily YouTube allowance (yet)
-        log.info("YouTube Shorts off: no room in the YouTube allowance yet (set the EDGE_SHORTS variable to true "
-                 "once Google raises the quota, or give the channel its own Google project)")
-        cfg["video"]["shorts"] = False
     log.info("channel: %s", cfg["channel"]["name"])
     if args.check_feeds:   # no model calls and no upload: only shows which feeds answer and what passes the filter
         every = []
