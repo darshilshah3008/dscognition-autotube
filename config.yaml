@@ -54,6 +54,16 @@ youtube:
     space: "Space News हिंदी में | DS Cognition Hub"
   playlist_ids: {}                 # optional, e.g. {en: "PLxxxx", hi: "PLyyyy"}
 
+instagram:                         # the day's Short as a Reel on https://www.instagram.com/dscognitionhub/
+  enabled: true                    # posts only when the secrets exist too (README, "Instagram")
+  youtube_handle: "@dscognitionhub7968"
+  share_to_feed: true              # also show the Reel in the profile grid / feed
+  end_card: true                   # add a 3-second "पूरा वीडियो देखें / YouTube पर" card at the end
+  caption_cta: "▶️ Full explainer on YouTube: {handle} (link in bio) 🔔 Subscribe करो!"
+  comment: "▶️ पूरा वीडियो YouTube पर देखें: {link}"   # first comment; {link} = the full video
+  hashtags: ["Shorts", "Reels", "IndianDefence", "IndianSpace", "DefenceNews", "SpaceNews", "India"]
+  max_hashtags: 12
+
 models:
   research: claude-sonnet-5-5
   writer: claude-sonnet-5-5

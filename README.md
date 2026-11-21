@@ -164,6 +164,35 @@ One-time setup (in the Page owner's Facebook account):
    by an app in Development mode are only visible to people with a role on the app.
 5. GitHub -> Settings -> Secrets and variables -> Actions: add `FB_PAGE_ID` (100064256642115) and `FB_PAGE_TOKEN`.
 
+## Instagram
+
+When Instagram is set up, every run also posts the day's Short as a Reel on https://www.instagram.com/dscognitionhub/
+(`autotube/instagram.py`): a 3-second "पूरा वीडियो देखें / YouTube पर / @dscognitionhub7968 / Link in bio" end card
+is added to the Short, the caption is the hook plus a YouTube line and hashtags, the Reel is also shown in the
+profile grid, and a first comment gives the full video's link. The file is uploaded directly (Meta's resumable
+upload), so no public video URL is needed. Settings are under `instagram:` in `config.yaml`; a channel without
+that section (Edge Cognition) never posts to Instagram. Any Instagram error is logged and the run carries on.
+
+One-time setup:
+
+1. Instagram app -> Settings -> Account type and tools -> switch @dscognitionhub to a **Professional** account
+   (Creator or Business).
+2. Link it to the Facebook Page DS_Cognition_Hub (Page ID 428576724630693): Facebook Page -> Settings -> Linked
+   accounts -> Instagram -> Connect (or Accounts Center). This also makes Instagram's own "Share to Facebook"
+   go to the Page instead of the personal profile.
+3. In the Meta app "DS Cognition Hub Publisher": Add product -> **Instagram** -> "API setup with Facebook login".
+4. Graph API Explorer: generate the user token with the Facebook permissions above **plus** `instagram_basic`,
+   `instagram_content_publish`, `instagram_manage_comments` and `business_management`, extend it, call
+   `me/accounts` and take the Page's `access_token` (a long-lived Page token).
+5. GitHub secrets: put that token in `FB_PAGE_TOKEN` (it then serves Facebook and Instagram) and keep `FB_PAGE_ID`.
+   The Instagram account ID is looked up automatically. Optional: `IG_ACCESS_TOKEN` (a separate token just for
+   Instagram) and `IG_USER_ID` (the ID from `GET 428576724630693?fields=instagram_business_account`).
+6. GitHub -> Actions -> **Instagram check** -> Run workflow. It prints the account it will post to and the
+   publishing quota; nothing is posted.
+
+Local preview of the end card: `python -m autotube.instagram --end-card out/.../hi/short.mp4`.
+Instagram cannot pin comments through the API; pin the first comment in the app if wanted.
+
 ## A second channel: Edge Cognition
 
 `python run.py --channel edge` runs the same pipeline for https://www.youtube.com/@EdgeCognition (English, AI inside
