@@ -22,8 +22,12 @@ did, writes a report, and passes the lessons to the next script.
 
 ## 2. The daily run, step by step
 
-The run starts at 13:00 UTC (18:30 IST) on GitHub Actions and takes about 40 minutes, so the video is public at
-about 19:15 IST. GitHub's scheduler can start late or skip a day; see section 9.
+The video is released at exactly 18:30 IST. The run starts at 16:41 IST (11:11 UTC; second start 17:07 IST), takes
+25-45 minutes, and uploads the video and its first Short as private with YouTube's scheduled publish set to 18:30 IST
+(`youtube.publish_at_ist`). It then waits until YouTube shows the video as public and only then posts the first
+YouTube comment, Facebook and Instagram, so no link ever points at a private video. A run that reaches the upload
+less than 3 minutes before 18:30, or after it, or more than `max_wait_minutes` (110) before it (a run started by
+hand at another time of day) publishes at once. GitHub's scheduler can start late or skip a day; see section 9.
 
 1. **Measure and learn** (`autotube/analysis.py`). Reads views, likes and comments for every published video and
    Short, writes the day's report, and produces up to six lessons. See section 3.
@@ -235,6 +239,7 @@ On GitHub, open Actions, choose the workflow, and click "Run workflow".
 | 16 Nov | No background music, for credibility. |
 | 17 Nov | Publishing time moved to about 19:30 IST. |
 | 20 Nov | Both channels now start at 18:30 IST (13:00 UTC); Edge Cognition is also started when each DS Cognition Hub run finishes. |
+| 21 Nov | Fixed release at 18:30 IST on both channels: runs start about 16:40 IST, YouTube publishes at 18:30, Facebook and Instagram follow once it is public. |
 | 17 Nov | Thumbnail words must name the subject; the first photo must show the subject from outside. |
 | 17 Nov | Separate X account @DSCognitionHub; all links moved to it. |
 | 17 Nov | Stay Hindi-only for two to three weeks before judging language; no English dub yet. |
@@ -263,8 +268,9 @@ AutoTube. That is expected for a private app with under 100 users.
 
 ## Daily start
 
-GitHub's own timer is unreliable (17 Nov: it fired 8.5 hours late). A scheduled task on Claude's side checks every
-evening at 18:50 IST and starts the workflow if no run has started since 18:30 IST. Scheduled GitHub runs skip
+GitHub's own timer is unreliable (17 Nov: it fired 8.5 hours late). A scheduled task on Claude's side checks both
+channels every day at 17:33 IST and starts any workflow that has not started since 16:00 IST; a start at 17:33 still
+finishes before the 18:30 release. Scheduled GitHub runs skip
 themselves if a video went out in the last 16 hours, so a late timer cannot publish a second video.
 
 
@@ -321,8 +327,9 @@ the videos were still-image slideshows.
 
 GitHub's cron fired about 8 hours late on both 17 and 18 Nov (a GitHub-side delay; the late runs skipped
 themselves via the 16-hour guard). Three layers now ensure one on-time video:
-1. cron 13:00 UTC (18:30 IST), 2. retry cron 13:30 UTC, 3. Claude's scheduled check at 18:50 IST (starts the
-workflow only if no run since 12:30 UTC that day). Edge Cognition has the same two timers and is also started
+1. cron 11:11 UTC (16:41 IST), 2. second cron 11:37 UTC (17:07 IST), 3. Claude's scheduled check at 17:33 IST
+(starts a workflow only if it has no run since 10:30 UTC that day). Since 21 Nov both channels release at 18:30 IST
+(see "Daily start"). Edge Cognition has its own two timers (11:13 and 11:39 UTC) and is also started
 whenever a DS Cognition Hub run finishes. The `concurrency: daily-video` group serialises runs and the guard makes any
 extra scheduled run exit without publishing, so no combination can publish twice. On 18 Nov layer 3 published the
 video at 19:25 IST.
@@ -342,7 +349,7 @@ channel given, everything is DS Cognition Hub as before.
 |---|---|---|
 | Settings | `config.yaml` | `channels/edge.yaml` (also holds this channel's prompts) |
 | Records | `state/` | `state/edge/` |
-| Workflow | Daily video, 13:00 UTC (18:30 IST) | Daily video (Edge Cognition), 13:00 UTC (18:30 IST) and after each DS run |
+| Workflow | Daily video, starts 16:41 IST, released 18:30 IST | Daily video (Edge Cognition), starts 16:43 IST, released 18:30 IST |
 | Language and voice | Hinglish, hi-IN-MadhurNeural | English, en-US-AndrewNeural |
 | Format | "3 सवाल" | "3 Levels" |
 | YouTube login secret | `YT_REFRESH_TOKEN` | `YT_REFRESH_TOKEN_EDGE` |

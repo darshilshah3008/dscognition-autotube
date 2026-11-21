@@ -41,6 +41,9 @@ english_dub:                       # English audio track and subtitles for the s
   rate: "+10%"
 
 youtube:
+  publish_at_ist: "18:30"          # fixed daily release: uploaded early as private, YouTube makes it public at 18:30 IST;
+                                   # Facebook and Instagram are posted once it is public. Remove to publish on upload.
+  max_wait_minutes: 110            # a run started more than this before 18:30 (e.g. by hand at noon) publishes at once
   base_tags:                       # added to EVERY upload (after the video's own tags); keep them true for any video
     hi: ["DS Cognition Hub", "defence space news Hindi", "India defence and space", "defence aur space news", "Hindi explainer"]
     en: ["DS Cognition Hub", "India defence and space news", "India explainer"]
