@@ -180,13 +180,16 @@ One-time setup:
 2. Link it to the Facebook Page DS_Cognition_Hub (Page ID 428576724630693): Facebook Page -> Settings -> Linked
    accounts -> Instagram -> Connect (or Accounts Center). This also makes Instagram's own "Share to Facebook"
    go to the Page instead of the personal profile.
-3. In the Meta app "DS Cognition Hub Publisher": Add product -> **Instagram** -> "API setup with Facebook login".
-4. Graph API Explorer: generate the user token with the Facebook permissions above **plus** `instagram_basic`,
-   `instagram_content_publish`, `instagram_manage_comments` and `business_management`, extend it, call
-   `me/accounts` and take the Page's `access_token` (a long-lived Page token).
-5. GitHub secrets: put that token in `FB_PAGE_TOKEN` (it then serves Facebook and Instagram) and keep `FB_PAGE_ID`.
-   The Instagram account ID is looked up automatically. Optional: `IG_ACCESS_TOKEN` (a separate token just for
-   Instagram) and `IG_USER_ID` (the ID from `GET 428576724630693?fields=instagram_business_account`).
+3. In the Meta app "DS Cognition Hub Publisher": Add use case -> **Manage messaging & content on Instagram** ->
+   "API setup with Facebook login" -> add the content permissions and `instagram_manage_comments`.
+4. Token (done 20 Nov 2026): Meta Business Settings (portfolio DARSHIL SHAH) -> Apps: the app is added;
+   System users -> `autotube-publisher` has the Page, @dscognitionhub and the app assigned; Generate token ->
+   this app, expiry **Never**, permissions `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`,
+   `pages_manage_engagement`, `business_management`, `instagram_basic`, `instagram_content_publish`,
+   `instagram_manage_comments`. (The Graph API Explorer route did not work for this Business-type app.)
+5. GitHub secrets: that token goes in `FB_PAGE_TOKEN`, with `FB_PAGE_ID` = 428576724630693. It serves both
+   Facebook (the code exchanges it for the Page token at run time) and Instagram; the Instagram account ID is
+   looked up from the Page. Optional overrides: `IG_ACCESS_TOKEN`, `IG_USER_ID`.
 6. GitHub -> Actions -> **Instagram check** -> Run workflow. It prints the account it will post to and the
    publishing quota; nothing is posted.
 
