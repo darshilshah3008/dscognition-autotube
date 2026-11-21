@@ -8,6 +8,10 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        channel: [ds, edge]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -15,10 +19,11 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Check
+      - name: Check (${{ matrix.channel }})
         env:
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          # Edge Cognition: the Instagram account linked to its Facebook Page, same system-user token
+          IG_USER_ID: ${{ matrix.channel == 'ds' && secrets.IG_USER_ID || secrets.IG_USER_ID_EDGE }}
+          IG_ACCESS_TOKEN: ${{ matrix.channel == 'ds' && secrets.IG_ACCESS_TOKEN || secrets.IG_ACCESS_TOKEN_EDGE }}
+          FB_PAGE_ID: ${{ matrix.channel == 'ds' && secrets.FB_PAGE_ID || (secrets.FB_PAGE_ID_EDGE || '1370056349532221') }}
+          FB_PAGE_TOKEN: ${{ matrix.channel == 'ds' && secrets.FB_PAGE_TOKEN || (secrets.FB_PAGE_TOKEN_EDGE || secrets.FB_PAGE_TOKEN) }}
         run: python -m autotube.instagram --check

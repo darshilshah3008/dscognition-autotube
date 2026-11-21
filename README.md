@@ -204,3 +204,33 @@ its workflow is "Daily video (Edge Cognition)". See the last sections of `docs/S
 
     python run.py --channel edge --offline tests/sample_edge.json --dry-run --fake-tts   # render test
     python run.py --channel edge --check-feeds                                           # what the news feeds return
+
+### Edge Cognition on Facebook
+
+Every Edge video is also shared on the Edge Cognition Page (https://www.facebook.com/profile.php?id=1370056349532221):
+a link post, the vertical cold-open video as a Reel with an English "Watch the full video on YouTube" end card, and a
+comment on the Reel with the clickable link. The end card texts are under `facebook:` in `channels/edge.yaml`
+(and in `config.yaml` for DS Cognition Hub, in Hindi).
+
+**All three Shorts go to Facebook.** On both channels the first Short is posted as a Reel straight away and the
+two question Shorts as Reels scheduled for the same times as on YouTube. Facebook does not allow comments before a
+scheduled Reel is live, so the next daily run adds the full-video link comment to every scheduled Reel whose time
+has passed (recorded as `facebook_scheduled` in the history; a link already commented is never posted twice).
+Set `facebook: {question_reels: false}` to post only the first one.
+
+**Edge Cognition YouTube Shorts** are on: the video plus three Shorts a day, like DS Cognition Hub. Since June 2026
+YouTube counts uploads separately (100 a day per Google project, 1 unit each), so one shared project covers both
+channels.
+
+The Page is in the DARSHIL SHAH business portfolio and assigned to the system user autotube-publisher, so the same
+never-expiring `FB_PAGE_TOKEN` posts to both Pages; the Edge workflow uses Page ID 1370056349532221 unless
+`FB_PAGE_ID_EDGE` / `FB_PAGE_TOKEN_EDGE` are set. To confirm both Pages: Actions -> "Facebook check" -> Run workflow.
+
+### Edge Cognition on Instagram
+
+`instagram:` in `channels/edge.yaml` posts each video's first Short as a Reel with an English end card ("Link in
+bio") and a comment with the full-video link. The account is found through the Edge Facebook Page, so it needs:
+an Instagram Professional (Creator) account, linked to the Edge Cognition Page, added to the DARSHIL SHAH business
+portfolio and assigned to the system user autotube-publisher (Content, Community activity, Insights). No new
+secret or token. To confirm: Actions -> "Instagram check" (it checks both channels).
+

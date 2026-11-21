@@ -102,9 +102,19 @@ def end_card(short: Path, cfg: dict, out: Path, seconds: float = 3.0) -> Path:
             d.text((x - b[0], y), text, font=f, fill=fill)
             return y + b[3]
 
+        def fit(text: str, size: int, weight: str = "Bold", room: int = SW - 120):
+            """The font at `size`, made smaller until the text fits the frame (longer English lines)."""
+            while size > 40:
+                f = render.font(size, weight)
+                b = d.textbbox((0, 0), text, font=f)
+                if b[2] - b[0] <= room:
+                    return f
+                size -= 4
+            return render.font(size, weight)
+
         centre(230, cfg["channel"]["name"].upper(), render.font(44, "Bold"), render.NAVY, box=render.ACCENT,
                pad=(30, 14))
-        centre(450, headline, render.font(110, "Bold"), "white")
+        centre(450, headline, fit(headline, 110), "white")
         bw, bh = 380, 266                                    # YouTube-style play button with a red glow
         bx, by = (SW - bw) // 2, 720
         glow = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
@@ -116,18 +126,21 @@ def end_card(short: Path, cfg: dict, out: Path, seconds: float = 3.0) -> Path:
         d.rounded_rectangle([bx, by, bx + bw, by + bh], 72, fill=(230, 33, 23))
         cx, cy = bx + bw // 2 + 12, by + bh // 2
         d.polygon([(cx - 50, cy - 66), (cx - 50, cy + 66), (cx + 70, cy)], fill="white")
-        centre(1080, badge, render.font(120, "Bold"), render.NAVY, box=(255, 204, 0), pad=(44, 18))
+        centre(1080, badge, fit(badge, 120, room=SW - 200), render.NAVY, box=(255, 204, 0), pad=(44, 18))
         if handle:
             centre(1330, handle, render.font(62, "Medium"), "white")
         if footer:   # text plus a drawn up-arrow (the font has no arrow glyph)
-            ff = render.font(72, "Bold")
+            arrow = lines.get("arrow", True)
+            aw = 56 if arrow else 0
+            ff = fit(footer, 72, room=SW - 120 - (aw + 30 if arrow else 0))
             b = d.textbbox((0, 0), footer, font=ff)
-            tw, aw = b[2] - b[0], 56
-            x0 = (SW - (tw + 30 + aw)) // 2
+            tw = b[2] - b[0]
+            x0 = (SW - (tw + (30 + aw if arrow else 0))) // 2
             d.text((x0 - b[0], 1520), footer, font=ff, fill=(255, 204, 0))
-            ax, ay = x0 + tw + 30 + aw // 2, 1520 + (b[1] + b[3]) // 2
-            d.polygon([(ax, ay - 38), (ax - 28, ay - 4), (ax + 28, ay - 4)], fill=(255, 204, 0))
-            d.rectangle([ax - 10, ay - 6, ax + 10, ay + 34], fill=(255, 204, 0))
+            if arrow:
+                ax, ay = x0 + tw + 30 + aw // 2, 1520 + (b[1] + b[3]) // 2
+                d.polygon([(ax, ay - 38), (ax - 28, ay - 4), (ax + 28, ay - 4)], fill=(255, 204, 0))
+                d.rectangle([ax - 10, ay - 6, ax + 10, ay + 34], fill=(255, 204, 0))
         card = out.with_suffix(".png")
         img.save(card)
         frames = int(seconds * 30)

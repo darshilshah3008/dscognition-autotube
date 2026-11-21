@@ -70,16 +70,44 @@ video:
   presenter_intro: false
   presenter_thumbnail: false       # no face on thumbnails; set true to use the cut-outs in assets/presenter/
   thumbnail_tricolour: false       # the Indian tricolour strip belongs to DS Cognition Hub's thumbnails
-  # Shorts are OFF only because of YouTube's upload allowance: both channels share one Google project
-  # (10,000 units a day; DS Cognition Hub uses about 7,400 and each upload costs 1,600). Give this channel its own
-  # Google project (get_youtube_token.py --channel edge with that project's client file), then set this to true.
-  shorts: false
+  # Uploads have their own YouTube allowance since June 2026 (100 a day per Google project, 1 unit each), so both
+  # channels' videos and Shorts fit in the shared project with lots of room.
+  shorts: true
+  reel: true                       # the vertical cold-open video is made even with Shorts off (for the Facebook Reel)
   shorts_per_video: 3
   short_slots_utc: [[1, 0], [9, 0], [20, 0]]   # next-day publish times for the extra Shorts (US evening, Europe, US afternoon)
   footage: true
   max_clips: 4
   music_file: assets/music.mp3
   music_volume_db: -24
+
+# Facebook Page: https://www.facebook.com/profile.php?id=1370056349532221 (FB_PAGE_ID_EDGE / FB_PAGE_TOKEN in the
+# workflow). Each video gets a link post, the vertical video as a Reel with this end card, and a comment with the link.
+facebook:
+  youtube_handle: "@EdgeCognition"
+  end_card:
+    headline: "Watch the full video"
+    badge: "on YouTube"
+    handle: "@EdgeCognition"
+    footer: "Link in the comments"
+    arrow: false                   # the up-arrow suits "Link in bio" on Instagram, not Facebook comments
+
+# Instagram (Professional account linked to the Edge Cognition Facebook Page; found through FB_PAGE_ID, posted with
+# the same system-user token). Each video's first Short becomes a Reel with this end card and a link comment.
+# Until an Instagram account is linked to the Page the step logs a warning and the run carries on.
+instagram:
+  enabled: true
+  youtube_handle: "@EdgeCognition"
+  share_to_feed: true
+  end_card:
+    headline: "Watch the full video"
+    badge: "on YouTube"
+    handle: "@EdgeCognition"
+    footer: "Link in bio"
+  caption_cta: "▶️ The full 3-level explainer is on YouTube: {handle} (link in bio) 🔔 Subscribe for one machine-AI story a day"
+  comment: "▶️ Full video on YouTube: {link}"
+  hashtags: ["Shorts", "Reels", "PhysicalAI", "Robotics", "SelfDrivingCars", "EdgeAI", "EmbeddedSystems", "AI", "Tech"]
+  max_hashtags: 12
 
 # Discovery feeds. The Google News searches mirror the owner's Google Alerts, with no login needed.
 # To use a real Google Alert instead: in google.com/alerts set the alert's "Deliver to" to "RSS feed", copy the

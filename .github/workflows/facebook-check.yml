@@ -1,0 +1,26 @@
+name: Facebook check
+
+# Shows which Facebook Page each channel posts to and whether the token can post as it. Free, posts nothing.
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - channel: ds
+          - channel: edge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Check (${{ matrix.channel }})
+        env:
+          FB_PAGE_ID: ${{ matrix.channel == 'edge' && (secrets.FB_PAGE_ID_EDGE || '1370056349532221') || secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ matrix.channel == 'edge' && (secrets.FB_PAGE_TOKEN_EDGE || secrets.FB_PAGE_TOKEN) || secrets.FB_PAGE_TOKEN }}
+        run: python -m autotube.facebook --check

@@ -127,8 +127,8 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
         all_cues += [{**c, "start": c["start"] + t, "end": c["end"] + t} for c in small]
         timeline.append(("seg", i, t, dur + 0.25))
         t += dur + 0.25
-        if i == 0 and cfg["video"].get("shorts", True):
-            try:  # vertical Short from the cold open; made here because the segment audio is deleted later
+        if i == 0 and (cfg["video"].get("shorts", True) or cfg["video"].get("reel")):
+            try:  # vertical Short / Reel from the cold open; made here because the segment audio is deleted later
                 more = "पूरा वीडियो चैनल पर देखें" if lang == "hi" else "Full video on the channel"
                 short = render.short(seg, images[0], mp3, dur, small, script["thumbnail_text"],
                                      cfg["channel"]["name"], more, wd, shot_len=4.0,
@@ -437,6 +437,12 @@ def main():
                                           choose=lambda l: research.choose_clips(cfg, l),
                                           max_total=int(cfg["video"].get("max_clips", 5)))
             log.info("footage: %d of %d segments have real video", sum(1 for c in CLIPS if c), len(CLIPS))
+    if not args.dry_run:
+        try:  # earlier runs' scheduled Facebook Reels that are now live get their full-video link comment
+            from autotube import facebook
+            facebook.comment_due(hist)
+        except Exception as e:
+            log.warning("facebook link comments for scheduled reels failed: %s", e)
     langs = [l for l in cfg["languages"] if not args.langs or l["code"] in args.langs.split(",")]
     uploads, made, failed, social, insta, titles = {}, [], [], {}, {}, {}
     for lc in langs:
@@ -460,7 +466,7 @@ def main():
         if not args.dry_run:
             from autotube import youtube
             uploads[lc["code"]] = youtube.upload(cfg, video, thumb, srt, meta, lc["code"])
-            if meta.get("short"):
+            if meta.get("short") and cfg["video"].get("shorts", True):
                 try:  # the Short goes up after the main video so it can link to it; it never blocks the run
                     link = f"https://youtu.be/{uploads[lc['code']]}"
                     full = "पूरा वीडियो" if lc["code"] == "hi" else "Full video"
@@ -482,6 +488,7 @@ def main():
                     hh, mm = slots[n % len(slots)]
                     when = (datetime.now(timezone.utc) + timedelta(days=1)).replace(hour=hh, minute=mm, second=0,
                                                                                     microsecond=0)
+                    ex["at"] = int(when.timestamp())   # the Facebook Reel of this Short goes out at the same time
                     smeta = {"title": ex["heading"][:88] + " #Shorts", "tags": meta["tags"],
                              "description": f"{full}: {link}\n\n{meta['title']}\n\n{full}: {link}\n#Shorts"}
                     uploads[f"{lc['code']}_short{n + 2}"] = youtube.upload(
@@ -520,7 +527,20 @@ def main():
             try:  # share on the Facebook Page (only when its secrets are set); never blocks the run
                 from autotube import facebook
                 if facebook.enabled():
-                    social[lc["code"]] = facebook.share(post, cap, link, meta.get("short"))
+                    fbc = cfg.get("facebook") or {}
+
+                    def with_card(src, name):   # optional "full video on YouTube" end card
+                        if not src or not fbc.get("end_card"):
+                            return src
+                        from autotube import instagram
+                        return instagram.end_card(Path(src), {**cfg, "instagram": fbc}, workdir / lc["code"] / name)
+
+                    # the question Shorts become scheduled Reels at the same times as on YouTube
+                    extras = [] if fbc.get("question_reels") is False else [
+                        (with_card(ex["path"], f"facebook_reel{n + 2}.mp4"), ex["heading"], ex["at"])
+                        for n, ex in enumerate(meta.get("shorts_extra") or []) if ex.get("at")]
+                    social[lc["code"]] = facebook.share(post, cap, link, with_card(meta.get("short"),
+                                                                                  "facebook_reel.mp4"), extras)
             except Exception as e:
                 log.warning("facebook share failed: %s", e)
             try:  # the Short as an Instagram Reel with a YouTube end card (only when set up); never blocks the run
@@ -537,8 +557,11 @@ def main():
     (workdir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     if not args.dry_run and uploads:
         ig_ids = {k: v["reel"] for k, v in insta.items() if v.get("reel")}
+        fb_pending = [{**r, "link": f"https://youtu.be/{uploads[k]}"} for k, v in social.items()
+                      for r in v.get("scheduled", []) if k in uploads]
         hist["videos"].append({"date": stamp, "topic": topic, "kind": kind, "youtube": uploads,
                                **({"instagram": ig_ids} if ig_ids else {}),
+                               **({"facebook_scheduled": fb_pending} if fb_pending else {}),
                                "category": script.get("category"), "title": titles.get("hi") or script.get("title"),
                                "thumbnail_text": script.get("thumbnail_text"),
                                "thumb_queries": script["segments"][0].get("image_queries"),
