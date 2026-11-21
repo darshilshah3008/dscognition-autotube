@@ -3,19 +3,19 @@
   "lessons": [
     {
       "applies_to": "script",
-      "lesson": "Keep the three-level format (simple, how it works, engineer's view) steady, with sourced and attributed claims. Name the source for each figure, for example Pony AI's own earnings release for 2,768 and the recall filing for 3,871. Say so plainly where a number is a company's self-reported claim.",
-      "evidence": "2 videos, 20 views in total, far below the 300-view and 8-video thresholds. Nothing supports a format change.",
+      "lesson": "Keep the three-level format (simple, how it works, engineer's view) steady. Name the source for each figure, for example Pony AI's own earnings release for 2,768 and the recall filing for 3,871. Say plainly where a number is a company's self-reported claim.",
+      "evidence": "2 videos, 22 views in total, far below the 300-view and 8-video thresholds. Nothing supports a format change.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "title",
       "lesson": "Keep titles factual and specific, using verifiable numbers and question framing that the sources support. Do not escalate to sensational wording.",
-      "evidence": "Both titles use a sourced figure (3,871 and 2,768) and get 10 views each. The difference in views/day (5.5 vs 10.0) is not reliable at this size and the videos have different ages.",
+      "evidence": "Both titles use a sourced figure (3,871 and 2,768) and have 10 and 12 views. The difference in views/day (5.3 vs 12.0) is not reliable at this size, and the videos have different ages (1.88 vs 0.95 days).",
       "confidence": "low",
       "status": "kept"
     }
   ],
-  "experiment": "Keep the next video's format identical and change only one thing: put the single sourced number in the first spoken sentence, as both recent hooks do, but write the thumbnail text as a plain statement of the claim (for example \"2,768 = REPORTED\") rather than a question. Record this, but expect it to teach little until there are about 8 videos and 300 views.",
-  "summary": "The channel now has 2 videos, 20 views in total, and 1 subscriber. Both numbers are far below the thresholds of 300 views and 8 videos, so no comparison between videos is reliable. The new Pony AI video has 10 views in under a day, and the Waymo video has 10 views in 1.8 days. The gap between them is noise. The advice is to keep the format steady, keep accuracy and sourcing at the current standard, and collect more data."
+  "experiment": "Keep everything else the same and make one change in the next video: put the source of the headline figure into the first spoken sentence of the hook, for example \"according to the recall filing\" or \"in the company's own release\". Check later whether the video draws viewer comments about sourcing. Do not expect a view-count difference at this size.",
+  "summary": "The channel has 2 videos, 22 views in total and 1 subscriber. That is far below the 300-view and 8-video thresholds, so no comparison between videos is reliable. Since the last report, the Pony AI video (published yesterday) has added 12 views, and the Waymo video went from 10 to 10 views. Each video has 2 likes and 1 comment, and that comment is the channel's own automatic one. There are no viewer comments yet. Keep the format steady and keep collecting data."
 }

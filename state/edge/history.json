@@ -40,10 +40,51 @@
         "Keep titles factual and specific, using concrete numbers and claims the sources support. Do not escalate to sensational wording to chase views."
       ],
       "experiment": "Keep the same three-level format and factual title style for the next video, and change only one small thing: open the hook with the single most concrete, sourced fact, and state the source by name in the first 15 seconds. This is not a claim that it will perform better. It is meant to keep the next video comparable once more data exists."
+    },
+    {
+      "date": "2026-11-21_1631",
+      "topic": "AAEON launches the first Jetson Thor platform box PC aimed at humanoid robot edge AI",
+      "kind": "news",
+      "youtube": {
+        "en": "7MV9Jy4VrR8",
+        "en_short": "H0QXARqscaE",
+        "en_short2": "vCjch7KZQa8",
+        "en_short3": "15QaRY_jQGQ"
+      },
+      "instagram": {
+        "en": "18026430848923808"
+      },
+      "facebook_scheduled": [
+        {
+          "reel": "2808801122848169",
+          "at": 1795309200,
+          "link": "https://youtu.be/7MV9Jy4VrR8"
+        },
+        {
+          "reel": "1435311371753842",
+          "at": 1795338000,
+          "link": "https://youtu.be/7MV9Jy4VrR8"
+        }
+      ],
+      "category": "chips",
+      "title": "Why NVIDIA's Robot Brain Can't Live in the Cloud",
+      "thumbnail_text": "THOR ON BOARD",
+      "thumb_queries": [
+        "Nvidia Jetson",
+        "humanoid robot",
+        "industrial computer"
+      ],
+      "hook": "AAEON's own release lists 2070 FP4 teraflops for its new robot box. Why should you care if a robot thinks on board or in the cloud? Three levels: the simple version, how it works, and the engineer's view. And in level three, you will see th",
+      "lessons_applied": [
+        "Keep the three-level format (simple, how it works, engineer's view) steady. Name the source for each figure, for example Pony AI's own earnings release for 2,768 and the recall filing for 3,871. Say plainly where a number is a company's self-reported claim.",
+        "Keep titles factual and specific, using verifiable numbers and question framing that the sources support. Do not escalate to sensational wording."
+      ],
+      "experiment": "Keep everything else the same and make one change in the next video: put the source of the headline figure into the first spoken sentence of the hook, for example \"according to the recall filing\" or \"in the company's own release\". Check later whether the video draws viewer comments about sourcing. Do not expect a view-count difference at this size."
     }
   ],
   "used_urls": [
-    "https://news.google.com/rss/articles/CBMihgFBVV95cUxQcFdhb2g4WTREUmVwUHNkOGdpS3pEOWxMdlozU1hHdnZGcTN4QmI3M0RMdHdOQWlTT1MwXzhYLUxMSUhNMVBITWlHeHM3Nkl4c1kzVWc5bmtIbzFZbFBldDdQdWh6NnFGcHBNZnU5TVhYdDg1SlpTWG56ZGZKcENQV3dTQXBfQQ?oc=5"
+    "https://news.google.com/rss/articles/CBMihgFBVV95cUxQcFdhb2g4WTREUmVwUHNkOGdpS3pEOWxMdlozU1hHdnZGcTN4QmI3M0RMdHdOQWlTT1MwXzhYLUxMSUhNMVBITWlHeHM3Nkl4c1kzVWc5bmtIbzFZbFBldDdQdWh6NnFGcHBNZnU5TVhYdDg1SlpTWG56ZGZKcENQV3dTQXBfQQ?oc=5",
+    "https://news.google.com/rss/articles/CBMidkFVX3lxTE01U21LUVR3cnJHcjFEVmx6cWhvTV9Edm93LXFqWEZiTXpnZGx4OEZlVVF1YWpYdnRTRE1JdXpHd2xyLXdvdmNvckM4QUVQN3htSW9qbUJNOUZtQmhab3JGa0Z4a3hmb0xhdy1PMENDbWQyWWV2bWc?oc=5"
   ],
   "used_evergreen": []
 }
