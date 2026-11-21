@@ -33,7 +33,7 @@ SUBMIT = {"name": "submit", "description": "Submit the finished result as one JS
           "input_schema": {"type": "object", "additionalProperties": True}}
 
 
-def ask_json(model: str, system: str, user, max_tokens: int = 8000, tries: int = 4, need: tuple = ()):
+def ask_json(model: str, system: str, user, max_tokens: int = 8000, tries: int = 4, need: tuple = (), check=None):
     """Ask for a JSON object. The model is asked to return it through the submit tool, whose input is always
     well-formed JSON (plain-text JSON broke on unescaped quotes); a plain-text JSON reply is still accepted.
     A reply cut off by the token limit, which also covers any thinking the model does first, is retried
@@ -64,6 +64,16 @@ def ask_json(model: str, system: str, user, max_tokens: int = 8000, tries: int =
                 if not inner:
                     raise ValueError(f"reply lacks {need}; got keys {list(out)[:8]}")
                 out = inner[0]
+            # a nested list or object sometimes arrives as a JSON-encoded string ("segments": "[{...}]"): decode it
+            if isinstance(out, dict):
+                for k, v in list(out.items()):
+                    if isinstance(v, str) and v.lstrip()[:1] in ("[", "{"):
+                        try:
+                            out[k] = json.loads(v)
+                        except json.JSONDecodeError:
+                            pass
+            if check:
+                check(out)      # raises ValueError when the shape is wrong, so the reply is asked for again
             return out
         except (ValueError, json.JSONDecodeError) as e:
             last = e
@@ -293,7 +303,18 @@ RULES THAT KEEP PEOPLE WATCHING
                              ("<<WORDS>>", str(words)), ("<<CTA>>", cfg["channel"]["call_to_action"]),
                              ("<<LESSONS>>", lessons_block)):
             user = user.replace(token, value)
-    return ask_json(cfg["models"]["writer"], sys, user, 24000, need=("title", "segments"))
+    return ask_json(cfg["models"]["writer"], sys, user, 24000, need=("title", "segments"), check=_script_shape)
+
+
+def _script_shape(out: dict) -> None:
+    """A script must be a list of segment objects, each with spoken narration (21 Nov: a reply whose segments came
+    back as text crashed the opening check)."""
+    segs = out.get("segments")
+    if not isinstance(segs, list) or len(segs) < 3:
+        raise ValueError(f"segments is not a list of segments ({type(segs).__name__})")
+    for i, seg in enumerate(segs):
+        if not isinstance(seg, dict) or not isinstance(seg.get("narration"), str) or not seg["narration"].strip():
+            raise ValueError(f"segment {i} has no narration text")
 
 
 # ------------------------------------------------------------------ 3b. packaging (title + thumbnail words)
@@ -492,7 +513,7 @@ def translate_hindi(cfg, script: dict) -> dict | None:
     en_all = set().union(*[_nums(x["narration"]) for x in script["segments"]]) | _nums(script["title"])
     feedback = ""
     for attempt in range(3):
-        hi = ask_json(cfg["models"]["writer"], sys, user + feedback, 24000)
+        hi = ask_json(cfg["models"]["writer"], sys, user + feedback, 24000, check=_script_shape)
         segs = hi.get("segments", [])
         if len(segs) != len(script["segments"]):
             log.warning("hindi segment count mismatch (attempt %d)", attempt)
