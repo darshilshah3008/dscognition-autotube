@@ -5,7 +5,7 @@ on:
     # The video is released at exactly 18:30 IST: the run starts early, uploads it as private with YouTube's
     # scheduled publish set to 18:30 IST, then posts Facebook and Instagram once YouTube shows it public.
     # A run takes 25-45 minutes, so it starts about 80 minutes ahead. GitHub's timer is best-effort (often late,
-    # sometimes skipped), so there are two starts at quiet minutes, plus Claude's 17:55 IST check that starts
+    # sometimes skipped), so there are two starts at quiet minutes, plus the Watchdog workflow (watchdog.yml) that starts
     # any channel still missing. The concurrency group and the 16-hour guard in run.py stop duplicates.
     - cron: "11 11 * * *"       # 11:11 UTC = 16:41 IST
     - cron: "37 11 * * *"       # 11:37 UTC = 17:07 IST, in case the first start is late or skipped
