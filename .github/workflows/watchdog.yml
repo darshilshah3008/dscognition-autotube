@@ -25,6 +25,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: |
+          now=$(date -u +%H%M)
+          if [ "$now" -lt 1100 ] || [ "$now" -gt 1245 ]; then   # only 16:30-18:15 IST: never start a mid-day release
+            echo "outside 11:00-12:45 UTC ($now): nothing to do"; exit 0
+          fi
           since=$(date -u +%Y-%m-%dT10:30:00Z)   # 16:00 IST today
           for wf in daily-video.yml daily-video-edge.yml; do
             ok=$(gh api "repos/$REPO/actions/workflows/$wf/runs?created=%3E%3D$since&per_page=20" \
