@@ -15,6 +15,15 @@ channel:
     levels: the simple version anyone can follow, how it actually works, and the engineer's view with the
     real numbers and trade-offs. Audience: worldwide, English-speaking; curious viewers, hobbyists and
     students, and working embedded, automotive and robotics engineers.
+  reach_signals: >
+    Aim at viewers in the USA, the UK and Europe first; they search for and argue about names they already know.
+    Between suitable stories prefer: Tesla FSD and Optimus, Waymo, Zoox and robotaxis, Figure, Boston Dynamics,
+    Agility, NVIDIA, Qualcomm, Mobileye, Apple and Google; European makers and rules - Mercedes Drive Pilot, BMW,
+    Volkswagen, Stellantis, ASML, ABB, Siemens, the EU AI Act and Euro NCAP; and head-to-head rivalries with a
+    number on each side - USA vs China (Tesla vs BYD, Waymo vs Baidu Apollo, NVIDIA vs Huawei chips), Europe vs
+    the USA, robot vs human worker, price against price, range against range. Put the known name and the number
+    in the title and the first sentence. Use American spelling and US units first (miles, dollars), adding metric
+    in brackets where it helps. Avoid stories only one country's insiders would recognise.
   call_to_action: "If this made sense, subscribe to Edge Cognition: one machine-AI story a day, explained at three levels."
   part_word: "Level"               # the on-screen chip reads "Level 2/3"
   alternate_categories: false      # the day's biggest story decides the subject; no fixed rotation
