@@ -182,7 +182,23 @@ def caption(cfg: dict, text: str, tags: list[str]) -> str:
 
 
 # ---------------------------------------------------------------- publishing
-def reel(video: Path, text: str, share_to_feed: bool = True, wait_s: int = 600) -> str:
+def reel(video: Path, text: str, share_to_feed: bool = True, wait_s: int = 600, tries: int = 3) -> str:
+    """Publish a Reel, starting again with a fresh container when Instagram fails on its side
+    (e.g. 22 Nov 2026: "ProcessingFailedError: Request processing failed"). Returns the media ID."""
+    last = None
+    for attempt in range(tries):
+        if attempt:
+            wait = 60 * attempt
+            log.warning("instagram reel attempt %d failed (%s); trying again in %ds", attempt, last, wait)
+            time.sleep(wait)
+        try:
+            return _reel_once(video, text, share_to_feed, wait_s)
+        except (RuntimeError, requests.RequestException) as e:
+            last = e
+    raise RuntimeError(f"instagram reel failed {tries} times: {last}")
+
+
+def _reel_once(video: Path, text: str, share_to_feed: bool = True, wait_s: int = 600) -> str:
     """Create a resumable Reels container, upload the file, wait for processing, publish. Returns the media ID."""
     uid = user_id()
     box = _check(requests.post(f"{GRAPH}/{uid}/media", headers=_auth(), timeout=60, data={
@@ -277,9 +293,19 @@ if __name__ == "__main__":   # python -m autotube.instagram --check | --end-card
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="verify the secrets and show the target account")
     ap.add_argument("--end-card", metavar="MP4", help="write MP4 with the end card added (local preview)")
+    ap.add_argument("--post", metavar="MP4", help="post this Short as a Reel now (end card, caption, link comment)")
+    ap.add_argument("--text", default="", help="with --post: the caption text (hashtags are added)")
+    ap.add_argument("--tags", default="", help="with --post: comma-separated hashtags without #")
+    ap.add_argument("--link", default="", help="with --post: the full YouTube video link for the comment")
     a = ap.parse_args()
     setup_logging()
     cfg = load_config()
+    if a.post:
+        res = share(cfg, Path(a.post), a.text, [t.strip() for t in a.tags.split(",") if t.strip()], a.link,
+                    Path(a.post).parent)
+        print(json.dumps(res, indent=2))
+        if not res.get("reel"):
+            raise SystemExit("instagram reel was not published")
     if a.end_card:
         src = Path(a.end_card)
         print(end_card(src, cfg, src.with_name(src.stem + "_endcard.mp4")))
