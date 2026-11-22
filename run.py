@@ -97,6 +97,36 @@ def thumbnail_photo(script: dict, images: list[list[dict]]) -> dict | None:
     return flat[0] if flat else None
 
 
+def make_short(cfg, lang_cfg, seg, imgs, mp3, dur, cues, hook, more, wd: Path, name: str, clips, fake_tts):
+    """A Short that loops: its own 20-35 second voice-over, written from this segment only, whose last sentence
+    runs back into its first, with almost no silence at the end. If anything in that fails, or the segment is
+    already the right length and the loop cannot be made, the segment's own audio is used as before (12-58 s)."""
+    lang = lang_cfg["code"]
+    lo, hi = (cfg["video"].get("short_seconds") or [20, 35])
+    if cfg["video"].get("short_loop", True):
+        try:
+            text = research.loop_short(cfg, seg["narration"], lang, (lo, hi))
+            lmp3 = wd / f"{name}_loop.mp3"
+            ldur, lcues = tts.speak(text, lang_cfg["voice"], lang_cfg.get("rate", "+0%"), lmp3, fake=fake_tts,
+                                    pitch=lang_cfg.get("pitch", "+0Hz"))
+            if lo - 4 <= ldur <= hi + 6:
+                out = render.short({**seg, "narration": text}, imgs, lmp3, ldur,
+                                   [c for cue in lcues for c in tts.split_cue(cue)], hook, cfg["channel"]["name"],
+                                   more, wd, name=name, shot_len=4.0, clips=clips, tail=0.1)
+                log.info("[%s] looping %s rendered (%.0fs): %s ... %s", lang, name, ldur, text[:50], text[-40:])
+                return out
+            log.warning("[%s] loop voice-over for %s is %.0fs, outside %s-%ss: using the segment", lang, name,
+                        ldur, lo, hi)
+        except Exception as e:  # noqa: BLE001  a loop that fails must never cost the day its Short
+            log.warning("[%s] loop for %s failed, using the segment: %s", lang, name, e)
+    if not 12 <= dur <= 58:
+        raise ValueError(f"segment is {dur:.0f}s, outside the 12-58 s a Short allows")
+    out = render.short(seg, imgs, mp3, dur, cues, hook, cfg["channel"]["name"], more, wd, name=name,
+                       shot_len=4.0, clips=clips)
+    log.info("[%s] %s rendered from the segment (%.0fs)", lang, name, dur)
+    return out
+
+
 def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bool, script_en: dict | None = None):
     lang = lang_cfg["code"]
     wd = workdir / lang
@@ -130,23 +160,19 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
         if i == 0 and (cfg["video"].get("shorts", True) or cfg["video"].get("reel")):
             try:  # vertical Short / Reel from the cold open; made here because the segment audio is deleted later
                 more = "पूरा वीडियो चैनल पर देखें" if lang == "hi" else "Full video on the channel"
-                short = render.short(seg, images[0], mp3, dur, small, script["thumbnail_text"],
-                                     cfg["channel"]["name"], more, wd, shot_len=4.0,
-                                     clips=CLIPS[0] if CLIPS else None)
-                log.info("[%s] short rendered (%.0fs)", lang, dur)
+                short = make_short(cfg, lang_cfg, seg, images[0], mp3, dur, small, script["thumbnail_text"], more,
+                                   wd, "short", CLIPS[0] if CLIPS else None, fake_tts)
             except Exception as e:
                 log.warning("[%s] short skipped: %s", lang, e)
         # one more Short per question (the first segment of each part), until shorts_per_video is reached
         if i > 0 and pn and pn not in seen_parts:
             seen_parts.add(pn)
-            if 1 + len(extra_shorts) < max_shorts and 12 <= dur <= 58:
+            if 1 + len(extra_shorts) < max_shorts and 12 <= dur <= 90:
                 try:
                     more = "पूरा वीडियो चैनल पर देखें" if lang == "hi" else "Full video on the channel"
-                    sp = render.short(seg, images[i], mp3, dur, small, seg["heading"], cfg["channel"]["name"], more,
-                                      wd, name=f"short_q{pn}", shot_len=4.0,
-                                      clips=CLIPS[i] if i < len(CLIPS) else None)
+                    sp = make_short(cfg, lang_cfg, seg, images[i], mp3, dur, small, seg["heading"], more, wd,
+                                    f"short_q{pn}", CLIPS[i] if i < len(CLIPS) else None, fake_tts)
                     extra_shorts.append({"path": str(sp), "heading": seg["heading"], "part": pn})
-                    log.info("[%s] short for question %d rendered (%.0fs)", lang, pn, dur)
                 except Exception as e:
                     log.warning("[%s] short for question %d skipped: %s", lang, pn, e)
         if i == 0 and presenter:
@@ -485,6 +511,17 @@ def main():
             facebook.comment_due(hist)
         except Exception as e:
             log.warning("facebook link comments for scheduled reels failed: %s", e)
+    # the topic series (youtube.series) this video belongs to, picked once from the English script
+    series = research.pick_series(cfg, script.get("title", ""), topic + " " + script["segments"][0]["narration"])
+    log.info("topic series: %s", series or "(none fits)")
+    if not args.dry_run and os.environ.get("YT_REFRESH_TOKEN"):
+        try:  # earlier videos go into their series once, a few per run; never blocks the day's video
+            from autotube import youtube
+            n = youtube.sort_into_series(cfg, hist, lambda t, a: research.pick_series(cfg, t, a))
+            sources.save_history(hist)
+            log.info("series backfill: %d earlier videos added", n)
+        except Exception as e:
+            log.warning("series backfill failed: %s", e)
     langs = [l for l in cfg["languages"] if not args.langs or l["code"] in args.langs.split(",")]
     uploads, made, failed, social, insta, titles = {}, [], [], {}, {}, {}
     for lc in langs:
@@ -507,6 +544,7 @@ def main():
         titles[lc["code"]] = meta["title"]
         if not args.dry_run:
             from autotube import youtube
+            meta["series"] = series
             # fixed release (e.g. 18:30 IST): uploaded as private, YouTube makes it public at that minute
             release = release_time(cfg)
             rel_iso = release.strftime("%Y-%m-%dT%H:%M:%S.000Z") if release else None
@@ -616,6 +654,7 @@ def main():
                                **({"instagram": ig_ids} if ig_ids else {}),
                                **({"facebook_scheduled": fb_pending} if fb_pending else {}),
                                "category": script.get("category"), "title": titles.get("hi") or script.get("title"),
+                               "series": series, "series_done": True,
                                "thumbnail_text": script.get("thumbnail_text"),
                                "thumb_queries": script["segments"][0].get("image_queries"),
                                "hook": script["segments"][0]["narration"][:240],
