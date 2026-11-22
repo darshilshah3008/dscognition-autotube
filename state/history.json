@@ -7,7 +7,9 @@
       "youtube": {
         "en": "aTAIU51zZeM",
         "hi": "uZDlgF1LOLc"
-      }
+      },
+      "series": "world_space",
+      "series_done": true
     },
     {
       "date": "2026-11-16_1121",
@@ -15,7 +17,9 @@
       "kind": "news",
       "youtube": {
         "hi": "xIN3aDV8lxw"
-      }
+      },
+      "series": "world_space",
+      "series_done": true
     },
     {
       "date": "2026-11-17_1430",
@@ -25,7 +29,9 @@
         "hi": "2d6xwIYHQxs",
         "hi_short": "VzKtUQ-2KdA"
       },
-      "category": "defence"
+      "category": "defence",
+      "series": "iaf_jets",
+      "series_done": true
     },
     {
       "date": "2026-11-18_1324",
@@ -45,7 +51,9 @@
         "Keep the current format steady (topic, 'where does ISRO stand' comparison, sourced facts and attribution) and do not make changes based on these numbers. Keep collecting data until there are at least 8 videos and 300 views.",
         "Do not conclude that the Hindi or the English title style works better yet. Keep using titles that match what the video actually shows and sources, with no exaggeration."
       ],
-      "experiment": "For the next video, change only one thing: write a one-sentence opening hook that states the single most concrete fact in the story, and record it in the hook field along with the thumbnail text. Keep length, format and publish time close to the Tejas video, so that later retention numbers can be compared against a known baseline."
+      "experiment": "For the next video, change only one thing: write a one-sentence opening hook that states the single most concrete fact in the story, and record it in the hook field along with the thumbnail text. Keep length, format and publish time close to the Tejas video, so that later retention numbers can be compared against a known baseline.",
+      "series": "world_space",
+      "series_done": true
     },
     {
       "date": "2026-11-19_1325",
@@ -67,7 +75,9 @@
         "Do not treat Shorts as better than long videos yet. Keep publishing a Short beside each long video and compare them only at the same age, such as 48 hours.",
         "Do not judge the new thumbnail text ('VULCAN LOSS') or the question-style hook yet. Keep them factual and supported by the video, and re-check once 48-hour views and retention are available."
       ],
-      "experiment": "In the next long video, state the concrete answer to the title's question in the first 15 seconds, using only sourced facts and no exaggeration. Then compare its average view duration at 48 hours with Starship (50s and 93s) and Voyager (14s). Treat the result as a hint only, since the sample is tiny."
+      "experiment": "In the next long video, state the concrete answer to the title's question in the first 15 seconds, using only sourced facts and no exaggeration. Then compare its average view duration at 48 hours with Starship (50s and 93s) and Voyager (14s). Treat the result as a hint only, since the sample is tiny.",
+      "series": "iaf_jets",
+      "series_done": true
     },
     {
       "date": "2026-11-20_1332",
@@ -96,7 +106,9 @@
         "When a title carries a figure like 'Rs 2.7 Lakh Crore', say in the video where the figure comes from and that it is reported. The title should not read as a confirmed contract value unless it is.",
         "Keep hooks and thumbnail text factual and backed by the video. Do not judge the 'VULCAN LOSS' or 'ASTRA ON 114?' text yet. Re-check at 48 hours, once retention appears for the newer items."
       ],
-      "experiment": "On the next long video and its Short, end the Short with one spoken line pointing to the full video, and note the long video's views at 48 hours beside the Short's. Change nothing else in the script or sourcing."
+      "experiment": "On the next long video and its Short, end the Short with one spoken line pointing to the full video, and note the long video's views at 48 hours beside the Short's. Change nothing else in the script or sourcing.",
+      "series": "india_china",
+      "series_done": true
     },
     {
       "date": "2026-11-21_1446",
@@ -115,12 +127,14 @@
         {
           "reel": "2164545540817013",
           "at": 1795314600,
-          "link": "https://youtu.be/F5Dv5Vol_Wk"
+          "link": "https://youtu.be/F5Dv5Vol_Wk",
+          "commented": true
         },
         {
           "reel": "1806659430624353",
           "at": 1795330800,
-          "link": "https://youtu.be/F5Dv5Vol_Wk"
+          "link": "https://youtu.be/F5Dv5Vol_Wk",
+          "commented": true
         }
       ],
       "category": "defence",
@@ -140,7 +154,55 @@
         "When a title carries a figure like 'Rs 2.7 Lakh Crore', say in the video where the figure comes from and that it is reported. The title must not read as a confirmed contract value unless it is.",
         "Keep hooks and thumbnail text factual and backed by the video. Judge 'VULCAN LOSS', 'ASTRA ON 114?' and 'GAGANYAAN TEST FIRST' only when retention appears for the newest items. Make sure the text is supported by sources."
       ],
-      "experiment": "In the next lead Short, add one spoken line pointing viewers to the full explainer on the channel, and change nothing else in the format. Then compare the long video's views with Gaganyaan's 28 and Rafale's 8 at the same age."
+      "experiment": "In the next lead Short, add one spoken line pointing viewers to the full explainer on the channel, and change nothing else in the format. Then compare the long video's views with Gaganyaan's 28 and Rafale's 8 at the same age.",
+      "series": "navy",
+      "series_done": true
+    },
+    {
+      "date": "2026-11-22_1728",
+      "topic": "BepiColombo becomes only the second spacecraft to enter orbit around Mercury (Nov 21): what the arrival involved and where India's planetary science stands",
+      "kind": "news",
+      "youtube": {
+        "hi": "oJyws9BAUYM",
+        "hi_short": "wfcWm4yK5iE",
+        "hi_short2": "vHh9bVxBNJQ",
+        "hi_short3": "nRO-IQPdnng"
+      },
+      "instagram": {
+        "hi": "18146814604607705"
+      },
+      "facebook_scheduled": [
+        {
+          "reel": "29667955336132053",
+          "at": 1795401000,
+          "link": "https://youtu.be/oJyws9BAUYM"
+        },
+        {
+          "reel": "2045713236106926",
+          "at": 1795417200,
+          "link": "https://youtu.be/oJyws9BAUYM"
+        }
+      ],
+      "category": "space",
+      "title": "India के अगले planet mission की DATE क्या है? Mercury नहीं",
+      "series": "isro",
+      "series_done": true,
+      "thumbnail_text": "ISRO 2028?",
+      "thumb_queries": [
+        "BepiColombo",
+        "Mercury planet",
+        "Ariane 5 launch"
+      ],
+      "hook": "Reportedly, BepiColombo flew 9.9 billion kilometres to reach Mercury. Could ISRO fly a journey like that? Today, three questions: what happened and how it works, where India stands, and what India does next. And stay for the end: ISRO alrea",
+      "lessons_applied": [
+        "Keep the core format: a sourced, attributed fact, then the 'where does India stand' comparison. Say 'reportedly' or name the source (for example ThePrint for the corvettes) for anything unconfirmed. Do not trade any accuracy for reach.",
+        "Keep choosing timely stories with a clear India stake. Do not assume any one angle (weapons control, space race, shipbuilding) is the winner. Note in the script file which Short is the lead and which are follow-ups.",
+        "Keep one Short beside each long video. Add a follow-up Short only if it carries a new sourced fact, since follow-ups have not reliably added reach. Make the Short's last line honestly say what extra the long video covers, with no teaser that the facts cannot back. Judge the long videos by retention, not views, for now.",
+        "Do not conclude that Hindi, English or mixed titles work better. Check that the first 30 seconds of each video deliver exactly what the title promises, and recheck the Voyager opening against its 'light-day' title.",
+        "When a title carries a figure such as 'Rs 2.7 Lakh Crore' or '175-200 ships by 2035', say in the video where it comes from and that it is reported or a stated target. The title must not read as a confirmed fact unless it is.",
+        "Keep hooks and thumbnail text factual and supported by the sources. Use a promise like 'stay to the end' only when the video delivers it. Judge 'GAGANYAAN TEST FIRST' and 'CORVETTE FLEET?' when their retention data appears. Do not credit the text for the Vulcan and Rafale retention yet."
+      ],
+      "experiment": "For the next story, publish the long video and one lead Short only. Add a single follow-up Short with a new sourced fact, and place it at least a few hours after the lead. Then compare that follow-up with the earlier ones at the same age. Do not change anything else in the format."
     }
   ],
   "used_urls": [
@@ -150,7 +212,8 @@
     "https://www.space.com/space-exploration/launches-spacecraft/ula-lost-a-vulcan-centaur-rocket-carrying-40-amazon-satellites-10-minutes-after-launch-but-the-failure-began-just-after-liftoff",
     "https://theprint.in/defence/exclusive-astra-to-go-on-rafale-as-iaf-insists-on-freedom-to-fit-weapons-own-network-link-for-114-jets/3102401/",
     "https://www.space.com/space-exploration/human-spaceflight/china-rolls-out-rocket-for-launch-of-1st-international-astronaut-to-tiangong-space-station-video",
-    "https://theprint.in/defence/exclusive-pvt-sector-set-to-build-3-indian-navy-corvettes-as-dpsus-outsource-part-of-rs-54k-cr-order/3104226/"
+    "https://theprint.in/defence/exclusive-pvt-sector-set-to-build-3-indian-navy-corvettes-as-dpsus-outsource-part-of-rs-54k-cr-order/3104226/",
+    "https://www.space.com/space-exploration/missions/esa-jaxa-bepicolomobo-mission-mercury-orbit-arrival"
   ],
   "used_evergreen": []
 }

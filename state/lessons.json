@@ -1,49 +1,49 @@
 {
-  "date": "2026-11-21",
+  "date": "2026-11-22",
   "lessons": [
     {
       "applies_to": "script",
-      "lesson": "Keep the core format: a sourced, attributed fact, then the 'where does India stand' comparison. Say 'reportedly' or name the source for anything unconfirmed. Do not trade any accuracy for reach.",
-      "evidence": "The format covers all 17 items. The top views (1,180 and 1,170) came from this format, but the results are clustered in two topics.",
+      "lesson": "Keep the core format: a sourced, attributed fact, then the 'where does India stand' comparison. Say 'reportedly' or name the source (for example ThePrint for the corvettes) for anything unconfirmed. Do not trade any accuracy for reach.",
+      "evidence": "The format covers all 21 items. Its top Shorts reached 1,197, 1,182 and 642 views. Results still cluster in a few stories.",
       "confidence": "medium",
       "status": "kept"
     },
     {
       "applies_to": "topic",
-      "lesson": "Do not conclude that 'who controls India's weapons' is the winning angle. Gaganyaan, a space story that compares China and India, reached almost the same level as Rafale. Keep choosing timely stories with a clear India comparison, and note which one is the lead Short and which are follow-ups.",
-      "evidence": "Rafale lead Short 1,180 views at 2.03 days. Gaganyaan lead Short 1,170 at 1.03 days. Vulcan lead Short 125 at 3.04 days. Tejas Short 54 at 3.99 days. Several variables change from story to story.",
+      "lesson": "Keep choosing timely stories with a clear India stake. Do not assume any one angle (weapons control, space race, shipbuilding) is the winner. Note in the script file which Short is the lead and which are follow-ups.",
+      "evidence": "Lead Shorts: Gaganyaan 1,197, Rafale 1,182, corvette 642 (1.09 d), Vulcan 125, Tejas 54. Topic, age and publish time all differ between stories.",
       "confidence": "low",
-      "status": "changed"
+      "status": "kept"
     },
     {
       "applies_to": "short",
-      "lesson": "Keep making a Short beside each long video, and compare items only at the same age. Do not assume the extra follow-up Shorts help, since two of three Gaganyaan follow-ups got about 30 views. Make the long video too, but don't judge it yet.",
-      "evidence": "Gaganyaan follow-up Shorts got 31 and 33 views, against 584 and 589 for the Rafale follow-ups. Long videos got 8 to 44 views.",
+      "lesson": "Keep one Short beside each long video. Add a follow-up Short only if it carries a new sourced fact, since follow-ups have not reliably added reach. Make the Short's last line honestly say what extra the long video covers, with no teaser that the facts cannot back. Judge the long videos by retention, not views, for now.",
+      "evidence": "Rafale follow-ups 611 and 614 against Gaganyaan 52 and 59 and Vulcan 102 and 121. Rafale Shorts total 2,407 views while its long video has 11. Long videos total about 271 views across 8.",
       "confidence": "low",
       "status": "changed"
     },
     {
       "applies_to": "title",
-      "lesson": "Do not conclude that Hindi, English or mixed titles work better. Make sure the first 30 seconds deliver exactly what the title promises, and check the Voyager opening against its 'light-day' title.",
-      "evidence": "Voyager 16 s / 3.37%, against Starship English 50 s / 12.13%, Starship Hindi 89 s / 18.73% and Tejas 68 s / 15.52%. Length and publish time differ.",
+      "lesson": "Do not conclude that Hindi, English or mixed titles work better. Check that the first 30 seconds of each video deliver exactly what the title promises, and recheck the Voyager opening against its 'light-day' title.",
+      "evidence": "Voyager 22 s / 4.55%, against Starship English 12.13%, Starship Hindi 18.73%, Tejas 15.52%, Vulcan 33.05% and Rafale 32.05%. Length and publish time differ.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "title",
-      "lesson": "When a title carries a figure like 'Rs 2.7 Lakh Crore', say in the video where the figure comes from and that it is reported. The title must not read as a confirmed contract value unless it is.",
-      "evidence": "The Rafale title leads with the number while the topic is the reportedly demanded Astra integration. The same title on the Short got 1,180 views, so more people see the claim.",
+      "lesson": "When a title carries a figure such as 'Rs 2.7 Lakh Crore' or '175-200 ships by 2035', say in the video where it comes from and that it is reported or a stated target. The title must not read as a confirmed fact unless it is.",
+      "evidence": "The Rafale title leads with a number while the topic is the reportedly demanded Astra integration. The corvette title puts the Navy's fleet goal beside a story about private yards building 3 of 8 corvettes. Both Shorts with these titles reached 642 to 1,182 views, so many people see the claim.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "hook",
-      "lesson": "Keep hooks and thumbnail text factual and backed by the video. Judge 'VULCAN LOSS', 'ASTRA ON 114?' and 'GAGANYAAN TEST FIRST' only when retention appears for the newest items. Make sure the text is supported by sources.",
-      "evidence": "The 9 newest items have no retention data. Views range from 8 to 1,180 and are confounded by topic and format.",
+      "lesson": "Keep hooks and thumbnail text factual and supported by the sources. Use a promise like 'stay to the end' only when the video delivers it. Judge 'GAGANYAAN TEST FIRST' and 'CORVETTE FLEET?' when their retention data appears. Do not credit the text for the Vulcan and Rafale retention yet.",
+      "evidence": "Vulcan 33.05% and Rafale 32.05% on long videos that are shorter than the older ones. The Gaganyaan and corvette items have no retention data.",
       "confidence": "low",
-      "status": "kept"
+      "status": "changed"
     }
   ],
-  "experiment": "In the next lead Short, add one spoken line pointing viewers to the full explainer on the channel, and change nothing else in the format. Then compare the long video's views with Gaganyaan's 28 and Rafale's 8 at the same age.",
-  "summary": "The channel now has 17 items (7 long videos, 10 Shorts) and about 4,194 item-level views. That is above the minimum for comparing videos, but the views come mostly from two topic clusters, and the items are different ages. The channel-wide figure of 3,073 views is lower than the sum of the items, so the numbers don't agree. The lead Shorts for Rafale/Astra (1,180 views at 2.03 days) and Gaganyaan (1,170 at 1.03 days) are far ahead of everything else. The long videos still get very little (8 to 44 views), and the two follow-up Gaganyaan Shorts got only 31 and 33. Subscribers are 27. I would keep the format steady and test one change at a time."
+  "experiment": "For the next story, publish the long video and one lead Short only. Add a single follow-up Short with a new sourced fact, and place it at least a few hours after the lead. Then compare that follow-up with the earlier ones at the same age. Do not change anything else in the format.",
+  "summary": "The channel now has 21 items (8 long videos, 13 Shorts) and about 5,087 views in total. That clears the minimum-data bar, but the results are still lumpy and confounded by topic, age and format. Three lead Shorts did much better than the rest: Gaganyaan 1,197, Rafale 1,182 and the corvette Short 642, which is only 1.09 days old. Long videos stay small at 11 to 61 views each, about 271 in total against about 4,816 for Shorts. The advice is to keep the sourced-fact-plus-India-comparison format and stay careful with wording. Treat every comparison as a pointer, not proof."
 }
