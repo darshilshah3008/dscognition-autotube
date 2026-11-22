@@ -1,0 +1,38 @@
+name: Watchdog (start any missing daily run)
+
+# GitHub's timer is best-effort: on 21 Nov 2026 neither daily start fired. This job runs three more times before
+# the 18:30 IST release and starts each channel's daily workflow that has no queued, running or successful run
+# today. A failed run is started again. The concurrency groups and the 16-hour guard in run.py stop duplicates,
+# so an extra start never publishes twice.
+on:
+  schedule:
+    - cron: "51 11 * * *"        # 11:51 UTC = 17:21 IST
+    - cron: "3 12 * * *"         # 12:03 UTC = 17:33 IST
+    - cron: "14 12 * * *"        # 12:14 UTC = 17:44 IST (a 25-45 min run still makes 18:30)
+  workflow_dispatch:
+
+permissions:
+  actions: write                 # to start the daily workflows
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start any channel with no run today
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          since=$(date -u +%Y-%m-%dT10:30:00Z)   # 16:00 IST today
+          for wf in daily-video.yml daily-video-edge.yml; do
+            ok=$(gh api "repos/$REPO/actions/workflows/$wf/runs?created=%3E%3D$since&per_page=20" \
+                 --jq '[.workflow_runs[] | select(.status != "completed" or .conclusion == "success")] | length')
+            if [ "$ok" -gt 0 ]; then
+              echo "$wf: already has a run today ($ok)"
+            else
+              echo "$wf: no run today, starting it"
+              gh workflow run "$wf" -R "$REPO" --ref main
+            fi
+          done
