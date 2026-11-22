@@ -225,6 +225,15 @@ def upload(cfg: dict, video: Path, thumb: Path | None, srt: Path | None, meta: d
                 add_to_playlist(yt, pl, vid)
         except HttpError as e:
             log.warning("playlist add failed: %s", e)
+        ser = (y.get("series") or {}).get(meta.get("series") or "")
+        if ser:
+            try:  # the topic series: YouTube then plays the next video on the same topic
+                spl = ensure_playlist(yt, ser["title"], ser.get("description", ""))
+                add_to_playlist(yt, spl, vid)
+                log.info("added to series playlist %s", ser["title"])
+                pl = spl          # the comment points to the series, the closer match
+            except HttpError as e:
+                log.warning("series playlist add failed: %s", e)
         if meta.get("comment"):
             more = f"\n\n▶ Playlist: https://www.youtube.com/playlist?list={pl}" if pl else ""
             if publish_at:   # a private (scheduled) video takes no comments: run.py posts it once it is public
@@ -245,3 +254,30 @@ def post_deferred_comment(vid: str, meta: dict) -> None:
             log.info("first comment posted on %s", vid)
         except HttpError as e:
             log.warning("first comment failed: %s", e)
+
+
+def sort_into_series(cfg: dict, hist: dict, pick, limit: int = 15) -> int:
+    """Put already-published full videos into their topic series once (marked "series_done" in the history).
+    pick(title, about) returns a series key or None. Returns how many videos were added."""
+    series = (cfg["youtube"].get("series") or {})
+    if not series:
+        return 0
+    yt, added, ids = service(), 0, {}
+    for v in hist.get("videos", []):
+        if v.get("series_done") or limit <= 0:
+            continue
+        limit -= 1
+        key = v.get("series") or pick(v.get("title") or v.get("topic", ""), (v.get("topic", "") + " " + (v.get("hook") or "")))
+        v["series"] = key
+        for k, vid in (v.get("youtube") or {}).items():
+            if "_short" in k or not key:
+                continue
+            try:
+                if key not in ids:
+                    ids[key] = ensure_playlist(yt, series[key]["title"], series[key].get("description", ""))
+                add_to_playlist(yt, ids[key], vid)
+                added += 1
+            except HttpError as e:
+                log.warning("series backfill for %s failed: %s", vid, e)
+        v["series_done"] = True
+    return added

@@ -629,3 +629,58 @@ def fix_opening(cfg, script: dict, lang: str = "en", reference: str = "") -> dic
     if not opening_ok(seg["narration"], lang):
         log.warning("cold open still not fact-first after rewriting (%s)", lang)
     return script
+
+
+# ------------------------------------------------------------------ Shorts that loop, topic series
+def _words(text: str) -> int:
+    return len(text.split())
+
+
+def loop_short(cfg, narration: str, lang: str = "en", seconds: tuple = (20, 35)) -> str:
+    """Rewrite one fact-checked segment as a Short voice-over of about 20-35 seconds whose last sentence runs
+    straight back into its first, so a viewer who keeps watching sees the loop as one sentence. Only what is
+    already in the segment may be said: no new facts, numbers or names."""
+    wps = 2.4 if lang == "hi" else 2.6
+    lo, hi = int(seconds[0] * wps), int(seconds[1] * wps)
+    style = ("Write in the same conversational Hinglish as the input (Devanagari, common English words in Latin "
+             "letters)." if lang == "hi" else "Write in plain spoken English.")
+
+    def check(out):
+        n = _words(out.get("narration", ""))
+        if not lo * 0.8 <= n <= hi * 1.15:
+            raise ValueError(f"loop narration is {n} words, wanted {lo}-{hi}")
+
+    user = (f"Turn this segment of a fact-checked news explainer into the voice-over of a YouTube Short that "
+            f"LOOPS. {style}\nRULES:\n- {lo} to {hi} words in total.\n- Use only facts, numbers and names that "
+            "appear in the segment. Add nothing.\n- Sentence 1 states the single most striking fact as a plain "
+            "statement in 12 words or fewer. Not a question, no greeting, not 'imagine' or 'what if'.\n- The LAST "
+            "sentence is an unfinished lead-in that the first sentence completes, so when the video restarts the "
+            "end and the start read as one sentence. Example: last 'And all of this started because' -> first "
+            "'India's Astra missile now hits targets 160 km away.' The last sentence has no full stop.\n- No "
+            "'subscribe', no 'link', no 'full video', no sign-off.\n\nSEGMENT:\n" + narration +
+            '\n\nReturn {"narration": "..."}')
+    out = ask_json(cfg["models"]["writer"], "You write looping YouTube Shorts from fact-checked scripts.", user,
+                   2000, need=("narration",), check=check)
+    return out["narration"].strip()
+
+
+def pick_series(cfg, title: str, about: str = "") -> str | None:
+    """Which topic series (youtube.series in the config) a video belongs to, or None when none fits well."""
+    series = (cfg.get("youtube") or {}).get("series") or {}
+    if not series:
+        return None
+    listing = "\n".join(f"- {k}: {v.get('about') or v['title']}" for k, v in series.items())
+
+    def check(out):
+        if out.get("series") not in list(series) + [None, "none", ""]:
+            raise ValueError(f"unknown series {out.get('series')!r}")
+
+    user = (f"Which ONE of these playlists does this video clearly belong to? If none fits well, answer none.\n"
+            f"{listing}\n\nVIDEO TITLE: {title}\nABOUT: {about[:800]}\n\nReturn {{\"series\": \"<key or none>\"}}")
+    try:
+        k = ask_json(cfg["models"].get("picker") or cfg["models"]["writer"], "You sort videos into playlists.",
+                     user, 500, need=("series",), check=check).get("series")
+    except Exception as e:  # noqa: BLE001
+        log.warning("series pick failed: %s", e)
+        return None
+    return k if k in series else None

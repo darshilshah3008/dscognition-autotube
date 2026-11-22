@@ -65,6 +65,29 @@ youtube:
     chips: "Edge AI Chips & Embedded | Edge Cognition"
     farm: "Farm & Industrial Machines | Edge Cognition"
   playlist_ids: {}
+  # topic series: each new full video also goes into the ONE series it clearly belongs to (picked by the model,
+  # none if nothing fits), so YouTube plays the next video on the same topic. Created on the channel if missing.
+  series:
+    robotaxis:
+      title: "Robotaxis: Waymo, Tesla, Zoox & Baidu Explained"
+      about: "Robotaxis and driverless ride-hailing: Waymo, Tesla Robotaxi and FSD, Zoox, Cruise, Baidu Apollo, Pony.ai"
+      description: "Robotaxis explained at three levels: how Waymo, Tesla, Zoox and Baidu drive without a driver, with the real numbers."
+    humanoids:
+      title: "Humanoid Robots: Optimus, Figure, Atlas & More"
+      about: "Humanoid robots: Tesla Optimus, Figure, Boston Dynamics Atlas, Agility Digit, Unitree, 1X, Apptronik"
+      description: "Humanoid robots explained at three levels: what Optimus, Figure, Atlas and the rest can really do."
+    chips:
+      title: "NVIDIA, Qualcomm & the Chips Inside Machines"
+      about: "The chips and computers inside robots and cars: NVIDIA Jetson, Thor, DRIVE, Qualcomm, Mobileye, edge-AI processors"
+      description: "The chips that put AI inside robots and cars, explained at three levels with the real specs."
+    usa_vs_china:
+      title: "USA vs China: The Race for AI Machines"
+      about: "Head-to-head USA vs China in robots, self-driving, EVs and AI chips: Tesla vs BYD, Waymo vs Baidu, export controls"
+      description: "USA vs China in robots, self-driving cars and AI chips: number against number, explained at three levels."
+    europe:
+      title: "Europe's AI Machines: Mercedes, BMW, VW & the EU AI Act"
+      about: "Europe: Mercedes Drive Pilot, BMW, Volkswagen, Stellantis, ABB, Siemens, ASML, the EU AI Act and European robot makers"
+      description: "Europe's self-driving cars, robots and rules explained at three levels: Mercedes, BMW, VW, ABB and the EU AI Act."
 
 models:
   research: claude-sonnet-5-5

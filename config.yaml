@@ -68,6 +68,37 @@ youtube:
     defence: "Defence News हिंदी में | DS Cognition Hub"
     space: "Space News हिंदी में | DS Cognition Hub"
   playlist_ids: {}                 # optional, e.g. {en: "PLxxxx", hi: "PLyyyy"}
+  # topic series: each new full video also goes into the ONE series it clearly belongs to (picked by the model,
+  # none if nothing fits), so YouTube plays the next video on the same topic. Created on the channel if missing.
+  series:
+    india_china:
+      title: "India vs China | भारत बनाम चीन"
+      about: "India measured against or competing with China: Chinese military, space or border moves and India's answer"
+      description: "भारत बनाम चीन: हथियार, सेना, space और border. हर video में number के साथ सीधी तुलना."
+    india_pakistan:
+      title: "India vs Pakistan | भारत बनाम पाकिस्तान"
+      about: "India measured against Pakistan: weapons, air force, missiles, operations, Pakistan's deals with China or Turkey"
+      description: "भारत बनाम पाकिस्तान: हथियार, air force और missiles की सीधी तुलना, sources के साथ."
+    iaf_jets:
+      title: "Rafale, Tejas और IAF के Fighter Jets"
+      about: "Indian Air Force, fighter jets and aircraft: Rafale, Tejas, AMCA, Su-30, squadrons, aircraft deals and engines"
+      description: "Indian Air Force के fighter jets: Rafale, Tejas, AMCA, Su-30, squadrons और deals."
+    missiles:
+      title: "Missiles और Air Defence: BrahMos, Agni, Astra, S-400"
+      about: "Missiles, air defence and drones: BrahMos, Agni, Astra, Akash, S-400, hypersonic weapons, drone warfare"
+      description: "भारत की missiles, air defence और drones: range, speed और असली numbers."
+    navy:
+      title: "Indian Navy: Carrier, पनडुब्बी और Warships"
+      about: "Navy: aircraft carriers, submarines, warships, Indian Ocean, naval deals"
+      description: "Indian Navy के carriers, submarines और warships, Indian Ocean की ताकत."
+    isro:
+      title: "ISRO, Gaganyaan और India का Space"
+      about: "Indian space: ISRO missions, Gaganyaan, Chandrayaan, rockets, Indian space startups"
+      description: "ISRO, Gaganyaan, Chandrayaan और Indian space startups: हर mission आसान भाषा में."
+    world_space:
+      title: "NASA, SpaceX और दुनिया का Space"
+      about: "Space news outside India: NASA, SpaceX, China's space programme, ESA, Russia, telescopes and probes"
+      description: "NASA, SpaceX, China और ESA: दुनिया के space missions, India के नज़रिये से."
 
 # Facebook Page DS_Cognition_Hub (FB_PAGE_ID / FB_PAGE_TOKEN). Each video: a link post, the first Short as a Reel and the
 # two question Shorts as Reels scheduled at their YouTube times, each with this end card and a comment with the link.

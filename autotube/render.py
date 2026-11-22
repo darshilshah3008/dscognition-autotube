@@ -227,13 +227,14 @@ def render_segment(i: int, seg: dict, imgs: list[dict], audio: Path, dur: float,
 
 def short(seg: dict, imgs: list[dict], audio: Path, dur: float, cues: list[dict] | None, hook: str,
           channel: str, more: str, workdir: Path, shot_len: float = 5.0, name: str = "short",
-          clips: list[dict] | None = None) -> Path:
-    """Vertical 1080x1920 Short made from the cold-open segment: blurred fill, the photo in the middle with a
+          clips: list[dict] | None = None, tail: float = 0.6) -> Path:
+    """tail: silence after the voice. A looping Short uses almost none, so the end runs straight into the start.
+    Vertical 1080x1920 Short made from the cold-open segment: blurred fill, the photo in the middle with a
     slow zoom, the thumbnail hook on top, large captions, and a line pointing to the full video."""
     SW, SH = 1080, 1920
     yellow = (255, 214, 0)
     out = workdir / f"{name}.mp4"
-    total = dur + 0.6
+    total = dur + tail
     n_shots = max(1, round(total / shot_len))
     bounds = [total * k / n_shots for k in range(n_shots + 1)]
 
