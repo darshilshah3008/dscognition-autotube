@@ -89,11 +89,14 @@ def pick_topic(cfg, candidates: list[dict], recent_topics: list[str], category: 
     listing = "\n".join(f"[{i}] ({c['feed']}, {c['tier']}) {c['title']} — {c['summary'][:250]}"
                         for i, c in enumerate(candidates[:30]))
     sys = ("You are the editor of a YouTube channel. Channel niche: " + cfg["channel"]["niche"])
+    reach = (cfg["channel"].get("reach_signals") or "").strip()
+    reach = (" WHAT THIS AUDIENCE WATCHES (from the channel's own numbers; use it to choose between suitable "
+             "stories, never to pick a weak or off-topic one): " + " ".join(reach.split()) + " ") if reach else " "
     brief = prompt(cfg, "pick_brief", "")
     if brief:   # channel profile: its own audience and order of preference
         user = (f"Candidate news items from the last 48 hours:\n{listing}\n\n"
                 f"Topics already covered recently (do not repeat):\n- " + "\n- ".join(recent_topics[-40:] or ["(none)"]) +
-                "\n\n" + brief.strip() + " "
+                "\n\n" + brief.strip() + reach
                 + (f"TODAY IS A {category.upper()} DAY: pick only a {category} story; return index null if no "
                    f"{category} item has enough substance. " if category else "")
                 + ("HOW PAST VIDEOS DID (views so far; a weak signal while there are few videos): "
@@ -119,7 +122,7 @@ def pick_topic(cfg, candidates: list[dict], recent_topics: list[str], category: 
             "pursuing); (3) only if nothing in 1 or 2 has enough substance, the single biggest world defence or "
             "space development, chosen for how strong the India comparison is. "
             "Within a level prefer what many Indians would search for today, official announcements, and concrete "
-            "technical substance. "
+            "technical substance." + reach +
             "Avoid: opinion pieces, rumours, items with too little substance, sponsored content. "
             'Return {"index": <int or null if nothing is suitable>, "topic": "<one-line topic>", '
             '"angle": "<what the explainer should cover, incl. India/global comparison if relevant>"}')
@@ -247,8 +250,10 @@ THE FORMAT: "3 सवाल" (3 questions). The whole video answers three questi
 
 SEGMENT PLAN (set "part" on every segment exactly as shown)
 1. COLD OPEN, part 0, max 55 words. The first sentence IS the payoff the title and thumbnail promise: the single
-   most striking, verifiable fact, with its number, in 15 words or fewer, so it is fully spoken within the first
-   8 seconds. Retention data shows most viewers leave in the first half minute; nothing may delay this fact. Second: why it matters to India, as a question. Then the roadmap in one
+   most striking, verifiable fact, with its number or the name viewers know, in 12 words or fewer, so it is
+   fully spoken within the first 3-4 seconds (it is also the first line of the Short, where viewers decide in about
+   3 seconds whether to scroll on). Retention data shows most viewers leave in the first half minute; nothing may
+   delay this fact. Second: why it matters to India, as a question. Then the roadmap in one
    breath: "आज तीन सवाल..." naming the three questions in a few words each. End with one open loop: a specific
    surprising thing the viewer will learn near the end (it must be answered in Q3 or the recap).
    No greeting, no channel name, no "in this video", no background.
@@ -580,11 +585,13 @@ def _first_sentence(text: str) -> str:
 
 
 def opening_ok(text: str, lang: str = "en") -> bool:
-    """The cold open must start with a plain statement of fact: no 'imagine', no greeting, no question."""
+    """The cold open must start with a short plain statement of fact, spoken in the first 3-4 seconds (it is also
+    the first line of the Short): no 'imagine', no greeting, no question, at most 14 words with a number in English (16 in
+    Hinglish, which needs a few more words, and where a name-led fact may stand without a number)."""
     first = _first_sentence(text)
-    if first.rstrip().endswith("?") or len(first.split()) > 24:
+    if first.rstrip().endswith("?") or len(first.split()) > (16 if lang == "hi" else 14):
         return False
-    if lang == "hi":
+    if lang == "hi":      # a name-led fact without a number also works in Hindi ("China एक foreigner भेजेगा...")
         return not BAD_OPEN_HI.match(first)
     return not BAD_OPEN_EN.match(first) and bool(re.search(r"\d", first))
 
@@ -607,7 +614,7 @@ def fix_opening(cfg, script: dict, lang: str = "en", reference: str = "") -> dic
             src = ("COLD OPEN:\n" + seg["narration"] + "\n\nREST OF THE SCRIPT (facts you may use):\n" +
                    "\n".join(x["narration"] for x in script["segments"][1:]))
         user = (f"{rules}\nRULES: The FIRST sentence states the single most striking fact, with its number, as a "
-                "plain statement in 15 words or fewer. It must not be a question, and must not start with "
+                "plain statement in 12 words or fewer. It must not be a question, and must not start with "
                 "'imagine', 'what if', 'think', a greeting, or their Hindi forms (सोचिए, कल्पना, अगर, मान लीजिए, "
                 "दोस्तों, नमस्कार). A question that raises the stakes may come as the second or third sentence. "
                 "Keep it to 55 words at most.\n\n" + src + '\n\nReturn {"narration": "..."}')
