@@ -311,19 +311,24 @@ def day_category(hist) -> str:
 
 
 def performance(hist) -> list[str]:
-    """One line per published video: topic, views and views per day (best effort; empty on any error)."""
+    """One line per published video for the topic picker: the video's views AND its Shorts' views, per day. The
+    Shorts are where this channel's viewers come from (21 Nov: Shorts 600-1,200 views, full videos 8-44), so
+    leaving them out hid the real signal. Best effort; empty on any error."""
     try:
         from autotube import youtube
-        vids = [(v, vid) for v in hist.get("videos", []) for k, vid in (v.get("youtube") or {}).items()
-                if "_short" not in k]
-        stats = youtube.video_stats([vid for _, vid in vids]) if vids else {}
+        vids = [vid for v in hist.get("videos", []) for vid in (v.get("youtube") or {}).values()]
+        stats = youtube.video_stats(vids) if vids else {}
         out = []
-        for v, vid in vids:
-            if vid in stats:
-                d = datetime.strptime(v["date"][:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
-                days = max(1.0, (datetime.now(timezone.utc) - d).total_seconds() / 86400)
-                out.append(f"'{v['topic'][:70]}' ({v.get('category') or '?'}): {stats[vid]} views, "
-                           f"{stats[vid] / days:.0f}/day")
+        for v in hist.get("videos", []):
+            yt = v.get("youtube") or {}
+            full = sum(stats.get(vid, 0) for k, vid in yt.items() if "_short" not in k)
+            shorts = sum(stats.get(vid, 0) for k, vid in yt.items() if "_short" in k)
+            if not yt or not any(vid in stats for vid in yt.values()):
+                continue
+            d = datetime.strptime(v["date"][:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            days = max(1.0, (datetime.now(timezone.utc) - d).total_seconds() / 86400)
+            out.append(f"'{v['topic'][:70]}' ({v.get('category') or '?'}): full video {full} views, "
+                       f"Shorts {shorts} views ({(full + shorts) / days:.0f}/day together)")
         return out[-30:]
     except Exception as e:  # noqa: BLE001
         log.warning("performance lookup skipped: %s", e)
