@@ -52,7 +52,30 @@ def _check(r: requests.Response) -> dict:
     return data
 
 
+def _retry(what: str, fn, tries: int = 3):
+    """Run fn again (waits 60 s, 120 s) when Facebook fails on its side, as Instagram did on 22 Nov 2026."""
+    last = None
+    for attempt in range(tries):
+        if attempt:
+            log.warning("facebook %s attempt %d failed (%s); trying again in %ds", what, attempt, last, 60 * attempt)
+            time.sleep(60 * attempt)
+        try:
+            return fn()
+        except (RuntimeError, requests.RequestException) as e:
+            last = e
+    raise RuntimeError(f"facebook {what} failed {tries} times: {last}")
+
+
 def link_post(message: str, link: str) -> str:
+    return _retry("link post", lambda: _link_post_once(message, link))
+
+
+def reel(video: Path, description: str, publish_at: int | None = None) -> str:
+    """A Reel, published now or scheduled; a failed attempt starts again with a fresh upload session."""
+    return _retry("reel", lambda: _reel_once(video, description, publish_at))
+
+
+def _link_post_once(message: str, link: str) -> str:
     """A normal Page post; Facebook builds the preview card from the YouTube link."""
     page, token = _page()
     data = _check(requests.post(f"{GRAPH}/{page}/feed", data={"message": message, "link": link,
@@ -60,7 +83,7 @@ def link_post(message: str, link: str) -> str:
     return data["id"]
 
 
-def reel(video: Path, description: str, publish_at: int | None = None) -> str:
+def _reel_once(video: Path, description: str, publish_at: int | None = None) -> str:
     """Publish a vertical video as a Reel: start a session, upload the bytes, finish as PUBLISHED, or as
     SCHEDULED for `publish_at` (Unix time, 10 minutes to 29 days ahead)."""
     page, token = _page()
