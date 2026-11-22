@@ -17,7 +17,9 @@
         "Waymo Jaguar I-Pace",
         "Waymo robotaxi",
         "Waymo autonomous car"
-      ]
+      ],
+      "series": "robotaxis",
+      "series_done": true
     },
     {
       "date": "2026-11-20_1710",
@@ -39,7 +41,9 @@
         "Keep the current format steady: the three-level structure (simple, how it works, engineer's view) with factual, sourced claims. Keep accuracy, sourcing and attribution on details like the 3,871 figure and the California freeway ban at the current standard.",
         "Keep titles factual and specific, using concrete numbers and claims the sources support. Do not escalate to sensational wording to chase views."
       ],
-      "experiment": "Keep the same three-level format and factual title style for the next video, and change only one small thing: open the hook with the single most concrete, sourced fact, and state the source by name in the first 15 seconds. This is not a claim that it will perform better. It is meant to keep the next video comparable once more data exists."
+      "experiment": "Keep the same three-level format and factual title style for the next video, and change only one small thing: open the hook with the single most concrete, sourced fact, and state the source by name in the first 15 seconds. This is not a claim that it will perform better. It is meant to keep the next video comparable once more data exists.",
+      "series": "robotaxis",
+      "series_done": true
     },
     {
       "date": "2026-11-21_1631",
@@ -58,12 +62,14 @@
         {
           "reel": "2808801122848169",
           "at": 1795309200,
-          "link": "https://youtu.be/7MV9Jy4VrR8"
+          "link": "https://youtu.be/7MV9Jy4VrR8",
+          "commented": true
         },
         {
           "reel": "1435311371753842",
           "at": 1795338000,
-          "link": "https://youtu.be/7MV9Jy4VrR8"
+          "link": "https://youtu.be/7MV9Jy4VrR8",
+          "commented": true
         }
       ],
       "category": "chips",
@@ -79,12 +85,54 @@
         "Keep the three-level format (simple, how it works, engineer's view) steady. Name the source for each figure, for example Pony AI's own earnings release for 2,768 and the recall filing for 3,871. Say plainly where a number is a company's self-reported claim.",
         "Keep titles factual and specific, using verifiable numbers and question framing that the sources support. Do not escalate to sensational wording."
       ],
-      "experiment": "Keep everything else the same and make one change in the next video: put the source of the headline figure into the first spoken sentence of the hook, for example \"according to the recall filing\" or \"in the company's own release\". Check later whether the video draws viewer comments about sourcing. Do not expect a view-count difference at this size."
+      "experiment": "Keep everything else the same and make one change in the next video: put the source of the headline figure into the first spoken sentence of the hook, for example \"according to the recall filing\" or \"in the company's own release\". Check later whether the video draws viewer comments about sourcing. Do not expect a view-count difference at this size.",
+      "series": "chips",
+      "series_done": true
+    },
+    {
+      "date": "2026-11-22_1728",
+      "topic": "Zoox launches its first public robotaxi rides in Los Angeles County: a purpose-built, no-steering-wheel robotaxi enters service",
+      "kind": "news",
+      "youtube": {
+        "en": "cTMvyPYyJQ8",
+        "en_short": "rL56ZT2jos4",
+        "en_short2": "6UQiuU1jCGk",
+        "en_short3": "-01fbGTzf5E"
+      },
+      "facebook_scheduled": [
+        {
+          "reel": "1462191465273902",
+          "at": 1795395600,
+          "link": "https://youtu.be/cTMvyPYyJQ8"
+        },
+        {
+          "reel": "1793260315261285",
+          "at": 1795424400,
+          "link": "https://youtu.be/cTMvyPYyJQ8"
+        }
+      ],
+      "category": "vehicles",
+      "title": "Zoox Runs About 100 Cars. Waymo Runs About 4,000.",
+      "series": "robotaxis",
+      "series_done": true,
+      "thumbnail_text": "AMAZON ROBOTAXI",
+      "thumb_queries": [
+        "Zoox robotaxi",
+        "Zoox autonomous vehicle",
+        "robotaxi Santa Monica"
+      ],
+      "hook": "Zoox's robotaxi has no steering wheel and seats up to four. Would you ride in a car with no driver's seat? We explain it at three levels: simple, how it works, and the engineer's view. Level three covers the fleet safety figure Zoox's safet",
+      "lessons_applied": [
+        "Keep the three-level format (simple, how it works, engineer's view) steady. Name the source for each figure, such as the recall filing for 3,871, Pony AI's earnings release for 2,768 and AAEON's release for 2070 FP4 teraflops. Say plainly where a number is a company's self-reported claim.",
+        "Keep titles factual and specific, using verifiable numbers and question framing that the sources support. Do not escalate to sensational wording."
+      ],
+      "experiment": "End the next long video with one specific, easy question for viewers, for example 'Which of the three levels did you stop at, and why?'. Keep the rest of the format unchanged. If comments from real viewers appear, that is the first signal about what the audience wants. The question must not make any claim the sources don't support."
     }
   ],
   "used_urls": [
     "https://news.google.com/rss/articles/CBMihgFBVV95cUxQcFdhb2g4WTREUmVwUHNkOGdpS3pEOWxMdlozU1hHdnZGcTN4QmI3M0RMdHdOQWlTT1MwXzhYLUxMSUhNMVBITWlHeHM3Nkl4c1kzVWc5bmtIbzFZbFBldDdQdWh6NnFGcHBNZnU5TVhYdDg1SlpTWG56ZGZKcENQV3dTQXBfQQ?oc=5",
-    "https://news.google.com/rss/articles/CBMidkFVX3lxTE01U21LUVR3cnJHcjFEVmx6cWhvTV9Edm93LXFqWEZiTXpnZGx4OEZlVVF1YWpYdnRTRE1JdXpHd2xyLXdvdmNvckM4QUVQN3htSW9qbUJNOUZtQmhab3JGa0Z4a3hmb0xhdy1PMENDbWQyWWV2bWc?oc=5"
+    "https://news.google.com/rss/articles/CBMidkFVX3lxTE01U21LUVR3cnJHcjFEVmx6cWhvTV9Edm93LXFqWEZiTXpnZGx4OEZlVVF1YWpYdnRTRE1JdXpHd2xyLXdvdmNvckM4QUVQN3htSW9qbUJNOUZtQmhab3JGa0Z4a3hmb0xhdy1PMENDbWQyWWV2bWc?oc=5",
+    "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeVpseUpWdjdRQjZ4YUUtaUNRdzB3ell5ck9zNHZWYVAxc3BKdVFMS1l0WkcyVXY4Q0d5a1M1dUJZYllxNkNTalppWVBNQURLN284ZVNraW9RU0ZNWnlQVFBGc3BpaVR1N3VjOWNDdGRTZ2ZYRVdtTXJteUlqTUthLXhOMVNwXzNKay1YNkR0aDNYYzFEVGZXY2szeDVEWjJhSXFr?oc=5"
   ],
   "used_evergreen": []
 }

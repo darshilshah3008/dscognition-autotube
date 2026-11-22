@@ -1,21 +1,21 @@
 {
-  "date": "2026-11-21",
+  "date": "2026-11-22",
   "lessons": [
     {
       "applies_to": "script",
-      "lesson": "Keep the three-level format (simple, how it works, engineer's view) steady. Name the source for each figure, for example Pony AI's own earnings release for 2,768 and the recall filing for 3,871. Say plainly where a number is a company's self-reported claim.",
-      "evidence": "2 videos, 22 views in total, far below the 300-view and 8-video thresholds. Nothing supports a format change.",
+      "lesson": "Keep the three-level format (simple, how it works, engineer's view) steady. Name the source for each figure, such as the recall filing for 3,871, Pony AI's earnings release for 2,768 and AAEON's release for 2070 FP4 teraflops. Say plainly where a number is a company's self-reported claim.",
+      "evidence": "3 long videos, 45 views (52 with Shorts), below the 300-view and 8-video thresholds. Nothing supports a format change.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "title",
       "lesson": "Keep titles factual and specific, using verifiable numbers and question framing that the sources support. Do not escalate to sensational wording.",
-      "evidence": "Both titles use a sourced figure (3,871 and 2,768) and have 10 and 12 views. The difference in views/day (5.3 vs 12.0) is not reliable at this size, and the videos have different ages (1.88 vs 0.95 days).",
+      "evidence": "All three titles rest on a sourced figure or claim and have 15, 16 and 14 views. Differences in views/day (5.1, 8.0, 13.9) are not reliable at this size, and the videos have different ages.",
       "confidence": "low",
       "status": "kept"
     }
   ],
-  "experiment": "Keep everything else the same and make one change in the next video: put the source of the headline figure into the first spoken sentence of the hook, for example \"according to the recall filing\" or \"in the company's own release\". Check later whether the video draws viewer comments about sourcing. Do not expect a view-count difference at this size.",
-  "summary": "The channel has 2 videos, 22 views in total and 1 subscriber. That is far below the 300-view and 8-video thresholds, so no comparison between videos is reliable. Since the last report, the Pony AI video (published yesterday) has added 12 views, and the Waymo video went from 10 to 10 views. Each video has 2 likes and 1 comment, and that comment is the channel's own automatic one. There are no viewer comments yet. Keep the format steady and keep collecting data."
+  "experiment": "End the next long video with one specific, easy question for viewers, for example 'Which of the three levels did you stop at, and why?'. Keep the rest of the format unchanged. If comments from real viewers appear, that is the first signal about what the audience wants. The question must not make any claim the sources don't support.",
+  "summary": "The channel is still far too small to compare videos. The three long videos have 45 views between them, and all six items together have 52. That is well under the 300-view threshold, and there are only 3 long videos (6 items with the Shorts), under the 8-video threshold. The two older videos each gained a few views since yesterday (10 to 15 and 12 to 16), and the new NVIDIA video has 14. None of this shows a real difference between topics or titles. The advice stays the same: keep the format steady, keep the sourcing, and collect data."
 }
