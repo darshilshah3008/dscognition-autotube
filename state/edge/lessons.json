@@ -1,21 +1,28 @@
 {
-  "date": "2026-11-22",
+  "date": "2026-11-23",
   "lessons": [
     {
       "applies_to": "script",
-      "lesson": "Keep the three-level format (simple, how it works, engineer's view) steady. Name the source for each figure, such as the recall filing for 3,871, Pony AI's earnings release for 2,768 and AAEON's release for 2070 FP4 teraflops. Say plainly where a number is a company's self-reported claim.",
-      "evidence": "3 long videos, 45 views (52 with Shorts), below the 300-view and 8-video thresholds. Nothing supports a format change.",
+      "lesson": "Keep the three-level format (simple, how it works, engineer's view) steady. Name the source for each figure, for example the recall filing for 3,871, Pony AI's earnings release for 2,768 and AAEON's release for 2070 FP4 teraflops. For the Zoox video, give the sources and dates behind 'about 100' and 'about 4,000' cars. Say plainly where a number is a company's own claim.",
+      "evidence": "4 long videos, 70 views (89 with Shorts), under the 300-view threshold. Retention is available for only two videos (33.05% and 32.4%), and nothing supports a format change.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "title",
-      "lesson": "Keep titles factual and specific, using verifiable numbers and question framing that the sources support. Do not escalate to sensational wording.",
-      "evidence": "All three titles rest on a sourced figure or claim and have 15, 16 and 14 views. Differences in views/day (5.1, 8.0, 13.9) are not reliable at this size, and the videos have different ages.",
+      "lesson": "Keep titles factual and specific, with verifiable numbers and question framing that the sources support. Do not escalate to sensational wording.",
+      "evidence": "All four long videos have a sourced figure in the title and sit at 16 to 19 views. The ages differ and the gaps are only a few views, so no title style can be ranked.",
       "confidence": "low",
       "status": "kept"
+    },
+    {
+      "applies_to": "short",
+      "lesson": "Do not drop the factual title and hook in Shorts. Where it fits, test reusing the long video's specific title in the Short. The Short must still be accurate and sourced, and it must not promise what the video doesn't deliver.",
+      "evidence": "Shorts with the long video's title had 9 and 6 views. The four Shorts with their own question titles had 1, 0, 2 and 1. The ages and upload times differ, so this is only a weak hint.",
+      "confidence": "low",
+      "status": "new"
     }
   ],
-  "experiment": "End the next long video with one specific, easy question for viewers, for example 'Which of the three levels did you stop at, and why?'. Keep the rest of the format unchanged. If comments from real viewers appear, that is the first signal about what the audience wants. The question must not make any claim the sources don't support.",
-  "summary": "The channel is still far too small to compare videos. The three long videos have 45 views between them, and all six items together have 52. That is well under the 300-view threshold, and there are only 3 long videos (6 items with the Shorts), under the 8-video threshold. The two older videos each gained a few views since yesterday (10 to 15 and 12 to 16), and the new NVIDIA video has 14. None of this shows a real difference between topics or titles. The advice stays the same: keep the format steady, keep the sourcing, and collect data."
+  "experiment": "In the next long video, name the source on screen and aloud in the first 15 seconds, for example \"according to the company's own release\". Leave everything else as it is. Then compare avg_view_pct with the 33% and 32% baselines. With this little data it can't prove anything, but it adds one clean data point. It also strengthens attribution.",
+  "summary": "The channel is still too small to learn from. The four long videos have 70 views between them, and all ten uploads have 89. That is below the 300-view line, and there are only four distinct long videos. Nothing in these numbers supports a change, so the plan is to keep the format steady and keep collecting data. The newest long video (Zoox) has 16 views in under a day, which is on pace with its older siblings. There are no viewer comments, and the channel has 1 subscriber. The channel-level total of 33 views doesn't match the 89 views summed across the videos. I can't explain the gap from this data, so I'm not relying on either number."
 }
