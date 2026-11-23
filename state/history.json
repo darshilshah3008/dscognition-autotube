@@ -175,12 +175,14 @@
         {
           "reel": "29667955336132053",
           "at": 1795401000,
-          "link": "https://youtu.be/oJyws9BAUYM"
+          "link": "https://youtu.be/oJyws9BAUYM",
+          "commented": true
         },
         {
           "reel": "2045713236106926",
           "at": 1795417200,
-          "link": "https://youtu.be/oJyws9BAUYM"
+          "link": "https://youtu.be/oJyws9BAUYM",
+          "commented": true
         }
       ],
       "category": "space",
@@ -203,6 +205,52 @@
         "Keep hooks and thumbnail text factual and supported by the sources. Use a promise like 'stay to the end' only when the video delivers it. Judge 'GAGANYAAN TEST FIRST' and 'CORVETTE FLEET?' when their retention data appears. Do not credit the text for the Vulcan and Rafale retention yet."
       ],
       "experiment": "For the next story, publish the long video and one lead Short only. Add a single follow-up Short with a new sourced fact, and place it at least a few hours after the lead. Then compare that follow-up with the earlier ones at the same age. Do not change anything else in the format."
+    },
+    {
+      "date": "2026-11-23_1229",
+      "topic": "Adani Defence demonstrates Bagheera AT1 anti-tank missile system: how a two-warhead missile defeats a tank's armour, and where India's anti-tank missile capability stands",
+      "kind": "news",
+      "youtube": {
+        "hi": "J7EXCvd45dA",
+        "hi_short": "q-u7E-5kvMg",
+        "hi_short2": "WnrIKJiMj6U",
+        "hi_short3": "jTOMxU839PY"
+      },
+      "instagram": {
+        "hi": "18000984420021096"
+      },
+      "facebook_scheduled": [
+        {
+          "reel": "1864978798013977",
+          "at": 1795487400,
+          "link": "https://youtu.be/J7EXCvd45dA"
+        },
+        {
+          "reel": "1813153019905830",
+          "at": 1795503600,
+          "link": "https://youtu.be/J7EXCvd45dA"
+        }
+      ],
+      "category": "defence",
+      "title": "Adani ने एक tank पर दो MISSILE क्यों दागे?",
+      "series": "missiles",
+      "series_done": true,
+      "thumbnail_text": "BAGHEERA DOUBLE TAP",
+      "thumb_queries": [
+        "Anti-tank guided missile launcher",
+        "Adani Defence Aerospace",
+        "Armoured vehicle 4x4"
+      ],
+      "hook": "Adani's Bagheera AT1 fires two missiles at one tank. Per the company, via ThePrint: the first engages the tank's protection system, the second its armour. Can a private Indian firm deliver? Not proven yet: the demo carried no purchase commi",
+      "lessons_applied": [
+        "Keep the core format: a sourced, attributed fact, then the 'where does India stand' comparison. Say 'reportedly' or name the source (for example ThePrint for the corvettes) for anything unconfirmed. Do not trade any accuracy for reach.",
+        "Keep choosing timely stories with a clear India stake. Do not assume any one angle (weapons control, space race, shipbuilding) is the winner. Note in the script file which Short is the lead and which are follow-ups.",
+        "Keep one lead Short beside each long video. Add a follow-up Short only if it carries a new sourced fact. End each Short by saying honestly what extra the long video covers, with no teaser the facts cannot back. Judge long videos by retention, not views.",
+        "Do not conclude that Hindi, English or mixed titles work better. Check that the first 30 seconds of each video deliver what the title promises. Recheck the Voyager opening against its 'light-day' title, since it has the lowest retention.",
+        "When a title carries a figure such as 'Rs 2.7 Lakh Crore' or '175-200 ships by 2035', say in the video where it comes from and whether it is reported or a stated target. A title must not read as a confirmed fact unless it is.",
+        "Keep hooks and thumbnail text factual and supported by the sources. Use 'stay to the end' only when the video delivers it. Do not credit thumbnail text for the Vulcan, Rafale or Gaganyaan results yet. Judge 'CORVETTE FLEET?' and 'ISRO 2028?' (check that the 2028 claim is sourced) when retention data appears."
+      ],
+      "experiment": "In the next long video, state the title's central claim and its source within the first 30 seconds. Put any figure from the title in the same breath with 'reportedly' or the named source. Then compare its avg view % with Vulcan (26.79%) and Rafale (28.97%). Change nothing else about the format."
     }
   ],
   "used_urls": [
@@ -213,7 +261,8 @@
     "https://theprint.in/defence/exclusive-astra-to-go-on-rafale-as-iaf-insists-on-freedom-to-fit-weapons-own-network-link-for-114-jets/3102401/",
     "https://www.space.com/space-exploration/human-spaceflight/china-rolls-out-rocket-for-launch-of-1st-international-astronaut-to-tiangong-space-station-video",
     "https://theprint.in/defence/exclusive-pvt-sector-set-to-build-3-indian-navy-corvettes-as-dpsus-outsource-part-of-rs-54k-cr-order/3104226/",
-    "https://www.space.com/space-exploration/missions/esa-jaxa-bepicolomobo-mission-mercury-orbit-arrival"
+    "https://www.space.com/space-exploration/missions/esa-jaxa-bepicolomobo-mission-mercury-orbit-arrival",
+    "https://theprint.in/defence/one-missile-to-break-a-tanks-shield-another-to-strike-adani-defence-demonstrates-bagheera-at1/3105312/"
   ],
   "used_evergreen": []
 }
