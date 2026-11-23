@@ -281,9 +281,14 @@ def short(seg: dict, imgs: list[dict], audio: Path, dur: float, cues: list[dict]
                 d.text((x, y), ln, font=hf, fill="white", stroke_width=7, stroke_fill=(0, 0, 0))
             y += int(size * 1.28)
         mf = font(44, "Bold")
-        mw = d.textlength(more, font=mf)
+        label, _, sub = more.partition("\n")      # optional second line, e.g. the subscribe prompt
+        mw = d.textlength(label, font=mf)
         d.rounded_rectangle([(SW - mw) / 2 - 30, 1556, (SW + mw) / 2 + 30, 1636], 40, fill=(225, 29, 46, 240))
-        d.text(((SW - mw) / 2, 1564), more, font=mf, fill="white")
+        d.text(((SW - mw) / 2, 1564), label, font=mf, fill="white")
+        if sub:
+            sf = font(36, "Bold")
+            sw_ = d.textlength(sub, font=sf)
+            d.text(((SW - sw_) / 2, 1652), sub, font=sf, fill="white", stroke_width=5, stroke_fill=(0, 0, 0))
         if credit:
             cf = font(22, "Medium")
             c = ("Credit: " + credit)[:80]

@@ -130,8 +130,11 @@ models:
   max_web_searches: 8
 
 video:
-  min_words: 360                   # below this (after fact-check) the video is NOT published
-  target_words: 580                # ~4-5 minutes; raise again once average view passes 40%
+  min_words: 280                   # below this (after fact-check) the video is NOT published
+  target_words: 440                # about 3.5 minutes in Hindi (videos at 580 ran 5.5-8 min and were watched for
+                                   # 22-105 s); raise again once average view passes 40%
+  segments: "6-7"                  # cold open, 3 questions (Q3 may be one segment), recap
+  segment_words: "45-70"
   max_unsupported_ratio: 0.15      # abort if >15% of sentences fail fact-check
   burn_captions: true
   presenter_intro: false           # prepend a clip from assets/presenter/*.mp4 (rotates daily; skipped if folder is empty)

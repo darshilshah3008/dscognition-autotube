@@ -97,6 +97,9 @@ def thumbnail_photo(script: dict, images: list[list[dict]]) -> dict | None:
     return flat[0] if flat else None
 
 
+SHORT_TITLES: dict[str, str] = {}   # Short file -> its own title (known name + number), written with the loop
+
+
 def make_short(cfg, lang_cfg, seg, imgs, mp3, dur, cues, hook, more, wd: Path, name: str, clips, fake_tts):
     """A Short that loops: its own 20-35 second voice-over, written from this segment only, whose last sentence
     runs back into its first, with almost no silence at the end. If anything in that fails, or the segment is
@@ -114,6 +117,7 @@ def make_short(cfg, lang_cfg, seg, imgs, mp3, dur, cues, hook, more, wd: Path, n
                                    [c for cue in lcues for c in tts.split_cue(cue)], hook, cfg["channel"]["name"],
                                    more, wd, name=name, shot_len=4.0, clips=clips, tail=0.1)
                 log.info("[%s] looping %s rendered (%.0fs): %s ... %s", lang, name, ldur, text[:50], text[-40:])
+                SHORT_TITLES[str(out)] = getattr(text, "title", "")
                 return out
             log.warning("[%s] loop voice-over for %s is %.0fs, outside %s-%ss: using the segment", lang, name,
                         ldur, lo, hi)
@@ -159,7 +163,8 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
         t += dur + 0.25
         if i == 0 and (cfg["video"].get("shorts", True) or cfg["video"].get("reel")):
             try:  # vertical Short / Reel from the cold open; made here because the segment audio is deleted later
-                more = "पूरा वीडियो चैनल पर देखें" if lang == "hi" else "Full video on the channel"
+                more = ("पूरा वीडियो चैनल पर देखें\nSubscribe करें · रोज़ शाम 6:30" if lang == "hi" else
+                        "Full video on the channel\nSubscribe · new video every day")
                 short = make_short(cfg, lang_cfg, seg, images[0], mp3, dur, small, script["thumbnail_text"], more,
                                    wd, "short", CLIPS[0] if CLIPS else None, fake_tts)
             except Exception as e:
@@ -169,10 +174,12 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
             seen_parts.add(pn)
             if 1 + len(extra_shorts) < max_shorts and 12 <= dur <= 90:
                 try:
-                    more = "पूरा वीडियो चैनल पर देखें" if lang == "hi" else "Full video on the channel"
+                    more = ("पूरा वीडियो चैनल पर देखें\nSubscribe करें · रोज़ शाम 6:30" if lang == "hi" else
+                        "Full video on the channel\nSubscribe · new video every day")
                     sp = make_short(cfg, lang_cfg, seg, images[i], mp3, dur, small, seg["heading"], more, wd,
                                     f"short_q{pn}", CLIPS[i] if i < len(CLIPS) else None, fake_tts)
-                    extra_shorts.append({"path": str(sp), "heading": seg["heading"], "part": pn})
+                    extra_shorts.append({"path": str(sp), "heading": seg["heading"], "part": pn,
+                                         "title": SHORT_TITLES.get(str(sp), "")})
                 except Exception as e:
                     log.warning("[%s] short for question %d skipped: %s", lang, pn, e)
         if i == 0 and presenter:
@@ -575,7 +582,7 @@ def main():
                     when = (datetime.now(timezone.utc) + timedelta(days=1)).replace(hour=hh, minute=mm, second=0,
                                                                                     microsecond=0)
                     ex["at"] = int(when.timestamp())   # the Facebook Reel of this Short goes out at the same time
-                    smeta = {"title": ex["heading"][:88] + " #Shorts", "tags": meta["tags"],
+                    smeta = {"title": (ex.get("title") or ex["heading"])[:88] + " #Shorts", "tags": meta["tags"],
                              "description": f"{full}: {link}\n\n{meta['title']}\n\n{full}: {link}\n#Shorts"}
                     uploads[f"{lc['code']}_short{n + 2}"] = youtube.upload(
                         cfg, Path(ex["path"]), None, None, smeta, lc["code"], playlist=False,
@@ -628,7 +635,7 @@ def main():
 
                     # the question Shorts become scheduled Reels at the same times as on YouTube
                     extras = [] if fbc.get("question_reels") is False else [
-                        (with_card(ex["path"], f"facebook_reel{n + 2}.mp4"), ex["heading"], ex["at"])
+                        (with_card(ex["path"], f"facebook_reel{n + 2}.mp4"), ex.get("title") or ex["heading"], ex["at"])
                         for n, ex in enumerate(meta.get("shorts_extra") or []) if ex.get("at")]
                     social[lc["code"]] = facebook.share(post, cap, link, with_card(meta.get("short"),
                                                                                   "facebook_reel.mp4"), extras)
