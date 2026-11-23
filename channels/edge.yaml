@@ -98,8 +98,8 @@ models:
   max_web_searches: 8
 
 video:
-  min_words: 380                   # below this (after fact-check) the video is NOT published
-  target_words: 640                # about 4.5 to 5 minutes
+  min_words: 330                   # below this (after fact-check) the video is NOT published
+  target_words: 520                # about 3.5 minutes; raise again once average view passes 40%
   max_unsupported_ratio: 0.15
   burn_captions: true
   presenter_intro: false
@@ -275,7 +275,8 @@ prompts:
     EVIDENCE (the only facts you may use):
     <<EVIDENCE>>
 
-    Write a ~<<WORDS>>-word narration in 8 segments (each 60-90 words) using the channel's FIXED FORMAT below.
+    Write a ~<<WORDS>>-word narration in 8 segments (each 50-75 words) using the channel's FIXED FORMAT below.
+    This video is short on purpose (about 3.5 minutes): cut anything a viewer would not miss.
     The same format every day is deliberate: viewers learn it, and each viewer knows which part is for them.
 
     THE FORMAT: "3 LEVELS". The whole video explains ONE story three times, each time one step deeper:
@@ -288,7 +289,9 @@ prompts:
     SEGMENT PLAN (set "part" on every segment exactly as shown)
     1. COLD OPEN, part 0, max 55 words. The first sentence IS the payoff the title and thumbnail promise: the
        single most striking, verifiable fact, with its number, as a plain statement in 12 words or fewer, so it
-       is fully spoken within the first 3-4 seconds (it is also the first line of the Short). Second: why a normal person should care, as a question. Then
+       is fully spoken within the first 3-4 seconds (it is also the first line of the Short). Second sentence:
+       the SHORT ANSWER to the title's question, stated plainly, so a viewer who leaves after 30 seconds already
+       has it; the levels are the proof and the detail. Third: why a normal person should care, as a question. Then
        the roadmap in one breath: "Three levels: the simple version, how it works, and the engineer's view."
        End with one open loop: a specific surprising thing the viewer will learn in Level 3 (it must be answered
        there). No greeting, no channel name, no "in this video", no background.

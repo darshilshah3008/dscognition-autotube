@@ -229,6 +229,8 @@ ABSOLUTE FACT RULES
 def write_script(cfg, topic: str, angle: str, evidence: list[dict], lessons: str = "") -> dict:
     sys = prompt(cfg, "writer_sys", WRITER_SYS).format(name=cfg["channel"]["name"], niche=cfg["channel"]["niche"])
     words = cfg["video"]["target_words"]
+    segs = cfg["video"].get("segments", "7-8")
+    seg_words = cfg["video"].get("segment_words", "55-85")
     lessons_block = ("LESSONS FROM THIS CHANNEL'S OWN RESULTS (yesterday's analysis; follow them where they fit this "
                      "topic, but never at the cost of accuracy, sourcing or the format above):\n" + lessons + "\n\n"
                      ) if lessons else ""
@@ -238,7 +240,9 @@ Angle: {angle}
 EVIDENCE (the only facts you may use):
 {_ev_block(evidence)}
 
-Write a ~{words}-word narration in 7-8 segments (each 55-85 words) using the channel's FIXED FORMAT below.
+Write a ~{words}-word narration in {segs} segments (each {seg_words} words) using the channel's FIXED FORMAT below.
+Viewers of the earlier, longer videos left after 22-105 seconds: this one is short on purpose. Cut anything a
+viewer would not miss.
 The same format every day is deliberate: viewers learn it, and it lets them follow a hard topic step by step.
 Write the script in English; it is translated into Hindi afterwards. The Hindi phrases below only show the
 intended tone and wording of the final video.
@@ -253,7 +257,9 @@ SEGMENT PLAN (set "part" on every segment exactly as shown)
    most striking, verifiable fact, with its number or the name viewers know, in 12 words or fewer, so it is
    fully spoken within the first 3-4 seconds (it is also the first line of the Short, where viewers decide in about
    3 seconds whether to scroll on). Retention data shows most viewers leave in the first half minute; nothing may
-   delay this fact. Second: why it matters to India, as a question. Then the roadmap in one
+   delay this fact. Second sentence: the SHORT ANSWER to the title's question, stated plainly (yes, no, not
+   yet, by which date, who, how much), so a viewer who leaves after 30 seconds already has it; the rest of the
+   video is the proof and the detail. Third: why it matters to India, as a question. Then the roadmap in one
    breath: "आज तीन सवाल..." naming the three questions in a few words each. End with one open loop: a specific
    surprising thing the viewer will learn near the end (it must be answered in Q3 or the recap).
    No greeting, no channel name, no "in this video", no background.
@@ -657,11 +663,23 @@ def loop_short(cfg, narration: str, lang: str = "en", seconds: tuple = (20, 35))
             "sentence is an unfinished lead-in that the first sentence completes, so when the video restarts the "
             "end and the start read as one sentence. Example: last 'And all of this started because' -> first "
             "'India's Astra missile now hits targets 160 km away.' The last sentence has no full stop.\n- No "
-            "'subscribe', no 'link', no 'full video', no sign-off.\n\nSEGMENT:\n" + narration +
-            '\n\nReturn {"narration": "..."}')
+            "'subscribe', no 'link', no 'full video', no sign-off.\n- Also write the Short's TITLE, max 55 "
+            "characters, in the same language and script style as the voice-over: it MUST contain the name "
+            "viewers already know (the weapon, aircraft, mission, company, country or product) AND the key "
+            "number from the segment, as a question or a plain claim. Never a vague title such as 'What did "
+            "they report?' or 'Why does it matter?'. No hashtags, no emoji.\n\nSEGMENT:\n" + narration +
+            '\n\nReturn {"narration": "...", "title": "..."}')
     out = ask_json(cfg["models"]["writer"], "You write looping YouTube Shorts from fact-checked scripts.", user,
                    2000, need=("narration",), check=check)
-    return out["narration"].strip()
+    return LoopText(out["narration"].strip(), (out.get("title") or "").strip()[:70])
+
+
+class LoopText(str):
+    """The loop voice-over; .title is the Short's own title (name + number), or "" when none was written."""
+    def __new__(cls, text: str, title: str = ""):
+        o = super().__new__(cls, text)
+        o.title = title
+        return o
 
 
 def pick_series(cfg, title: str, about: str = "") -> str | None:
