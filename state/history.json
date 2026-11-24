@@ -223,12 +223,14 @@
         {
           "reel": "1864978798013977",
           "at": 1795487400,
-          "link": "https://youtu.be/J7EXCvd45dA"
+          "link": "https://youtu.be/J7EXCvd45dA",
+          "commented": true
         },
         {
           "reel": "1813153019905830",
           "at": 1795503600,
-          "link": "https://youtu.be/J7EXCvd45dA"
+          "link": "https://youtu.be/J7EXCvd45dA",
+          "commented": true
         }
       ],
       "category": "defence",
@@ -251,6 +253,52 @@
         "Keep hooks and thumbnail text factual and supported by the sources. Use 'stay to the end' only when the video delivers it. Do not credit thumbnail text for the Vulcan, Rafale or Gaganyaan results yet. Judge 'CORVETTE FLEET?' and 'ISRO 2028?' (check that the 2028 claim is sourced) when retention data appears."
       ],
       "experiment": "In the next long video, state the title's central claim and its source within the first 30 seconds. Put any figure from the title in the same breath with 'reportedly' or the named source. Then compare its avg view % with Vulcan (26.79%) and Rafale (28.97%). Change nothing else about the format."
+    },
+    {
+      "date": "2026-11-24_1117",
+      "topic": "NASA seeks industry partners to design and test Lunar Reactor-1 (LR-1), the first nuclear reactor meant to supply electricity on the Moon",
+      "kind": "news",
+      "youtube": {
+        "hi": "dnk6oXZLn80",
+        "hi_short": "H2cCU5IT62o",
+        "hi_short2": "lZSFLeXHZAo",
+        "hi_short3": "s1Gt4FRTbRY"
+      },
+      "instagram": {
+        "hi": "17900320020411942"
+      },
+      "facebook_scheduled": [
+        {
+          "reel": "28910935188589154",
+          "at": 1795573800,
+          "link": "https://youtu.be/dnk6oXZLn80"
+        },
+        {
+          "reel": "988346980563570",
+          "at": 1795590000,
+          "link": "https://youtu.be/dnk6oXZLn80"
+        }
+      ],
+      "category": "space",
+      "title": "NASA LR-1 MOON reactor: 20 kW, क्या India के पास है?",
+      "series": "world_space",
+      "series_done": true,
+      "thumbnail_text": "ISRO NUCLEAR?",
+      "thumb_queries": [
+        "Moon surface",
+        "Chandrayaan-3 lander",
+        "NASA headquarters"
+      ],
+      "hook": "NASA's planned Moon reactor, LR-1, will generate 20 kilowatts. ISRO's 2021 call for RTG proposals sought just 100 watts. Can India power a lunar base? Not yet. But the SHANTI Act, in force since 21 December 2025, matters here.",
+      "lessons_applied": [
+        "Keep the core format: a sourced, attributed fact, then the 'where does India stand' comparison. Say 'reportedly' or name the source (ThePrint, the company, the IAF) for anything unconfirmed, as the Bagheera hook did with 'not proven yet'. Do not trade accuracy for reach.",
+        "Keep choosing timely stories with a clear India stake. Do not assume any single angle (weapons control, space race, shipbuilding) is the winner. Note in the script file which Short is the lead and which are follow-ups, and record publish time.",
+        "Keep one lead Short beside each long video. Add a follow-up Short only if it carries a new sourced fact. End the lead Short by saying honestly what extra the long video covers. Judge long videos by retention, not raw views, and do not rely on follow-ups for reach.",
+        "Open each long video with the one sourced fact and India stake that the title promises, within the first 15 to 20 seconds, before any statistic or background. Review the corvette long-video opening (6.78%, 20 s) and the Voyager opening (6.9%, 33 s) against their titles. Use 'stay to the end' only if the video delivers it, and confirm that the 2028 claim in 'ISRO 2028?' is sourced.",
+        "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure such as 'Rs 2.7 Lakh Crore' or '175-200 ships by 2035', say in the video where it comes from and whether it is reported or a stated target.",
+        "Make the thumbnail text match the specific item. One text is currently reused across every item in a story, including the Nag Short that carries 'BAGHEERA DOUBLE TAP'. Keep thumbnail text factual and do not credit it for any result yet."
+      ],
+      "experiment": "For the next lead Short, end with one honest line naming what the long video adds, and put the long-video link in the Short's pinned comment. Then compare the long-video views as a share of the lead Short's views after 48 hours against recent stories (Rafale about 1%, Gaganyaan about 7%, Mercury about 7%, Vulcan about 29%). Change nothing else about the format."
     }
   ],
   "used_urls": [
@@ -262,7 +310,8 @@
     "https://www.space.com/space-exploration/human-spaceflight/china-rolls-out-rocket-for-launch-of-1st-international-astronaut-to-tiangong-space-station-video",
     "https://theprint.in/defence/exclusive-pvt-sector-set-to-build-3-indian-navy-corvettes-as-dpsus-outsource-part-of-rs-54k-cr-order/3104226/",
     "https://www.space.com/space-exploration/missions/esa-jaxa-bepicolomobo-mission-mercury-orbit-arrival",
-    "https://theprint.in/defence/one-missile-to-break-a-tanks-shield-another-to-strike-adani-defence-demonstrates-bagheera-at1/3105312/"
+    "https://theprint.in/defence/one-missile-to-break-a-tanks-shield-another-to-strike-adani-defence-demonstrates-bagheera-at1/3105312/",
+    "https://www.nasa.gov/directorates/rtmd/nasa-seeks-partners-to-design-first-nuclear-reactor-for-the-moon/"
   ],
   "used_evergreen": []
 }
