@@ -157,7 +157,8 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
                                            small if cfg["video"]["burn_captions"] else None,
                                            cfg["channel"]["name"], wd, title_mode=(i == 0),
                                            clips=CLIPS[i] if i < len(CLIPS) else None))
-        chapters.append((t, "Intro" if i == 0 and lang == "en" else ("Intro" if i == 0 else seg["heading"])))
+        # the first chapter carries the hook's own heading: "Intro" told viewers the first half minute could be skipped
+        chapters.append((t, seg["heading"] or "Intro"))
         all_cues += [{**c, "start": c["start"] + t, "end": c["end"] + t} for c in small]
         timeline.append(("seg", i, t, dur + 0.25))
         t += dur + 0.25
@@ -202,7 +203,8 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     cut = cuts[day % len(cuts)] if cuts else None   # outfit; the layout shifts by one each full outfit cycle
     thumb = render.thumbnail(script["thumbnail_text"], first_img, cfg["channel"]["name"], wd / f"thumb_{lang}.jpg",
                              presenter=cut, variant=(day + day // max(1, len(cuts))) % 6,
-                             tricolour=cfg["video"].get("thumbnail_tricolour", True))
+                             tricolour=cfg["video"].get("thumbnail_tricolour", True),
+                             presenter_scale=cfg["video"].get("thumbnail_presenter_scale", 1.0))
     meta = {"title": script["title"], "tags": script.get("tags", []), "category": script.get("category"),
             "comment": script.get("comment_question"),
             "description": build_description(lang, script, chapters, evidence, images,
@@ -593,7 +595,7 @@ def main():
             try:  # English for the same video: translated title and description, and English subtitles
                 if meta.get("srt_en"):
                     from autotube import youtube as _yt
-                    heads = ["Intro"] + [seg["heading"] for seg in script["segments"][1:]]
+                    heads = [seg["heading"] or "Intro" for seg in script["segments"]]
                     ch_en = list(zip(meta.get("chapter_times", []), heads))
                     desc_en = build_description("en", script, ch_en, evidence, images,
                                                 "Audio: Hindi. English subtitles are available, and an English audio "

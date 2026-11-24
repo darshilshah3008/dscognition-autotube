@@ -446,10 +446,11 @@ def _sticker(cut: Image.Image, height: int, border: int = 9) -> Image.Image:
 
 
 def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: Path | None = None,
-              variant: int = 0, tricolour: bool = True) -> Path:
+              variant: int = 0, tricolour: bool = True, presenter_scale: float = 1.0) -> Path:
     """Mass-channel thumbnail: the topic photo at full strength, 1-3 huge words in capitals (white and
     yellow, heavy black outline) and the presenter's face. `variant` changes the composition from video to
-    video: face on the right, on the left (mirrored) or in the centre, chest-up or close-up, slightly tilted."""
+    video: face on the right, on the left (mirrored) or in the centre, chest-up or close-up, slightly tilted.
+    `presenter_scale` below 1 makes the face smaller, so the hardware and the words get more of the frame."""
     tw, th = 1280, 720
     yellow, red = (255, 222, 0), (225, 29, 46)
     pos = ("right", "left", "center")[variant % 3] if presenter else "none"
@@ -475,17 +476,19 @@ def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: P
             cut = Image.open(presenter).convert("RGBA")
             if pos == "left":
                 cut = ImageOps.mirror(cut)
-            hgt = {"right": 660, "left": 660, "center": 500}[pos] + (170 if close else 0)
+            scale = min(1.0, max(0.4, float(presenter_scale)))
+            hgt = int(({"right": 660, "left": 660, "center": 500}[pos] + (170 if close else 0)) * scale)
+            grow = (1 - scale) * 0.45                   # width the smaller face gives back to the words
             st = _sticker(cut, hgt, 8)
             if tilt:
                 st = st.rotate(tilt, resample=Image.BICUBIC, expand=True)
-            drop = 60 + (150 if close else 0)          # close-up: more of the chest falls below the frame
+            drop = int((60 + (150 if close else 0)) * scale)   # close-up: more of the chest falls below the frame
             if pos == "right":
                 bg.alpha_composite(st, (tw - int(st.width * 0.80), th - st.height + drop))
-                text_w = int(tw * 0.60)
+                text_w = int(tw * (0.60 + grow))
             elif pos == "left":
                 bg.alpha_composite(st, (-int(st.width * 0.20), th - st.height + drop))
-                x0, text_w, align = int(tw * 0.42), int(tw * 0.55), "right"
+                x0, text_w, align = int(tw * (0.42 - grow)), int(tw * (0.55 + grow)), "right"
             else:
                 bg.alpha_composite(st, ((tw - st.width) // 2, th - st.height + drop))
                 text_w, max_size, align = int(tw * 0.94), 130, "center"

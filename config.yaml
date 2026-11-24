@@ -137,6 +137,8 @@ video:
   segment_words: "45-70"
   max_unsupported_ratio: 0.15      # abort if >15% of sentences fail fact-check
   burn_captions: true
+  thumbnail_presenter_scale: 0.72  # face size on the thumbnail (1.0 = old size). Smaller, so the aircraft, ship or
+                                   # missile and the words fill the frame, as on the big Hindi defence channels
   presenter_intro: false           # prepend a clip from assets/presenter/*.mp4 (rotates daily; skipped if folder is empty)
   shorts: true                     # also upload a vertical Short made from the cold open, linking to the full video
   shorts_per_video: 3              # the cold open plus one per question; extras are scheduled for the next day (08:00, 12:30 IST)
