@@ -11,17 +11,21 @@ channel:
   niche: >
     One story a day about AI that leaves the data centre and goes into machines: self-driving and
     software-defined vehicles, humanoid and industrial robots, edge-AI chips and embedded software, and
-    autonomous farm and construction machinery. Each video explains the day's biggest development at three
+    autonomous farm and construction machinery, and local LLMs: language models that run on your own laptop,
+    phone, PC, car or robot instead of in the cloud, and the growing number of products being built on them
+    (Llama, Gemma, Qwen, Mistral and Phi models; Ollama, llama.cpp and LM Studio; Apple Intelligence, Copilot+
+    PCs and phone NPUs). Each video explains the day's biggest development at three
     levels: the simple version anyone can follow, how it actually works, and the engineer's view with the
     real numbers and trade-offs. Audience: worldwide, English-speaking; curious viewers, hobbyists and
     students, and working embedded, automotive and robotics engineers.
   reach_signals: >
     Aim at viewers in the USA, the UK and Europe first; they search for and argue about names they already know.
     Between suitable stories prefer: Tesla FSD and Optimus, Waymo, Zoox and robotaxis, Figure, Boston Dynamics,
-    Agility, NVIDIA, Qualcomm, Mobileye, Apple and Google; European makers and rules - Mercedes Drive Pilot, BMW,
+    Agility, NVIDIA, Qualcomm, Mobileye, Apple and Google; for local LLMs Meta Llama, Google Gemma, Mistral, Qwen,
+    Microsoft Phi, Ollama, llama.cpp, Apple Intelligence, Copilot+ PCs, Snapdragon and NVIDIA RTX AI PCs; European makers and rules - Mercedes Drive Pilot, BMW,
     Volkswagen, Stellantis, ASML, ABB, Siemens, the EU AI Act and Euro NCAP; and head-to-head rivalries with a
     number on each side - USA vs China (Tesla vs BYD, Waymo vs Baidu Apollo, NVIDIA vs Huawei chips), Europe vs
-    the USA, robot vs human worker, price against price, range against range. Put the known name and the number
+    the USA, robot vs human worker, local vs cloud AI (speed, cost, privacy), price against price, range against range. Put the known name and the number
     in the title and the first sentence. Use American spelling and US units first (miles, dollars), adding metric
     in brackets where it helps. Avoid stories only one country's insiders would recognise.
   call_to_action: "If this made sense, subscribe to Edge Cognition: one machine-AI story a day, explained at three levels."
@@ -34,7 +38,7 @@ channel:
   description_footer: |
     Edge Cognition: AI inside machines, explained at three levels.
     Level 1: the simple version. Level 2: how it works. Level 3: the engineer's view.
-    Cars, robots, chips and farm machines. One story a day.
+    Cars, robots, chips, farm machines and local AI models. One story a day.
 
     Transparency: narration uses an AI voice. The script is built only from the sources listed above and every sentence is checked against them before publishing. AI use is declared to YouTube on every upload.
     This channel reports public news only and is not affiliated with any company it covers.
@@ -64,6 +68,7 @@ youtube:
     robots: "Robots & Humanoids | Edge Cognition"
     chips: "Edge AI Chips & Embedded | Edge Cognition"
     farm: "Farm & Industrial Machines | Edge Cognition"
+    llm: "Local LLMs & On-Device AI | Edge Cognition"
   playlist_ids: {}
   # topic series: each new full video also goes into the ONE series it clearly belongs to (picked by the model,
   # none if nothing fits), so YouTube plays the next video on the same topic. Created on the channel if missing.
@@ -84,6 +89,10 @@ youtube:
       title: "USA vs China: The Race for AI Machines"
       about: "Head-to-head USA vs China in robots, self-driving, EVs and AI chips: Tesla vs BYD, Waymo vs Baidu, export controls"
       description: "USA vs China in robots, self-driving cars and AI chips: number against number, explained at three levels."
+    local_llms:
+      title: "Local LLMs: AI That Runs on Your Own Device"
+      about: "Local and on-device language models and the products built on them: Llama, Gemma, Qwen, Mistral, Phi, Ollama, llama.cpp, LM Studio, Apple Intelligence, Copilot+ PCs, phone and PC NPUs, quantization"
+      description: "Local LLMs explained at three levels: how AI models run on laptops, phones and machines without the cloud, and what people are building with them."
     europe:
       title: "Europe's AI Machines: Mercedes, BMW, VW & the EU AI Act"
       about: "Europe: Mercedes Drive Pilot, BMW, Volkswagen, Stellantis, ABB, Siemens, ASML, the EU AI Act and European robot makers"
@@ -153,6 +162,9 @@ feeds:
   - {name: "News: self-driving",       tier: press,    url: "https://news.google.com/rss/search?q=robotaxi+OR+%22self-driving%22+OR+%22autonomous+vehicle%22+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
   - {name: "News: car software",       tier: press,    url: "https://news.google.com/rss/search?q=%22software-defined+vehicle%22+OR+ADAS+OR+%22automotive+software%22+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
   - {name: "News: edge AI",            tier: press,    url: "https://news.google.com/rss/search?q=%22edge+AI%22+OR+TinyML+OR+%22on-device+AI%22+OR+%22AI+microcontroller%22+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
+  - {name: "News: local LLMs",        tier: press,    url: "https://news.google.com/rss/search?q=%22local+LLM%22+OR+%22on-device+LLM%22+OR+%22small+language+model%22+OR+Ollama+OR+%22llama.cpp%22+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
+  - {name: "News: on-device AI apps",  tier: press,    url: "https://news.google.com/rss/search?q=%22on-device+AI%22+OR+%22AI+PC%22+OR+%22Copilot%2B+PC%22+OR+%22Apple+Intelligence%22+OR+%22Gemini+Nano%22+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
+  - {name: "Hugging Face Blog",        tier: official, url: "https://huggingface.co/blog/feed.xml"}
   - {name: "News: embedded",           tier: press,    url: "https://news.google.com/rss/search?q=%22embedded+software%22+OR+%22embedded+systems%22+OR+RTOS+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
   - {name: "News: farm autonomy",      tier: press,    url: "https://news.google.com/rss/search?q=%22autonomous+tractor%22+OR+%22agricultural+robot%22+OR+%22precision+agriculture%22+AI+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
   - {name: "The Robot Report",         tier: press,    url: "https://www.therobotreport.com/feed/"}
@@ -172,7 +184,9 @@ relevance_keywords:
    firmware, software-defined vehicle, automotive software, autosar, can bus, over-the-air,
    jetson, drive thor, nvidia, qualcomm, mobileye, tesla, optimus, waymo, zoox, figure ai, boston dynamics,
    unitree, agility robotics, tractor, precision agriculture, john deere, drone, ai chip, neural processing,
-   vision-language-action, foundation model, sim-to-real, reinforcement learning, computer vision]
+   vision-language-action, foundation model, sim-to-real, reinforcement learning, computer vision,
+   local llm, on-device llm, small language model, open-weight, ollama, llama.cpp, lm studio, gguf, quantiz,
+   gemini nano, apple intelligence, copilot+ pc, ai pc, llama 3, llama 4, gemma, qwen, mistral, phi-3, phi-4]
 
 # Search-style feeds bring off-topic matches (share-price notes, market-size reports, unrelated uses of a word).
 exclude_keywords:
@@ -184,6 +198,7 @@ exclude_keywords:
 official_domains:
   [nvidia.com, tesla.com, waymo.com, bostondynamics.com, figure.ai, deere.com, qualcomm.com, mobileye.com,
    nxp.com, st.com, infineon.com, ti.com, renesas.com, arm.com, bosch.com, continental.com, zf.com,
+   huggingface.co, ollama.com, mistral.ai, ai.meta.com, ai.google.dev, machinelearning.apple.com, microsoft.com,
    nhtsa.gov, dot.gov, sae.org, iso.org, ieee.org, nature.com, science.org, arxiv.org, sec.gov]
 
 # Used when the news has nothing new and strong. Each is used once.
@@ -203,6 +218,10 @@ evergreen_topics:
   - "RTOS explained: FreeRTOS, Zephyr and why machines need real-time software"
   - "Over-the-air updates: how cars get new features after you buy them"
   - "NVIDIA Jetson vs a microcontroller: where AI runs at the edge and why"
+  - "Local LLMs explained: how a ChatGPT-style model runs on your own laptop with no internet"
+  - "Quantization explained: how a 70-billion-parameter model shrinks to fit on a PC or phone"
+  - "Local vs cloud AI: speed, cost and privacy, and why companies are building products on local models"
+  - "NPUs explained: the AI chip inside new phones and laptops, and what it can really run"
 
 # ---------------------------------------------------------------------------------------------------------------
 # Prompts for this channel. They replace the DS Cognition Hub prompts built into autotube/research.py.
@@ -213,12 +232,16 @@ prompts:
     Pick the ONE item that would make the most valuable 5-minute fact-based explainer for this audience:
     English-speaking viewers worldwide, from curious beginners to working embedded, automotive and robotics
     engineers. The story must be about AI or software inside a physical machine (vehicle, robot, chip or
-    embedded device, farm or industrial machine).
+    embedded device, farm or industrial machine), OR about local LLMs: language models running on the user's own
+    device (laptop, PC, phone, car, robot, embedded board) rather than the cloud, and the products being built on
+    them (a model release sized for devices, a new app or product built on a local model, a runtime such as Ollama
+    or llama.cpp, an NPU or AI PC, measured speed, cost or privacy results).
     ORDER OF PREFERENCE: (1) a concrete technical development with numbers: a product or chip launch, a
     demonstration, a deployment, a test result, a safety or regulatory decision, a published research result;
     (2) a major company move (acquisition, partnership, large funding round, factory or fleet expansion) that
     changes what machines will be able to do, with real technical substance behind it; (3) only if nothing in
-    1 or 2 has enough substance, the most-discussed development in the field this week.
+    1 or 2 has enough substance, the most-discussed development in the field this week. A local-LLM story
+    must be about running models locally or products built on them; general cloud chatbot news does not count.
     Within a level prefer names a general viewer already knows (Tesla, NVIDIA, Waymo, Boston Dynamics, Figure,
     John Deere, Qualcomm, Toyota), a surprising number, and a story that can be explained from simple to deep.
     REJECT, and return index null if nothing else is left: share-price, analyst and earnings notes; market-size
@@ -228,7 +251,8 @@ prompts:
 
   research_sys: |
     You are a meticulous technology research analyst preparing a fact base for an explainer video about AI inside
-    machines (vehicles, robots, chips and embedded systems, farm and industrial machinery).
+    machines (vehicles, robots, chips and embedded systems, farm and industrial machinery) or local LLMs (language
+    models that run on the user's own device, and the products built on them).
     Rules:
     - Use the provided source documents and web search. Prefer primary sources (company newsrooms and technical
       blogs, product data sheets, regulators such as NHTSA, standards bodies, peer-reviewed papers and preprints)
@@ -247,7 +271,9 @@ prompts:
          with it, and what it controls. Include any everyday-scale comparison a source gives.
       3. ENGINEERING DETAIL: the specifics an engineer would ask for: chip or compute platform, model type and
          size, sensors, latency, power, memory, networks and interfaces, operating system or RTOS, training data
-         or simulation, safety standard or certification, cost, and measured performance.
+         or simulation, safety standard or certification, cost, and measured performance. For local LLMs:
+         parameter count, quantization, memory (RAM/VRAM) needed, tokens per second on named hardware, context
+         length, licence, and what runs locally versus in the cloud.
       4. CONTEXT AND LIMITS: how it compares with named competitors or the previous generation; known limits,
          failures, recalls, investigations or open questions; independent expert assessments; and what it could
          change for products, jobs or skills, only where a source says so.
@@ -334,7 +360,7 @@ prompts:
 
     <<LESSONS>>Return JSON:
     {"title": "max 60 characters; names the company, product or machine a general viewer knows within the first 30 characters, and raises ONE specific question or contrast, with the striking number if there is one, e.g. 'This Robot Runs on a $249 Chip. How?'; accurate, no clickbait the facts don't support",
-      "category": "vehicles, robots, chips or farm: whichever this video is mainly about (farm also covers construction and industrial machines)",
+      "category": "vehicles, robots, chips, farm or llm: whichever this video is mainly about (farm also covers construction and industrial machines; llm is for local and on-device language models and the products built on them)",
       "social_post": "a post in plain English announcing this video, 60-90 words: line 1 the hook as a question; then 'Explained at 3 levels, with sources:' and the three levels numbered 1️⃣ 2️⃣ 3️⃣ in a few words each, specific to this story; then one question inviting comments. No link and no hashtags (they are added automatically). Only facts from the evidence",
       "social_caption": "one short line for the Short/Reel (max 15 words) that names the subject and asks the question, no hashtags",
       "comment_question": "one specific, easy-to-answer question for viewers about this story; it is posted as the first comment, so it must make sense on its own",
