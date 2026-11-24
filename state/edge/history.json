@@ -147,12 +147,14 @@
         {
           "reel": "1170260975476029",
           "at": 1795482000,
-          "link": "https://youtu.be/zbdem6Mpa_o"
+          "link": "https://youtu.be/zbdem6Mpa_o",
+          "commented": true
         },
         {
           "reel": "2123265708303114",
           "at": 1795510800,
-          "link": "https://youtu.be/zbdem6Mpa_o"
+          "link": "https://youtu.be/zbdem6Mpa_o",
+          "commented": true
         }
       ],
       "category": "robots",
@@ -172,13 +174,57 @@
         "Do not drop the factual title and hook in Shorts. Where it fits, test reusing the long video's specific title in the Short. The Short must still be accurate and sourced, and it must not promise what the video doesn't deliver."
       ],
       "experiment": "In the next long video, name the source on screen and aloud in the first 15 seconds, for example \"according to the company's own release\". Leave everything else as it is. Then compare avg_view_pct with the 33% and 32% baselines. With this little data it can't prove anything, but it adds one clean data point. It also strengthens attribution."
+    },
+    {
+      "date": "2026-11-24_1304",
+      "topic": "Uber, Nuro and Lucid start fully driverless robotaxi testing with no one behind the wheel",
+      "kind": "news",
+      "youtube": {
+        "en": "iQVlyDoIEqU",
+        "en_short": "VAJgzRtDUlg",
+        "en_short2": "BmN2Iahj-ac",
+        "en_short3": "C7ms6hZlyVM"
+      },
+      "instagram": {
+        "en": "18405372169205692"
+      },
+      "facebook_scheduled": [
+        {
+          "reel": "1843161760143943",
+          "at": 1795568400,
+          "link": "https://youtu.be/iQVlyDoIEqU"
+        },
+        {
+          "reel": "1874814103689855",
+          "at": 1795597200,
+          "link": "https://youtu.be/iQVlyDoIEqU"
+        }
+      ],
+      "category": "vehicles",
+      "title": "Uber's Robotaxi Has No Driver. What If Something Fails?",
+      "series": "robotaxis",
+      "series_done": true,
+      "thumbnail_text": "LUCID BACKUP?",
+      "thumb_queries": [
+        "Lucid Gravity",
+        "Uber robotaxi",
+        "Nuro autonomous vehicle"
+      ],
+      "hook": "Uber's Lucid robotaxis now test with no driver, up to 45 mph. Short answer: fully driverless means no safety driver, so the software alone drives. Would you ride with an empty driver's seat? Three levels: the simple version, how it works, a",
+      "lessons_applied": [
+        "Keep the three-level format (simple, how it works, engineer's view) steady. Name the source for each figure, for example the recall filing for 3,871, Pony AI's earnings release for 2,768, AAEON's release for 2070 FP4 teraflops, and NVIDIA's release for the GR00T 2 figure of 71% from one demonstration. For Zoox, give the sources and dates behind 'about 100' and 'about 4,000' cars. Say plainly where a number is a company's own claim.",
+        "Keep titles factual and specific, with verifiable numbers and question framing that the sources support. Do not escalate to sensational wording.",
+        "Keep the factual, specific wording in Shorts. Where it fits, keep testing the long video's title in the Short, but treat it as unproven. The Short must stay accurate and sourced, and must not promise what the video doesn't deliver."
+      ],
+      "experiment": "For the next long video's follow-up Shorts, give one the long video's exact sourced title and the other a question title. Publish both in the same time slot. Compare their views only when both are the same age, for example at 48 hours. Change nothing else in the format."
     }
   ],
   "used_urls": [
     "https://news.google.com/rss/articles/CBMihgFBVV95cUxQcFdhb2g4WTREUmVwUHNkOGdpS3pEOWxMdlozU1hHdnZGcTN4QmI3M0RMdHdOQWlTT1MwXzhYLUxMSUhNMVBITWlHeHM3Nkl4c1kzVWc5bmtIbzFZbFBldDdQdWh6NnFGcHBNZnU5TVhYdDg1SlpTWG56ZGZKcENQV3dTQXBfQQ?oc=5",
     "https://news.google.com/rss/articles/CBMidkFVX3lxTE01U21LUVR3cnJHcjFEVmx6cWhvTV9Edm93LXFqWEZiTXpnZGx4OEZlVVF1YWpYdnRTRE1JdXpHd2xyLXdvdmNvckM4QUVQN3htSW9qbUJNOUZtQmhab3JGa0Z4a3hmb0xhdy1PMENDbWQyWWV2bWc?oc=5",
     "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeVpseUpWdjdRQjZ4YUUtaUNRdzB3ell5ck9zNHZWYVAxc3BKdVFMS1l0WkcyVXY4Q0d5a1M1dUJZYllxNkNTalppWVBNQURLN284ZVNraW9RU0ZNWnlQVFBGc3BpaVR1N3VjOWNDdGRTZ2ZYRVdtTXJteUlqTUthLXhOMVNwXzNKay1YNkR0aDNYYzFEVGZXY2szeDVEWjJhSXFr?oc=5",
-    "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQQ3dVOHhUYzFCTXh2OFkyUWhSRnNuV0NyVHFyTENBYVlNZ21sU1FyR1JNQTR5UEVTS0VObEg1RVNEa2YxejdTZFBMZGk5UWFPeVhmRjdtS1ExSnJTMXlObHpfS240TFVwV29tZHdIdW9sQW44NE9vNF82UVZlaXR4QmdtRVVETjVPZkJLa29iTk12b1lrVnoyV2pXUkNpVlh0cDVjUTRxRzJ2UFJPTWNqbV9vMVpTVU1saWxrWTNHVjFRbVBxa2FoYWpyeU9tSFBxdjU5WA?oc=5"
+    "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQQ3dVOHhUYzFCTXh2OFkyUWhSRnNuV0NyVHFyTENBYVlNZ21sU1FyR1JNQTR5UEVTS0VObEg1RVNEa2YxejdTZFBMZGk5UWFPeVhmRjdtS1ExSnJTMXlObHpfS240TFVwV29tZHdIdW9sQW44NE9vNF82UVZlaXR4QmdtRVVETjVPZkJLa29iTk12b1lrVnoyV2pXUkNpVlh0cDVjUTRxRzJ2UFJPTWNqbV9vMVpTVU1saWxrWTNHVjFRbVBxa2FoYWpyeU9tSFBxdjU5WA?oc=5",
+    "https://news.google.com/rss/articles/CBMiogFBVV95cUxQdndHN29UR2xvQmdoSVdzU19wUTlnVXk2V2pGa3pqTHRlbnVyRkdGdzlnNTNuVzlvNkJiQUR4TjFMZ3E4SnZRRGNfVkpYTUsyeTFHQ2VJOTg2SXhHN1pyOHpVUUNSeUFNQ2doR3E1TGJFSWk1SHg5SjdaVk1Zb01KajVmeGZXbi15aTZsdlhnN0VKRXltYUtLbWVSbTRGb29TVGc?oc=5"
   ],
   "used_evergreen": []
 }

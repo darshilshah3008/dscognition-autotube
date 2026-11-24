@@ -1,28 +1,28 @@
 {
-  "date": "2026-11-23",
+  "date": "2026-11-24",
   "lessons": [
     {
       "applies_to": "script",
-      "lesson": "Keep the three-level format (simple, how it works, engineer's view) steady. Name the source for each figure, for example the recall filing for 3,871, Pony AI's earnings release for 2,768 and AAEON's release for 2070 FP4 teraflops. For the Zoox video, give the sources and dates behind 'about 100' and 'about 4,000' cars. Say plainly where a number is a company's own claim.",
-      "evidence": "4 long videos, 70 views (89 with Shorts), under the 300-view threshold. Retention is available for only two videos (33.05% and 32.4%), and nothing supports a format change.",
+      "lesson": "Keep the three-level format (simple, how it works, engineer's view) steady. Name the source for each figure, for example the recall filing for 3,871, Pony AI's earnings release for 2,768, AAEON's release for 2070 FP4 teraflops, and NVIDIA's release for the GR00T 2 figure of 71% from one demonstration. For Zoox, give the sources and dates behind 'about 100' and 'about 4,000' cars. Say plainly where a number is a company's own claim.",
+      "evidence": "5 long videos with 86 views in total (128 with Shorts, or 108 by the channel total), under the 300-view threshold. Retention is available for only three videos (38.3%, 38.3%, 56.66%). Nothing supports a format change.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "title",
       "lesson": "Keep titles factual and specific, with verifiable numbers and question framing that the sources support. Do not escalate to sensational wording.",
-      "evidence": "All four long videos have a sourced figure in the title and sit at 16 to 19 views. The ages differ and the gaps are only a few views, so no title style can be ranked.",
+      "evidence": "All five long videos carry a sourced figure or claim and sit at 9 to 24 views. The ages differ from 1.0 to 4.7 days and the gaps are a few views, so no title style can be ranked.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "short",
-      "lesson": "Do not drop the factual title and hook in Shorts. Where it fits, test reusing the long video's specific title in the Short. The Short must still be accurate and sourced, and it must not promise what the video doesn't deliver.",
-      "evidence": "Shorts with the long video's title had 9 and 6 views. The four Shorts with their own question titles had 1, 0, 2 and 1. The ages and upload times differ, so this is only a weak hint.",
+      "lesson": "Keep the factual, specific wording in Shorts. Where it fits, keep testing the long video's title in the Short, but treat it as unproven. The Short must stay accurate and sourced, and must not promise what the video doesn't deliver.",
+      "evidence": "Shorts with the long video's title: 9, 7 and 12 views. Shorts with their own question titles: 1, 0, 2, 1, 8 and 2. The 8-view Isaac Short is only 0.5 days old and has a question title, so the earlier hint is weaker. Ages and upload times differ.",
       "confidence": "low",
-      "status": "new"
+      "status": "changed"
     }
   ],
-  "experiment": "In the next long video, name the source on screen and aloud in the first 15 seconds, for example \"according to the company's own release\". Leave everything else as it is. Then compare avg_view_pct with the 33% and 32% baselines. With this little data it can't prove anything, but it adds one clean data point. It also strengthens attribution.",
-  "summary": "The channel is still too small to learn from. The four long videos have 70 views between them, and all ten uploads have 89. That is below the 300-view line, and there are only four distinct long videos. Nothing in these numbers supports a change, so the plan is to keep the format steady and keep collecting data. The newest long video (Zoox) has 16 views in under a day, which is on pace with its older siblings. There are no viewer comments, and the channel has 1 subscriber. The channel-level total of 33 views doesn't match the 89 views summed across the videos. I can't explain the gap from this data, so I'm not relying on either number."
+  "experiment": "For the next long video's follow-up Shorts, give one the long video's exact sourced title and the other a question title. Publish both in the same time slot. Compare their views only when both are the same age, for example at 48 hours. Change nothing else in the format.",
+  "summary": "The numbers are still far too small to compare videos. The 14 items add up to 128 views, or 108 by the channel total, and both figures are well under 300. The channel has 1 subscriber. Since yesterday the channel added the NVIDIA Isaac long video (9 views) and three Shorts, and the Zoox long video rose to 18 views. Nothing here supports changing the format, so the advice is to keep it steady and keep collecting data. Accuracy and sourcing stay as they are."
 }
