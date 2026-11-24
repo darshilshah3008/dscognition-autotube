@@ -253,15 +253,16 @@ THE FORMAT: "3 सवाल" (3 questions). The whole video answers three questi
   Q3 भारत को आगे क्या करना चाहिए?         (attributed recommendations and opportunities)
 
 SEGMENT PLAN (set "part" on every segment exactly as shown)
-1. COLD OPEN, part 0, max 55 words. The first sentence IS the payoff the title and thumbnail promise: the single
+1. COLD OPEN, part 0, max 40 words (about 15 seconds; at 55 words it ran 26-31 seconds and 30-40% of viewers
+   had left by second 10). The first sentence IS the payoff the title and thumbnail promise: the single
    most striking, verifiable fact, with its number or the name viewers know, in 12 words or fewer, so it is
    fully spoken within the first 3-4 seconds (it is also the first line of the Short, where viewers decide in about
    3 seconds whether to scroll on). Retention data shows most viewers leave in the first half minute; nothing may
    delay this fact. Second sentence: the SHORT ANSWER to the title's question, stated plainly (yes, no, not
    yet, by which date, who, how much), so a viewer who leaves after 30 seconds already has it; the rest of the
-   video is the proof and the detail. Third: why it matters to India, as a question. Then the roadmap in one
-   breath: "आज तीन सवाल..." naming the three questions in a few words each. End with one open loop: a specific
-   surprising thing the viewer will learn near the end (it must be answered in Q3 or the recap).
+   video is the proof and the detail. Third: one open loop that doubles as why it matters to India: a specific
+   surprising thing the viewer will learn near the end (it must be answered in Q3 or the recap). Do NOT list the
+   three questions here: a table of contents delays the story; the on-screen chips already show the format.
    No greeting, no channel name, no "in this video", no background.
 2-3. Q1, part 1 (2 segments). Result first, explanation second: say what happened before how it works.
    One mechanism or one number per segment. Use one everyday comparison to make the hardest number click.
@@ -344,13 +345,20 @@ WHAT MAKES PEOPLE CLICK (and still trust the channel afterwards)
    subject ("TEJAS LATE?", "ISRO VS SPACEX", "BRAHMOS 800 KM"). Title = the specific question. Never repeat
    the same words in both.
 5. Simple words a class-10 student knows. No jargon, no programme codes unless they are famous.
+6. The title must contain the MOST SPECIFIC name of the subject, the word a viewer would type into search:
+   the weapon, aircraft, ship class, mission or programme itself (Bagheera, Next Generation Corvette,
+   Shenzhou-24, Tejas Mk1A), not only its maker or its service (Adani, Navy, ISRO), followed by the plain
+   category word when the name is new to most people ("Bagheera anti-tank missile"). On 23 Nov the channel's
+   title "Why did Adani fire two missiles at one tank?" never said Bagheera; a rival's "Adani made 10 km Range
+   Anti Tank weapon: Bagheera!" on the same story got 57,000 views. A plain claim with the name and one hard
+   number is as good as a question: "Bagheera: Adani's 10 km anti-tank missile. Can it beat Javelin?".
 
 HARD LIMITS
 - Every word must be true to the script below. No promise the video does not keep, no invented conflict,
   no "shocking", "exposed", "you won't believe", no fear-mongering. If the script says "planned", do not
   say "done". A click that disappoints lowers retention and the video gets shown less.
 - Title max 60 characters, written in English (it is turned into Hinglish later; keep its question and its
-  number so they survive). Thumbnail text 1-3 words, ENGLISH capitals, must contain the subject's name,
+  number so they survive). The specific subject name (rule 6) comes within the first 35 characters. Thumbnail text 1-3 words, ENGLISH capitals, must contain the subject's name,
   never only a date or a number.
 """
 
@@ -510,7 +518,9 @@ def translate_hindi(cfg, script: dict) -> dict | None:
                         "stat_label": (s.get("key_stat") or {}).get("label", "")} for s in script["segments"]]
     user = ("Rewrite this JSON in that Hinglish. Keep the same keys and segment count. "
             "TITLE: Hinglish, the way people type a search, with the key names in English; keep the source "
-            "title's question, its number and its curiosity (do not answer the question or flatten it) "
+            "title's question, its number and its curiosity (do not answer the question or flatten it), and keep the "
+            "subject's own name (the weapon, mission, ship or programme) in Latin letters exactly as in the source, "
+            "within the first 35 characters "
             "(e.g. 'ISRO का नया rocket कितना powerful है?'). Put ONE key word in CAPITALS for emphasis. "
             "THUMBNAIL_TEXT: copy it unchanged from the source (1-3 English words in capitals). "
             "HEADINGS: short Hinglish questions (e.g. 'Rocket हवा में कैसे पकड़ा?'). "
