@@ -127,7 +127,11 @@ video:
   # channels' videos and Shorts fit in the shared project with lots of room.
   shorts: true
   reel: true                       # the vertical cold-open video is made even with Shorts off (for the Facebook Reel)
-  shorts_per_video: 3
+  # Reach (25 Nov 2026): Shorts got 0-12 views each. Fewer, stronger Shorts on a new channel: the one released with
+  # the video plus one the next day, with full-screen footage/photos and a new picture every 2.5 seconds.
+  shorts_per_video: 2
+  short_shot_len: 2.5
+  short_fill: true
   short_slots_utc: [[1, 0], [9, 0], [20, 0]]   # next-day publish times for the extra Shorts (US evening, Europe, US afternoon)
   footage: true
   max_clips: 4

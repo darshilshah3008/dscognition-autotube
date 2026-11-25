@@ -134,6 +134,8 @@ def make_short(cfg, lang_cfg, seg, imgs, mp3, dur, cues, hook, more, wd: Path, n
     already the right length and the loop cannot be made, the segment's own audio is used as before (12-58 s)."""
     lang = lang_cfg["code"]
     lo, hi = (cfg["video"].get("short_seconds") or [20, 35])
+    shot_len = float(cfg["video"].get("short_shot_len", 4.0))   # seconds per picture; shorter = faster cuts
+    fill = bool(cfg["video"].get("short_fill", False))          # media covers the whole vertical frame
     if cfg["video"].get("short_loop", True):
         try:
             text = research.loop_short(cfg, seg["narration"], lang, (lo, hi))
@@ -143,7 +145,7 @@ def make_short(cfg, lang_cfg, seg, imgs, mp3, dur, cues, hook, more, wd: Path, n
             if lo - 4 <= ldur <= hi + 6:
                 out = render.short({**seg, "narration": text}, imgs, lmp3, ldur,
                                    [c for cue in lcues for c in tts.split_cue(cue)], hook, cfg["channel"]["name"],
-                                   more, wd, name=name, shot_len=4.0, clips=clips, tail=0.1)
+                                   more, wd, name=name, shot_len=shot_len, clips=clips, tail=0.1, fill=fill)
                 log.info("[%s] looping %s rendered (%.0fs): %s ... %s", lang, name, ldur, text[:50], text[-40:])
                 SHORT_TITLES[str(out)] = getattr(text, "title", "")
                 return out
@@ -154,7 +156,7 @@ def make_short(cfg, lang_cfg, seg, imgs, mp3, dur, cues, hook, more, wd: Path, n
     if not 12 <= dur <= 58:
         raise ValueError(f"segment is {dur:.0f}s, outside the 12-58 s a Short allows")
     out = render.short(seg, imgs, mp3, dur, cues, hook, cfg["channel"]["name"], more, wd, name=name,
-                       shot_len=4.0, clips=clips)
+                       shot_len=shot_len, clips=clips, fill=fill)
     log.info("[%s] %s rendered from the segment (%.0fs)", lang, name, dur)
     return out
 

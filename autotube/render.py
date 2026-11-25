@@ -227,8 +227,10 @@ def render_segment(i: int, seg: dict, imgs: list[dict], audio: Path, dur: float,
 
 def short(seg: dict, imgs: list[dict], audio: Path, dur: float, cues: list[dict] | None, hook: str,
           channel: str, more: str, workdir: Path, shot_len: float = 5.0, name: str = "short",
-          clips: list[dict] | None = None, tail: float = 0.6) -> Path:
+          clips: list[dict] | None = None, tail: float = 0.6, fill: bool = False) -> Path:
     """tail: silence after the voice. A looping Short uses almost none, so the end runs straight into the start.
+    fill: footage and photos cover the whole vertical frame (lightly darkened so the text stays readable) with a
+    stronger zoom, instead of sitting in a band across the middle; more of the screen moves in the first second.
     Vertical 1080x1920 Short made from the cold-open segment: blurred fill, the photo in the middle with a
     slow zoom, the thumbnail hook on top, large captions, and a line pointing to the full video."""
     SW, SH = 1080, 1920
@@ -249,6 +251,8 @@ def short(seg: dict, imgs: list[dict], audio: Path, dur: float, cues: list[dict]
             base = background(None, k, (SW, SH)).convert("RGB")
         z = 1.2
         bw, bh = int(SW * z), int(SH * z)
+        if fill:
+            return ImageEnhance.Brightness(ImageOps.fit(base, (bw, bh))).enhance(0.82)
         bg = ImageOps.fit(base, (bw, bh)).filter(ImageFilter.GaussianBlur(40))
         bg = ImageEnhance.Brightness(bg).enhance(0.45)
         pw, ph = int(SW * z), int(SW * z * 0.80)
@@ -328,7 +332,11 @@ def short(seg: dict, imgs: list[dict], audio: Path, dur: float, cues: list[dict]
         kind, img = media[k]
         ov = top_layer(img["credit"] if img else "")
         frames = max(1, round((s1 - s0) * 30))
-        if kind == "clip":
+        if kind == "clip" and fill:
+            inputs = ["-stream_loop", "-1", "-i", img["path"]]
+            vf = (f"[0:v]fps=30,scale={SW}:{SH}:force_original_aspect_ratio=increase,crop={SW}:{SH},setsar=1,"
+                  f"eq=brightness=-0.08[v0]")
+        elif kind == "clip":
             # same layout as the stills: blurred, darkened fill with the footage in the middle band
             inputs = ["-stream_loop", "-1", "-i", img["path"]]
             vf = (f"[0:v]fps=30,split[sa][sb];"
@@ -339,7 +347,8 @@ def short(seg: dict, imgs: list[dict], audio: Path, dur: float, cues: list[dict]
         else:
             bg_p = workdir / f"sbg_{k}.jpg"
             frame(img, k).save(bg_p, quality=90)
-            z = f"1+0.06*on/{frames}" if k % 2 == 0 else f"1.06-0.06*on/{frames}"
+            zz = 0.14 if fill else 0.06
+            z = f"1+{zz}*on/{frames}" if k % 2 == 0 else f"{1 + zz}-{zz}*on/{frames}"
             inputs = ["-loop", "1", "-framerate", "30", "-i", str(bg_p)]
             vf = f"[0:v]zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={SW}x{SH}:fps=30[v0]"
         n = 0
