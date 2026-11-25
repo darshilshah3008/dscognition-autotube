@@ -58,6 +58,15 @@ youtube:
   max_wait_minutes: 110            # a run started more than this before 18:30 (e.g. by hand at noon) publishes at once
   base_tags:
     en: ["Edge Cognition", "physical AI", "AI in machines", "AI news explained", "robotics news"]
+  # Hashtags in descriptions: the video's own (from the script), then these. YouTube shows the first three above
+  # the title, ignores ALL hashtags on a video with more than 15, and removes videos whose hashtags are unrelated,
+  # so keep them few and true. Shorts also get "#Shorts" first and shorts_hashtags.
+  hashtags: ["AI", "TechNews", "ArtificialIntelligence"]
+  shorts_hashtags: ["AINews", "TechShorts"]
+  max_hashtags: 8
+  # broad, high-traffic search tags added to every Short (after its 8 most specific tags)
+  shorts_tags: ["shorts", "ai shorts", "tech shorts", "ai news", "tech news", "artificial intelligence",
+                "future technology", "new technology"]
   privacy: public                  # public | unlisted | private
   category_id: "28"                # Science & Technology
   contains_synthetic_media: true   # AI voice disclosure
@@ -363,6 +372,7 @@ prompts:
       "category": "vehicles, robots, chips, farm or llm: whichever this video is mainly about (farm also covers construction and industrial machines; llm is for local and on-device language models and the products built on them)",
       "social_post": "a post in plain English announcing this video, 60-90 words: line 1 the hook as a question; then 'Explained at 3 levels, with sources:' and the three levels numbered 1️⃣ 2️⃣ 3️⃣ in a few words each, specific to this story; then one question inviting comments. No link and no hashtags (they are added automatically). Only facts from the evidence",
       "social_caption": "one short line for the Short/Reel (max 15 words) that names the subject and asks the question, no hashtags",
+      "hashtags": ["3-4 hashtags, no # sign, no spaces, CamelCase, that people actually search and follow for THIS story: the best-known name first (e.g. 'Tesla', 'Waymo', 'Nvidia', 'Ollama', 'LocalLLM'), then the field (e.g. 'Robotaxi', 'HumanoidRobot', 'SelfDrivingCars', 'EdgeAI', 'OnDeviceAI'). Every one must be true to the video"],
       "comment_question": "one specific, easy-to-answer question for viewers about this story; it is posted as the first comment, so it must make sense on its own",
       "thumbnail_text": "1-3 words in CAPITALS. It MUST contain the name viewers already know (TESLA, NVIDIA, OPTIMUS, WAYMO, JOHN DEERE, FIGURE...) or the machine (ROBOTAXI, HUMANOID, TRACTOR) plus one word or number of tension: e.g. 'TESLA FSD?', 'ROBOT $20K', 'NVIDIA VS QUALCOMM', 'NO DRIVER'. Never only a date or a generic phrase (not 'BIG UPDATE'): someone who sees only these words must know what the video is about. Never a sentence, never a repeat of the title, nothing the facts do not support",
       "description_intro": "2-3 sentence factual summary for the description; the first sentence states the news",

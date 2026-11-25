@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import os
 import json
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -43,8 +44,35 @@ def mmss(t: float) -> str:
     return f"{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}" if t >= 3600 else f"{t // 60}:{t % 60:02d}"
 
 
+def hashtag_line(cfg, script: dict, short: bool = False) -> str:
+    """Hashtags for a description: the video's own (written by the model), then the channel's standing ones
+    from youtube.hashtags (youtube.shorts_hashtags too on a Short). YouTube shows the first three above the
+    title, and ignores every hashtag on a video that has more than 15, so the list is kept short."""
+    y = cfg.get("youtube") or {}
+    if not (y.get("hashtags") or y.get("shorts_hashtags")):   # channel without hashtag settings: as before
+        return "#Shorts" if short else " ".join(f"#{t.replace(' ', '')}" for t in
+                                                 sorted(script.get("tags", []), key=lambda t: " " in t)[:3])
+    own = script.get("hashtags") or sorted(script.get("tags", []), key=lambda t: " " in t)[:3]
+    pool = (["Shorts"] if short else []) + list(own)[:4] + list(y.get("shorts_hashtags") or [] if short else []) \
+        + list(y.get("hashtags") or [])
+    seen, out = set(), []
+    for t in pool:
+        h = re.sub(r"[^\w]", "", "".join(w[:1].upper() + w[1:] for w in str(t).lstrip("#").split()))
+        if h and not h.isdigit() and h.lower() not in seen:
+            seen.add(h.lower())
+            out.append("#" + h)
+    return " ".join(out[:int(y.get("max_hashtags", 8))])
+
+
+def short_tags(cfg, tags: list[str]) -> list[str]:
+    """A Short's search tags: the video's own, then the channel's popular Shorts tags (youtube.shorts_tags)."""
+    # after the video's 8 most specific tags, so the 500-character limit cuts the long tail, not these
+    tags = list(tags or [])
+    return tags[:8] + list((cfg.get("youtube") or {}).get("shorts_tags") or []) + tags[8:]
+
+
 def build_description(lang: str, script: dict, chapters: list[tuple[float, str]], evidence: list[dict],
-                      images: list[list[dict]], footer: str = "") -> str:
+                      images: list[list[dict]], footer: str = "", hashtags: str | None = None) -> str:
     L = LABELS[lang]
     used_ids = {x for s in script["segments"] for x in s.get("evidence", [])}
     seen, src_lines = set(), []
@@ -72,7 +100,7 @@ def build_description(lang: str, script: dict, chapters: list[tuple[float, str]]
     tail += [f"ℹ️ {L['about']}", ""]
     if footer:
         tail += ["──────────", footer.strip(), ""]
-    tail += [" ".join(f"#{t.replace(' ', '')}" for t in tags)]
+    tail += [hashtags if hashtags is not None else " ".join(f"#{t.replace(' ', '')}" for t in tags)]
     # YouTube caps descriptions at 5000 characters. Credits and the disclosure always stay;
     # sources fill the space that is left, official sources first.
     budget = 4850 - len("\n".join(head + tail)) - len(L["src"]) - 4
@@ -208,7 +236,9 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     meta = {"title": script["title"], "tags": script.get("tags", []), "category": script.get("category"),
             "comment": script.get("comment_question"),
             "description": build_description(lang, script, chapters, evidence, images,
-                                                 cfg["channel"].get("description_footer", "")),
+                                                 cfg["channel"].get("description_footer", ""),
+                                                 hashtag_line(cfg, script) if (cfg.get("youtube") or {}).get("hashtags")
+                                                 else None),
             "duration_s": round(t, 1), "presenter": presenter.name if presenter else None}
     meta["short"] = str(short) if short else None
     meta["shorts_extra"] = extra_shorts
@@ -565,9 +595,9 @@ def main():
                 try:  # the Short goes up after the main video so it can link to it; it never blocks the run
                     link = f"https://youtu.be/{uploads[lc['code']]}"
                     full = "पूरा वीडियो" if lc["code"] == "hi" else "Full video"
-                    smeta = {"title": meta["title"][:90] + " #Shorts", "tags": meta["tags"],
+                    smeta = {"title": meta["title"][:90] + " #Shorts", "tags": short_tags(cfg, meta["tags"]),
                              "description": f"{full}: {link}\n\n{sc.get('description_intro', '')}\n\n"
-                                            f"{full}: {link}\n#Shorts"}
+                                            f"{full}: {link}\n{hashtag_line(cfg, sc, short=True)}"}
                     uploads[lc["code"] + "_short"] = youtube.upload(cfg, Path(meta["short"]), None, None, smeta,
                                                                     lc["code"], playlist=False, publish_at=rel_iso)
                 except Exception as e:
@@ -584,8 +614,10 @@ def main():
                     when = (datetime.now(timezone.utc) + timedelta(days=1)).replace(hour=hh, minute=mm, second=0,
                                                                                     microsecond=0)
                     ex["at"] = int(when.timestamp())   # the Facebook Reel of this Short goes out at the same time
-                    smeta = {"title": (ex.get("title") or ex["heading"])[:88] + " #Shorts", "tags": meta["tags"],
-                             "description": f"{full}: {link}\n\n{meta['title']}\n\n{full}: {link}\n#Shorts"}
+                    smeta = {"title": (ex.get("title") or ex["heading"])[:88] + " #Shorts",
+                             "tags": short_tags(cfg, meta["tags"]),
+                             "description": f"{full}: {link}\n\n{meta['title']}\n\n{full}: {link}\n"
+                                            f"{hashtag_line(cfg, sc, short=True)}"}
                     uploads[f"{lc['code']}_short{n + 2}"] = youtube.upload(
                         cfg, Path(ex["path"]), None, None, smeta, lc["code"], playlist=False,
                         publish_at=when.strftime("%Y-%m-%dT%H:%M:%S.000Z"))
