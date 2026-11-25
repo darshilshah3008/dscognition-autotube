@@ -299,6 +299,26 @@
         "Make the thumbnail text match the specific item. One text is currently reused across every item in a story, including the Nag Short that carries 'BAGHEERA DOUBLE TAP'. Keep thumbnail text factual and do not credit it for any result yet."
       ],
       "experiment": "For the next lead Short, end with one honest line naming what the long video adds, and put the long-video link in the Short's pinned comment. Then compare the long-video views as a share of the lead Short's views after 48 hours against recent stories (Rafale about 1%, Gaganyaan about 7%, Mercury about 7%, Vulcan about 29%). Change nothing else about the format."
+    },
+    {
+      "date": "2026-11-25_1116",
+      "topic": "JWALA MK-1: private-sector anti-drone missile test-fired in India, and how India's counter-drone capability compares",
+      "kind": "news",
+      "youtube": {
+        "hi": "GaaBNjgV3n0",
+        "hi_short": "pp-lQ1gQ78E",
+        "hi_short2": "7GkqYaFsym4",
+        "hi_short3": "L-EzX5-Qd3M"
+      },
+      "instagram": {
+        "hi": "17960764293276870"
+      },
+      "category": "defence",
+      "title": "JWALA MK-1 missile: why is there no price or kill rate?",
+      "series": "missiles",
+      "series_done": true,
+      "thumbnail_text": "JWALA 5KM?",
+      "note": "restored by hand from run 45602862437's log; the run could not save it (artifact storage full)"
     }
   ],
   "used_urls": [

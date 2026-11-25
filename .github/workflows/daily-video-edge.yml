@@ -117,6 +117,7 @@ jobs:
 
       - name: Daily kit (post texts, script and the Short)
         if: always() && steps.ready.outputs.go == 'true'
+        continue-on-error: true   # a full artifact store must not stop the history save below
         uses: actions/upload-artifact@v4
         with:
           name: daily-kit-edge
@@ -126,6 +127,7 @@ jobs:
 
       - name: Keep outputs for 7 days (video, script, evidence, fact-check report)
         if: always() && steps.ready.outputs.go == 'true'
+        continue-on-error: true   # a full artifact store must not stop the history save below
         uses: actions/upload-artifact@v4
         with:
           name: edge-run-${{ github.run_id }}

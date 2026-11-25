@@ -217,6 +217,24 @@
         "Keep the factual, specific wording in Shorts. Where it fits, keep testing the long video's title in the Short, but treat it as unproven. The Short must stay accurate and sourced, and must not promise what the video doesn't deliver."
       ],
       "experiment": "For the next long video's follow-up Shorts, give one the long video's exact sourced title and the other a question title. Publish both in the same time slot. Compare their views only when both are the same age, for example at 48 hours. Change nothing else in the format."
+    },
+    {
+      "date": "2026-11-25_1229",
+      "topic": "RoboTrack: a point-tracking method for real-world robotic manipulation (Hugging Face Blog)",
+      "kind": "news",
+      "youtube": {
+        "en": "UCHROSMKx2s",
+        "en_short": "mZOk96NgfAg",
+        "en_short2": "rUlxNOLiBZQ"
+      },
+      "instagram": {
+        "en": "18083731541378107"
+      },
+      "title": "Can a Robot Find a Sticker Your Hand Just Covered?",
+      "series": null,
+      "series_done": true,
+      "thumbnail_text": "ROBOT LOSES IT?",
+      "note": "restored by hand from run 45614073319's log; the run could not save it (artifact storage full)"
     }
   ],
   "used_urls": [
