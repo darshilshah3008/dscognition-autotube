@@ -192,12 +192,14 @@
         {
           "reel": "1843161760143943",
           "at": 1795568400,
-          "link": "https://youtu.be/iQVlyDoIEqU"
+          "link": "https://youtu.be/iQVlyDoIEqU",
+          "commented": true
         },
         {
           "reel": "1874814103689855",
           "at": 1795597200,
-          "link": "https://youtu.be/iQVlyDoIEqU"
+          "link": "https://youtu.be/iQVlyDoIEqU",
+          "commented": true
         }
       ],
       "category": "vehicles",
@@ -235,6 +237,44 @@
       "series_done": true,
       "thumbnail_text": "ROBOT LOSES IT?",
       "note": "restored by hand from run 45614073319's log; the run could not save it (artifact storage full)"
+    },
+    {
+      "date": "2026-11-26_1117",
+      "topic": "XPeng's Turing physical-AI architecture: one shared AI chip family for its cars and the IRON humanoid robot",
+      "kind": "news",
+      "youtube": {
+        "en": "uwCqgCiiIDA",
+        "en_short": "cBFNfK2K4wA",
+        "en_short2": "opAY9dHjqA8"
+      },
+      "instagram": {
+        "en": "17961139671267603"
+      },
+      "facebook_scheduled": [
+        {
+          "reel": "4221916031274919",
+          "at": 1795741200,
+          "link": "https://youtu.be/uwCqgCiiIDA"
+        }
+      ],
+      "category": "chips",
+      "title": "XPeng Reuses Chips in Its Robot. Tesla Goes the Other Way",
+      "series": "chips",
+      "series_done": true,
+      "thumbnail_text": "OPTIMUS VS IRON",
+      "thumb_queries": [
+        "XPeng IRON humanoid robot",
+        "XPeng G9",
+        "humanoid robot"
+      ],
+      "hook": "XPeng's IRON robot matches its top car: 2,250 trillion operations every second. Three of XPeng's own car AI chips power it. Would you trust a robot with a car's brain? Three levels follow: the simple version, how it works, and the engineer'",
+      "lessons_applied": [
+        "Keep the three-level format (simple, how it works, engineer's view) steady. Name the source for each figure and say plainly where a number is a company's own claim. For the RoboTrack video, state the actual origin (the paper or project and the Hugging Face blog post) and make the video and its Shorts credit it the same way.",
+        "Keep titles factual and specific, with verifiable numbers and question framing that the sources support. Do not escalate to sensational wording.",
+        "Keep Shorts factual and specific. The idea that reusing the long video's title works better is not supported, so drop it as a rule and mix both styles without treating either as proven. The Short must stay accurate and sourced, and must not promise what the video doesn't deliver.",
+        "Do not change topic choice yet. The robot/Isaac Shorts did best (45 and 27 views) but their long video got 11 views, so the topic itself cannot be called a winner. Keep covering vehicles, chips and robots evenly until each has several videos."
+      ],
+      "experiment": "In the next long video, give the plain answer to the title's question within the first 20 seconds, then follow with the three levels. Note this video's average view percentage and compare it only loosely with the earlier 4.57% to 41.54% range. It is one data point, not a test result."
     }
   ],
   "used_urls": [
@@ -242,7 +282,8 @@
     "https://news.google.com/rss/articles/CBMidkFVX3lxTE01U21LUVR3cnJHcjFEVmx6cWhvTV9Edm93LXFqWEZiTXpnZGx4OEZlVVF1YWpYdnRTRE1JdXpHd2xyLXdvdmNvckM4QUVQN3htSW9qbUJNOUZtQmhab3JGa0Z4a3hmb0xhdy1PMENDbWQyWWV2bWc?oc=5",
     "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeVpseUpWdjdRQjZ4YUUtaUNRdzB3ell5ck9zNHZWYVAxc3BKdVFMS1l0WkcyVXY4Q0d5a1M1dUJZYllxNkNTalppWVBNQURLN284ZVNraW9RU0ZNWnlQVFBGc3BpaVR1N3VjOWNDdGRTZ2ZYRVdtTXJteUlqTUthLXhOMVNwXzNKay1YNkR0aDNYYzFEVGZXY2szeDVEWjJhSXFr?oc=5",
     "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQQ3dVOHhUYzFCTXh2OFkyUWhSRnNuV0NyVHFyTENBYVlNZ21sU1FyR1JNQTR5UEVTS0VObEg1RVNEa2YxejdTZFBMZGk5UWFPeVhmRjdtS1ExSnJTMXlObHpfS240TFVwV29tZHdIdW9sQW44NE9vNF82UVZlaXR4QmdtRVVETjVPZkJLa29iTk12b1lrVnoyV2pXUkNpVlh0cDVjUTRxRzJ2UFJPTWNqbV9vMVpTVU1saWxrWTNHVjFRbVBxa2FoYWpyeU9tSFBxdjU5WA?oc=5",
-    "https://news.google.com/rss/articles/CBMiogFBVV95cUxQdndHN29UR2xvQmdoSVdzU19wUTlnVXk2V2pGa3pqTHRlbnVyRkdGdzlnNTNuVzlvNkJiQUR4TjFMZ3E4SnZRRGNfVkpYTUsyeTFHQ2VJOTg2SXhHN1pyOHpVUUNSeUFNQ2doR3E1TGJFSWk1SHg5SjdaVk1Zb01KajVmeGZXbi15aTZsdlhnN0VKRXltYUtLbWVSbTRGb29TVGc?oc=5"
+    "https://news.google.com/rss/articles/CBMiogFBVV95cUxQdndHN29UR2xvQmdoSVdzU19wUTlnVXk2V2pGa3pqTHRlbnVyRkdGdzlnNTNuVzlvNkJiQUR4TjFMZ3E4SnZRRGNfVkpYTUsyeTFHQ2VJOTg2SXhHN1pyOHpVUUNSeUFNQ2doR3E1TGJFSWk1SHg5SjdaVk1Zb01KajVmeGZXbi15aTZsdlhnN0VKRXltYUtLbWVSbTRGb29TVGc?oc=5",
+    "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQQXBkYkFUbjZneEU1bDdpZkpuN1lzajJZTUtOeGd1MEd6aldOaWEyQkVrM0ZxYU8zTWswaDVwMlRFTzZDUVZZLVJkRy1JcTlCQ2RyMlpDZE01Wnl6Zk05YUFETzJkbzJvYl9pTkpVU2htdDdxbldycUNmYUtkUEd5T0VkZVU3VUFfWGZ2Qng4ZGxPZUZKT3BwS0g5bndnTWZuWnRYckwxZGVmbWpJWFg3TnhIZ2dvVEFJLWYtekZHdGlTRTdVOGZvRjR0TlUtN3VWbHpR?oc=5"
   ],
   "used_evergreen": []
 }
