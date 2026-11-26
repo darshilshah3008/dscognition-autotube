@@ -1,7 +1,8 @@
 name: Instagram post (retry a Reel)
 
 # Run by hand when a daily run's Instagram Reel failed: takes the Short from that run's daily kit and posts it as a
-# Reel with the end card, caption and the full-video link comment.
+# Reel with the end card, caption and the full-video link comment. When that kit was not saved (e.g. the artifact
+# storage quota was full), give fb_video instead: the same Short is downloaded from the Facebook Reel the run posted.
 on:
   workflow_dispatch:
     inputs:
@@ -11,8 +12,13 @@ on:
         options: [edge, ds]
         default: edge
       run_id:
-        description: "ID of the daily run whose Short to post (from its Actions URL)"
-        required: true
+        description: "ID of the daily run whose Short to post (from its Actions URL); leave empty when using fb_video"
+        required: false
+        default: ""
+      fb_video:
+        description: "Or: ID of the Facebook Reel with the same Short (from the run log 'facebook reel published (ID)')"
+        required: false
+        default: ""
       link:
         description: "Full video link, e.g. https://youtu.be/XXXXXXXXXXX"
         required: true
@@ -41,12 +47,33 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b >/dev/null
           pip install -r requirements.txt
-      - uses: actions/download-artifact@v4
+      - if: inputs.run_id != ''
+        uses: actions/download-artifact@v4
         with:
           name: ${{ inputs.channel == 'ds' && 'daily-kit' || 'daily-kit-edge' }}
           run-id: ${{ inputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: kit
+      - name: Download the Short from the Facebook Reel
+        if: inputs.run_id == '' && inputs.fb_video != ''
+        env:
+          FB_PAGE_TOKEN: ${{ inputs.channel == 'ds' && secrets.FB_PAGE_TOKEN || (secrets.FB_PAGE_TOKEN_EDGE || secrets.FB_PAGE_TOKEN) }}
+          FB_VIDEO: ${{ inputs.fb_video }}
+        run: |
+          mkdir -p kit
+          python - <<'PY'
+          import os, requests
+          r = requests.get(f"https://graph.facebook.com/v21.0/{os.environ['FB_VIDEO']}",
+                           params={"fields": "source", "access_token": os.environ["FB_PAGE_TOKEN"]}, timeout=60)
+          src = r.json().get("source")
+          if not src:
+              raise SystemExit(f"no download link for that Facebook video: {r.status_code} {r.text[:300]}")
+          with requests.get(src, stream=True, timeout=300) as v, open("kit/short.mp4", "wb") as fh:
+              v.raise_for_status()
+              for chunk in v.iter_content(1 << 20):
+                  fh.write(chunk)
+          print("downloaded", os.path.getsize("kit/short.mp4"), "bytes")
+          PY
       - name: Post the Reel
         env:
           AUTOTUBE_CHANNEL: ${{ inputs.channel == 'edge' && 'edge' || '' }}
