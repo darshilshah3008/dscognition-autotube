@@ -1,10 +1,12 @@
-anthropic>=0.70
-edge-tts>=7.0
-feedparser>=6.0
-trafilatura>=1.12
-rapidfuzz>=3.0
-requests>=2.31
-pyyaml>=6.0
-Pillow>=10.0
-google-api-python-client>=2.100
-google-auth>=2.23
+# Exact versions from the last successful daily run (27 Nov 2026), so an upstream release
+# can't break a publish day. To upgrade: bump a version here and let the CI check run first.
+anthropic==2.14.0
+edge-tts==7.3.1
+feedparser==6.0.14
+trafilatura==2.4.0
+rapidfuzz==3.14.6
+requests==2.34.2
+pyyaml==6.0.4
+Pillow==13.0.0
+google-api-python-client==2.202.0
+google-auth==2.63.1

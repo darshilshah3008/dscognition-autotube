@@ -636,8 +636,10 @@ def main():
                                                 "track where offered (player settings -> Audio track).\n"
                                                 "Facebook: https://www.facebook.com/profile.php?id=100064256642115\n"
                                                 "X: https://x.com/DSCognitionHub\nTelegram: https://t.me/DS_Cognition_Hub")
-                    _yt.add_english(uploads[lc["code"]], script["title"], desc_en, Path(meta["srt_en"]))
-                    log.info("[%s] english title, description and subtitles added", lc["code"])
+                    loc = bool((cfg.get("english_dub") or {}).get("localize_title", True))
+                    _yt.add_english(uploads[lc["code"]], script["title"], desc_en, Path(meta["srt_en"]), loc)
+                    log.info("[%s] english %s added", lc["code"],
+                             "title, description and subtitles" if loc else "subtitles")
             except Exception as e:
                 log.warning("english localisation failed: %s", e)
             # texts for sharing: used by the Facebook step and saved in the daily kit for manual posting

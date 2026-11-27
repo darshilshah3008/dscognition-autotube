@@ -9,9 +9,10 @@ channel:
   name: "Edge Cognition"
   handle: "@EdgeCognition"         # the YouTube login is checked against this before anything is uploaded
   niche: >
-    One story a day about AI that leaves the data centre and goes into machines: self-driving and
-    software-defined vehicles, humanoid and industrial robots, edge-AI chips and embedded software, and
-    autonomous farm and construction machinery, and local LLMs: language models that run on your own laptop,
+    One story a day about AI that leaves the data centre and goes into machines (physical AI and edge AI):
+    humanoid and industrial robots, robotaxis and self-driving cars, the edge-AI chips and embedded software
+    inside them, the biggest AI news when it ships in a device (OpenAI, Google, Apple, Meta, Microsoft or NVIDIA AI
+    running in phones, PCs, cars, glasses or robots), autonomous farm and industrial machinery, and local LLMs: language models that run on your own laptop,
     phone, PC, car or robot instead of in the cloud, and the growing number of products being built on them
     (Llama, Gemma, Qwen, Mistral and Phi models; Ollama, llama.cpp and LM Studio; Apple Intelligence, Copilot+
     PCs and phone NPUs). Each video explains the day's biggest development at three
@@ -28,6 +29,12 @@ channel:
     the USA, robot vs human worker, local vs cloud AI (speed, cost, privacy), price against price, range against range. Put the known name and the number
     in the title and the first sentence. Use American spelling and US units first (miles, dollars), adding metric
     in brackets where it helps. Avoid stories only one country's insiders would recognise.
+    What this channel's own numbers show (20-27 Nov 2026, 1 subscriber, small sample): stories led by a name
+    everyone knows did best (Waymo 39 views, Pony.ai 33, Uber robotaxi 26, NVIDIA Isaac Shorts 47 and 28);
+    research-lab demos and component-level chip details nobody searches for did worst (Ai2 RoboTrack 5,
+    XPeng chip reuse 6, AMD read/write speed 0). So: the title's first words must be a famous company, product or
+    robot (Tesla, Optimus, Waymo, NVIDIA, Figure, Apple, Google, OpenAI...), and a story without one is chosen only
+    when nothing with one has substance. Explain a lab result only through the famous product it affects.
   call_to_action: "If this made sense, subscribe to Edge Cognition: one machine-AI story a day, explained at three levels."
   part_word: "Level"               # the on-screen chip reads "Level 2/3"
   alternate_categories: false      # the day's biggest story decides the subject; no fixed rotation
@@ -177,6 +184,8 @@ feeds:
   - {name: "News: edge AI",            tier: press,    url: "https://news.google.com/rss/search?q=%22edge+AI%22+OR+TinyML+OR+%22on-device+AI%22+OR+%22AI+microcontroller%22+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
   - {name: "News: local LLMs",        tier: press,    url: "https://news.google.com/rss/search?q=%22local+LLM%22+OR+%22on-device+LLM%22+OR+%22small+language+model%22+OR+Ollama+OR+%22llama.cpp%22+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
   - {name: "News: on-device AI apps",  tier: press,    url: "https://news.google.com/rss/search?q=%22on-device+AI%22+OR+%22AI+PC%22+OR+%22Copilot%2B+PC%22+OR+%22Apple+Intelligence%22+OR+%22Gemini+Nano%22+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
+  - {name: "News: famous machines",    tier: press,    url: "https://news.google.com/rss/search?q=%22Tesla+Optimus%22+OR+%22Figure+AI%22+OR+%22Boston+Dynamics%22+OR+Unitree+OR+Waymo+OR+%22Tesla+FSD%22+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
+  - {name: "News: big AI in devices",  tier: press,    url: "https://news.google.com/rss/search?q=(OpenAI+OR+Gemini+OR+%22Apple+Intelligence%22+OR+%22Meta+AI%22)+(device+OR+glasses+OR+robot+OR+car+OR+phone+OR+laptop)+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
   - {name: "Hugging Face Blog",        tier: official, url: "https://huggingface.co/blog/feed.xml"}
   - {name: "News: embedded",           tier: press,    url: "https://news.google.com/rss/search?q=%22embedded+software%22+OR+%22embedded+systems%22+OR+RTOS+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
   - {name: "News: farm autonomy",      tier: press,    url: "https://news.google.com/rss/search?q=%22autonomous+tractor%22+OR+%22agricultural+robot%22+OR+%22precision+agriculture%22+AI+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
@@ -199,7 +208,8 @@ relevance_keywords:
    unitree, agility robotics, tractor, precision agriculture, john deere, drone, ai chip, neural processing,
    vision-language-action, foundation model, sim-to-real, reinforcement learning, computer vision,
    local llm, on-device llm, small language model, open-weight, ollama, llama.cpp, lm studio, gguf, quantiz,
-   gemini nano, apple intelligence, copilot+ pc, ai pc, llama 3, llama 4, gemma, qwen, mistral, phi-3, phi-4]
+   gemini nano, apple intelligence, copilot+ pc, ai pc, llama 3, llama 4, gemma, qwen, mistral, phi-3, phi-4,
+   openai, gemini, smart glasses, ray-ban meta]
 
 # Search-style feeds bring off-topic matches (share-price notes, market-size reports, unrelated uses of a word).
 exclude_keywords:
@@ -255,8 +265,13 @@ prompts:
     changes what machines will be able to do, with real technical substance behind it; (3) only if nothing in
     1 or 2 has enough substance, the most-discussed development in the field this week. A local-LLM story
     must be about running models locally or products built on them; general cloud chatbot news does not count.
-    Within a level prefer names a general viewer already knows (Tesla, NVIDIA, Waymo, Boston Dynamics, Figure,
-    John Deere, Qualcomm, Toyota), a surprising number, and a story that can be explained from simple to deep.
+    BIG AI NEWS COUNTS when it reaches a device or machine: a major release from OpenAI, Google, Apple, Meta,
+    Microsoft, Anthropic or NVIDIA that ships in phones, PCs, cars, glasses or robots, or changes what can run at
+    the edge, is a strong pick, because viewers already search for those names.
+    Within a level ALWAYS prefer a name a general viewer already knows (Tesla, Optimus, NVIDIA, Waymo, Boston
+    Dynamics, Figure, Unitree, Apple, Google, OpenAI, Qualcomm, Toyota) over an unknown lab, startup or part
+    number: on this channel unknown names get 0-6 views. Then prefer a surprising number and a story that can
+    be explained from simple to deep.
     REJECT, and return index null if nothing else is left: share-price, analyst and earnings notes; market-size
     reports; opinion pieces; rumours and leaks; event and webinar announcements; press releases with no
     technical detail; classic-car, motorsport or dealership stories; and items that only match a word by
@@ -453,7 +468,7 @@ prompts:
 setup:
   language: en
   description: |
-    AI is leaving the data centre and moving into machines. Edge Cognition explains one story a day about self-driving cars, humanoid robots, edge-AI chips and smart farm machines, at three levels:
+    Physical AI and edge AI news, explained. AI is leaving the data centre and moving into machines: Tesla Optimus and humanoid robots, Waymo and robotaxis, NVIDIA and the chips inside them, and AI that runs on your own phone, PC and car. Edge Cognition explains one story a day at three levels:
 
     Level 1: the simple version, for anyone.
     Level 2: how it actually works.
@@ -463,7 +478,8 @@ setup:
   keywords: ["Edge Cognition", "physical AI", "embodied AI", "AI in machines", "humanoid robot news", "robotics news",
              "self driving cars explained", "robotaxi", "Tesla FSD", "Tesla Optimus", "NVIDIA robotics", "edge AI",
              "TinyML", "embedded systems", "embedded AI", "software defined vehicle", "automotive software",
-             "autonomous tractor", "precision agriculture", "AI explained", "tech news explained"]
+             "AI news", "physical AI news", "edge AI news", "on-device AI", "local LLM", "NVIDIA Jetson",
+             "Figure AI", "Waymo", "AI explained", "tech news explained"]
   playlist_descriptions:
     vehicles: "Self-driving, robotaxis and software-defined vehicles: each story explained at three levels, with sources."
     robots: "Humanoid and industrial robots and the AI that runs them: each story explained at three levels, with sources."
