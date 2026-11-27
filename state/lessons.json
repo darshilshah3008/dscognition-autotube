@@ -1,49 +1,49 @@
 {
-  "date": "2026-11-26",
+  "date": "2026-11-27",
   "lessons": [
     {
       "applies_to": "script",
-      "lesson": "Keep the core format: a sourced, attributed fact, then the 'where does India stand' comparison. Name the source (ThePrint, the company, idrw, the IAF) or say 'reportedly' or 'claimed' for anything unconfirmed, as the JWALA and Bagheera items do. Do not trade accuracy for reach.",
-      "evidence": "The format covers all 37 items, with views from 0 to 1,200. The format alone does not explain that gap.",
+      "lesson": "Keep the core format: a sourced, attributed fact, then the 'where does India stand' comparison. Name the source (ThePrint, the company, idrw, the IAF) or say 'reportedly' or 'claimed' for anything unconfirmed. Do not trade accuracy for reach.",
+      "evidence": "The format covers all 41 items, with views from 0 to 1,201. The format alone does not explain that gap.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "topic",
-      "lesson": "Keep choosing timely stories with a clear India stake, and do not treat any single angle (weapons control, space race, shipbuilding) as the winner. For each story, record in the script file which Short is the lead, the publish time, and what the lead Short's first sentence says, so the drop since 22 Nov can be examined.",
-      "evidence": "Lead Shorts: Gaganyaan 1,200, Rafale 1,183, corvette 1,002, then Mercury 136, Bagheera 130, NASA LR-1 0 (under 2 days old). Topic, age and publish time all differ.",
+      "lesson": "Keep choosing timely stories with a clear India stake. Do not treat any one angle (weapons control, space race, shipbuilding) as the winner, and do not start chasing the big three's themes with weaker facts. In the script file, record each story's lead Short, its publish time and its first sentence, so the post-22-Nov drop can be examined.",
+      "evidence": "Lead Shorts: Gaganyaan 1,201, Rafale 1,183, corvette 1,002, Mercury 136, Bagheera 130, NASA LR-1 0, JWALA 5, Arka 2. Topic and publish time differ, and the cause is unknown.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "short",
-      "lesson": "Keep one lead Short beside each long video. Add a follow-up Short only if it carries a new sourced fact, and cap follow-ups at one or two per story. End the lead Short by saying honestly what extra the long video covers. Judge long videos by retention, not raw views.",
-      "evidence": "Follow-ups outside the Rafale story mostly sit at 1 to 167 views (Bagheera 4 and 5, NASA 6 and 3, JWALA 6 and 1). Long videos are about 8.5% of all views (531 of about 6,270).",
+      "lesson": "Keep one lead Short beside each long video. Add a follow-up only if it carries a new sourced fact, capped at one or two per story. Judge long videos by retention, not raw views. Pick follow-up Shorts after 48 hours, not on day one.",
+      "evidence": "Most follow-ups sit at 0 to 167 views (Bagheera 4 and 5, NASA 6 and 5, JWALA 9 and 2, Arka 1 and 0). The exception is Rafale at 611 and 614. Long videos are about 9% of views (593 of about 6,340).",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "hook",
-      "lesson": "Open each long video with the one sourced fact and India stake that the title promises, within the first 15 to 20 seconds, before any statistic or background. Review the Voyager opening first, since its retention is the weakest. Use 'stay to the end' only if the video delivers it, and confirm that the 2028 claim in 'ISRO 2028?' is sourced.",
-      "evidence": "Voyager 6.57% (32 s average) on 34 views against Vulcan 25.29%, Bagheera 27.29% and Rafale 23.46%. Corvette has risen to 16.7%, so it is no longer an outlier. Length and topic differ, so the cause is not proven.",
+      "lesson": "Open each long video with the one sourced fact and India stake that the title promises, within the first 15 to 20 seconds, before any statistic or background. Review the NASA LR-1 and Voyager openings first. Use 'stay to the end' only if the video delivers it, and confirm that the 2028 claim behind 'ISRO 2028?' is sourced.",
+      "evidence": "NASA LR-1 4.93% (11 s average) on 29 views and Voyager 6.57% (32 s) on 33 views, against Vulcan 25.29%, Bagheera 21.42% and Rafale 23.46%. Length and topic differ, so the cause is not proven.",
       "confidence": "low",
-      "status": "changed"
+      "status": "kept"
     },
     {
       "applies_to": "title",
-      "lesson": "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure such as 'Rs 2.7 Lakh Crore' or '175-200 ships by 2035', say in the video where it comes from and whether it is reported or a stated target.",
+      "lesson": "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure (Rs 2.7 Lakh Crore, 175-200 ships by 2035, Safran's '200 a year'), say in the video where it comes from and whether it is reported or a stated target.",
       "evidence": "Starship English 11.48% (45 views) against Starship Hindi 17.09% (22 views) is a single pair on small numbers.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "thumbnail",
-      "lesson": "Make the thumbnail text match the specific item. One text is reused across every item in a story, including the Nag Short with 'BAGHEERA DOUBLE TAP' and the Chandrayaan-3 Short with 'ISRO NUCLEAR?'. Keep it factual and do not credit it for any result yet.",
-      "evidence": "The same text appears on 4 to 5 items per story, with views from 0 to 1,200 under one text, so the text alone does not explain results.",
+      "lesson": "Make the thumbnail text match the specific item. One text is reused across every item in a story, including a Nag Short under 'BAGHEERA DOUBLE TAP', a Chandrayaan-3 Short under 'ISRO NUCLEAR?' and an IN-SPACe/GSAT-9 Short under 'BELLATRIX VS FRANCE'. Keep it factual and do not credit it for any result.",
+      "evidence": "The same text appears on 4 to 5 items per story, with views from 0 to 1,201 under the same text, so the text alone does not explain results.",
       "confidence": "low",
       "status": "kept"
     }
   ],
-  "experiment": "For the next story, state the India stake as a question in the first line of the lead Short (the Rafale and Gaganyaan Shorts' pattern: who controls it, where India stands). Publish one lead Short and one follow-up only if it carries a new sourced fact. Keep the same publish slot as recent days and note the first line in the script file so tomorrow's numbers can be compared.",
-  "summary": "The 37 items (12 long videos, 25 Shorts) have about 6,270 views between them, so the 300-view and 8-video minimums are met. The results are still lopsided. Three Shorts (Gaganyaan 1,200, Rafale 1,183, corvette 1,002) hold about 54% of all views, and the top five hold about 74%. Long videos add only about 531 views, roughly 8.5% of the total. The stories since 22 Nov have done far worse: Mercury lead Short 136, Bagheera lead Short 130, and the NASA reactor and JWALA items 0 to 9 views each, though those are under 2 days old. Treat every comparison as weak evidence and keep the format steady while collecting data. The channel has 30 subscribers, and 5 Shorts account for the 5 subscribers recorded as gained."
+  "experiment": "In the next long video, state the sourced India-stake fact in the first sentence and delay any statistic or background until after about 20 seconds. Then compare its average view duration and percentage with NASA LR-1 (11 s, 4.93%). Change nothing else about the format, and treat the result as one data point.",
+  "summary": "The channel now has 41 items (13 long videos and 28 Shorts) with about 6,340 views. That clears the 8-video and 300-view floor, but one story's lead Short drives most of the total. Three lead Shorts (Gaganyaan 1,201, Rafale 1,183, corvette 1,002) hold about 55% of all views. The Shorts for the five stories since 22 Nov (Mercury, Bagheera, NASA LR-1, JWALA, Arka) are far lower, at 0 to 136 views. The newest items are under 2 days old and have no retention data. They cannot be judged yet. Long videos are about 9% of views (593 of about 6,340), and the latest NASA LR-1 video has the weakest retention yet. Keep the sourced format steady and treat every pattern as a hypothesis."
 }

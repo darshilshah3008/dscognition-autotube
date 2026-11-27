@@ -336,12 +336,14 @@
         {
           "reel": "1001866172991540",
           "at": 1795746600,
-          "link": "https://youtu.be/i4SXuhIqVqw"
+          "link": "https://youtu.be/i4SXuhIqVqw",
+          "commented": true
         },
         {
           "reel": "2977370542627535",
           "at": 1795762800,
-          "link": "https://youtu.be/i4SXuhIqVqw"
+          "link": "https://youtu.be/i4SXuhIqVqw",
+          "commented": true
         }
       ],
       "category": "space",
@@ -364,6 +366,52 @@
         "Make the thumbnail text match the specific item. One text is reused across every item in a story, including the Nag Short with 'BAGHEERA DOUBLE TAP' and the Chandrayaan-3 Short with 'ISRO NUCLEAR?'. Keep it factual and do not credit it for any result yet."
       ],
       "experiment": "For the next story, state the India stake as a question in the first line of the lead Short (the Rafale and Gaganyaan Shorts' pattern: who controls it, where India stands). Publish one lead Short and one follow-up only if it carries a new sourced fact. Keep the same publish slot as recent days and note the first line in the script file so tomorrow's numbers can be compared."
+    },
+    {
+      "date": "2026-11-27_1117",
+      "topic": "Philippines deploys India's BrahMos missiles in the DAGIT-PA exercise amid China-Taiwan tensions",
+      "kind": "news",
+      "youtube": {
+        "hi": "uufLqdRp2rI",
+        "hi_short": "w2D4plXBKX4",
+        "hi_short2": "y6JD6JzS6aA",
+        "hi_short3": "7s9YfJMKgog"
+      },
+      "instagram": {
+        "hi": "18120684953104250"
+      },
+      "facebook_scheduled": [
+        {
+          "reel": "1133243276347947",
+          "at": 1795833000,
+          "link": "https://youtu.be/uufLqdRp2rI"
+        },
+        {
+          "reel": "1683614626448271",
+          "at": 1795849200,
+          "link": "https://youtu.be/uufLqdRp2rI"
+        }
+      ],
+      "category": "defence",
+      "title": "BrahMos Philippines को मिला, पर ONLY 290 km क्यों?",
+      "series": "missiles",
+      "series_done": true,
+      "thumbnail_text": "BRAHMOS CAPPED",
+      "thumb_queries": [
+        "BrahMos missile",
+        "BrahMos launcher",
+        "Philippine Marine Corps"
+      ],
+      "hook": "India's export BrahMos missile reaches 290 kilometres. The Philippines fielded it in DAGIT-PA, its first confirmed field deployment. Can India sell weapons to countries facing China? Yes, within missile-export limits, but that range cap sha",
+      "lessons_applied": [
+        "Keep the core format: a sourced, attributed fact, then the 'where does India stand' comparison. Name the source (ThePrint, the company, idrw, the IAF) or say 'reportedly' or 'claimed' for anything unconfirmed. Do not trade accuracy for reach.",
+        "Keep choosing timely stories with a clear India stake. Do not treat any one angle (weapons control, space race, shipbuilding) as the winner, and do not start chasing the big three's themes with weaker facts. In the script file, record each story's lead Short, its publish time and its first sentence, so the post-22-Nov drop can be examined.",
+        "Keep one lead Short beside each long video. Add a follow-up only if it carries a new sourced fact, capped at one or two per story. Judge long videos by retention, not raw views. Pick follow-up Shorts after 48 hours, not on day one.",
+        "Open each long video with the one sourced fact and India stake that the title promises, within the first 15 to 20 seconds, before any statistic or background. Review the NASA LR-1 and Voyager openings first. Use 'stay to the end' only if the video delivers it, and confirm that the 2028 claim behind 'ISRO 2028?' is sourced.",
+        "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure (Rs 2.7 Lakh Crore, 175-200 ships by 2035, Safran's '200 a year'), say in the video where it comes from and whether it is reported or a stated target.",
+        "Make the thumbnail text match the specific item. One text is reused across every item in a story, including a Nag Short under 'BAGHEERA DOUBLE TAP', a Chandrayaan-3 Short under 'ISRO NUCLEAR?' and an IN-SPACe/GSAT-9 Short under 'BELLATRIX VS FRANCE'. Keep it factual and do not credit it for any result."
+      ],
+      "experiment": "In the next long video, state the sourced India-stake fact in the first sentence and delay any statistic or background until after about 20 seconds. Then compare its average view duration and percentage with NASA LR-1 (11 s, 4.93%). Change nothing else about the format, and treat the result as one data point."
     }
   ],
   "used_urls": [
@@ -377,7 +425,8 @@
     "https://www.space.com/space-exploration/missions/esa-jaxa-bepicolomobo-mission-mercury-orbit-arrival",
     "https://theprint.in/defence/one-missile-to-break-a-tanks-shield-another-to-strike-adani-defence-demonstrates-bagheera-at1/3105312/",
     "https://www.nasa.gov/directorates/rtmd/nasa-seeks-partners-to-design-first-nuclear-reactor-for-the-moon/",
-    "https://www.thehindu.com/business/Industry/indian-space-companies-sign-largest-of-its-kind-deal-on-satellite-systems/article71739125.ece"
+    "https://www.thehindu.com/business/Industry/indian-space-companies-sign-largest-of-its-kind-deal-on-satellite-systems/article71739125.ece",
+    "https://theprint.in/defence/philippines-deploys-indias-brahmos-missiles-in-military-exercise-amid-china-taiwan-tensions/3109986/"
   ],
   "used_evergreen": []
 }
