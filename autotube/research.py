@@ -92,6 +92,8 @@ def pick_topic(cfg, candidates: list[dict], recent_topics: list[str], category: 
     reach = (cfg["channel"].get("reach_signals") or "").strip()
     reach = (" WHAT THIS AUDIENCE WATCHES (from the channel's own numbers; use it to choose between suitable "
              "stories, never to pick a weak or off-topic one): " + " ".join(reach.split()) + " ") if reach else " "
+    rule = " ".join((cfg["channel"].get("pick_rule") or "").split())
+    reach += (f"HARD RULE (applies before every preference above): {rule} " if rule else "")
     brief = prompt(cfg, "pick_brief", "")
     if brief:   # channel profile: its own audience and order of preference
         user = (f"Candidate news items from the last 48 hours:\n{listing}\n\n"

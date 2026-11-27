@@ -24,6 +24,19 @@ channel:
     directly against China or Pakistan; big Indian defence or space money and contracts; concrete weapon or
     mission numbers (range, speed, payload, cost, dates); questions viewers argue about ("can India do this?",
     "who controls it?"). Prefer an Indian or India-vs-neighbour story over a purely foreign one even on a space day.
+  # Hard gate for the topic picker (research.pick_topic). Nov 2026: the three Shorts that passed 1,000 views by day 2
+  # (Rafale deal, China vs Gaganyaan, Navy 175-200 ships) all passed this test; every story that failed it got 0-136.
+  # When no news item passes, the picker returns nothing and the run uses the next evergreen topic instead.
+  pick_rule: >
+    Pick a story ONLY if its first sentence can state, with a concrete number or name, what is at stake for India:
+    India's own capability, money, deal or deadline (Rafale, BrahMos, Tejas, Agni, ISRO, Gaganyaan, Navy ships), or
+    India measured against China or Pakistan. A foreign story qualifies only when it directly changes India's
+    position (a rival's new weapon, a deal India is part of). A story whose India link is only "and where does
+    India stand?" (a foreign probe, a foreign lab, a small private-company contract) does NOT qualify. If no item
+    qualifies, return index null: a strong evergreen topic beats a weak news story.
+  # The day's strongest story decides; no forced defence/space rotation. (Nov 2026: forced space days picked
+  # Mercury, a NASA reactor and a thruster contract, whose Shorts got 136, 0 and 2 views by day 2.)
+  alternate_categories: false
   description_footer: |
     नमस्कार दोस्तों, DS Cognition Hub में आपका स्वागत है।
 
@@ -176,6 +189,16 @@ relevance_keywords:
 
 # Used when the news feeds have nothing new and relevant. Each is used once.
 evergreen_topics:
+  - "India vs China air power: Rafale and Su-30MKI against J-20 and J-10C, compared from official and IISS data"
+  - "India vs China navy: aircraft carriers, destroyers and submarines, number against number"
+  - "Pakistan's J-35 stealth fighter offer: what it means for the IAF until AMCA flies"
+  - "Rafale's ₹3.25 lakh crore deal explained: what India gets, what is built in India, and who controls the software"
+  - "Agni-V vs China's DF-41: range, warheads and what MIRV changes"
+  - "S-400 vs China's HQ-9: how India's air defence shield compares"
+  - "Gaganyaan vs China's Shenzhou: how far behind is India in human spaceflight?"
+  - "Astra Mk2 vs China's PL-15: India's long-range air-to-air missile compared"
+  - "India's fighter squadron shortage: how many the IAF has, how many it needs, and when Tejas and Rafale close the gap"
+  - "Indian Navy's 200-ship goal by 2035: can Indian shipyards build fast enough against China?"
   - "Gaganyaan: how India's human spaceflight programme works and where it stands"
   - "BrahMos vs other supersonic cruise missiles: a fact-based comparison"
   - "Tejas Mk1A vs JF-17 vs Gripen: specifications compared from official data"
