@@ -250,7 +250,8 @@ On GitHub, open Actions, choose the workflow, and click "Run workflow".
 
 ## Shorts per video (added 18 Nov 2026)
 
-Each run now makes up to `video.shorts_per_video` Shorts (default 3): the cold open, uploaded right after the
+Each run now makes up to `video.shorts_per_video` Shorts (DS Cognition Hub: 1, since several Shorts on one story split
+its views; code default 3): the cold open, uploaded right after the
 video, and the first segment of question 1 and question 2 (12 to 58 seconds each). The question Shorts are uploaded
 as private with a publish time of 08:00 and 12:30 IST the next day, so the channel shows activity between two
 evening videos. Since June 2026 uploads have their own YouTube allowance (100 a day per Google project, 1 unit each), so the
@@ -319,7 +320,7 @@ the videos were still-image slideshows.
 - **YouTube AI rules**: every upload has always set `status.containsSyntheticMedia: true` (the "altered or
   synthetic content" disclosure; config `youtube.contains_synthetic_media`). YouTube states the label does not
   affect reach or monetisation; what is penalised is realistic AI content left undisclosed. The description footer
-  now carries a transparency note (AI narration, human-checked facts). The AI welcome clip is off. For
+  now carries a transparency note (AI narration, facts checked by a separate AI pass against the cited sources). The AI welcome clip is off. For
   monetisation, the risk to manage is the "repetitious content" policy: real footage, cited sources and the
   presenter's own recordings are the mitigations.
 

@@ -143,12 +143,13 @@ def wait_public(vid: str, timeout: int = 900, every: int = 30) -> bool:
         time.sleep(every)
 
 
-def add_english(vid: str, title: str, description: str, srt: Path | None) -> None:
-    """Give a Hindi video an English title and description (shown to viewers whose YouTube is set to English)
-    and an English subtitle track. The English audio track itself can only be attached in Studio."""
+def add_english(vid: str, title: str, description: str, srt: Path | None, localize_title: bool = True) -> None:
+    """Give a Hindi video an English subtitle track and, if localize_title, an English title and description
+    (shown to viewers whose YouTube is set to English). The English audio track can only be attached in Studio."""
     yt = service()
-    yt.videos().update(part="localizations", body={"id": vid, "localizations": {
-        "en": {"title": _clean(title)[:100], "description": _clean(description)[:4990]}}}).execute()
+    if localize_title:
+        yt.videos().update(part="localizations", body={"id": vid, "localizations": {
+            "en": {"title": _clean(title)[:100], "description": _clean(description)[:4990]}}}).execute()
     if srt and Path(srt).exists():
         yt.captions().insert(part="snippet", body={"snippet": {"videoId": vid, "language": "en", "name": "English"}},
                              media_body=MediaFileUpload(str(srt), mimetype="application/octet-stream")).execute()
