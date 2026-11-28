@@ -293,7 +293,8 @@
         {
           "reel": "1910720313640641",
           "at": 1795827600,
-          "link": "https://youtu.be/i-iix0arVXw"
+          "link": "https://youtu.be/i-iix0arVXw",
+          "commented": true
         }
       ],
       "category": "llm",
@@ -315,6 +316,45 @@
         "Do not change topic choice yet. Keep covering vehicles, chips and robots evenly. Treat the robot Shorts versus weak robot long video gap as something to watch, not a rule."
       ],
       "experiment": "In the next long video, make the title, thumbnail text and the first sentence of the script about the same single claim, and state that claim's source in the first 15 seconds. Then compare its early retention with the Zoox (17.6%) and GR00T (7.7%) videos, remembering that one video is only a hint."
+    },
+    {
+      "date": "2026-11-28_1116",
+      "topic": "Quectel's SP900BF-AP edge AI module: 100 TOPS on Qualcomm's Dragonwing IQ-9075, built for industrial robots, inspection systems and edge gateways",
+      "kind": "news",
+      "youtube": {
+        "en": "cp_Nw0oLQ8M",
+        "en_short": "M9n4wEzx9qI",
+        "en_short2": "uSKsE_SB1rQ"
+      },
+      "instagram": {
+        "en": "17958849885337994"
+      },
+      "facebook_scheduled": [
+        {
+          "reel": "3780487585436222",
+          "at": 1795914000,
+          "link": "https://youtu.be/cp_Nw0oLQ8M"
+        }
+      ],
+      "category": "chips",
+      "title": "How Does Quectel's Robot Think Without the Internet?",
+      "series": "chips",
+      "series_done": true,
+      "thumbnail_text": "ROBOT OFFLINE",
+      "thumb_queries": [
+        "Quectel module",
+        "Qualcomm Dragonwing",
+        "industrial robot"
+      ],
+      "hook": "Quectel says its new module delivers up to 100 TOPS. Short answer: it's a big peak number, but not the whole story. Why should you care if a robot thinks without the internet? Three levels: the simple version, how it works, and the engineer",
+      "lessons_applied": [
+        "Keep the three-level format (simple, how it works, engineer's view). Name the source for each figure and say plainly where a number is a company's own claim. For RoboTrack, state the real origin (the paper or project and the Hugging Face blog post) and make the long video and all its Shorts credit it identically; one Short names Ai2 while the long video does not, so check that attribution before any re-upload or future mention.",
+        "Make the title, thumbnail text and the first spoken sentence promise the same thing, and open by answering the question the title asks, with the source of the key number named early. Do not add drama the facts do not support.",
+        "Keep titles factual and specific, with verifiable numbers and question framing that the sources support. Do not escalate to sensational wording.",
+        "Keep Shorts factual and specific, and keep mixing long-title and own-title styles without treating either as proven. A Short must stay accurate and sourced and must not promise what the long video does not deliver.",
+        "Do not change topic choice yet. Keep covering vehicles, chips and robots evenly. Treat the 'robot/chip Shorts beat their long video' gap as something to watch, not a rule."
+      ],
+      "experiment": "In the next long video, make the first spoken sentence give the direct answer to the title's question and name the source of the key number in that same sentence, with the thumbnail text repeating the same claim. Then compare its 30-second-plus retention against the 17.6% (Zoox) and 7.7% (GR00T) videos once at least 3 days of data exist."
     }
   ],
   "used_urls": [
@@ -324,7 +364,8 @@
     "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQQ3dVOHhUYzFCTXh2OFkyUWhSRnNuV0NyVHFyTENBYVlNZ21sU1FyR1JNQTR5UEVTS0VObEg1RVNEa2YxejdTZFBMZGk5UWFPeVhmRjdtS1ExSnJTMXlObHpfS240TFVwV29tZHdIdW9sQW44NE9vNF82UVZlaXR4QmdtRVVETjVPZkJLa29iTk12b1lrVnoyV2pXUkNpVlh0cDVjUTRxRzJ2UFJPTWNqbV9vMVpTVU1saWxrWTNHVjFRbVBxa2FoYWpyeU9tSFBxdjU5WA?oc=5",
     "https://news.google.com/rss/articles/CBMiogFBVV95cUxQdndHN29UR2xvQmdoSVdzU19wUTlnVXk2V2pGa3pqTHRlbnVyRkdGdzlnNTNuVzlvNkJiQUR4TjFMZ3E4SnZRRGNfVkpYTUsyeTFHQ2VJOTg2SXhHN1pyOHpVUUNSeUFNQ2doR3E1TGJFSWk1SHg5SjdaVk1Zb01KajVmeGZXbi15aTZsdlhnN0VKRXltYUtLbWVSbTRGb29TVGc?oc=5",
     "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQQXBkYkFUbjZneEU1bDdpZkpuN1lzajJZTUtOeGd1MEd6aldOaWEyQkVrM0ZxYU8zTWswaDVwMlRFTzZDUVZZLVJkRy1JcTlCQ2RyMlpDZE01Wnl6Zk05YUFETzJkbzJvYl9pTkpVU2htdDdxbldycUNmYUtkUEd5T0VkZVU3VUFfWGZ2Qng4ZGxPZUZKT3BwS0g5bndnTWZuWnRYckwxZGVmbWpJWFg3TnhIZ2dvVEFJLWYtekZHdGlTRTdVOGZvRjR0TlUtN3VWbHpR?oc=5",
-    "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench"
+    "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+    "https://www.embedded.com/quectel-launches-sp900bf-ap-edge-ai-module-with-100-tops/"
   ],
   "used_evergreen": []
 }

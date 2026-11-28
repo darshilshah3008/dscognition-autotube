@@ -1,42 +1,42 @@
 {
-  "date": "2026-11-27",
+  "date": "2026-11-28",
   "lessons": [
     {
       "applies_to": "script",
-      "lesson": "Keep the three-level format (simple, how it works, engineer's view). Name the source for each figure and say plainly where a number is a company's own claim. For the RoboTrack video, state the actual origin (the paper or project and the Hugging Face blog post) and make the video and its Shorts credit it the same way.",
-      "evidence": "8 long videos with about 158 views and 346 channel views. This is barely over the minimum, and long-video retention (7.7% to 41.2%, 6 videos with data) cannot be tied to the format.",
+      "lesson": "Keep the three-level format (simple, how it works, engineer's view). Name the source for each figure and say plainly where a number is a company's own claim. For RoboTrack, state the real origin (the paper or project and the Hugging Face blog post) and make the long video and all its Shorts credit it identically; one Short names Ai2 while the long video does not, so check that attribution before any re-upload or future mention.",
+      "evidence": "9 long videos with 186 views, 417 channel views. Retention (7.7% to 59.0%, 7 videos) cannot be tied to the format. RoboTrack Short titles credit the source differently from the long video.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "hook",
-      "lesson": "Make the title, thumbnail text and the first spoken sentence promise the same thing, and open by answering the question the title asks, with the source of its key number named early. Do not add drama the facts do not support.",
-      "evidence": "Zoox video: title about fleet size (100 vs 4,000 cars), hook about the steering wheel, retention 17.6% against 31.7% to 41.2% for Waymo, Pony, Thor and Uber. GR00T video: 7.7% retention, 15 s average view. A mismatch is only a possible cause with 6 data points.",
+      "lesson": "Make the title, thumbnail text and the first spoken sentence promise the same thing, and open by answering the question the title asks, with the source of the key number named early. Do not add drama the facts do not support.",
+      "evidence": "Zoox: title about fleet size, hook about the steering wheel, retention 17.6% against 30.0% to 39.5% for Waymo, Pony, Thor and Uber. GR00T: 7.7% retention, 15 s average view. Only 2 weak cases out of 7, so a mismatch is a possible cause, not a proven one.",
       "confidence": "low",
-      "status": "new"
+      "status": "kept"
     },
     {
       "applies_to": "title",
       "lesson": "Keep titles factual and specific, with verifiable numbers and question framing that the sources support. Do not escalate to sensational wording.",
-      "evidence": "Long videos range from 5 to 39 views at ages 0.9 to 7.7 days. Ages differ too much to rank any title style.",
+      "evidence": "Long videos range from 6 to 44 views at ages 0.9 to 8.7 days. The oldest two (44, 35 views) are also the ones with the most time to gather views, so ages differ too much to rank any title style.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "short",
-      "lesson": "Keep Shorts factual and specific, and mix long-title and own-title styles without treating either as proven. A Short must stay accurate and sourced and must not promise what the long video does not deliver.",
-      "evidence": "Long-title Shorts: 12, 9, 15, 18, 13 views. Own-title Shorts range from 0 to 47 (47, 28, 12, 10, 14, 3, 2, 1, 0, 2, 3). The best two are own-title but share one topic, so title and topic cannot be separated.",
+      "lesson": "Keep Shorts factual and specific, and keep mixing long-title and own-title styles without treating either as proven. A Short must stay accurate and sourced and must not promise what the long video does not deliver.",
+      "evidence": "Long-title Shorts median 13 views (n=7); own-title median 7.5 (n=10) but with a range of 0 to 51. The three best own-title Shorts (51, 28, 24) are tied to the Isaac and XPeng topics.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "topic",
-      "lesson": "Do not change topic choice yet. Keep covering vehicles, chips and robots evenly. Treat the robot Shorts versus weak robot long video gap as something to watch, not a rule.",
-      "evidence": "Robot Shorts 15, 47, 28 against long video 14 views and 7.7% retention (earlier robot long video 4.57%). Vehicle long videos 39, 33, 18, 26 views but older. Chips long videos 17 and 6, robots/other long videos 14 and 5.",
+      "lesson": "Do not change topic choice yet. Keep covering vehicles, chips and robots evenly. Treat the 'robot/chip Shorts beat their long video' gap as something to watch, not a rule.",
+      "evidence": "Isaac Shorts 51 and 28 vs long video 15 (7.7% retention); XPeng Shorts 23 and 24 vs long 10. Vehicle long videos 44, 35, 20, 26 views but older. The chips and LLM topics are 1 to 2 days old.",
       "confidence": "low",
       "status": "kept"
     }
   ],
-  "experiment": "In the next long video, make the title, thumbnail text and the first sentence of the script about the same single claim, and state that claim's source in the first 15 seconds. Then compare its early retention with the Zoox (17.6%) and GR00T (7.7%) videos, remembering that one video is only a hint.",
-  "summary": "The channel now has 24 uploads (8 long videos, 16 Shorts) and about 346 views, so it just clears the 300-view and 8-video minimums. Per-video numbers are still tiny (0 to 47 views) and the ages run from 0.4 to 7.7 days, so any comparison is a weak hint and every lesson stays at low confidence. Since the last report the channel added the XPeng long video and two XPeng Shorts, the RoboTrack long video and its Shorts, and more Shorts for the Uber and Isaac topics. There are 1 subscriber and no measurable subscriber gains. The advice remains to keep the format steady, keep sourcing strict, and collect more data."
+  "experiment": "In the next long video, make the first spoken sentence give the direct answer to the title's question and name the source of the key number in that same sentence, with the thumbnail text repeating the same claim. Then compare its 30-second-plus retention against the 17.6% (Zoox) and 7.7% (GR00T) videos once at least 3 days of data exist.",
+  "summary": "The channel has 417 views, 1 subscriber and 27 uploads (9 long videos, 18 Shorts) since 19 Nov. That is just over the 300-view / 8-video minimum, but the numbers are still tiny: each video has 0 to 51 views and no video has gained a subscriber. The most recent uploads (the AMD long video and its Shorts, the XPeng Shorts) are too young to judge. The only visible pattern is that a few Shorts (NVIDIA Isaac 51, GR00T-Dreams 28, XPeng 23 and 24 views) beat their long videos, but those cases overlap with topic and age. Keep the format steady, keep accuracy and sourcing as the priority, and collect more data before changing anything."
 }
