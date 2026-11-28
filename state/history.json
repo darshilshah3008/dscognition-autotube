@@ -384,12 +384,14 @@
         {
           "reel": "1133243276347947",
           "at": 1795833000,
-          "link": "https://youtu.be/uufLqdRp2rI"
+          "link": "https://youtu.be/uufLqdRp2rI",
+          "commented": true
         },
         {
           "reel": "1683614626448271",
           "at": 1795849200,
-          "link": "https://youtu.be/uufLqdRp2rI"
+          "link": "https://youtu.be/uufLqdRp2rI",
+          "commented": true
         }
       ],
       "category": "defence",
@@ -412,6 +414,52 @@
         "Make the thumbnail text match the specific item. One text is reused across every item in a story, including a Nag Short under 'BAGHEERA DOUBLE TAP', a Chandrayaan-3 Short under 'ISRO NUCLEAR?' and an IN-SPACe/GSAT-9 Short under 'BELLATRIX VS FRANCE'. Keep it factual and do not credit it for any result."
       ],
       "experiment": "In the next long video, state the sourced India-stake fact in the first sentence and delay any statistic or background until after about 20 seconds. Then compare its average view duration and percentage with NASA LR-1 (11 s, 4.93%). Change nothing else about the format, and treat the result as one data point."
+    },
+    {
+      "date": "2026-11-28_1116",
+      "topic": "ISRO invites Indian industry to build a human spaceflight analog simulation facility (EOI issued 26 Nov 2026 by the Bengaluru-based HSFC)",
+      "kind": "news",
+      "youtube": {
+        "hi": "sUwolXHWsv4",
+        "hi_short": "Zy2MwiAmS7M",
+        "hi_short2": "WTykukaROuU",
+        "hi_short3": "Xth2RuI48Sg"
+      },
+      "instagram": {
+        "hi": "18120346919001429"
+      },
+      "facebook_scheduled": [
+        {
+          "reel": "2379890432826368",
+          "at": 1795919400,
+          "link": "https://youtu.be/sUwolXHWsv4"
+        },
+        {
+          "reel": "1691411162333320",
+          "at": 1795935600,
+          "link": "https://youtu.be/sUwolXHWsv4"
+        }
+      ],
+      "category": "space",
+      "title": "Mission ANTARIKSH: China के पास water tank है, India के पास?",
+      "series": "isro",
+      "series_done": true,
+      "thumbnail_text": "ISRO BEHIND?",
+      "thumb_queries": [
+        "Gaganyaan crew module",
+        "ISRO Bengaluru",
+        "Human Space Flight Centre ISRO"
+      ],
+      "hook": "India wants Indian firms to run an astronaut analog for two years. The Hindu reports the Expression of Interest is dated 26 November 2026. India has started, not finished. Why does that matter?",
+      "lessons_applied": [
+        "Keep the core format: a sourced, attributed fact, then the 'where does India stand' comparison. Name the source (ThePrint, the company, idrw, the IAF) or say 'reportedly' or 'claimed' for anything unconfirmed. Do not trade accuracy for reach, including for the BrahMos '$375-million Manila deal' and the 290 km figure: say who reported them and whether they are confirmed.",
+        "Keep choosing timely stories with a clear India stake. Do not treat any one angle (weapons control, space race, shipbuilding) as the winner, and do not chase the big three's themes with weaker facts. For every story, record in the script file the lead Short's publish time, its first sentence and its thumbnail text, so the drop after 22 Nov can be examined.",
+        "Keep one lead Short beside each long video. Add a follow-up only if it carries a new sourced fact, capped at one or two per story, and choose it after 48 hours, not on day one. Judge long videos by retention, not raw views.",
+        "Open each long video with the one sourced fact and India stake that the title promises, within the first 15 to 20 seconds, before any statistic or background. Review the NASA LR-1 and Voyager openings first. Use 'stay to the end' only if the video delivers it, and confirm that the 2028 claim behind 'ISRO 2028?' is sourced.",
+        "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure (Rs 2.7 Lakh Crore, 175-200 ships by 2035, Safran's '200 a year', 290 km), say in the video where it comes from and whether it is reported or a stated target.",
+        "Make the thumbnail text match the specific item. One text is reused across every item in a story, including a Nag Short under 'BAGHEERA DOUBLE TAP', a Chandrayaan-3 Short under 'ISRO NUCLEAR?' and an IN-SPACe/GSAT-9 Short under 'BELLATRIX VS FRANCE'. Keep it factual and do not credit it for any result."
+      ],
+      "experiment": "For the next story, make the first spoken sentence of the lead Short state the sourced fact and the India stake in one line, with the source named in the voiceover. Change nothing else about the format. Log the first sentence, publish time and thumbnail text, and read the Short at 48 hours. Then compare it with Rafale, Gaganyaan and corvette (over 1,000 views) and with Mercury and Bagheera (about 130)."
     }
   ],
   "used_urls": [
@@ -426,7 +474,8 @@
     "https://theprint.in/defence/one-missile-to-break-a-tanks-shield-another-to-strike-adani-defence-demonstrates-bagheera-at1/3105312/",
     "https://www.nasa.gov/directorates/rtmd/nasa-seeks-partners-to-design-first-nuclear-reactor-for-the-moon/",
     "https://www.thehindu.com/business/Industry/indian-space-companies-sign-largest-of-its-kind-deal-on-satellite-systems/article71739125.ece",
-    "https://theprint.in/defence/philippines-deploys-indias-brahmos-missiles-in-military-exercise-amid-china-taiwan-tensions/3109986/"
+    "https://theprint.in/defence/philippines-deploys-indias-brahmos-missiles-in-military-exercise-amid-china-taiwan-tensions/3109986/",
+    "https://www.thehindu.com/sci-tech/science/isro-invites-indian-industry-to-develop-human-space-flight-analog-simulation-facility/article71751015.ece"
   ],
   "used_evergreen": []
 }
