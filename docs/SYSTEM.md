@@ -68,7 +68,14 @@ hand at another time of day) publishes at once. GitHub's scheduler can start lat
 
 **What is measured each day**, for every video and Short: views, views per day, likes, number of comments, and
 the text of viewers' comments. When the YouTube login has the analytics permission it also reads average view
-duration, the percentage of the video watched, and subscribers gained.
+duration, the percentage of the video watched, subscribers gained, and (since 29 November 2026) where each
+item's views came from (Shorts feed, home page, suggested, search) plus the channel's daily Shorts-feed views.
+If the five newest Shorts that are a day old or more all have under 20 views while an older Short once passed
+100, the report opens with a "SHORTS FEED STOPPED" warning and the lessons must answer it.
+
+**One Short per story** (`video.shorts_per_video: 1`, both channels, since 29 November 2026). Three Shorts re-cut
+from the same video meant four uploads a day; from 24 November the Shorts feed stopped testing new Shorts. The
+Short now has its own title (subject and number) instead of repeating the full video's title.
 
 **What is written**, all in the `state/` folder:
 

@@ -63,6 +63,43 @@ def _retention(creds, channel_id: str, ids: list[str]) -> dict:
     return {}
 
 
+SOURCE_NAMES = {"SHORTS": "Shorts feed", "SUBSCRIBER": "Browse/home", "YT_OTHER_PAGE": "Other YouTube",
+                "RELATED_VIDEO": "Suggested", "YT_SEARCH": "Search", "YT_CHANNEL": "Channel page",
+                "EXT_URL": "External", "NO_LINK_OTHER": "Direct/unknown", "NOTIFICATION": "Notifications",
+                "PLAYLIST": "Playlists", "END_SCREEN": "End screen", "ANNOTATION": "Cards"}
+
+
+def _traffic(creds, channel_id: str, ids: list[str]) -> tuple[dict, list]:
+    """Where views come from, which the analysis could not see before 29 Nov 2026 (it then missed that the Shorts
+    feed had stopped showing new Shorts). Returns ({video_id: {source: views}} for up to 30 recent items,
+    [{day, shorts_feed, other}] for the last 21 days). Needs the analytics permission; returns empties without it."""
+    per_video, daily = {}, []
+    try:
+        ya = build("youtubeAnalytics", "v2", credentials=creds, cache_discovery=False)
+        end = datetime.now(timezone.utc).date()
+        for vid in ids[-30:]:
+            try:
+                resp = ya.reports().query(ids=f"channel=={channel_id}", startDate=str(end - timedelta(days=90)),
+                                          endDate=str(end), metrics="views", dimensions="insightTrafficSourceType",
+                                          filters=f"video=={vid}").execute()
+                per_video[vid] = {SOURCE_NAMES.get(r[0], r[0]): int(r[1]) for r in resp.get("rows", [])}
+            except HttpError:
+                continue
+        resp = ya.reports().query(ids=f"channel=={channel_id}", startDate=str(end - timedelta(days=21)),
+                                  endDate=str(end), metrics="views", dimensions="day,insightTrafficSourceType",
+                                  sort="day").execute()
+        days: dict[str, dict] = {}
+        for day, src, views in resp.get("rows", []):
+            d = days.setdefault(day, {"day": day, "shorts_feed": 0, "other": 0})
+            d["shorts_feed" if src == "SHORTS" else "other"] += int(views)
+        daily = list(days.values())
+    except HttpError as e:
+        log.info("traffic sources not available: %s", e.resp.status)
+    except Exception as e:  # noqa: BLE001
+        log.info("traffic sources not available: %s", e)
+    return per_video, daily
+
+
 def collect(hist: dict) -> dict:
     """Current numbers for every video the pipeline has published, plus viewers' comments."""
     yt = youtube.service()
@@ -78,6 +115,7 @@ def collect(hist: dict) -> dict:
         resp = yt.videos().list(part="statistics,contentDetails,snippet", id=",".join(ids[i:i + 50])).execute()
         stats.update({it["id"]: it for it in resp.get("items", [])})
     ret = _retention(youtube.credentials(), me["id"], ids) if ids else {}
+    sources, daily_sources = _traffic(youtube.credentials(), me["id"], ids) if ids else ({}, [])
     now = datetime.now(timezone.utc)
     rows = []
     for v, key, vid in entries:
@@ -96,7 +134,8 @@ def collect(hist: dict) -> dict:
             "views": views, "views_per_day": round(views / max(age, 1.0), 1),
             "likes": int(it["statistics"].get("likeCount", 0)), "comments": int(it["statistics"].get("commentCount", 0)),
             "avg_view_s": r.get("averageViewDuration", ""), "avg_view_pct": r.get("averageViewPercentage", ""),
-            "subs_gained": r.get("subscribersGained", ""), "topic": v.get("topic", ""), "hook": v.get("hook", "")})
+            "subs_gained": r.get("subscribersGained", ""), "topic": v.get("topic", ""), "hook": v.get("hook", ""),
+            "sources": sources.get(vid, {})})
     comments = []
     for row in [r for r in rows if r["comments"]][-8:]:
         try:
@@ -111,7 +150,21 @@ def collect(hist: dict) -> dict:
             pass
     return {"date": now.strftime("%Y-%m-%d"), "subscribers": int(me["statistics"].get("subscriberCount", 0)),
             "channel_views": int(me["statistics"].get("viewCount", 0)), "videos": rows, "comments": comments[:40],
-            "has_retention": bool(ret)}
+            "has_retention": bool(ret), "daily_sources": daily_sources, "shorts_feed_alert": feed_alert(rows)}
+
+
+def feed_alert(rows: list[dict]) -> str:
+    """A plain warning when the Shorts feed has stopped showing the channel's new Shorts: the 5 newest Shorts that
+    are at least a day old all have under 20 views, while an older one reached 100+. This is what happened from
+    24 Nov 2026, and the analysis, which had no traffic data, called it "cause unknown" for five days."""
+    shorts = sorted((r for r in rows if r["kind"] == "short" and r["age_days"] >= 1), key=lambda r: r["age_days"])
+    recent, older = shorts[:5], shorts[5:]
+    older_best = max([r["views"] for r in older] or [0])
+    if len(recent) == 5 and older_best >= 100 and all(r["views"] < 20 for r in recent):
+        return (f"SHORTS FEED STOPPED: the {len(recent)} newest Shorts (1 day old or more) have "
+                f"{', '.join(str(r['views']) for r in recent)} views, while an older Short reached {older_best}. "
+                "The feed is not testing new Shorts; check the traffic sources in YouTube Studio.")
+    return ""
 
 
 def _save_metrics(data: dict) -> None:
@@ -148,7 +201,16 @@ def analyse(cfg: dict, data: dict, prev: dict) -> dict:
         "guess them. views_per_day for a video younger than a day is not comparable with older ones. The "
         "'comments' list holds viewers' comments only: the channel's own automatic first comment is counted in "
         "a video's comment number but left out of the list, so a comment with no text here is the channel's "
-        "own. thumbnail_text and hook are empty for videos published before 18 Nov 2026.\n\n"
+        "own. thumbnail_text and hook are empty for videos published before 18 Nov 2026.\n"
+        "'sources' on each row is that item's views by traffic source (Shorts feed, Browse/home, Suggested, "
+        "Search...); 'daily_sources' is the channel's daily views from the Shorts feed against everything else. "
+        "Both are empty when the analytics permission is missing. Use them to say WHERE views were gained or "
+        "lost: a Short with few views and no Shorts-feed views was not shown by the feed, which is a distribution "
+        "problem, not a script problem.\n"
+        "If 'shorts_feed_alert' is not empty, the summary must open with it, and at least one lesson must address "
+        "it with a concrete change (fewer and more distinct Shorts, a different first sentence, a different "
+        "subject), never 'keep the format steady'. Once the channel is past 300 views and 8 videos, 'the cause is "
+        "unknown, keep steady' is acceptable only if the traffic data really cannot locate the change.\n\n"
         "Return JSON:\n"
         '{"summary": "3-5 plain sentences: what happened since yesterday and what it means",\n'
         ' "yesterday": "one or two sentences on the most recent video and Short specifically",\n'
@@ -171,8 +233,14 @@ def analyse(cfg: dict, data: dict, prev: dict) -> dict:
 def _markdown(data: dict, rep: dict) -> str:
     L = [f"# Daily analysis: {data['date']}", "",
          f"Subscribers: {data['subscribers']} | Channel views: {data['channel_views']} | "
-         f"Retention data: {'yes' if data['has_retention'] else 'not available (analytics permission missing)'}", "",
-         "## Summary", rep.get("summary", ""), "", "## Yesterday's video", rep.get("yesterday", ""), "",
+         f"Retention data: {'yes' if data['has_retention'] else 'not available (analytics permission missing)'}", ""]
+    if data.get("shorts_feed_alert"):
+        L += [f"> ⚠️ {data['shorts_feed_alert']}", ""]
+    L += ["## Summary", rep.get("summary", ""), "", "## Yesterday's video", rep.get("yesterday", ""), ""]
+    if data.get("daily_sources"):
+        L += ["## Daily views by source", "", "| Day | Shorts feed | Everything else |", "|---|---|---|"]
+        L += [f"| {d['day']} | {d['shorts_feed']} | {d['other']} |" for d in data["daily_sources"][-14:]] + [""]
+    L += [
          "## Numbers", "", "| Published | Type | Category | Title | Views | /day | Likes | Comments | Avg view |",
          "|---|---|---|---|---|---|---|---|---|"]
     for r in data["videos"]:

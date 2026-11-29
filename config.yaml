@@ -141,7 +141,11 @@ video:
                                    # missile and the words fill the frame, as on the big Hindi defence channels
   presenter_intro: false           # prepend a clip from assets/presenter/*.mp4 (rotates daily; skipped if folder is empty)
   shorts: true                     # also upload a vertical Short made from the cold open, linking to the full video
-  shorts_per_video: 3              # the cold open plus one per question; extras are scheduled for the next day (08:00, 12:30 IST)
+  # ONE Short per story (29 Nov 2026). With 3 per story the channel put out 4 uploads a day, all re-cut from the same
+  # video in the same voice; from 24 Nov the Shorts feed stopped testing new Shorts (every Short 0-9 views, against
+  # 130-1,200 for the lead Shorts of 19-23 Nov) and follow-up Shorts had mostly drawn 0-170 views even before that.
+  # The daily analysis recommended one lead Short on 28 Nov. Raise only after new Shorts reach the feed again.
+  shorts_per_video: 1
   footage: true                    # cut real NASA / Wikimedia Commons video into the segments and Shorts
   max_clips: 5                     # source clips per video (each gives up to two 9-second pieces)
   music_file: assets/music.mp3     # optional; used only if the file exists (royalty-free only!)

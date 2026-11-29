@@ -128,6 +128,15 @@ def thumbnail_photo(script: dict, images: list[list[dict]]) -> dict | None:
 SHORT_TITLES: dict[str, str] = {}   # Short file -> its own title (known name + number), written with the loop
 
 
+def short_title(meta: dict) -> str:
+    """The lead Short's title: its own (written with its voice-over), so the Short and the full video released at
+    the same minute are not two uploads with one title. Falls back to the video's title."""
+    own = (meta.get("short_title") or "").strip()
+    if not own or own.casefold() == (meta.get("title") or "").strip().casefold():
+        own = meta["title"]
+    return own[:90] + " #Shorts"
+
+
 def make_short(cfg, lang_cfg, seg, imgs, mp3, dur, cues, hook, more, wd: Path, name: str, clips, fake_tts):
     """A Short that loops: its own 20-35 second voice-over, written from this segment only, whose last sentence
     runs back into its first, with almost no silence at the end. If anything in that fails, or the segment is
@@ -243,6 +252,8 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
                                                  else None),
             "duration_s": round(t, 1), "presenter": presenter.name if presenter else None}
     meta["short"] = str(short) if short else None
+    # the lead Short's own title (subject + number, written with its loop voice-over); "" when the loop was not used
+    meta["short_title"] = SHORT_TITLES.get(str(short), "") if short else ""
     meta["shorts_extra"] = extra_shorts
     meta["chapter_times"] = [c[0] for c in chapters]
     # English audio track + English subtitles for the same video (attached as a second language on YouTube)
@@ -597,7 +608,7 @@ def main():
                 try:  # the Short goes up after the main video so it can link to it; it never blocks the run
                     link = f"https://youtu.be/{uploads[lc['code']]}"
                     full = "पूरा वीडियो" if lc["code"] == "hi" else "Full video"
-                    smeta = {"title": meta["title"][:90] + " #Shorts", "tags": short_tags(cfg, meta["tags"]),
+                    smeta = {"title": short_title(meta), "tags": short_tags(cfg, meta["tags"]),
                              "description": f"{full}: {link}\n\n{sc.get('description_intro', '')}\n\n"
                                             f"{full}: {link}\n{hashtag_line(cfg, sc, short=True)}"}
                     uploads[lc["code"] + "_short"] = youtube.upload(cfg, Path(meta["short"]), None, None, smeta,
