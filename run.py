@@ -137,7 +137,8 @@ def short_title(meta: dict) -> str:
     return own[:90] + " #Shorts"
 
 
-def make_short(cfg, lang_cfg, seg, imgs, mp3, dur, cues, hook, more, wd: Path, name: str, clips, fake_tts):
+def make_short(cfg, lang_cfg, seg, imgs, mp3, dur, cues, hook, more, wd: Path, name: str, clips, fake_tts,
+               host: Path | None = None):
     """A Short that loops: its own 20-35 second voice-over, written from this segment only, whose last sentence
     runs back into its first, with almost no silence at the end. If anything in that fails, or the segment is
     already the right length and the loop cannot be made, the segment's own audio is used as before (12-58 s)."""
@@ -154,7 +155,8 @@ def make_short(cfg, lang_cfg, seg, imgs, mp3, dur, cues, hook, more, wd: Path, n
             if lo - 4 <= ldur <= hi + 6:
                 out = render.short({**seg, "narration": text}, imgs, lmp3, ldur,
                                    [c for cue in lcues for c in tts.split_cue(cue)], hook, cfg["channel"]["name"],
-                                   more, wd, name=name, shot_len=shot_len, clips=clips, tail=0.1, fill=fill)
+                                   more, wd, name=name, shot_len=shot_len, clips=clips, tail=0.1, fill=fill,
+                                   host=host)
                 log.info("[%s] looping %s rendered (%.0fs): %s ... %s", lang, name, ldur, text[:50], text[-40:])
                 SHORT_TITLES[str(out)] = getattr(text, "title", "")
                 return out
@@ -165,7 +167,7 @@ def make_short(cfg, lang_cfg, seg, imgs, mp3, dur, cues, hook, more, wd: Path, n
     if not 12 <= dur <= 58:
         raise ValueError(f"segment is {dur:.0f}s, outside the 12-58 s a Short allows")
     out = render.short(seg, imgs, mp3, dur, cues, hook, cfg["channel"]["name"], more, wd, name=name,
-                       shot_len=shot_len, clips=clips, fill=fill)
+                       shot_len=shot_len, clips=clips, fill=fill, host=host)
     log.info("[%s] %s rendered from the segment (%.0fs)", lang, name, dur)
     return out
 
@@ -181,6 +183,12 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     # segment, never before it: the first 30 seconds must deliver what the title and thumbnail promised.
     clips = render.presenter_clips() if cfg["video"].get("presenter_intro", True) else []
     presenter = clips[datetime.now(timezone.utc).toordinal() % len(clips)] if clips else None
+    # the presenter's face opens every Short (video.short_host): the photo whose expression fits the story's emotion
+    host = None
+    if cfg["video"].get("short_host", True) and cfg["video"].get("presenter_thumbnail", True):
+        emo = script.get("thumbnail_emotion") or render.guess_emotion(script.get("thumbnail_text") or "")
+        host = render.pick_cutout(render.presenter_cutouts(), emo, datetime.now(timezone.utc).toordinal())
+        log.info("[%s] Short opens with presenter photo %s (%s)", lang, host.name if host else None, emo)
     part_word = cfg["channel"].get("part_word") or ("सवाल" if lang == "hi" else "Question")
     n_parts = max([int(s.get("part") or 0) for s in script["segments"]] + [0])
     for i, seg in enumerate(script["segments"]):
@@ -206,7 +214,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
                 more = ("पूरा वीडियो चैनल पर देखें\nSubscribe करें · रोज़ शाम 6:30" if lang == "hi" else
                         "Full video on the channel\nSubscribe · new video every day")
                 short = make_short(cfg, lang_cfg, seg, images[0], mp3, dur, small, script["thumbnail_text"], more,
-                                   wd, "short", CLIPS[0] if CLIPS else None, fake_tts)
+                                   wd, "short", CLIPS[0] if CLIPS else None, fake_tts, host=host)
             except Exception as e:
                 log.warning("[%s] short skipped: %s", lang, e)
         # one more Short per question (the first segment of each part), until shorts_per_video is reached
@@ -217,7 +225,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
                     more = ("पूरा वीडियो चैनल पर देखें\nSubscribe करें · रोज़ शाम 6:30" if lang == "hi" else
                         "Full video on the channel\nSubscribe · new video every day")
                     sp = make_short(cfg, lang_cfg, seg, images[i], mp3, dur, small, seg["heading"], more, wd,
-                                    f"short_q{pn}", CLIPS[i] if i < len(CLIPS) else None, fake_tts)
+                                    f"short_q{pn}", CLIPS[i] if i < len(CLIPS) else None, fake_tts, host=host)
                     extra_shorts.append({"path": str(sp), "heading": seg["heading"], "part": pn,
                                          "title": SHORT_TITLES.get(str(sp), "")})
                 except Exception as e:

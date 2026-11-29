@@ -227,8 +227,11 @@ def render_segment(i: int, seg: dict, imgs: list[dict], audio: Path, dur: float,
 
 def short(seg: dict, imgs: list[dict], audio: Path, dur: float, cues: list[dict] | None, hook: str,
           channel: str, more: str, workdir: Path, shot_len: float = 5.0, name: str = "short",
-          clips: list[dict] | None = None, tail: float = 0.6, fill: bool = False) -> Path:
-    """tail: silence after the voice. A looping Short uses almost none, so the end runs straight into the start.
+          clips: list[dict] | None = None, tail: float = 0.6, fill: bool = False, host: Path | None = None,
+          host_seconds: float = 2.6) -> Path:
+    """host: a presenter cut-out (assets/presenter/*.png) shown large at the bottom right for the first
+    host_seconds, under the captions, so a face is on screen in the second the viewer decides to stay.
+    tail: silence after the voice. A looping Short uses almost none, so the end runs straight into the start.
     fill: footage and photos cover the whole vertical frame (lightly darkened so the text stays readable) with a
     stronger zoom, instead of sitting in a band across the middle; more of the screen moves in the first second.
     Vertical 1080x1920 Short made from the cold-open segment: blurred fill, the photo in the middle with a
@@ -352,6 +355,18 @@ def short(seg: dict, imgs: list[dict], audio: Path, dur: float, cues: list[dict]
             inputs = ["-loop", "1", "-framerate", "30", "-i", str(bg_p)]
             vf = f"[0:v]zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={SW}x{SH}:fps=30[v0]"
         n = 0
+        if host and k == 0 and host_seconds > 0:
+            try:   # the presenter's face pops in for the first seconds, drawn before (under) the captions
+                hl = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+                st = _sticker(Image.open(host).convert("RGBA"), 660, 9)
+                hl.alpha_composite(st, (SW - st.width + 40, 1540 - st.height))
+                fp = workdir / f"sov_{k}_host.png"
+                hl.save(fp)
+                inputs += ["-loop", "1", "-framerate", "30", "-i", str(fp)]
+                vf += f";[v{n}][{n + 1}:v]overlay=0:0:enable='lt(t,{min(host_seconds, s1 - s0):.3f})'[v{n + 1}]"
+                n += 1
+            except Exception as e:  # noqa: BLE001  the face is a bonus; never cost the Short
+                log.warning("short host face skipped: %s", e)
         for (a, b, text) in spans:
             a2, b2 = max(a, s0), min(b, s1)
             if b2 - a2 < 0.04:

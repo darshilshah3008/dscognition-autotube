@@ -130,11 +130,13 @@ models:
   max_web_searches: 8
 
 video:
-  min_words: 280                   # below this (after fact-check) the video is NOT published
-  target_words: 440                # about 3.5 minutes in Hindi (videos at 580 ran 5.5-8 min and were watched for
-                                   # 22-105 s); raise again once average view passes 40%
+  min_words: 250                   # below this (after fact-check) the video is NOT published
+  target_words: 360                # 29 Nov 2026: 440 words ran 3:51-5:09 and viewers stayed 0:41-1:18 whatever the
+                                   # length (17-25% watched); about 3 minutes lifts the share watched, which is what
+                                   # suggested and browse traffic reward. Raise again once average view passes 40%
   segments: "6-7"                  # cold open, 3 questions (Q3 may be one segment), recap
-  segment_words: "45-70"
+  segment_words: "40-60"
+  short_host: true                 # the presenter's photo (matching the story's emotion) opens every Short for 2.6 s
   max_unsupported_ratio: 0.15      # abort if >15% of sentences fail fact-check
   burn_captions: true
   thumbnail_presenter_scale: 0.72  # face size on the thumbnail (1.0 = old size). Smaller, so the aircraft, ship or

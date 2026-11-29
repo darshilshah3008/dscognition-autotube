@@ -116,8 +116,9 @@ models:
   max_web_searches: 8
 
 video:
-  min_words: 330                   # below this (after fact-check) the video is NOT published
-  target_words: 520                # about 3.5 minutes; raise again once average view passes 40%
+  min_words: 290                   # below this (after fact-check) the video is NOT published
+  target_words: 440                # 29 Nov 2026: 520 words ran 3:08-4:01, watched for about 1:04 (31%); about 3
+                                   # minutes lifts the share watched. Raise again once average view passes 40%
   max_unsupported_ratio: 0.15
   burn_captions: true
   presenter_intro: false

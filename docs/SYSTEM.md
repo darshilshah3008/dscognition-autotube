@@ -73,6 +73,10 @@ item's views came from (Shorts feed, home page, suggested, search) plus the chan
 If the five newest Shorts that are a day old or more all have under 20 views while an older Short once passed
 100, the report opens with a "SHORTS FEED STOPPED" warning and the lessons must answer it.
 
+**Face first in every Short** (`video.short_host`, since 29 November 2026). The presenter photo whose expression fits the story's emotion pops in large at the bottom right for the first 2.6 seconds of the Short, under the captions: viewers decide in about a second whether to keep watching, and the same face on Shorts and thumbnails makes the channel recognisable. Edge Cognition shows no face.
+
+**Shorter full videos** (29 November 2026): DS Cognition Hub 360 words (was 440, which ran 3:51-5:09 while viewers stayed 0:41-1:18 whatever the length), Edge Cognition 440 (was 520). A larger share watched is what home-page and suggested traffic reward.
+
 **One Short per story** (`video.shorts_per_video: 1`, both channels, since 29 November 2026). Three Shorts re-cut
 from the same video meant four uploads a day; from 24 November the Shorts feed stopped testing new Shorts. The
 Short now has its own title (subject and number) instead of repeating the full video's title.
