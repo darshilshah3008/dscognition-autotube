@@ -62,11 +62,18 @@ def main() -> int:
     token = os.environ.get("HF_TOKEN") or None
     client, space = None, None
     for sp in SPACES:
-        try:
-            client, space = Client(sp, hf_token=token), sp
+        for kw in (("token",), ("hf_token",)) if token else ((),):
+            try:   # gradio_client 2.x calls it token, 1.x hf_token
+                client = Client(sp, **({kw[0]: token} if kw else {}))
+                space = sp
+                break
+            except TypeError:
+                continue
+            except Exception as e:  # noqa: BLE001
+                print(f"space {sp} not available: {e}")
+                break
+        if client:
             break
-        except Exception as e:  # noqa: BLE001
-            print(f"space {sp} not available: {e}")
     if not client:
         print("no image-editing space reachable")
         return 1
@@ -78,8 +85,14 @@ def main() -> int:
         for expr in wanted:
             name = f"{src.stem}__{expr}"
             try:
-                res = client.predict(input_image=handle_file(str(base)), prompt=PROMPTS[expr], seed=a.seed,
-                                     randomize_seed=False, guidance_scale=2.5, steps=28, api_name="/infer")
+                try:
+                    res = client.predict(input_image=handle_file(str(base)), prompt=PROMPTS[expr], seed=a.seed,
+                                         randomize_seed=False, guidance_scale=2.5, steps=28, api_name="/infer")
+                except (TypeError, ValueError) as e:
+                    if not done and not failed:
+                        print("call failed, the space's interface is:")
+                        client.view_api()
+                    raise e
                 img = res[0] if isinstance(res, (list, tuple)) else res
                 path = img.get("path") if isinstance(img, dict) else img
                 dst = out / f"{name}.png"

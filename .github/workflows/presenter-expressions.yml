@@ -36,7 +36,7 @@ jobs:
       - name: Put the results on the expressions-preview branch
         if: always()
         run: |
-          [ -d out/expressions ] || exit 0
+          [ -n "$(ls -A out/expressions 2>/dev/null)" ] || { echo 'nothing made'; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan expressions-preview
