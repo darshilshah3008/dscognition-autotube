@@ -143,9 +143,8 @@ GitHub, including on a phone, without downloading anything.
 
 - `assets/presenter/*.mp4`: welcome clips, one per outfit. One is used per day in rotation. At present there is
   one clip (suit), trimmed to the first sentence.
-- `assets/presenter/*.png`: cut-outs of the presenter for thumbnails. Nine exist, all real: the suit photo and,
-  since 29 November 2026, eight frames of the founder presenting on camera (orange kurta and green shirt) taken
-  from the channel's two 2019 videos. Adding real photos in other clothes and expressions adds them to the rotation.
+- `assets/presenter/*.png`: cut-outs of the presenter for thumbnails. Three exist, all real and recent (29 November
+  2026): the suit photo, a beach photo and a jacket photo, rotated by day. Adding real photos in other clothes and expressions adds them to the rotation.
 - The layout rotates through face right, left and centre, chest-up and close-up, with a slight tilt.
 - Each description states that the presenter is an AI avatar of the channel's founder.
 
