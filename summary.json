@@ -1,0 +1,14 @@
+{
+  "space": "black-forest-labs/FLUX.1-Kontext-Dev",
+  "done": [
+    "11_real_jacket_smile__serious",
+    "11_real_jacket_smile__surprised",
+    "11_real_jacket_smile__doubt"
+  ],
+  "failed": [
+    {
+      "name": "11_real_jacket_smile__point",
+      "error": "You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"
+    }
+  ]
+}
