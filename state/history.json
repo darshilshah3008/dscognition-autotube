@@ -432,12 +432,14 @@
         {
           "reel": "2379890432826368",
           "at": 1795919400,
-          "link": "https://youtu.be/sUwolXHWsv4"
+          "link": "https://youtu.be/sUwolXHWsv4",
+          "commented": true
         },
         {
           "reel": "1691411162333320",
           "at": 1795935600,
-          "link": "https://youtu.be/sUwolXHWsv4"
+          "link": "https://youtu.be/sUwolXHWsv4",
+          "commented": true
         }
       ],
       "category": "space",
@@ -460,6 +462,39 @@
         "Make the thumbnail text match the specific item. One text is reused across every item in a story, including a Nag Short under 'BAGHEERA DOUBLE TAP', a Chandrayaan-3 Short under 'ISRO NUCLEAR?' and an IN-SPACe/GSAT-9 Short under 'BELLATRIX VS FRANCE'. Keep it factual and do not credit it for any result."
       ],
       "experiment": "For the next story, make the first spoken sentence of the lead Short state the sourced fact and the India stake in one line, with the source named in the voiceover. Change nothing else about the format. Log the first sentence, publish time and thumbnail text, and read the Short at 48 hours. Then compare it with Rafale, Gaganyaan and corvette (over 1,000 views) and with Mercury and Bagheera (about 130)."
+    },
+    {
+      "date": "2026-11-29_1117",
+      "topic": "CDS Gen Anil Chauhan's successor Gen Subramani on China-backed Pakistan's space push and the 52-satellite surveillance programme: what it means for India",
+      "kind": "news",
+      "youtube": {
+        "hi": "_xU97ruwIAg",
+        "hi_short": "KMsVW1tVw-Y"
+      },
+      "instagram": {
+        "hi": "18104392178426079"
+      },
+      "category": "defence",
+      "title": "SBS-3: India China के 144 satellites MATCH क्यों नहीं करेगा?",
+      "series": "india_china",
+      "series_done": true,
+      "thumbnail_text": "SPY SATELLITE RACE",
+      "thumbnail_emotion": "rivalry",
+      "thumb_queries": [
+        "Cartosat satellite",
+        "ISRO PSLV launch",
+        "Chief of Defence Staff India"
+      ],
+      "hook": "India has begun a 52-satellite surveillance programme, says the CDS. Its goal: shorter gaps between passes over the borders, original target end-2029. But the CDS says India should not match China. So what should it build instead?",
+      "lessons_applied": [
+        "Change the Shorts pattern for the next three stories. Publish ONE lead Short per story, at the same time as the long video, and no follow-ups on day one. After 48 hours add at most one follow-up, and only if it has a new sourced fact and a different first sentence and subject from the lead. Open the lead Short with one specific claim and its India stake in the first sentence, and put a different thumbnail text on any follow-up.",
+        "Keep the core format: a sourced, attributed fact, then the 'where does India stand' comparison. Name the source (ThePrint, The Hindu, the company, idrw, the IAF) or say 'reportedly' or 'claimed' for anything unconfirmed. For BrahMos, say who reported the '$375-million Manila deal' and the 290 km figure and whether they are confirmed. Do not loosen sourcing to win back the Shorts feed.",
+        "Keep choosing timely stories with a clear India stake, and do not chase any one angle (weapons control, space race, shipbuilding). For each story, record in the script file the lead Short's publish time, its first sentence and its thumbnail text, so the feed drop after 23 Nov can be compared story by story.",
+        "Open each long video with the one sourced fact and India stake that the title promises, within 15 to 20 seconds, before any statistic or background. Review the Arka (7.7%) and Voyager (6.6%) openings first. Use 'stay to the end' only if the video delivers it, and confirm the 2028 claim behind 'ISRO 2028?' is sourced.",
+        "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure (Rs 2.7 Lakh Crore, 175-200 ships by 2035, Safran's '200 a year', 290 km), say in the video where it comes from and whether it is reported or a stated target.",
+        "Make the thumbnail text match the specific item. One text is reused across a whole story, including a Nag Short under 'BAGHEERA DOUBLE TAP', a Chandrayaan-3 Short under 'ISRO NUCLEAR?' and an IN-SPACe/GSAT-9 Short under 'BELLATRIX VS FRANCE'. Keep the text factual and do not credit it for any result."
+      ],
+      "experiment": "For the next story, publish one lead Short with the long video and nothing else for 48 hours. Give it a first sentence unlike the previous story's openings and a thumbnail text specific to that Short. Then check its Shorts-feed views in Studio against the 9-or-fewer views of the last 8 days."
     }
   ],
   "used_urls": [
@@ -475,7 +510,8 @@
     "https://www.nasa.gov/directorates/rtmd/nasa-seeks-partners-to-design-first-nuclear-reactor-for-the-moon/",
     "https://www.thehindu.com/business/Industry/indian-space-companies-sign-largest-of-its-kind-deal-on-satellite-systems/article71739125.ece",
     "https://theprint.in/defence/philippines-deploys-indias-brahmos-missiles-in-military-exercise-amid-china-taiwan-tensions/3109986/",
-    "https://www.thehindu.com/sci-tech/science/isro-invites-indian-industry-to-develop-human-space-flight-analog-simulation-facility/article71751015.ece"
+    "https://www.thehindu.com/sci-tech/science/isro-invites-indian-industry-to-develop-human-space-flight-analog-simulation-facility/article71751015.ece",
+    "https://theprint.in/defence/india-must-factor-in-china-backed-pakistan-space-push-52-satellite-surveillance-programme-has-begun-cds/3111637/"
   ],
   "used_evergreen": []
 }

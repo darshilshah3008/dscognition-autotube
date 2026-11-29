@@ -1,33 +1,33 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "lessons": [
     {
+      "applies_to": "short",
+      "lesson": "Change the Shorts pattern for the next three stories. Publish ONE lead Short per story, at the same time as the long video, and no follow-ups on day one. After 48 hours add at most one follow-up, and only if it has a new sourced fact and a different first sentence and subject from the lead. Open the lead Short with one specific claim and its India stake in the first sentence, and put a different thumbnail text on any follow-up.",
+      "evidence": "Shorts-feed views were 2,088 on 20 Nov and 9 on 24 Nov. Every Short since the 24 Nov NASA LR-1 Short has 9 views or fewer, against 3 Shorts at 1,000 or more earlier. 4 to 5 near-identical Shorts per story were posted throughout. The cause is not proven, so treat this as a test.",
+      "confidence": "low",
+      "status": "changed"
+    },
+    {
       "applies_to": "script",
-      "lesson": "Keep the core format: a sourced, attributed fact, then the 'where does India stand' comparison. Name the source (ThePrint, the company, idrw, the IAF) or say 'reportedly' or 'claimed' for anything unconfirmed. Do not trade accuracy for reach, including for the BrahMos '$375-million Manila deal' and the 290 km figure: say who reported them and whether they are confirmed.",
-      "evidence": "The same format produced views from 0 to 1,201 across 45 items, so the format alone does not explain the gap. Nothing in the data argues against sourcing.",
+      "lesson": "Keep the core format: a sourced, attributed fact, then the 'where does India stand' comparison. Name the source (ThePrint, The Hindu, the company, idrw, the IAF) or say 'reportedly' or 'claimed' for anything unconfirmed. For BrahMos, say who reported the '$375-million Manila deal' and the 290 km figure and whether they are confirmed. Do not loosen sourcing to win back the Shorts feed.",
+      "evidence": "Nothing in the data argues against sourcing. JWALA, which flagged 'idrw said claimed', has the best long-video retention at 33.2%. Reach varies from 0 to 1,201 under the same format.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "topic",
-      "lesson": "Keep choosing timely stories with a clear India stake. Do not treat any one angle (weapons control, space race, shipbuilding) as the winner, and do not chase the big three's themes with weaker facts. For every story, record in the script file the lead Short's publish time, its first sentence and its thumbnail text, so the drop after 22 Nov can be examined.",
-      "evidence": "Lead Shorts: Gaganyaan 1,201, Rafale 1,183, corvette 1,002, then Mercury 136, Bagheera 130, NASA LR-1 0, JWALA 5, Arka 2. Topic and publish time overlap across high and low results, so the cause is unknown.",
-      "confidence": "low",
-      "status": "kept"
-    },
-    {
-      "applies_to": "short",
-      "lesson": "Keep one lead Short beside each long video. Add a follow-up only if it carries a new sourced fact, capped at one or two per story, and choose it after 48 hours, not on day one. Judge long videos by retention, not raw views.",
-      "evidence": "Follow-ups mostly get 0 to 167 views (Bagheera 4 and 5, NASA 6 and 5, JWALA 9 and 2, Arka 2 and 1, BrahMos 2 and 8 so far). The exception is Rafale at 611 and 614. Long videos are about 10% of views (about 653 of 6,415).",
+      "lesson": "Keep choosing timely stories with a clear India stake, and do not chase any one angle (weapons control, space race, shipbuilding). For each story, record in the script file the lead Short's publish time, its first sentence and its thumbnail text, so the feed drop after 23 Nov can be compared story by story.",
+      "evidence": "The top three Shorts were Gaganyaan 1,201, Rafale 1,183 and corvette 1,002. The next leads were Mercury 136, Bagheera 131, NASA LR-1 0, JWALA 6 and Arka 3. Topic and timing overlap across both groups, and the traffic data shows the loss was in the feed, not in a topic.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "hook",
-      "lesson": "Open each long video with the one sourced fact and India stake that the title promises, within the first 15 to 20 seconds, before any statistic or background. Review the NASA LR-1 and Voyager openings first. Use 'stay to the end' only if the video delivers it, and confirm that the 2028 claim behind 'ISRO 2028?' is sourced.",
-      "evidence": "NASA LR-1 7.52% (17 s average) on 43 views and Voyager 6.57% (32 s) on 33 views, against Vulcan 25.29%, JWALA 36.86% and Rafale 23.46%. Length and topic differ, so the cause is not proven.",
+      "lesson": "Open each long video with the one sourced fact and India stake that the title promises, within 15 to 20 seconds, before any statistic or background. Review the Arka (7.7%) and Voyager (6.6%) openings first. Use 'stay to the end' only if the video delivers it, and confirm the 2028 claim behind 'ISRO 2028?' is sourced.",
+      "evidence": "Arka 7.71% (19 s average) and Voyager 6.57% (32 s) are the lowest, against JWALA 33.17%, Vulcan 25.29% and Rafale 23.46%. NASA LR-1 has risen to 18.52% (42 s), so it is no longer a concern. Length and topic differ, so the cause is not proven.",
       "confidence": "low",
-      "status": "kept"
+      "status": "changed"
     },
     {
       "applies_to": "title",
@@ -38,12 +38,12 @@
     },
     {
       "applies_to": "thumbnail",
-      "lesson": "Make the thumbnail text match the specific item. One text is reused across every item in a story, including a Nag Short under 'BAGHEERA DOUBLE TAP', a Chandrayaan-3 Short under 'ISRO NUCLEAR?' and an IN-SPACe/GSAT-9 Short under 'BELLATRIX VS FRANCE'. Keep it factual and do not credit it for any result.",
-      "evidence": "The same text appears on 4 to 5 items per story, with views from 0 to 1,201 under the same text, so the text alone does not explain results.",
+      "lesson": "Make the thumbnail text match the specific item. One text is reused across a whole story, including a Nag Short under 'BAGHEERA DOUBLE TAP', a Chandrayaan-3 Short under 'ISRO NUCLEAR?' and an IN-SPACe/GSAT-9 Short under 'BELLATRIX VS FRANCE'. Keep the text factual and do not credit it for any result.",
+      "evidence": "The same text appears on 4 to 5 items per story, with views from 0 to 1,201 under the same text.",
       "confidence": "low",
       "status": "kept"
     }
   ],
-  "experiment": "For the next story, make the first spoken sentence of the lead Short state the sourced fact and the India stake in one line, with the source named in the voiceover. Change nothing else about the format. Log the first sentence, publish time and thumbnail text, and read the Short at 48 hours. Then compare it with Rafale, Gaganyaan and corvette (over 1,000 views) and with Mercury and Bagheera (about 130).",
-  "summary": "The channel has 31 subscribers and the 45 items below total about 6,400 views. That clears the 300-view and 8-video minimums, but the picture is lopsided. Three Shorts from 19 to 21 Nov (Gaganyaan 1,201, Rafale 1,183, corvette 1,002) hold about 53% of all views. Since then the lead Shorts have fallen sharply: Mercury 136, Bagheera 130, NASA LR-1 0, JWALA 5, Arka 2. The BrahMos story is still too new to judge. The data cannot say why, and there are no viewer comments to help. Nothing since yesterday supports changing the format, so keep it steady, keep the sourcing, and keep logging each story's details."
+  "experiment": "For the next story, publish one lead Short with the long video and nothing else for 48 hours. Give it a first sentence unlike the previous story's openings and a thumbnail text specific to that Short. Then check its Shorts-feed views in Studio against the 9-or-fewer views of the last 8 days.",
+  "summary": "SHORTS FEED STOPPED: the 5 newest Shorts that are at least a day old have 8, 5, 2, 2 and 1 views, while the Gaganyaan Short reached 1,201. The channel-wide traffic data places the change between 23 and 24 Nov. Shorts-feed views were 2,088 on 20 Nov and 436 on 23 Nov, then 9, 12 and 1 on 24, 25 and 26 Nov. Views from everything else held at 47 to 104 a day over the same period, so this is a distribution problem for Shorts and not a collapse in the channel's audience. The channel is past 300 views (about 6,500 across the listed items) and 8 videos, so comparisons are possible but still rest on small counts. Three Shorts (Gaganyaan, Rafale and corvette) account for about 3,390 views, roughly half the total. Subscribers are 31, and only a handful were gained across about 5,800 Short views."
 }
