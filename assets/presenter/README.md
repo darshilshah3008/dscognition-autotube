@@ -21,5 +21,6 @@ thumbnail as the presenter. They rotate by date the same way as the clips.
 from the channel's first two videos (orange kurta: "Defence sector Opportunity Based on Policy", Nov 2019; green
 shirt: "Life Changing Video", Nov 2019), background removed, cropped to head and upper chest like the suit photo.
 They replaced five AI-recoloured copies of the suit photo. `10_real_beach_smile.png` is a recent photo (grey
-sweatshirt, smiling), the only one with a smile. Outfits alternate in name order, so consecutive days
+sweatshirt, smiling) and `11_real_jacket_smile.png` another recent one (dark jacket, smiling, a street lamp
+behind the hair removed). Outfits alternate in name order, so consecutive days
 differ. Add new real photos the same way: transparent background, face about 38% of the height, about 790x754.
