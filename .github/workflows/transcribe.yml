@@ -1,0 +1,37 @@
+name: Transcribe audio
+
+# Manual only. Prints what is said in an audio file of the repository (e.g. the founder's recorded voice lines in
+# assets/presenter/), so captions and scripts can match his exact words. Changes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      path:
+        description: "Audio file in the repository"
+        default: "assets/presenter/voice_intro.wav"
+
+permissions:
+  contents: read
+
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install faster-whisper
+      - name: Transcribe
+        run: |
+          python - <<'EOF'
+          from faster_whisper import WhisperModel
+          m = WhisperModel("medium", device="cpu", compute_type="int8")
+          for lang in (None, "hi", "en"):
+              segs, info = m.transcribe("${{ inputs.path }}", language=lang, beam_size=5, word_timestamps=True)
+              segs = list(segs)
+              print(f"=== language={lang or 'auto'} (detected {info.language}, p={info.language_probability:.2f})")
+              for s in segs:
+                  print(f"[{s.start:.2f}-{s.end:.2f}] {s.text.strip()}")
+                  print("   words: " + " | ".join(f"{w.word.strip()}@{w.start:.2f}-{w.end:.2f}" for w in (s.words or [])))
+          EOF
