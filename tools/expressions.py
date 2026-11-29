@@ -21,8 +21,12 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-KEEP = ("Keep exactly the same person: same face, same face shape, same skin tone, same hairstyle, same beard, "
-        "same clothes, same lighting and the same camera angle. Photorealistic photo, not a drawing.")
+KEEP = ("This must stay the same real person: keep his round face shape, full cheeks, jawline, eyes, eyebrows, nose, "
+        "skin tone and hairstyle exactly as they are. He is clean-shaven with only light stubble: do NOT add a beard "
+        "or a moustache and do not make the face thinner. Keep the same clothes, lighting and camera angle. "
+        "Photorealistic photo, not a drawing.")
+# 29 Nov 2026: a first run with "same beard" in this text gave him a full beard and a thinner face. Every result
+# must be checked against the original photo before use.
 PROMPTS = {
     "serious": "Change only his facial expression to serious and concerned: no smile, lips closed, a slight frown, "
                "eyes looking straight at the camera. " + KEEP,
