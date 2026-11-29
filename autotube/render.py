@@ -408,6 +408,18 @@ def presenter_clips() -> list[Path]:
     return sorted((ASSETS / "presenter").glob("*.mp4"))
 
 
+def loudness(path: Path) -> float | None:
+    """Integrated loudness (LUFS) of a file's audio, or None when it cannot be measured."""
+    import json as _json
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af",
+                        "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    try:
+        return float(_json.loads(r.stderr[r.stderr.rindex("{"):])["input_i"])
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def presenter_intro(clip: Path, channel: str, workdir: Path) -> tuple[Path, float]:
     """Re-encode a presenter clip to the exact format of the rendered segments so it can be
     stream-copied in front of them. The frame is scaled to cover 1920x1080 and gets the channel bar."""
@@ -419,9 +431,13 @@ def presenter_intro(clip: Path, channel: str, workdir: Path) -> tuple[Path, floa
     bar_png = workdir / "presenter_bar.png"
     bar.save(bar_png)
     out = workdir / "seg_intro.mp4"
+    # one measured gain to -16 LUFS: a one-pass loudnorm overshoots on a clip this short (it made a 3 s voice clip
+    # -11 LUFS, much louder than the narration around it)
+    li = loudness(clip)
+    gain = f"volume={(-16 - li):.2f}dB,alimiter=limit=0.84" if li is not None and li > -70 else "anull"
     vf = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,setsar=1[b];"
           f"[b][1:v]overlay=0:0,format=yuv420p[v];"
-          f"[0:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,apad=pad_dur=0.25[a]")
+          f"[0:a]{gain},aresample=48000,apad=pad_dur=0.25[a]")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(clip), "-i", str(bar_png), "-filter_complex", vf,
                     "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-r", "30",
                     "-g", "60", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", "-shortest", str(out)],

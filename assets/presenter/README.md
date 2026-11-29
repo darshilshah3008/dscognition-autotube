@@ -1,4 +1,4 @@
-# Presenter intro clips
+# Presenter welcome clip and photos
 
 Put the AI-avatar intro clips here as `.mp4` (any resolution, with audio), one per outfit:
 
@@ -25,3 +25,10 @@ doubt for doubt, surprised for curiosity). He did not like the earlier real phot
 frames from the 2019 videos), so they were removed. These are AI-generated images of a real person, made with his
 consent; the channel declares AI use on every upload. To add more, use the same framing (head and upper chest,
 transparent background, about 754 px high) and put the expression in the file name (e.g. `04_blazer_point.png`).
+
+## Welcome clip (29 Nov 2026)
+
+`01_welcome.mp4` is the only clip: the founder's own recorded voice (`voice_intro.wav`, trimmed and levelled)
+over his photo with his name and role, a slow zoom and short fades, built with `tools/welcome_clip.py`. It plays
+right after the opening hook in every full video. It replaced `01_suit.mp4`, an AI-avatar clip. To change the
+line, record a new one and run the tool again.
