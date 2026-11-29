@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install faster-whisper
+      - run: pip install faster-whisper scipy
       - name: Transcribe
         run: |
           python - <<'EOF'
@@ -32,10 +32,17 @@ jobs:
               sr, ch = f.getframerate(), f.getnchannels()
               x = np.frombuffer(f.readframes(f.getnframes()), np.int16).astype(np.float32) / 32768.0
           x = x.reshape(-1, ch).mean(axis=1)
-          audio = np.interp(np.arange(0, len(x), sr / 16000), np.arange(len(x)), x).astype(np.float32)
-          m = WhisperModel("medium", device="cpu", compute_type="int8")
+          from scipy.signal import resample_poly
+          from math import gcd
+          g = gcd(sr, 16000)
+          audio = resample_poly(x, 16000 // g, sr // g).astype(np.float32)
+          audio = np.concatenate([np.zeros(8000, np.float32), audio / max(1e-6, np.abs(audio).max()) * 0.9,
+                                  np.zeros(16000, np.float32)])   # half a second before, a second after, peak 0.9
+          m = WhisperModel("large-v3", device="cpu", compute_type="int8")
           for lang in (None, "hi", "en"):
-              segs, info = m.transcribe(audio, language=lang, beam_size=5, word_timestamps=True)
+              segs, info = m.transcribe(audio, language=lang, beam_size=5, word_timestamps=True,
+                                        condition_on_previous_text=False, no_speech_threshold=0.9,
+                                        initial_prompt="DS Cognition Hub, India, defence, space, ISRO, DRDO")
               segs = list(segs)
               print(f"=== language={lang or 'auto'} (detected {info.language}, p={info.language_probability:.2f})")
               for s in segs:
