@@ -1,0 +1,45 @@
+name: Presenter expressions
+
+# Manual only. Makes serious / surprised / sceptical / pointing versions of the presenter's real photos with an
+# image-editing model on Hugging Face and puts them on the expressions-preview branch for a person to check.
+# Nothing here changes the channel: approved images are added to assets/presenter/ separately.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Comma-separated expressions (serious,surprised,doubt,point); empty = all"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  expressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install gradio_client pillow
+      - name: Make expression variants
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python tools/expressions.py --out out/expressions --only "${{ inputs.only }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: presenter-expressions
+          path: out/expressions
+          retention-days: 14
+      - name: Put the results on the expressions-preview branch
+        if: always()
+        run: |
+          [ -d out/expressions ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan expressions-preview
+          git rm -rq --cached . && find . -mindepth 1 -maxdepth 1 ! -name .git ! -name out -exec rm -rf {} +
+          mv out/expressions/* . && rm -rf out
+          git add -A && git commit -qm "Presenter expression previews ($(date -u +%F))" && git push -qf origin expressions-preview
