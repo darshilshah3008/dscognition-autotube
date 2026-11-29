@@ -25,10 +25,15 @@ jobs:
       - name: Transcribe
         run: |
           python - <<'EOF'
+          import subprocess, numpy as np
           from faster_whisper import WhisperModel
+          # decode with ffmpeg ourselves (the bundled decoder can clash with the installed PyAV version)
+          raw = subprocess.run(["ffmpeg", "-v", "error", "-i", "${{ inputs.path }}", "-f", "s16le", "-ac", "1",
+                                "-ar", "16000", "-"], check=True, capture_output=True).stdout
+          audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
           m = WhisperModel("medium", device="cpu", compute_type="int8")
           for lang in (None, "hi", "en"):
-              segs, info = m.transcribe("${{ inputs.path }}", language=lang, beam_size=5, word_timestamps=True)
+              segs, info = m.transcribe(audio, language=lang, beam_size=5, word_timestamps=True)
               segs = list(segs)
               print(f"=== language={lang or 'auto'} (detected {info.language}, p={info.language_probability:.2f})")
               for s in segs:
