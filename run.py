@@ -239,11 +239,17 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     cuts = render.presenter_cutouts() if cfg["video"].get("presenter_thumbnail", True) else []
     # same rotation as the intro clip, so 01_suit.png goes with 01_suit.mp4
     day = datetime.now(timezone.utc).toordinal()
-    cut = cuts[day % len(cuts)] if cuts else None   # outfit; the layout shifts by one each full outfit cycle
+    # the thumbnail follows the feeling of its words (alarm, doubt, pride, rivalry, curiosity): colour grade, key-word
+    # colour, a graphic, and a presenter photo whose expression fits; the layout still rotates by day
+    emotion = None
+    if cfg["video"].get("thumbnail_emotion", True):
+        emotion = script.get("thumbnail_emotion") or render.guess_emotion(script["thumbnail_text"], script["title"])
+    cut = render.pick_cutout(cuts, emotion, day) if emotion else (cuts[day % len(cuts)] if cuts else None)
     thumb = render.thumbnail(script["thumbnail_text"], first_img, cfg["channel"]["name"], wd / f"thumb_{lang}.jpg",
                              presenter=cut, variant=(day + day // max(1, len(cuts))) % 6,
                              tricolour=cfg["video"].get("thumbnail_tricolour", True),
-                             presenter_scale=cfg["video"].get("thumbnail_presenter_scale", 1.0))
+                             presenter_scale=cfg["video"].get("thumbnail_presenter_scale", 1.0), emotion=emotion)
+    log.info("[%s] thumbnail emotion: %s, presenter photo: %s", lang, emotion, cut.name if cut else None)
     meta = {"title": script["title"], "tags": script.get("tags", []), "category": script.get("category"),
             "comment": script.get("comment_question"),
             "description": build_description(lang, script, chapters, evidence, images,
@@ -536,6 +542,7 @@ def main():
                      script.get("title"), script.get("thumbnail_text"), pk.get("why"))
             report["packaging"] = {"was": [script.get("title"), script.get("thumbnail_text")], **pk}
             script["title"], script["thumbnail_text"] = pk["title"], pk["thumbnail_text"]
+            script["thumbnail_emotion"] = pk.get("emotion")
         except Exception as e:  # never blocks the video; the writer's own title stays
             log.warning("packaging step skipped: %s", e)
     (workdir / "evidence.json").write_text(json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -710,6 +717,7 @@ def main():
                                "category": script.get("category"), "title": titles.get("hi") or script.get("title"),
                                "series": series, "series_done": True,
                                "thumbnail_text": script.get("thumbnail_text"),
+                               "thumbnail_emotion": script.get("thumbnail_emotion"),
                                "thumb_queries": script["segments"][0].get("image_queries"),
                                "hook": script["segments"][0]["narration"][:240],
                                "lessons_applied": [x.get("lesson") for x in lessons.get("lessons", [])],

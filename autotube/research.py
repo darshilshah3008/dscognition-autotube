@@ -379,8 +379,13 @@ def package(cfg, script: dict, lessons: str = "") -> dict:
             f"Current title: {script.get('title')}\nCurrent thumbnail words: {script.get('thumbnail_text')}\n\n"
             f"{lessons}\n"
             + prompt(cfg, "package_brief", PACKAGE_BRIEF) +
-            'Return JSON: {"options": [{"angle": "...", "title": "...", "thumbnail_text": "...", "click": 0, '
-            '"promise": 0}], "best": 0, "why": "one sentence"}  ("best" is the index of the chosen option)')
+            'For each option also name the ONE emotion its thumbnail should carry, chosen from: "alarm" (a delay, '
+            'loss, failure, limit or threat), "doubt" (an open question about a claim or deal), "pride" (an Indian '
+            'first, record or success), "rivalry" (India against another country or company), "curiosity" (how or '
+            'what something is). It sets the thumbnail\'s colours and which photo of the presenter is used, so it '
+            'must match what the script really says.\n'
+            'Return JSON: {"options": [{"angle": "...", "title": "...", "thumbnail_text": "...", "emotion": "...", '
+            '"click": 0, "promise": 0}], "best": 0, "why": "one sentence"}  ("best" is the index of the chosen option)')
     out = ask_json(cfg["models"]["writer"], prompt(cfg, "package_sys", PACKAGE_SYS), user, 6000, need=("options",))
     opts = out.get("options") or []
     best = int(out.get("best", 0) or 0)
@@ -401,7 +406,9 @@ def package(cfg, script: dict, lessons: str = "") -> dict:
     pick = opts[best] if 0 <= best < len(opts) and usable(opts[best]) else \
         max(ok, key=lambda o: int(o.get("click", 0) or 0))
     title, thumb = pick["title"].strip(), pick["thumbnail_text"].strip().upper()
-    return {"title": title, "thumbnail_text": thumb, "why": out.get("why"), "options": opts}
+    emotion = str(pick.get("emotion") or "").strip().lower()
+    emotion = emotion if emotion in ("alarm", "doubt", "pride", "rivalry", "curiosity") else None
+    return {"title": title, "thumbnail_text": thumb, "emotion": emotion, "why": out.get("why"), "options": opts}
 
 
 def _stems(text: str) -> set[str]:

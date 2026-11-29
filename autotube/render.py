@@ -454,8 +454,118 @@ def _sticker(cut: Image.Image, height: int, border: int = 9) -> Image.Image:
     return canvas
 
 
+# ------------------------------------------------------------------ emotion-led thumbnails (29 Nov 2026)
+# The thumbnail's look follows the feeling of its words, not only a rotating layout: colour grade, the colour of
+# the key word, a graphic (a red edge glow, a big question mark, a saffron glow, a split, a spotlight) and which photo of
+# the presenter is used. The packaging step names the emotion; guess_emotion() is the fallback.
+# (A circle and arrow on the subject were tried and dropped: without object detection they landed on
+# clutter such as branches or a hand.)
+EMOTIONS = ("alarm", "doubt", "pride", "rivalry", "curiosity")
+_ALARM_WORDS = ("DELAY", "DELAYED", "LATE", "LOSS", "LOST", "FAIL", "FAILED", "FAILS", "CAPPED", "BEHIND", "CRASH",
+                "BAN", "BANNED", "THREAT", "WARNING", "STUCK", "RECALL", "PAUSED", "DANGER", "ATTACK", "SHORT",
+                "SHORTAGE", "GAP", "BLOCKED", "CUT", "CUTS", "DOWN", "RISK", "SHOCK", "ONLY", "NO", "NOT", "STALLED")
+_PRIDE_WORDS = ("FIRST", "RECORD", "WIN", "WINS", "READY", "SUCCESS", "HISTORIC", "BOOST", "BIGGEST", "DONE", "TOP",
+                "DEBUT", "BEATS", "LEADS", "MADE IN INDIA")
+# photo tags (words in the cut-out's file name) that fit each emotion, and ones that clash with it
+_FACE_FITS = {"alarm": ("serious", "shock", "surprised", "concern", "worried"),
+              "doubt": ("doubt", "sceptic", "skeptic", "thinking", "serious"),
+              "pride": ("smile", "proud", "happy"),
+              "rivalry": ("serious", "point", "confident"),
+              "curiosity": ("surprised", "point", "thinking", "smile")}
+_FACE_CLASH = {"alarm": ("smile", "happy"), "doubt": ("smile", "happy"), "rivalry": ("smile", "happy")}
+_ACCENT = {"alarm": (235, 35, 45), "doubt": (255, 222, 0), "pride": (255, 153, 51), "rivalry": (255, 222, 0),
+           "curiosity": (255, 222, 0)}
+
+
+def guess_emotion(text: str, title: str = "") -> str:
+    """The thumbnail's emotion from its words (whole words only, so LAPTOP is not TOP), when the packaging step
+    did not name one. `title` is accepted for symmetry but not used: titles carry '#Shorts' and long phrasing."""
+    import re
+    words = set(re.findall(r"[A-Z0-9]+", text.upper()))
+    if words & {"VS", "VERSUS", "AGAINST"}:
+        return "rivalry"
+    if words & set(_ALARM_WORDS):
+        return "alarm"
+    if words & {w for w in _PRIDE_WORDS if " " not in w} or "MADE IN INDIA" in text.upper():
+        return "pride"
+    if "?" in text:
+        return "doubt"
+    return "curiosity"
+
+
+def pick_cutout(cuts: list[Path], emotion: str | None, day: int) -> Path | None:
+    """The presenter photo for this thumbnail: one whose file name says its expression fits the emotion (e.g.
+    '_serious' for alarm), else one that does not clash with it (no smile on an alarming story), else the day's
+    rotation."""
+    if not cuts:
+        return None
+    fits = [c for c in cuts if any(t in c.stem.lower() for t in _FACE_FITS.get(emotion or "", ()))]
+    if fits:
+        return fits[day % len(fits)]
+    calm = [c for c in cuts if not any(t in c.stem.lower() for t in _FACE_CLASH.get(emotion or "", ()))]
+    pool = calm or cuts
+    return pool[day % len(pool)]
+
+
+def _tint(im: Image.Image, colour: tuple, amount: float) -> Image.Image:
+    return Image.blend(im, Image.new(im.mode, im.size, colour + ((255,) if im.mode == "RGBA" else ())), amount)
+
+
+def _edge_glow(bg: Image.Image, colour: tuple, strength: int) -> Image.Image:
+    """Colour pushed in from the frame edges (a red alarm glow, or a dark spotlight), the centre left clear."""
+    w, h = bg.size
+    m = Image.new("L", (w, h), strength)
+    ImageDraw.Draw(m).rounded_rectangle([int(w * 0.12), int(h * 0.14), int(w * 0.88), int(h * 0.86)], 120, fill=0)
+    m = m.filter(ImageFilter.GaussianBlur(90))
+    return Image.composite(Image.new(bg.mode, bg.size, colour), bg, m)
+
+
+def _grade(bg: Image.Image, emotion: str) -> Image.Image:
+    """Colour grade of the topic photo for the emotion (the photo stays clearly recognisable)."""
+    if emotion == "alarm":
+        return _edge_glow(ImageEnhance.Contrast(_tint(bg, (190, 20, 20), 0.14)).enhance(1.12), (200, 0, 0), 200)
+    if emotion == "curiosity":
+        return _edge_glow(ImageEnhance.Contrast(bg).enhance(1.08), (0, 0, 0), 190)
+    if emotion == "doubt":
+        return _tint(ImageEnhance.Color(bg).enhance(0.75), (20, 40, 95), 0.16)
+    if emotion == "pride":
+        return ImageEnhance.Brightness(_tint(bg, (255, 150, 40), 0.14)).enhance(1.05)
+    if emotion == "rivalry":
+        w, h = bg.size
+        mask = Image.new("L", bg.size, 0)
+        ImageDraw.Draw(mask).polygon([(0, 0), (int(w * 0.56), 0), (int(w * 0.44), h), (0, h)], fill=255)
+        out = Image.composite(_tint(bg, (20, 70, 200), 0.32), _tint(bg, (200, 25, 25), 0.32), mask)
+        d = ImageDraw.Draw(out)
+        d.line([(int(w * 0.56), 0), (int(w * 0.44), h)], fill=(0, 0, 0), width=22)
+        d.line([(int(w * 0.56), 0), (int(w * 0.44), h)], fill=(255, 255, 255), width=10)
+        return out
+    return bg
+
+
+def _behind_face(bg: Image.Image, emotion: str, face_box: tuple[int, int, int, int] | None) -> None:
+    """Graphics that sit behind the presenter: a glow for pride, a giant question mark for doubt."""
+    if not face_box:
+        return
+    x0, y0, x1, y1 = face_box
+    cx, cy = (x0 + x1) // 2, y0 + (y1 - y0) // 3
+    if emotion == "pride":
+        glow = Image.new("RGBA", bg.size, (0, 0, 0, 0))
+        g = ImageDraw.Draw(glow)
+        for r, a in ((360, 70), (270, 100), (180, 140)):
+            g.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 170, 40, a))
+        bg.alpha_composite(glow.filter(ImageFilter.GaussianBlur(40)))
+    elif emotion == "doubt":
+        layer = Image.new("RGBA", bg.size, (0, 0, 0, 0))
+        f = font(520, "Bold")
+        qx = cx + (120 if cx < bg.width / 2 else -120)
+        ImageDraw.Draw(layer).text((qx, cy - 40), "?", font=f, anchor="mm", fill=(255, 222, 0, 150),
+                                   stroke_width=14, stroke_fill=(0, 0, 0, 150))
+        bg.alpha_composite(layer)
+
+
 def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: Path | None = None,
-              variant: int = 0, tricolour: bool = True, presenter_scale: float = 1.0) -> Path:
+              variant: int = 0, tricolour: bool = True, presenter_scale: float = 1.0,
+              emotion: str | None = None) -> Path:
     """Mass-channel thumbnail: the topic photo at full strength, 1-3 huge words in capitals (white and
     yellow, heavy black outline) and the presenter's face. `variant` changes the composition from video to
     video: face on the right, on the left (mirrored) or in the centre, chest-up or close-up, slightly tilted.
@@ -473,7 +583,11 @@ def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: P
             bg = ImageEnhance.Contrast(ImageEnhance.Color(bg).enhance(1.4)).enhance(1.18)
         except Exception:
             pass
+    emotion = emotion if emotion in EMOTIONS else None
+    if emotion:
+        bg = _grade(bg, emotion)
     bg = bg.convert("RGBA")
+    face_box = None
     shade = Image.new("RGBA", (tw, th))
     sd = ImageDraw.Draw(shade)
     for y in range(th):  # darker at the top, where the words sit
@@ -493,14 +607,18 @@ def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: P
                 st = st.rotate(tilt, resample=Image.BICUBIC, expand=True)
             drop = int((60 + (150 if close else 0)) * scale)   # close-up: more of the chest falls below the frame
             if pos == "right":
-                bg.alpha_composite(st, (tw - int(st.width * 0.80), th - st.height + drop))
+                at = (tw - int(st.width * 0.80), th - st.height + drop)
                 text_w = int(tw * (0.60 + grow))
             elif pos == "left":
-                bg.alpha_composite(st, (-int(st.width * 0.20), th - st.height + drop))
+                at = (-int(st.width * 0.20), th - st.height + drop)
                 x0, text_w, align = int(tw * (0.42 - grow)), int(tw * (0.55 + grow)), "right"
             else:
-                bg.alpha_composite(st, ((tw - st.width) // 2, th - st.height + drop))
+                at = ((tw - st.width) // 2, th - st.height + drop)
                 text_w, max_size, align = int(tw * 0.94), 130, "center"
+            face_box = (max(0, at[0]), max(0, at[1]), min(tw, at[0] + st.width), th)
+            if emotion:
+                _behind_face(bg, emotion, face_box)
+            bg.alpha_composite(st, at)
         except Exception as e:
             log.warning("thumbnail presenter skipped: %s", e)
             pos = "none"
@@ -515,22 +633,23 @@ def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: P
                 all(d.textlength(ln, font=f) <= text_w for ln in lines):
             break
         size -= 8
+    accent = _ACCENT.get(emotion, yellow) if emotion else yellow
     if pos == "center" and len(lines) == 1 and len(text.split()) >= 2:
-        # one line in two colours: last word yellow
+        # one line in two colours: last word in the accent colour
         words = text.split()
         head, tail = " ".join(words[:-1]) + " ", words[-1]
         wh, wt = d.textlength(head, font=f), d.textlength(tail, font=f)
         x = (tw - wh - wt) / 2
         sw = max(8, size // 14)
         d.text((x, 30), head, font=f, fill="white", stroke_width=sw, stroke_fill=(0, 0, 0))
-        d.text((x + wh, 30), tail, font=f, fill=yellow, stroke_width=sw, stroke_fill=(0, 0, 0))
+        d.text((x + wh, 30), tail, font=f, fill=accent, stroke_width=sw, stroke_fill=(0, 0, 0))
     else:
         lh = int(size * 1.08)
         y = 34
         for k, line in enumerate(lines):
             lw = d.textlength(line, font=f)
             x = {"left": x0, "right": tw - 44 - lw, "center": (tw - lw) / 2}[align]
-            d.text((x, y), line, font=f, fill="white" if k % 2 == 0 else yellow,
+            d.text((x, y), line, font=f, fill="white" if k % 2 == 0 else accent,
                    stroke_width=max(8, size // 14), stroke_fill=(0, 0, 0))
             y += lh
     bf = font(28, "Bold")

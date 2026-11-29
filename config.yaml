@@ -139,6 +139,8 @@ video:
   burn_captions: true
   thumbnail_presenter_scale: 0.72  # face size on the thumbnail (1.0 = old size). Smaller, so the aircraft, ship or
                                    # missile and the words fill the frame, as on the big Hindi defence channels
+  thumbnail_emotion: true          # thumbnail follows the title's feeling (alarm, doubt, pride, rivalry, curiosity):
+                                   # colour grade, key-word colour, a graphic, and a fitting presenter photo
   presenter_intro: false           # prepend a clip from assets/presenter/*.mp4 (rotates daily; skipped if folder is empty)
   shorts: true                     # also upload a vertical Short made from the cold open, linking to the full video
   # ONE Short per story (29 Nov 2026). With 3 per story the channel put out 4 uploads a day, all re-cut from the same
