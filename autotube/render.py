@@ -363,7 +363,11 @@ def short(seg: dict, imgs: list[dict], audio: Path, dur: float, cues: list[dict]
                 fp = workdir / f"sov_{k}_host.png"
                 hl.save(fp)
                 inputs += ["-loop", "1", "-framerate", "30", "-i", str(fp)]
-                vf += f";[v{n}][{n + 1}:v]overlay=0:0:enable='lt(t,{min(host_seconds, s1 - s0):.3f})'[v{n + 1}]"
+                hs = min(host_seconds, s1 - s0)
+                # fades in and out (no hard cut): 0.2 s in, 0.35 s out
+                vf += (f";[{n + 1}:v]format=rgba,fade=t=in:st=0:d=0.2:alpha=1,"
+                       f"fade=t=out:st={max(0.3, hs - 0.35):.3f}:d=0.35:alpha=1[hf{n}]"
+                       f";[v{n}][hf{n}]overlay=0:0:enable='lt(t,{hs:.3f})'[v{n + 1}]")
                 n += 1
             except Exception as e:  # noqa: BLE001  the face is a bonus; never cost the Short
                 log.warning("short host face skipped: %s", e)
