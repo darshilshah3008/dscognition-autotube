@@ -17,9 +17,11 @@ Keep each clip generic (a welcome, not today's news) so it fits any topic. 10-20
 A `.png` here with a transparent background (same name as the clip, e.g. `01_suit.png`) is placed on the
 thumbnail as the presenter. They rotate by date the same way as the clips.
 
-`01_suit.png` is a real photo; `10_real_beach_smile.png` (grey sweatshirt) and `11_real_jacket_smile.png` (dark
-jacket, a street lamp behind the hair removed) are recent ones, both smiling at the camera. Only these three are
-used (29 Nov 2026): sharp, current and looking at the camera, so viewers see the same recognisable face on every
-thumbnail. Frames cut from the 2019 videos were tried and dropped because they look years younger and catch the
-face mid-word. Add new photos the same way: transparent background, head and upper chest, face about 38% of the
-height, about 790x754, taken in good light and looking at the camera.
+Since 29 Nov 2026 the cut-outs are three portraits of the founder made with HeyGen Creative Studio (Nano Banana
+2.1), from two real photos of him and with his approval: `01_blazer_serious.png`, `02_blazer_surprised.png` and
+`03_blazer_doubt.png` (navy blazer, white shirt, grey studio background removed). The word after the outfit is
+the expression; the thumbnail code picks the one that fits the title's emotion (serious for alarm and rivalry,
+doubt for doubt, surprised for curiosity). He did not like the earlier real photos (suit, beach, jacket, and
+frames from the 2019 videos), so they were removed. These are AI-generated images of a real person, made with his
+consent; the channel declares AI use on every upload. To add more, use the same framing (head and upper chest,
+transparent background, about 754 px high) and put the expression in the file name (e.g. `04_blazer_point.png`).

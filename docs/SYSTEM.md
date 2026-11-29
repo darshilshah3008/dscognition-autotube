@@ -143,8 +143,9 @@ GitHub, including on a phone, without downloading anything.
 
 - `assets/presenter/*.mp4`: welcome clips, one per outfit. One is used per day in rotation. At present there is
   one clip (suit), trimmed to the first sentence.
-- `assets/presenter/*.png`: cut-outs of the presenter for thumbnails. Three exist, all real and recent (29 November
-  2026): the suit photo, a beach photo and a jacket photo, rotated by day. Adding real photos in other clothes and expressions adds them to the rotation.
+- `assets/presenter/*.png`: cut-outs of the presenter for thumbnails. Three exist (29 November 2026), made with HeyGen from
+  real photos of the founder with his approval: serious, surprised and sceptical, in a navy blazer. The
+  thumbnail uses the one whose expression fits the title's emotion. Adding real photos in other clothes and expressions adds them to the rotation.
 - The layout rotates through face right, left and centre, chest-up and close-up, with a slight tilt.
 - Since 29 November 2026 the look follows the feeling of the thumbnail words (`video.thumbnail_emotion`). The packaging step names one of five emotions and the thumbnail changes with it: alarm (red key word, red glow at the edges), doubt (cool, desaturated photo, a giant yellow question mark behind the face), pride (warm saffron grade, saffron key word, a glow behind the face), rivalry (the photo split blue and red with a white line), curiosity (a dark spotlight vignette). The presenter photo is chosen to fit: a file name with `serious`, `surprised`, `doubt`, `smile` and so on is preferred for the matching emotion, and a smiling photo is never used on an alarm, doubt or rivalry thumbnail when another exists. Each video's emotion is saved in `state/history.json`.
 - Each description states that the presenter is an AI avatar of the channel's founder.
