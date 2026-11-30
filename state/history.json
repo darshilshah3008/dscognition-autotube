@@ -495,6 +495,39 @@
         "Make the thumbnail text match the specific item. One text is reused across a whole story, including a Nag Short under 'BAGHEERA DOUBLE TAP', a Chandrayaan-3 Short under 'ISRO NUCLEAR?' and an IN-SPACe/GSAT-9 Short under 'BELLATRIX VS FRANCE'. Keep the text factual and do not credit it for any result."
       ],
       "experiment": "For the next story, publish one lead Short with the long video and nothing else for 48 hours. Give it a first sentence unlike the previous story's openings and a thumbnail text specific to that Short. Then check its Shorts-feed views in Studio against the 9-or-fewer views of the last 8 days."
+    },
+    {
+      "date": "2026-11-30_1637",
+      "topic": "Gaganyaan: how India's human spaceflight programme works and where it stands",
+      "kind": "evergreen",
+      "youtube": {
+        "hi": "Y4Ne97FLeEE",
+        "hi_short": "pB70s1ejTJ0"
+      },
+      "instagram": {
+        "hi": "18137891191801501"
+      },
+      "category": "space",
+      "title": "Gaganyaan vs Shenzhou: China के 18 CREWED missions, India कहाँ?",
+      "series": "isro",
+      "series_done": true,
+      "thumbnail_text": "GAGANYAAN VS CHINA",
+      "thumbnail_emotion": "rivalry",
+      "thumb_queries": [
+        "LVM3 launch",
+        "Gaganyaan crew module",
+        "Satish Dhawan Space Centre"
+      ],
+      "hook": "India aimed to fly Gaganyaan astronauts by 2022. Not yet: G1, the first uncrewed test, is unlikely before February 2027, India Today reports. One rocket limit has forced a rethink. You will see it at the end.",
+      "lessons_applied": [
+        "Run the one-lead-Short test properly for the next three stories. Post ONE lead Short, 30 seconds or less, at the same time as the long video, and nothing else for 48 hours. After 48 hours add a follow-up only if it has a new sourced fact, a different first sentence and a different subject. Give the lead Short its own title, not a copy of the long-video title plus #Shorts. Open it with one specific sourced claim and its India stake in the first sentence.",
+        "Keep the core format: a sourced, attributed fact, then the 'where does India stand' comparison. Name the source (ThePrint, The Hindu, the company, idrw, the IAF, the CDS) or say 'reportedly' or 'claimed' for anything unconfirmed. For the SBS-3 story, state who gave the 52-satellite figure, the end-2029 target and the 144-satellite China figure, and whether each is confirmed. Do not loosen sourcing to win back the Shorts feed.",
+        "Keep choosing timely stories with a clear India stake. Do not drop or favour any topic because of the Shorts collapse, since it hit every topic equally. For each story, record in the script file the lead Short's publish time, duration, first sentence, title and thumbnail text, so story-by-story feed results can be compared.",
+        "Open each long video with the one sourced fact and India stake that the title promises, within 15 to 20 seconds, before any statistic or background. Review the Voyager (6.6%), Mercury (11.6%) and Starship English (11.5%) openings against JWALA (31.7%), the strongest. Use 'stay to the end' only if the video delivers it. Confirm the 2028 claim behind 'ISRO 2028?' is sourced.",
+        "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure (Rs 2.7 Lakh Crore, 290 km, Safran's '200 a year', '144 satellites', '$375-million'), say in the video where it comes from and whether it is reported, claimed or a stated target.",
+        "Make the thumbnail text match the specific item. One text is reused across a whole story, including a Nag Short under 'BAGHEERA DOUBLE TAP' and an IN-SPACe/GSAT-9 Short under 'BELLATRIX VS FRANCE'. Use a different text on any follow-up Short. Keep the text factual and do not credit it for any result."
+      ],
+      "experiment": "For the next story, publish only one lead Short (30 seconds or less, own title, one specific sourced claim in the first sentence, a thumbnail text specific to that item) at the same time as the long video. Publish no follow-up for 48 hours. Then compare its Shorts-feed views at 24 and 48 hours with the SBS-3 Short (1 view) and with the 12-or-fewer-view Shorts since 24 Nov."
     }
   ],
   "used_urls": [
@@ -513,5 +546,7 @@
     "https://www.thehindu.com/sci-tech/science/isro-invites-indian-industry-to-develop-human-space-flight-analog-simulation-facility/article71751015.ece",
     "https://theprint.in/defence/india-must-factor-in-china-backed-pakistan-space-push-52-satellite-surveillance-programme-has-begun-cds/3111637/"
   ],
-  "used_evergreen": []
+  "used_evergreen": [
+    "Gaganyaan: how India's human spaceflight programme works and where it stands"
+  ]
 }
