@@ -137,3 +137,35 @@ measured,video_id,kind,published,category,title,thumbnail_text,duration_s,age_da
 2026-11-29,cp_Nw0oLQ8M,video,2026-11-28 13:00,chips,How Does Quectel's Robot Think Without the Internet?,ROBOT OFFLINE,189,0.93,3,3.0,0,1,,,
 2026-11-29,M9n4wEzx9qI,short,2026-11-28 13:00,chips,How Does Quectel's Robot Think Without the Internet? #Shorts,ROBOT OFFLINE,23,0.93,6,6.0,0,0,,,
 2026-11-29,uSKsE_SB1rQ,short,2026-11-29 01:00,chips,Quectel board does 100 trillion operations a second #Shorts,ROBOT OFFLINE,26,0.43,3,3.0,1,0,,,
+2026-11-30,RnYT_5CYe_U,video,2026-11-19 19:18,vehicles,"3,871 Robotaxis Recalled. What Did the Software Get Wrong?",WAYMO RECALL,225,10.89,54,5.0,2,1,74,32.96,0
+2026-11-30,QqavizOae8k,video,2026-11-20 17:36,vehicles,"Pony AI Has 2,768 Robotaxis. What Can't That Tell You?",TAXI FLEET?,226,9.96,37,3.7,2,1,67,30.04,0
+2026-11-30,7MV9Jy4VrR8,video,2026-11-21 17:16,chips,Why NVIDIA's Robot Brain Can't Live in the Cloud,THOR ON BOARD,254,8.97,17,1.9,1,0,100,39.53,0
+2026-11-30,H0QXARqscaE,short,2026-11-21 17:15,chips,Why NVIDIA's Robot Brain Can't Live in the Cloud #Shorts,THOR ON BOARD,20,8.97,12,1.3,0,0,10,54,0
+2026-11-30,vCjch7KZQa8,short,2026-11-22 01:00,chips,What did AAEON just release? #Shorts,THOR ON BOARD,27,8.65,1,0.1,0,0,0,0,0
+2026-11-30,15QaRY_jQGQ,short,2026-11-22 09:00,chips,How does the box sense and decide? #Shorts,THOR ON BOARD,36,8.32,0,0.0,0,0,,,
+2026-11-30,cTMvyPYyJQ8,video,2026-11-22 18:06,vehicles,"Zoox Runs About 100 Cars. Waymo Runs About 4,000.",AMAZON ROBOTAXI,241,7.94,20,2.5,1,1,40,16.77,0
+2026-11-30,rL56ZT2jos4,short,2026-11-22 18:06,vehicles,"Zoox Runs About 100 Cars. Waymo Runs About 4,000. #Shorts",AMAZON ROBOTAXI,24,7.94,12,1.5,0,0,22,95.17,0
+2026-11-30,6UQiuU1jCGk,short,2026-11-23 01:00,vehicles,Who can ride Zoox in Los Angeles now? #Shorts,AMAZON ROBOTAXI,33,7.65,7,0.9,0,0,11,34.68,0
+2026-11-30,-01fbGTzf5E,short,2026-11-23 09:00,vehicles,How does a car with no wheel see the road? #Shorts,AMAZON ROBOTAXI,32,7.32,2,0.3,0,0,0,0,0
+2026-11-30,zbdem6Mpa_o,video,2026-11-23 13:00,robots,NVIDIA Says Its Humanoid Learned From 1 Demo Video. How?,ROBOT BRAIN,196,7.15,15,2.1,0,1,29,15.130000000000003,0
+2026-11-30,0_wEOwfU88w,short,2026-11-23 13:00,robots,NVIDIA Says Its Humanoid Learned From 1 Demo Video. How? #Shorts,ROBOT BRAIN,25,7.15,16,2.2,0,0,6,26.38,0
+2026-11-30,TPpJVUI9-eU,short,2026-11-24 01:00,robots,NVIDIA Isaac: can a robot practise inside a computer? #Shorts,ROBOT BRAIN,29,6.65,55,8.3,1,0,12,42.71,0
+2026-11-30,eKpI2KoqfgQ,short,2026-11-24 09:00,robots,NVIDIA GR00T-Dreams turns one image into robot videos #Shorts,ROBOT BRAIN,29,6.32,29,4.6,1,0,6,20.82,0
+2026-11-30,iQVlyDoIEqU,video,2026-11-24 13:30,vehicles,Uber's Robotaxi Has No Driver. What If Something Fails?,LUCID BACKUP?,190,6.13,27,4.4,0,1,71,37.86,0
+2026-11-30,VAJgzRtDUlg,short,2026-11-24 13:30,vehicles,Uber's Robotaxi Has No Driver. What If Something Fails? #Shorts,LUCID BACKUP?,22,6.13,18,2.9,0,2,25,117.82999999999998,0
+2026-11-30,BmN2Iahj-ac,short,2026-11-25 01:00,vehicles,"Uber, Lucid, Nuro go driverless after December 2025 #Shorts",LUCID BACKUP?,26,5.65,17,3.0,0,0,11,42.64,0
+2026-11-30,C7ms6hZlyVM,short,2026-11-25 09:00,vehicles,Nuro's Lucid Gravity robotaxi: 360-degree perception #Shorts,LUCID BACKUP?,32,5.32,12,2.3,0,0,12,39.69,0
+2026-11-30,UCHROSMKx2s,video,2026-11-25 13:00,,Can a Robot Find a Sticker Your Hand Just Covered?,ROBOT LOSES IT?,195,5.15,6,1.2,0,1,77,39.84,0
+2026-11-30,mZOk96NgfAg,short,2026-11-25 13:00,,Can a Robot Find a Sticker Your Hand Just Covered? #Shorts,ROBOT LOSES IT?,23,5.15,2,0.4,0,0,0,0,0
+2026-11-30,rUlxNOLiBZQ,short,2026-11-26 01:00,,Ai2's RoboTrack: can robots track a hidden sticker? #Shorts,ROBOT LOSES IT?,23,4.65,7,1.5,0,0,9,40.86,0
+2026-11-30,uwCqgCiiIDA,video,2026-11-26 13:00,chips,XPeng Reuses Chips in Its Robot. Tesla Goes the Other Way,OPTIMUS VS IRON,188,4.15,20,4.8,0,1,54,28.910000000000004,0
+2026-11-30,cBFNfK2K4wA,short,2026-11-26 13:00,chips,XPeng Reuses Chips in Its Robot. Tesla Goes the Other Way #Shorts,OPTIMUS VS IRON,20,4.15,23,5.5,0,0,20,103.56,0
+2026-11-30,opAY9dHjqA8,short,2026-11-27 01:00,chips,"XPeng IRON robot: 2,250 trillion operations a second? #Shorts",OPTIMUS VS IRON,29,3.65,27,7.4,0,0,7,25.81,0
+2026-11-30,i-iix0arVXw,video,2026-11-27 13:00,llm,Why Does This AMD Chip Read 51x Faster Than It Writes?,RYZEN AI GAP,209,3.15,172,54.6,1,1,10,5.25,0
+2026-11-30,ppDgsMyX9RU,short,2026-11-27 13:00,llm,Why Does This AMD Chip Read 51x Faster Than It Writes? #Shorts,RYZEN AI GAP,27,3.15,34,10.8,0,1,27,101.95,0
+2026-11-30,XCWWWRVP7sI,short,2026-11-28 01:00,llm,llama.cpp's AMD AI scoreboard went public November 26 #Shorts,RYZEN AI GAP,28,2.65,1,0.4,0,0,,,
+2026-11-30,cp_Nw0oLQ8M,video,2026-11-28 13:00,chips,How Does Quectel's Robot Think Without the Internet?,ROBOT OFFLINE,189,2.15,7,3.3,0,1,,,
+2026-11-30,M9n4wEzx9qI,short,2026-11-28 13:00,chips,How Does Quectel's Robot Think Without the Internet? #Shorts,ROBOT OFFLINE,23,2.15,7,3.3,0,0,,,
+2026-11-30,uSKsE_SB1rQ,short,2026-11-29 01:00,chips,Quectel board does 100 trillion operations a second #Shorts,ROBOT OFFLINE,26,1.65,3,1.8,1,0,,,
+2026-11-30,TZEnzusQ_IA,video,2026-11-29 13:00,vehicles,Tesla's Dallas Zone Is 83% Bigger. How Many Cars Drive It?,ROBOTAXI COUNT?,186,1.15,2,1.7,0,1,,,
+2026-11-30,DPOoz-TTumo,short,2026-11-29 13:00,vehicles,Tesla Dallas robotaxi zone jumped 83% in one step #Shorts,ROBOTAXI COUNT?,24,1.15,10,8.7,1,0,,,

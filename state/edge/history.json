@@ -388,6 +388,38 @@
         "Do not change topic choice yet. Keep covering vehicles, chips, robots and the new LLM topic without favouring one. Treat 'robot/chip Shorts beat their long video' and 'AMD started strongly' as things to watch, not rules."
       ],
       "experiment": "In the next topic, give the long video and its first Short the same plain question, with the product or company name in the Short title and in the first spoken sentence, and nothing else changed. In 3 days, compare the Short's Search views and the long video's retention with the Isaac and XPeng sets."
+    },
+    {
+      "date": "2026-11-30_1637",
+      "topic": "Is local AI really private? What Ollama, LM Studio and llama.cpp actually send over the network when you run a model on your own computer",
+      "kind": "news",
+      "youtube": {
+        "en": "AOBkpwYOLqo",
+        "en_short": "LCsIhWM5v4o"
+      },
+      "instagram": {
+        "en": "18100649543682495"
+      },
+      "category": "llm",
+      "title": "Your AI Cooks at Home. Does Ollama Still Call the Shop?",
+      "series": "local_llms",
+      "series_done": true,
+      "thumbnail_text": "OLLAMA SILENT?",
+      "thumbnail_emotion": "doubt",
+      "thumb_queries": [
+        "MacBook Pro laptop",
+        "Ollama logo",
+        "network cable router"
+      ],
+      "hook": "Yet while processing prompts, all three local AI apps made zero outside connections. Do you know what your apps send? Here are three levels, from simple to engineer.",
+      "lessons_applied": [
+        "Make the first spoken sentence answer or restate exactly what the title promises, with its source (for AMD: the read-versus-write gap, from Hugging Face's dashboard, before any single token figure). Ask one question only. Do not open with a different number or angle than the title and thumbnail.",
+        "Keep titles factual, with numbers that match the source. Before publishing any title with a ratio or date (like '51x' or 'after December 2025'), re-check it against the source. Do not copy the AMD title style as a proven winner: it brought views but almost no watch time.",
+        "Publish fewer, more distinct Shorts per story: make each one a separate specific question that names the product or company, with the claim attributed. Skip generic 'what did X just release' or 'how does it sense' Shorts and date-only titles.",
+        "Keep the three-level format. Name the source of each figure and say plainly where a number is a company's own claim. For RoboTrack, state the real origin (paper or project plus the Hugging Face blog post) and make the long video and its Shorts credit it identically (one Short names Ai2, the long video does not). Check this before any re-upload.",
+        "Do not change topic choice yet. Keep covering vehicles, chips, robots and LLM. Treat 'AMD gets views but no watch time' and 'robot/chip Shorts beat their long video while vehicle long videos beat their Shorts' as things to watch, not rules."
+      ],
+      "experiment": "In the next long video, say the title's exact claim and its source in the first sentence, and ask one question only. Then compare its 30-second retention with AMD's 5.25% and the 30% to 40% of the stronger videos."
     }
   ],
   "used_urls": [
@@ -399,7 +431,8 @@
     "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQQXBkYkFUbjZneEU1bDdpZkpuN1lzajJZTUtOeGd1MEd6aldOaWEyQkVrM0ZxYU8zTWswaDVwMlRFTzZDUVZZLVJkRy1JcTlCQ2RyMlpDZE01Wnl6Zk05YUFETzJkbzJvYl9pTkpVU2htdDdxbldycUNmYUtkUEd5T0VkZVU3VUFfWGZ2Qng4ZGxPZUZKT3BwS0g5bndnTWZuWnRYckwxZGVmbWpJWFg3TnhIZ2dvVEFJLWYtekZHdGlTRTdVOGZvRjR0TlUtN3VWbHpR?oc=5",
     "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
     "https://www.embedded.com/quectel-launches-sp900bf-ap-edge-ai-module-with-100-tops/",
-    "https://news.google.com/rss/articles/CBMihAFBVV95cUxOdTA2S0E3LWxmS2F4b1F2ejFxZTFXZ2doSy1jcW9vVVNYLTR5Wkl2VWhsYXJqc1U5aVVtbXhpdzR6dkhpMjY0VUVoRUt4bEFDQU5HMENwM1ZKeDkxTWxkTTBiT25US1B5akFwMGpobmRqeEdWVmM0NjBidnZ5dXUxZVNRSXk?oc=5"
+    "https://news.google.com/rss/articles/CBMihAFBVV95cUxOdTA2S0E3LWxmS2F4b1F2ejFxZTFXZ2doSy1jcW9vVVNYLTR5Wkl2VWhsYXJqc1U5aVVtbXhpdzR6dkhpMjY0VUVoRUt4bEFDQU5HMENwM1ZKeDkxTWxkTTBiT25US1B5akFwMGpobmRqeEdWVmM0NjBidnZ5dXUxZVNRSXk?oc=5",
+    "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4xN0I2WFltR3plWUZyT0tsQWZQRUY4LTd2UGxjWGFmcTljUlY2Q1FBd2h6RENMUGhyeVZudXZEckJ4NGpieGRkc2lsQ0NVdFU5WDlLRw?oc=5"
   ],
   "used_evergreen": []
 }

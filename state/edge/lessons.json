@@ -1,42 +1,42 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "lessons": [
     {
-      "applies_to": "script",
-      "lesson": "Keep the three-level format. Name the source for each figure and say plainly where a number is a company's own claim. For RoboTrack, state the real origin (the paper or project and the Hugging Face blog post). The long video and all its Shorts must credit it identically; one Short names Ai2 and the long video does not. Check this before any re-upload or future mention.",
-      "evidence": "10 long videos, 232 views; 478 channel views. Retention (6.9% to 59.0%) cannot be tied to the format. RoboTrack Short titles credit the source differently from the long video, and its category and hook fields are empty in the data.",
-      "confidence": "low",
-      "status": "kept"
-    },
-    {
       "applies_to": "hook",
-      "lesson": "Make the title, thumbnail text and the first spoken sentence promise the same thing. Open by answering the question the title asks and name the source of the key number early. Ask one question, not several. Do not add drama the facts do not support.",
-      "evidence": "Zoox: title about fleet size, hook about the steering wheel, 17.6% retention. GR00T: stacked questions, 6.9% retention and 13 s average view. Other long videos with data: 30.0% to 59.0%. Only 2 weak cases, so a mismatch is possible, not proven.",
+      "lesson": "Make the first spoken sentence answer or restate exactly what the title promises, with its source (for AMD: the read-versus-write gap, from Hugging Face's dashboard, before any single token figure). Ask one question only. Do not open with a different number or angle than the title and thumbnail.",
+      "evidence": "Retention: AMD 5.25% (title about 51x read/write gap, hook opens on a 216.7 tokens/s write figure), Zoox 16.8% (title fleet size, hook steering wheel), GR00T 15.1% (stacked questions) vs 30% to 40% for Waymo, Pony, Thor, Uber, RoboTrack. Three weak cases.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "title",
-      "lesson": "Keep titles factual and specific, with verifiable numbers and question framing that the sources support. Do not escalate to sensational wording. Check any date or figure in a title against the source.",
-      "evidence": "Long videos range from 3 to 50 views at ages 0.9 to 9.7 days. Age differs too much to rank any title style. AMD '51x' title has 45 views at 1.9 days, but that is one case with no source data.",
-      "confidence": "low",
-      "status": "kept"
-    },
-    {
-      "applies_to": "short",
-      "lesson": "Since most Shorts views come from Search, put the specific product or company name and a plain question in each Short's title and first sentence (for example 'NVIDIA Isaac: can a robot practise inside a computer?'), with the claim attributed. Keep every Short accurate and no bigger in promise than the long video. Keep mixing long-title and own-title styles without treating either as proven.",
-      "evidence": "Shorts with source data: about 158 Search views against about 16 from the Shorts feed. Isaac Short 47 of 53 views from Search. The best three own-title Shorts (53, 29, 24) all name a specific product or company. Own-title Shorts also include 0 to 2 view cases, so naming a product is not enough on its own.",
+      "lesson": "Keep titles factual, with numbers that match the source. Before publishing any title with a ratio or date (like '51x' or 'after December 2025'), re-check it against the source. Do not copy the AMD title style as a proven winner: it brought views but almost no watch time.",
+      "evidence": "AMD long video 172 views but 5.25% retention and 10 s average view; one case, and its title was the previous report's 'strong start'. The Uber Short title carries a date that needs checking.",
       "confidence": "low",
       "status": "changed"
     },
     {
-      "applies_to": "topic",
-      "lesson": "Do not change topic choice yet. Keep covering vehicles, chips, robots and the new LLM topic without favouring one. Treat 'robot/chip Shorts beat their long video' and 'AMD started strongly' as things to watch, not rules.",
-      "evidence": "Isaac Shorts 53 and 29 vs long video 15; XPeng Shorts 23 and 24 vs long 14; AMD 45 long and 31 Short at 1.9 days with no source data. Vehicle long videos 50, 36, 20, 26 views but 5 to 10 days old. The chips and LLM topics are 1 to 2 days old.",
+      "applies_to": "short",
+      "lesson": "Publish fewer, more distinct Shorts per story: make each one a separate specific question that names the product or company, with the claim attributed. Skip generic 'what did X just release' or 'how does it sense' Shorts and date-only titles.",
+      "evidence": "Search gives most Short views (Isaac 51 of 55). Named-question Shorts got 55, 34, 29, 27; generic or date-led ones got 0, 1, 1, 2 across 4 cases. Shorts-feed views are only 0 to 10 a day.",
+      "confidence": "low",
+      "status": "changed"
+    },
+    {
+      "applies_to": "script",
+      "lesson": "Keep the three-level format. Name the source of each figure and say plainly where a number is a company's own claim. For RoboTrack, state the real origin (paper or project plus the Hugging Face blog post) and make the long video and its Shorts credit it identically (one Short names Ai2, the long video does not). Check this before any re-upload.",
+      "evidence": "Retention 5% to 40% cannot be tied to the format. RoboTrack long video 6 views and Shorts 2 and 7. Its category and hook fields are still empty. 'Ai slop' comment suggests visible sourcing matters.",
       "confidence": "low",
       "status": "kept"
+    },
+    {
+      "applies_to": "topic",
+      "lesson": "Do not change topic choice yet. Keep covering vehicles, chips, robots and LLM. Treat 'AMD gets views but no watch time' and 'robot/chip Shorts beat their long video while vehicle long videos beat their Shorts' as things to watch, not rules.",
+      "evidence": "AMD 172 vs 2 to 54 for other long videos but 5.25% retention. Isaac Shorts 55/29/16 vs long 15; Waymo long 54 vs Shorts under 20. Ages differ (1 to 11 days) and counts are small.",
+      "confidence": "low",
+      "status": "changed"
     }
   ],
-  "experiment": "In the next topic, give the long video and its first Short the same plain question, with the product or company name in the Short title and in the first spoken sentence, and nothing else changed. In 3 days, compare the Short's Search views and the long video's retention with the Isaac and XPeng sets.",
-  "summary": "The channel has 478 channel views, 10 long videos and 20 Shorts, and 1 subscriber. It is just past the minimum for comparing videos, but single videos sit at 3 to 50 views, so any ranking is still weak. Rows add up to about 497 views against 478 for the channel, so treat all totals as approximate. The newest AMD video (45 views in 1.9 days, 23.3/day) and its Short (31) are the strongest recent starts, but their traffic sources and retention are not available yet, so we cannot say why. Most Shorts views come from Search, not the Shorts feed, and no video has gained a subscriber. No Shorts-feed alert is active. Recommendation: keep the format steady, keep the sourcing, and collect data."
+  "experiment": "In the next long video, say the title's exact claim and its source in the first sentence, and ask one question only. Then compare its 30-second retention with AMD's 5.25% and the 30% to 40% of the stronger videos.",
+  "summary": "The channel is now past 300 views (616) and 8 videos (11 long, 20 Shorts), but individual videos still sit at 0 to 55 views, so comparisons are only weak hints and every lesson stays low confidence. The one outlier is the AMD long video: 172 views in 3 days, far above the 2 to 54 of the other long videos, but viewers left after about 10 seconds (5.25% retention, the worst on the channel). Shorts still get nearly all their views from Search, with Shorts-feed views small but growing (0 to 10 a day). There is no Shorts-feed alert. The channel still has 1 subscriber and no video has gained any, so the views are not turning into followers yet."
 }
