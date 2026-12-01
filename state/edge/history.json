@@ -420,6 +420,38 @@
         "Do not change topic choice yet. Keep covering vehicles, chips, robots and LLM. Treat 'AMD gets views but no watch time' and 'robot/chip Shorts beat their long video while vehicle long videos beat their Shorts' as things to watch, not rules."
       ],
       "experiment": "In the next long video, say the title's exact claim and its source in the first sentence, and ask one question only. Then compare its 30-second retention with AMD's 5.25% and the 30% to 40% of the stronger videos."
+    },
+    {
+      "date": "2026-12-01_1117",
+      "topic": "Waymo recalls its entire robotaxi fleet twice in one day, over closed lanes and police hand signals",
+      "kind": "news",
+      "youtube": {
+        "en": "wogIK63SXzA",
+        "en_short": "jYGdbZUMLfk"
+      },
+      "instagram": {
+        "en": "17970689091226340"
+      },
+      "category": "vehicles",
+      "title": "A Waymo Stopped for a Police Officer. Then Drove On. Why?",
+      "series": "robotaxis",
+      "series_done": true,
+      "thumbnail_text": "WAYMO FORGOT?",
+      "thumbnail_emotion": "alarm",
+      "thumb_queries": [
+        "Waymo Jaguar I-Pace",
+        "Waymo robotaxi",
+        "Waymo Driver"
+      ],
+      "hook": "NHTSA lists 4,488 Waymo vehicles in two recalls from one day. Short answer: Waymo's cars mishandled closed lanes and police hand signals. Would you trust a car with a police wave? Three levels: the simple version, how it works, and the engi",
+      "lessons_applied": [
+        "Make the first spoken sentence restate the title's claim with its named source, and use the title's number as the first number. Ask one question only. Do not open on a different figure or a mid-thought connective like 'Yet while...'. For Ollama-style stories, the first sentence should say who ran the test and what they found.",
+        "Keep titles factual, with numbers that match the source. Re-check any ratio or date (the '51x', Zoox 'about 100' vs 'about 4,000', the Uber 'after December 2025' Short) against the source before publishing. If a title names one product, such as Ollama, but the finding covers several products, name them all or say so. Do not copy the AMD title style just because it got views.",
+        "Publish fewer, more distinct Shorts per story. Make each one a specific question that names the product or company, with the claim attributed. Do not publish generic 'what did X release' or 'how does it sense' Shorts, or Shorts titled only with a date. Put the company name and the key claim into the title text, since Search is where Shorts are found.",
+        "Keep the three-level format. Name the source of each figure on screen and in speech, and say plainly where a number is a company's own claim. For the Ollama test, say who ran it, which apps and versions, and how the network traffic was measured. Keep the long video and its Shorts crediting the same source. For RoboTrack, credit the paper or project and the Hugging Face post identically in the long video and its Shorts, and fix its empty category and hook fields before any re-upload.",
+        "Keep covering all four areas, but treat local-AI and LLM stories as the area to watch. Do not drop chips or robots yet. Judge the Ollama pair after a few more days against AMD."
+      ],
+      "experiment": "For the next long video, write the first spoken sentence as the title's claim plus its named source, with the title's number first and a single question after it. Then compare its average view percentage with the 13 to 20% group and the 30 to 40% group."
     }
   ],
   "used_urls": [
@@ -432,7 +464,8 @@
     "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
     "https://www.embedded.com/quectel-launches-sp900bf-ap-edge-ai-module-with-100-tops/",
     "https://news.google.com/rss/articles/CBMihAFBVV95cUxOdTA2S0E3LWxmS2F4b1F2ejFxZTFXZ2doSy1jcW9vVVNYLTR5Wkl2VWhsYXJqc1U5aVVtbXhpdzR6dkhpMjY0VUVoRUt4bEFDQU5HMENwM1ZKeDkxTWxkTTBiT25US1B5akFwMGpobmRqeEdWVmM0NjBidnZ5dXUxZVNRSXk?oc=5",
-    "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4xN0I2WFltR3plWUZyT0tsQWZQRUY4LTd2UGxjWGFmcTljUlY2Q1FBd2h6RENMUGhyeVZudXZEckJ4NGpieGRkc2lsQ0NVdFU5WDlLRw?oc=5"
+    "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4xN0I2WFltR3plWUZyT0tsQWZQRUY4LTd2UGxjWGFmcTljUlY2Q1FBd2h6RENMUGhyeVZudXZEckJ4NGpieGRkc2lsQ0NVdFU5WDlLRw?oc=5",
+    "https://news.google.com/rss/articles/CBMic0FVX3lxTE1qSHA3dVhvOFBaREpNNDN4T0R0bXQ4UHVUWUdaWkhwWUpjTTdKOWZ6OG1YWTBRNHM1NzY0TXdrU0pSUzdHek14LXNQMV9nNzlEeHNYUDc3cDFpeDZSSmxuTnREcXJ3dnJuRzVVNXU2ZzFYVGc?oc=5"
   ],
   "used_evergreen": []
 }
