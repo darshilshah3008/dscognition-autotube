@@ -528,6 +528,39 @@
         "Make the thumbnail text match the specific item. One text is reused across a whole story, including a Nag Short under 'BAGHEERA DOUBLE TAP' and an IN-SPACe/GSAT-9 Short under 'BELLATRIX VS FRANCE'. Use a different text on any follow-up Short. Keep the text factual and do not credit it for any result."
       ],
       "experiment": "For the next story, publish only one lead Short (30 seconds or less, own title, one specific sourced claim in the first sentence, a thumbnail text specific to that item) at the same time as the long video. Publish no follow-up for 48 hours. Then compare its Shorts-feed views at 24 and 48 hours with the SBS-3 Short (1 view) and with the 12-or-fewer-view Shorts since 24 Nov."
+    },
+    {
+      "date": "2026-12-01_1116",
+      "topic": "Pakistan forms an Army Rocket Force Command weeks after Operation Sindoor, and what its four Fatah missiles mean for India",
+      "kind": "news",
+      "youtube": {
+        "hi": "6XfIwxRLEhY",
+        "hi_short": "EsbfNrt6954"
+      },
+      "instagram": {
+        "hi": "17924319381242016"
+      },
+      "category": "defence",
+      "title": "Fatah-III का yardstick कौन सी Indian MISSILE है?",
+      "series": "india_pakistan",
+      "series_done": true,
+      "thumbnail_text": "PAK ROCKET FORCE",
+      "thumbnail_emotion": "curiosity",
+      "thumb_queries": [
+        "Fatah missile Pakistan",
+        "Pakistan Army",
+        "Pakistan missile launcher"
+      ],
+      "hook": "Pakistan's Fatah-II missile reaches 400 km. Pakistan has now raised an Army Rocket Force Command, months after Operation Sindoor. ThePrint reports it is conventional, meant to raise the cost of Indian action. One Indian missile is the yards",
+      "lessons_applied": [
+        "Change the Short, not just the count. For the next two stories, post ONE Short of 30 seconds or less alongside the long video, with its own title and a first sentence that carries one specific sourced claim and the India stake. Add a different shape on the second story: open on a single number or a direct question with a sourced answer, not a compressed copy of the long video's opening. Add no follow-ups. If both get 10 or fewer feed views, check Studio for a channel-level Shorts issue instead of rewriting scripts.",
+        "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source (ThePrint, The Hindu, India Today, the company, idrw, the IAF, the CDS) or say 'reportedly' or 'claimed' for anything unconfirmed. Do not loosen sourcing to win back the Shorts feed.",
+        "Keep choosing timely stories with a clear India stake. Judge a story by its long-video views, retention and subscribers, not by Shorts views. Shorts views swung from 0 to 1,201 under the same format and gave about 1 subscriber per 1,000 views. Keep recording each lead Short's publish time, duration, first sentence, title and thumbnail text in the script file.",
+        "Open each long video with the one sourced fact and India stake that the title promises, within 15 to 20 seconds, before any statistic or background. Check the Gaganyaan vs Shenzhou and SBS-3 retention at 3 to 4 days against JWALA (26.4%) and Rafale (23.5%). Use 'stay to the end' only if the video delivers it. Confirm the 2028 claim behind 'ISRO 2028?' is sourced.",
+        "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure (Rs 2.7 Lakh Crore, 290 km, '200 a year', '144 satellites', '18 crewed missions'), say in the video where it comes from and whether it is reported, claimed or a stated target.",
+        "Make the thumbnail text match the specific item. Do not reuse one text across a whole story, such as 'BAGHEERA DOUBLE TAP' on a Nag Short. Keep it factual and do not credit it for any result."
+      ],
+      "experiment": "For the next story, publish one lead Short of 30 seconds or less with the long video, with a new title and a first sentence built on one sourced number or question. Publish no other Short for 48 hours. Compare its Shorts-feed views with the 0 to 6 seen on recent lead Shorts."
     }
   ],
   "used_urls": [
@@ -544,7 +577,8 @@
     "https://www.thehindu.com/business/Industry/indian-space-companies-sign-largest-of-its-kind-deal-on-satellite-systems/article71739125.ece",
     "https://theprint.in/defence/philippines-deploys-indias-brahmos-missiles-in-military-exercise-amid-china-taiwan-tensions/3109986/",
     "https://www.thehindu.com/sci-tech/science/isro-invites-indian-industry-to-develop-human-space-flight-analog-simulation-facility/article71751015.ece",
-    "https://theprint.in/defence/india-must-factor-in-china-backed-pakistan-space-push-52-satellite-surveillance-programme-has-begun-cds/3111637/"
+    "https://theprint.in/defence/india-must-factor-in-china-backed-pakistan-space-push-52-satellite-surveillance-programme-has-begun-cds/3111637/",
+    "https://theprint.in/defence/new-rocket-force-4-fatah-missiles-tracing-reset-in-pakistans-post-op-sindoor-military-strategy/3112429/"
   ],
   "used_evergreen": [
     "Gaganyaan: how India's human spaceflight programme works and where it stands"
