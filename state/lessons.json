@@ -3,47 +3,47 @@
   "lessons": [
     {
       "applies_to": "short",
-      "lesson": "Today, check Studio at channel level: Analytics > Reach for Shorts impressions and 'viewed vs swiped away', and the Content tab for any notice (copyright, reused-content or limited-features flags). Until the cause is found, post only ONE Short per story. Keep it strictly 30 s or under (the last two were 31 s and 33 s). Its first sentence must be a single sourced claim with the India stake, and it must differ in shape from the long video's opening. Write down the feed views at 24 h and 48 h. If it is again 10 or fewer, treat the stop as channel-level and spend no more script effort on Shorts.",
-      "evidence": "Shorts-feed views per day: 2,088 on 20 Nov, 436 on 23 Nov, then 1-12 per day from 24 to 29 Nov, across all topics and lengths. The two post-test Shorts got 1 and 3 views. The traffic data show where the loss is (the feed) but not why.",
-      "confidence": "medium",
+      "lesson": "Keep to ONE Short per story, strictly 30 s or under (the last three were 31-33 s). Its first sentence must be a single sourced claim with the India stake, in a different shape from the long video's opening. In Studio, check Analytics > Reach (impressions, viewed vs swiped away) and the Content tab for any copyright, reused-content or limited-features notice, and check that the 0-view Shorts (LR-1, Antariksh) are public and not restricted. Record Shorts-feed views at 24 h and 48 h for the Fatah and FCC Shorts. If the feed stays at 10 or fewer a day, treat the stop as channel-level and cap Short effort at the minimum.",
+      "evidence": "Feed views 1-12 per day from 24 to 29 Nov against 2,088 on 20 Nov. Fatah Short 21 views and FCC Short 13 views are above that floor, but there is no source split and they are under 1 day old. Two Shorts have 0 views after 4 and 8 days.",
+      "confidence": "low",
       "status": "changed"
     },
     {
       "applies_to": "script",
-      "lesson": "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source (ThePrint, The Hindu, India Today, the company, idrw, the IAF, the CDS) or say 'reportedly' or 'claimed' for anything unconfirmed. Do not loosen sourcing to win back the Shorts feed.",
-      "evidence": "The feed stop is by date and unrelated to sourcing. JWALA, which flagged the 'idrw claimed' range, still has the best long-video retention at 26.36% and Browse/home views of 46.",
+      "lesson": "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source (ThePrint, The Hindu, India Today, the company, idrw, the IAF, the CDS), or say 'reportedly' or 'claimed' for anything unconfirmed. Do not loosen sourcing to chase the feed.",
+      "evidence": "The feed drop is tied to publish date and unrelated to sourcing. JWALA, which flagged the 'idrw claimed' range, has the best long-video retention at 26.36% and 46 Browse/home views.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "topic",
-      "lesson": "Keep choosing timely stories with a clear India stake, and judge each story by its long-video views, retention and subscribers, not by Shorts views. Keep recording each lead Short's publish time, duration, first sentence, title and thumbnail text in the script file.",
-      "evidence": "Long videos got 35-100 views over 4-9 days from Browse/home regardless of Shorts. The LR-1 and JWALA long videos each gained 1 subscriber from 43 and 65 views. Shorts gave roughly 1 subscriber per 1,000 views.",
+      "lesson": "Keep choosing timely stories with a clear India stake, and judge each story by its long-video views, retention and subscribers, not by Shorts views. Keep logging each lead Short's publish time, duration, first sentence, title and thumbnail text. Note which stories repeat an earlier angle (Gaganyaan/China appeared on 20 Nov and 30 Nov) so the cause can be checked later.",
+      "evidence": "Long videos from 24-28 Nov got 35-75 views, while those from 29 Nov-1 Dec got 6-8. Only one case of a repeated angle exists, so it is no evidence yet. Shorts gave about 1 subscriber per 1,000 views.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "hook",
-      "lesson": "Open each long video with the one sourced fact and India stake that the title promises, within 15 to 20 seconds, before any statistic or background. When Gaganyaan vs Shenzhou and Fatah retention appear, compare them with JWALA (26.4%) and Rafale (23.5%). Use 'stay to the end' only if the video delivers it. Confirm the 2028 claim behind 'ISRO 2028?' is sourced.",
-      "evidence": "Lowest retention: Voyager 6.57%, Mercury 11.61%, Starship English 11.48%. Highest: JWALA 26.36%, Vulcan 25.29%, Antariksh 25.21%, Rafale 23.46%. Length and topic differ, so the cause is not proven. The newest videos have no retention yet.",
+      "lesson": "Open each long video with the one sourced fact and India stake that the title promises, within 15-20 s, before any statistic or background. Use 'stay to the end' only if the video delivers it. Once retention appears for Gaganyaan vs Shenzhou, Fatah and NVIDIA, compare it with JWALA (26.4%) and Rafale (23.5%). Confirm the source behind the '2028' claim in the 'ISRO 2028?' material.",
+      "evidence": "Retention runs from 6.57% (Voyager) to 26.36% (JWALA). The newest videos have no retention yet, and SBS-3's 49% rests on 8 views.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "title",
-      "lesson": "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure (Rs 2.7 Lakh Crore, 290 km, '200 a year', '144 satellites', '18 crewed missions', '400 km'), say in the video where it comes from and whether it is reported, claimed or a stated target.",
+      "lesson": "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure (Rs 2.7 Lakh Crore, 290 km, '200 a year', '144 satellites', '18 crewed missions', '400 km', '1 million satellites'), say in the video where it comes from and whether it is reported, claimed or a stated target.",
       "evidence": "The only same-story pair, Starship English 11.48% (45 views) against Hindi 17.09% (22 views), is too small to read.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "thumbnail",
-      "lesson": "Make the thumbnail text match the specific item. Do not reuse one text across a whole story, such as 'BAGHEERA DOUBLE TAP' on a Nag Short or 'ISRO BEHIND?' on a Short about the crewed-mission date. Keep it factual and do not credit it for any result.",
-      "evidence": "The same text still sits on 3 to 5 items per story. Views under the same text ranged from 0 to 1,201, so the text does not explain results.",
+      "lesson": "Make the thumbnail text match the specific item. Do not reuse one text across a whole story, for example 'GAGANYAAN VS CHINA' on a Short about the G1 test date. Keep it factual and do not credit it for any result.",
+      "evidence": "The same text sits on 3-5 items per story, and views under one text ranged from 0 to 1,201 (the 'GAGANYAAN TEST FIRST' story).",
       "confidence": "low",
       "status": "kept"
     }
   ],
-  "experiment": "For the next story, publish one Short of 30 s or under, with a single sourced claim and the India stake in the first sentence, and no follow-up Shorts. Record its Shorts-feed views at 24 h and 48 h, and compare the long video's Browse/home views at the same age against Antariksh (19 Browse views at 3.8 days).",
-  "summary": "SHORTS FEED STOPPED: the 5 newest Shorts (1 day old or more) have 1, 1, 6, 1 and 0 views, while an older Short reached 1,201. The daily data locate the change. Shorts-feed views were 1,283 on 19 Nov, 2,088 on 20 Nov, 436 on 23 Nov, then 9, 12, 1, 4, 12 and 4 per day from 24 to 29 Nov. Five Shorts published 19-21 Nov hold about 4,600 of the roughly 6,600 views across all items. The last two tests under the previous lesson, one Short per story, also stayed near zero (1 and 3 views, though both are under 2 days old). The cause is not a script or title issue. It is a channel-level distribution stop, dated between 23 and 24 Nov, that does not follow topic or Short length. Long videos keep getting 35-100 views over 4-9 days from Browse/home, but the three newest long videos (7, 7 and 4 views, at 2.8, 1.7 and 0.8 days) are too young to judge."
+  "experiment": "For the next story, publish one Short at 30 s or under, with its first sentence as a single sourced claim that differs from the long video's opening. Note its feed, Browse and Search views at 24 h and 48 h. Change nothing else, so the result can be compared with the 31-33 s Shorts.",
+  "summary": "The channel is past the minimum sample (about 6,600 views across 57 items), but the views are very uneven, so read comparisons with care. Five Shorts published 19-21 Nov account for about 4,600 of those views (roughly 70%). Since 24 Nov almost everything has been tiny: Shorts-feed views were 1-12 per day on 24-29 Nov, and the long videos published from 28 Nov onward have 6-8 views each (the 28 Nov video, Antariksh, has 75). The newest Shorts (1 Dec: 21 views, 2 Dec: 13 views in about 4 hours) are slightly above that floor, but we have no traffic-source data for them, and daily_sources stops at 29 Nov. So the cause of the drop is still unknown and a recovery cannot be claimed. No viewer comments are present, so there are no questions or error reports to act on."
 }

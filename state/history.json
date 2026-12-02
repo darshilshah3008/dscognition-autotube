@@ -594,6 +594,36 @@
         "Make the thumbnail text match the specific item. Do not reuse one text across a whole story, such as 'BAGHEERA DOUBLE TAP' on a Nag Short or 'ISRO BEHIND?' on a Short about the crewed-mission date. Keep it factual and do not credit it for any result."
       ],
       "experiment": "For the next story, publish one Short of 30 s or under, with a single sourced claim and the India stake in the first sentence, and no follow-up Shorts. Record its Shorts-feed views at 24 h and 48 h, and compare the long video's Browse/home views at the same age against Antariksh (19 Browse views at 3.8 days)."
+    },
+    {
+      "date": "2026-12-02_1314",
+      "topic": "Navy chief flags India's 8x warship production gap with China, and the push to merge naval and commercial shipbuilding",
+      "kind": "news",
+      "youtube": {
+        "hi": "5Ew4KgEXITI",
+        "hi_short": "lUCcuUo-DAk"
+      },
+      "category": "defence",
+      "title": "China ने बनाया India से 8x warship tonnage, क्या India CATCH up करेगा?",
+      "series": "navy",
+      "series_done": true,
+      "thumbnail_text": "NAVY GAP?",
+      "thumbnail_emotion": "rivalry",
+      "thumb_queries": [
+        "Indian Navy warship",
+        "INS Vikrant",
+        "Chinese Type 055 destroyer"
+      ],
+      "hook": "China built over eight times India's warship output in 2024-25. Can India close that gap? Not yet. The Defence Production Secretary wants naval and commercial shipbuilding fused. Stay to see how common specifications could help small suppli",
+      "lessons_applied": [
+        "Keep to ONE Short per story, strictly 30 s or under (the last three were 31-33 s). Its first sentence must be a single sourced claim with the India stake, in a different shape from the long video's opening. In Studio, check Analytics > Reach (impressions, viewed vs swiped away) and the Content tab for any copyright, reused-content or limited-features notice, and check that the 0-view Shorts (LR-1, Antariksh) are public and not restricted. Record Shorts-feed views at 24 h and 48 h for the Fatah and FCC Shorts. If the feed stays at 10 or fewer a day, treat the stop as channel-level and cap Short effort at the minimum.",
+        "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source (ThePrint, The Hindu, India Today, the company, idrw, the IAF, the CDS), or say 'reportedly' or 'claimed' for anything unconfirmed. Do not loosen sourcing to chase the feed.",
+        "Keep choosing timely stories with a clear India stake, and judge each story by its long-video views, retention and subscribers, not by Shorts views. Keep logging each lead Short's publish time, duration, first sentence, title and thumbnail text. Note which stories repeat an earlier angle (Gaganyaan/China appeared on 20 Nov and 30 Nov) so the cause can be checked later.",
+        "Open each long video with the one sourced fact and India stake that the title promises, within 15-20 s, before any statistic or background. Use 'stay to the end' only if the video delivers it. Once retention appears for Gaganyaan vs Shenzhou, Fatah and NVIDIA, compare it with JWALA (26.4%) and Rafale (23.5%). Confirm the source behind the '2028' claim in the 'ISRO 2028?' material.",
+        "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure (Rs 2.7 Lakh Crore, 290 km, '200 a year', '144 satellites', '18 crewed missions', '400 km', '1 million satellites'), say in the video where it comes from and whether it is reported, claimed or a stated target.",
+        "Make the thumbnail text match the specific item. Do not reuse one text across a whole story, for example 'GAGANYAAN VS CHINA' on a Short about the G1 test date. Keep it factual and do not credit it for any result."
+      ],
+      "experiment": "For the next story, publish one Short at 30 s or under, with its first sentence as a single sourced claim that differs from the long video's opening. Note its feed, Browse and Search views at 24 h and 48 h. Change nothing else, so the result can be compared with the 31-33 s Shorts."
     }
   ],
   "used_urls": [
@@ -612,7 +642,8 @@
     "https://www.thehindu.com/sci-tech/science/isro-invites-indian-industry-to-develop-human-space-flight-analog-simulation-facility/article71751015.ece",
     "https://theprint.in/defence/india-must-factor-in-china-backed-pakistan-space-push-52-satellite-surveillance-programme-has-begun-cds/3111637/",
     "https://theprint.in/defence/new-rocket-force-4-fatah-missiles-tracing-reset-in-pakistans-post-op-sindoor-military-strategy/3112429/",
-    "https://www.space.com/space-exploration/satellites/the-heart-of-starmind-nvidia-announces-new-computing-platform-for-spacex-ai-satellites"
+    "https://www.space.com/space-exploration/satellites/the-heart-of-starmind-nvidia-announces-new-computing-platform-for-spacex-ai-satellites",
+    "https://theprint.in/defence/navy-chief-flags-indias-8x-warship-production-gap-with-china-backs-civil-military-shipbuilding-push/3114349/"
   ],
   "used_evergreen": [
     "Gaganyaan: how India's human spaceflight programme works and where it stands"
