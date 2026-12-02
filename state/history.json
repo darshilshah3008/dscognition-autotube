@@ -561,6 +561,39 @@
         "Make the thumbnail text match the specific item. Do not reuse one text across a whole story, such as 'BAGHEERA DOUBLE TAP' on a Nag Short. Keep it factual and do not credit it for any result."
       ],
       "experiment": "For the next story, publish one lead Short of 30 seconds or less with the long video, with a new title and a first sentence built on one sourced number or question. Publish no other Short for 48 hours. Compare its Shorts-feed views with the 0 to 6 seen on recent lead Shorts."
+    },
+    {
+      "date": "2026-12-02_0851",
+      "topic": "NVIDIA unveils an orbital-compute platform for SpaceX's AI satellites: what space-based AI computing means, and where India's space and AI compute stand",
+      "kind": "news",
+      "youtube": {
+        "hi": "lCZvXek85DM",
+        "hi_short": "k2ghZI87deA"
+      },
+      "instagram": {
+        "hi": "18420742309087548"
+      },
+      "category": "space",
+      "title": "NVIDIA Kyber Galaxy SpaceX के लिए बना, INDIA के पास क्या है?",
+      "series": "world_space",
+      "series_done": true,
+      "thumbnail_text": "ISRO AI GAP?",
+      "thumbnail_emotion": "rivalry",
+      "thumb_queries": [
+        "SpaceX Starlink satellites",
+        "Falcon 9 launch",
+        "NVIDIA GPU"
+      ],
+      "hook": "The FCC approved up to 1 million satellites for SpaceX. That is a ceiling, not a promise. NVIDIA unveiled a space-rated AI server rack with SpaceX, but its release gives no deployment date. One Indian startup has booked a 2028 launch. What ",
+      "lessons_applied": [
+        "Today, check Studio at channel level: Analytics > Reach for Shorts impressions and 'viewed vs swiped away', and the Content tab for any notice (copyright, reused-content or limited-features flags). Until the cause is found, post only ONE Short per story. Keep it strictly 30 s or under (the last two were 31 s and 33 s). Its first sentence must be a single sourced claim with the India stake, and it must differ in shape from the long video's opening. Write down the feed views at 24 h and 48 h. If it is again 10 or fewer, treat the stop as channel-level and spend no more script effort on Shorts.",
+        "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source (ThePrint, The Hindu, India Today, the company, idrw, the IAF, the CDS) or say 'reportedly' or 'claimed' for anything unconfirmed. Do not loosen sourcing to win back the Shorts feed.",
+        "Keep choosing timely stories with a clear India stake, and judge each story by its long-video views, retention and subscribers, not by Shorts views. Keep recording each lead Short's publish time, duration, first sentence, title and thumbnail text in the script file.",
+        "Open each long video with the one sourced fact and India stake that the title promises, within 15 to 20 seconds, before any statistic or background. When Gaganyaan vs Shenzhou and Fatah retention appear, compare them with JWALA (26.4%) and Rafale (23.5%). Use 'stay to the end' only if the video delivers it. Confirm the 2028 claim behind 'ISRO 2028?' is sourced.",
+        "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure (Rs 2.7 Lakh Crore, 290 km, '200 a year', '144 satellites', '18 crewed missions', '400 km'), say in the video where it comes from and whether it is reported, claimed or a stated target.",
+        "Make the thumbnail text match the specific item. Do not reuse one text across a whole story, such as 'BAGHEERA DOUBLE TAP' on a Nag Short or 'ISRO BEHIND?' on a Short about the crewed-mission date. Keep it factual and do not credit it for any result."
+      ],
+      "experiment": "For the next story, publish one Short of 30 s or under, with a single sourced claim and the India stake in the first sentence, and no follow-up Shorts. Record its Shorts-feed views at 24 h and 48 h, and compare the long video's Browse/home views at the same age against Antariksh (19 Browse views at 3.8 days)."
     }
   ],
   "used_urls": [
@@ -578,7 +611,8 @@
     "https://theprint.in/defence/philippines-deploys-indias-brahmos-missiles-in-military-exercise-amid-china-taiwan-tensions/3109986/",
     "https://www.thehindu.com/sci-tech/science/isro-invites-indian-industry-to-develop-human-space-flight-analog-simulation-facility/article71751015.ece",
     "https://theprint.in/defence/india-must-factor-in-china-backed-pakistan-space-push-52-satellite-surveillance-programme-has-begun-cds/3111637/",
-    "https://theprint.in/defence/new-rocket-force-4-fatah-missiles-tracing-reset-in-pakistans-post-op-sindoor-military-strategy/3112429/"
+    "https://theprint.in/defence/new-rocket-force-4-fatah-missiles-tracing-reset-in-pakistans-post-op-sindoor-military-strategy/3112429/",
+    "https://www.space.com/space-exploration/satellites/the-heart-of-starmind-nvidia-announces-new-computing-platform-for-spacex-ai-satellites"
   ],
   "used_evergreen": [
     "Gaganyaan: how India's human spaceflight programme works and where it stands"
