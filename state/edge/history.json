@@ -452,6 +452,39 @@
         "Keep covering all four areas, but treat local-AI and LLM stories as the area to watch. Do not drop chips or robots yet. Judge the Ollama pair after a few more days against AMD."
       ],
       "experiment": "For the next long video, write the first spoken sentence as the title's claim plus its named source, with the title's number first and a single question after it. Then compare its average view percentage with the 13 to 20% group and the 30 to 40% group."
+    },
+    {
+      "date": "2026-12-02_0855",
+      "topic": "Waymo selects AMD embedded processors for its robotaxi compute platform",
+      "kind": "news",
+      "youtube": {
+        "en": "dps56tgCy2s",
+        "en_short": "wR8Lg0jb8gk"
+      },
+      "instagram": {
+        "en": "17875392078643640"
+      },
+      "category": "chips",
+      "title": "Waymo's Chip Deal: 5 Things Still Not Public",
+      "series": "robotaxis",
+      "series_done": true,
+      "thumbnail_text": "AMD UNKNOWN",
+      "thumbnail_emotion": "doubt",
+      "thumb_queries": [
+        "Waymo Jaguar I-Pace",
+        "Waymo robotaxi",
+        "AMD Ryzen Embedded"
+      ],
+      "hook": "Waymo, driverless in 15 U.S. cities, has picked AMD chips. Does that push Nvidia out? Reportedly not: Waymo's own chip and Nvidia remain in the car. Would you trust the computer that drives you? Three levels: the simple version, how it work",
+      "lessons_applied": [
+        "Make the first spoken sentence restate the title's claim with its named source, and use the title's number as the first number. Ask one question only. Do not open on a different figure or a mid-thought connective like 'Yet while...'. For Ollama-style stories, the first sentence should say who ran the test and what they found. Treat this as a test, not a rule: it is not yet proven to drive retention.",
+        "Keep titles factual, with numbers that match the source. Re-check any ratio or date (the '51x', Zoox 'about 100' vs 'about 4,000', the Uber 'after December 2025' Short) against the source before publishing. If a title names one product, such as Ollama, but the finding covers several products, name them all or say so. Do not copy the AMD title style just because it got views.",
+        "Publish fewer, more distinct Shorts per story. Make each one a specific question that names the product or company, with the claim attributed. Do not publish generic 'what did X release' or 'how does it sense' Shorts, or Shorts titled only with a date. Put the company name and the key claim into the title text, since Search is where Shorts are found.",
+        "Keep the three-level format. Name the source of each figure on screen and in speech, and say plainly where a number is a company's own claim. For the Ollama test, say who ran it, which apps and versions, and how the network traffic was measured. Keep the long video and its Shorts crediting the same source. For RoboTrack, credit the paper or project and the Hugging Face post identically in the long video and its Shorts (the Short currently says Ai2), and fix its empty category and hook fields before any re-upload.",
+        "When a story revisits an earlier one, state which vehicles each figure covers and where it comes from. The channel's Waymo videos cite 3,871 vehicles (the May recall, per the earlier video) and 4,488 vehicles (two recalls on one day, per NHTSA). Say whether those are the same fleet, and point viewers to the earlier video.",
+        "Keep covering all four areas, and keep local-AI and LLM stories as the area to watch. Do not drop chips or robots yet. Judge the Ollama pair against AMD once it is at least 4 to 5 days old, and treat AMD's Browse/home push as a one-off until another video repeats it."
+      ],
+      "experiment": "For the next story, publish only two Shorts instead of three or four. Each should be a named-company question with the claim attributed in the title. Compare their Search views against earlier stories' Shorts at the same age."
     }
   ],
   "used_urls": [
@@ -465,7 +498,8 @@
     "https://www.embedded.com/quectel-launches-sp900bf-ap-edge-ai-module-with-100-tops/",
     "https://news.google.com/rss/articles/CBMihAFBVV95cUxOdTA2S0E3LWxmS2F4b1F2ejFxZTFXZ2doSy1jcW9vVVNYLTR5Wkl2VWhsYXJqc1U5aVVtbXhpdzR6dkhpMjY0VUVoRUt4bEFDQU5HMENwM1ZKeDkxTWxkTTBiT25US1B5akFwMGpobmRqeEdWVmM0NjBidnZ5dXUxZVNRSXk?oc=5",
     "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4xN0I2WFltR3plWUZyT0tsQWZQRUY4LTd2UGxjWGFmcTljUlY2Q1FBd2h6RENMUGhyeVZudXZEckJ4NGpieGRkc2lsQ0NVdFU5WDlLRw?oc=5",
-    "https://news.google.com/rss/articles/CBMic0FVX3lxTE1qSHA3dVhvOFBaREpNNDN4T0R0bXQ4UHVUWUdaWkhwWUpjTTdKOWZ6OG1YWTBRNHM1NzY0TXdrU0pSUzdHek14LXNQMV9nNzlEeHNYUDc3cDFpeDZSSmxuTnREcXJ3dnJuRzVVNXU2ZzFYVGc?oc=5"
+    "https://news.google.com/rss/articles/CBMic0FVX3lxTE1qSHA3dVhvOFBaREpNNDN4T0R0bXQ4UHVUWUdaWkhwWUpjTTdKOWZ6OG1YWTBRNHM1NzY0TXdrU0pSUzdHek14LXNQMV9nNzlEeHNYUDc3cDFpeDZSSmxuTnREcXJ3dnJuRzVVNXU2ZzFYVGc?oc=5",
+    "https://news.google.com/rss/articles/CBMibEFVX3lxTE5MTk8yWlp2UEZTbEhBZE5iY2JRUHRiTmNaZlBFMGpIc0pWbDBkWm9ibURrX3h0NkhidmN4N1pzWG9RMTJLdkNWWGd4SU8yVFdxV0JGN2dvcVJpMnVoLXNqUExMWTJHa0tpbkg1bQ?oc=5"
   ],
   "used_evergreen": []
 }
