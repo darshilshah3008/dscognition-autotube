@@ -239,3 +239,41 @@ measured,video_id,kind,published,category,title,thumbnail_text,duration_s,age_da
 2026-12-02,LCsIhWM5v4o,short,2026-11-30 16:54,llm,"Local AI apps: 3 tested, zero outside connections #Shorts",OLLAMA SILENT?,22,1.67,17,10.2,1,0,,,
 2026-12-02,wogIK63SXzA,video,2026-12-01 13:00,vehicles,A Waymo Stopped for a Police Officer. Then Drove On. Why?,WAYMO FORGOT?,189,0.83,2,2.0,0,1,,,
 2026-12-02,jYGdbZUMLfk,short,2026-12-01 13:00,vehicles,"Why are 4,488 Waymo vehicles in two recalls? #Shorts",WAYMO FORGOT?,25,0.83,9,9.0,0,0,,,
+2026-12-02,RnYT_5CYe_U,video,2026-11-19 19:18,vehicles,"3,871 Robotaxis Recalled. What Did the Software Get Wrong?",WAYMO RECALL,225,12.74,67,5.3,2,1,75,33.36,0
+2026-12-02,QqavizOae8k,video,2026-11-20 17:36,vehicles,"Pony AI Has 2,768 Robotaxis. What Can't That Tell You?",TAXI FLEET?,226,11.82,39,3.3,2,1,72,32.1,0
+2026-12-02,7MV9Jy4VrR8,video,2026-11-21 17:16,chips,Why NVIDIA's Robot Brain Can't Live in the Cloud,THOR ON BOARD,254,10.83,17,1.6,1,0,100,39.53,0
+2026-12-02,H0QXARqscaE,short,2026-11-21 17:15,chips,Why NVIDIA's Robot Brain Can't Live in the Cloud #Shorts,THOR ON BOARD,20,10.83,12,1.1,0,0,10,54,0
+2026-12-02,vCjch7KZQa8,short,2026-11-22 01:00,chips,What did AAEON just release? #Shorts,THOR ON BOARD,27,10.51,1,0.1,0,0,0,0,0
+2026-12-02,15QaRY_jQGQ,short,2026-11-22 09:00,chips,How does the box sense and decide? #Shorts,THOR ON BOARD,36,10.17,0,0.0,0,0,,,
+2026-12-02,cTMvyPYyJQ8,video,2026-11-22 18:06,vehicles,"Zoox Runs About 100 Cars. Waymo Runs About 4,000.",AMAZON ROBOTAXI,241,9.79,20,2.0,1,1,40,16.77,0
+2026-12-02,rL56ZT2jos4,short,2026-11-22 18:06,vehicles,"Zoox Runs About 100 Cars. Waymo Runs About 4,000. #Shorts",AMAZON ROBOTAXI,24,9.79,13,1.3,0,0,22,95.17,0
+2026-12-02,6UQiuU1jCGk,short,2026-11-23 01:00,vehicles,Who can ride Zoox in Los Angeles now? #Shorts,AMAZON ROBOTAXI,33,9.51,7,0.7,0,0,9,29.849999999999998,0
+2026-12-02,-01fbGTzf5E,short,2026-11-23 09:00,vehicles,How does a car with no wheel see the road? #Shorts,AMAZON ROBOTAXI,32,9.17,2,0.2,0,0,0,0,0
+2026-12-02,zbdem6Mpa_o,video,2026-11-23 13:00,robots,NVIDIA Says Its Humanoid Learned From 1 Demo Video. How?,ROBOT BRAIN,196,9.01,16,1.8,0,1,29,15.130000000000003,0
+2026-12-02,0_wEOwfU88w,short,2026-11-23 13:00,robots,NVIDIA Says Its Humanoid Learned From 1 Demo Video. How? #Shorts,ROBOT BRAIN,25,9.01,20,2.2,0,0,6,26.38,0
+2026-12-02,TPpJVUI9-eU,short,2026-11-24 01:00,robots,NVIDIA Isaac: can a robot practise inside a computer? #Shorts,ROBOT BRAIN,29,8.51,59,6.9,1,0,12,41.74,0
+2026-12-02,eKpI2KoqfgQ,short,2026-11-24 09:00,robots,NVIDIA GR00T-Dreams turns one image into robot videos #Shorts,ROBOT BRAIN,29,8.17,29,3.5,1,0,6,20.82,0
+2026-12-02,iQVlyDoIEqU,video,2026-11-24 13:30,vehicles,Uber's Robotaxi Has No Driver. What If Something Fails?,LUCID BACKUP?,190,7.99,28,3.5,0,1,71,37.86,0
+2026-12-02,VAJgzRtDUlg,short,2026-11-24 13:30,vehicles,Uber's Robotaxi Has No Driver. What If Something Fails? #Shorts,LUCID BACKUP?,22,7.99,18,2.3,0,2,25,117.82999999999998,0
+2026-12-02,BmN2Iahj-ac,short,2026-11-25 01:00,vehicles,"Uber, Lucid, Nuro go driverless after December 2025 #Shorts",LUCID BACKUP?,26,7.51,18,2.4,0,0,10,40.07,0
+2026-12-02,C7ms6hZlyVM,short,2026-11-25 09:00,vehicles,Nuro's Lucid Gravity robotaxi: 360-degree perception #Shorts,LUCID BACKUP?,32,7.17,13,1.8,0,0,12,39.69,0
+2026-12-02,UCHROSMKx2s,video,2026-11-25 13:00,,Can a Robot Find a Sticker Your Hand Just Covered?,ROBOT LOSES IT?,195,7.01,6,0.9,0,1,77,39.84,0
+2026-12-02,mZOk96NgfAg,short,2026-11-25 13:00,,Can a Robot Find a Sticker Your Hand Just Covered? #Shorts,ROBOT LOSES IT?,23,7.01,2,0.3,0,0,0,0,0
+2026-12-02,rUlxNOLiBZQ,short,2026-11-26 01:00,,Ai2's RoboTrack: can robots track a hidden sticker? #Shorts,ROBOT LOSES IT?,23,6.51,12,1.8,0,0,9,40.86,0
+2026-12-02,uwCqgCiiIDA,video,2026-11-26 13:00,chips,XPeng Reuses Chips in Its Robot. Tesla Goes the Other Way,OPTIMUS VS IRON,188,6.01,23,3.8,0,1,27,14.39,0
+2026-12-02,cBFNfK2K4wA,short,2026-11-26 13:00,chips,XPeng Reuses Chips in Its Robot. Tesla Goes the Other Way #Shorts,OPTIMUS VS IRON,20,6.01,24,4.0,0,0,20,103.56,0
+2026-12-02,opAY9dHjqA8,short,2026-11-27 01:00,chips,"XPeng IRON robot: 2,250 trillion operations a second? #Shorts",OPTIMUS VS IRON,29,5.51,27,4.9,0,0,7,25.81,0
+2026-12-02,i-iix0arVXw,video,2026-11-27 13:00,llm,Why Does This AMD Chip Read 51x Faster Than It Writes?,RYZEN AI GAP,209,5.01,212,42.3,1,1,50,24.01,0
+2026-12-02,ppDgsMyX9RU,short,2026-11-27 13:00,llm,Why Does This AMD Chip Read 51x Faster Than It Writes? #Shorts,RYZEN AI GAP,27,5.01,37,7.4,0,1,20,75.25,0
+2026-12-02,XCWWWRVP7sI,short,2026-11-28 01:00,llm,llama.cpp's AMD AI scoreboard went public November 26 #Shorts,RYZEN AI GAP,28,4.51,1,0.2,0,0,0,0,0
+2026-12-02,cp_Nw0oLQ8M,video,2026-11-28 13:00,chips,How Does Quectel's Robot Think Without the Internet?,ROBOT OFFLINE,189,4.01,11,2.7,0,1,3,1.6099999999999999,0
+2026-12-02,M9n4wEzx9qI,short,2026-11-28 13:00,chips,How Does Quectel's Robot Think Without the Internet? #Shorts,ROBOT OFFLINE,23,4.01,13,3.2,0,0,20,88.62,0
+2026-12-02,uSKsE_SB1rQ,short,2026-11-29 01:00,chips,Quectel board does 100 trillion operations a second #Shorts,ROBOT OFFLINE,26,3.51,5,1.4,1,0,22,88.32,0
+2026-12-02,TZEnzusQ_IA,video,2026-11-29 13:00,vehicles,Tesla's Dallas Zone Is 83% Bigger. How Many Cars Drive It?,ROBOTAXI COUNT?,186,3.01,4,1.3,0,1,4,2.26,0
+2026-12-02,DPOoz-TTumo,short,2026-11-29 13:00,vehicles,Tesla Dallas robotaxi zone jumped 83% in one step #Shorts,ROBOTAXI COUNT?,24,3.01,18,6.0,2,0,19,79.46,0
+2026-12-02,AOBkpwYOLqo,video,2026-11-30 16:54,llm,Your AI Cooks at Home. Does Ollama Still Call the Shop?,OLLAMA SILENT?,173,1.84,18,9.8,1,1,,,
+2026-12-02,LCsIhWM5v4o,short,2026-11-30 16:54,llm,"Local AI apps: 3 tested, zero outside connections #Shorts",OLLAMA SILENT?,22,1.84,17,9.2,1,0,,,
+2026-12-02,wogIK63SXzA,video,2026-12-01 13:00,vehicles,A Waymo Stopped for a Police Officer. Then Drove On. Why?,WAYMO FORGOT?,189,1.01,2,2.0,0,1,,,
+2026-12-02,jYGdbZUMLfk,short,2026-12-01 13:00,vehicles,"Why are 4,488 Waymo vehicles in two recalls? #Shorts",WAYMO FORGOT?,25,1.01,11,10.9,0,0,,,
+2026-12-02,dps56tgCy2s,video,2026-12-02 09:08,chips,Waymo's Chip Deal: 5 Things Still Not Public,AMD UNKNOWN,190,0.17,0,0.0,0,1,,,
+2026-12-02,wR8Lg0jb8gk,short,2026-12-02 09:08,chips,Waymo picks AMD chips in 15 U.S. cities. Nvidia out? #Shorts,AMD UNKNOWN,23,0.17,1,1.0,0,0,,,
