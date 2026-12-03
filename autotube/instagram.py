@@ -26,7 +26,7 @@ log = logging.getLogger("autotube.instagram")
 API = "v21.0"
 GRAPH = f"https://graph.facebook.com/{API}"
 MAX_CAPTION = 2200
-MAX_HASHTAGS = 30
+MAX_HASHTAGS = 5      # Instagram's limit per post and Reel since December 2025 (was 30)
 
 
 def _token() -> str:
@@ -163,12 +163,14 @@ def end_card(short: Path, cfg: dict, out: Path, seconds: float = 3.0) -> Path:
 
 # ---------------------------------------------------------------- caption
 def caption(cfg: dict, text: str, tags: list[str]) -> str:
-    """The Reel caption: the hook, the YouTube line, then hashtags (Instagram allows at most 30)."""
+    """The Reel caption: the hook, the YouTube line, then hashtags (Instagram allows at most 5 since Dec 2025).
+    instagram.story_hashtags: how many of the story's own tags come first; the channel's niche tags fill the rest."""
     ig = cfg.get("instagram") or {}
     cta = ig.get("caption_cta", "▶️ Full explainer on YouTube: {handle} (link in bio) 🔔 Subscribe!")
     cta = cta.format(handle=ig.get("youtube_handle", ""), channel=cfg["channel"]["name"]).strip()
     seen, hashtags = set(), []
-    for t in list(tags) + list(ig.get("hashtags") or []):
+    story = list(tags)[:int(ig.get("story_hashtags", len(tags)))]
+    for t in story + list(ig.get("hashtags") or []):
         word = str(t).lstrip("#")   # "china space" -> ChinaSpace; "IndianDefence" and "CNSA" keep their capitals
         word = "".join(w[:1].upper() + w[1:] for w in word.split()) if " " in word else word
         h = "#" + "".join(ch for ch in word if ch.isalnum())
@@ -250,8 +252,11 @@ def permalink(media_id: str) -> str | None:
         return None
 
 
-def share(cfg: dict, short: Path | None, text: str, tags: list[str], link: str, workdir: Path) -> dict:
-    """Everything for one video. Returns what was posted; never raises."""
+def share(cfg: dict, short: Path | None, text: str, tags: list[str], link: str, workdir: Path,
+          question: str = "") -> dict:
+    """Everything for one video. Returns what was posted; never raises.
+    question: the viewers' question (the same one as the YouTube first comment), used by {question} in
+    instagram.comment; links in Instagram comments are not clickable, so a question starts more conversation."""
     out: dict = {}
     if not enabled(cfg) or not short or not Path(short).exists():
         return out
@@ -265,7 +270,8 @@ def share(cfg: dict, short: Path | None, text: str, tags: list[str], link: str, 
         out["permalink"] = permalink(out["reel"])
         log.info("instagram reel published (%s) %s", out["reel"], out["permalink"] or "")
         msg = ig.get("comment", "▶️ Full video on YouTube: {link}").format(
-            link=link, handle=ig.get("youtube_handle", ""), channel=cfg["channel"]["name"])
+            link=link, handle=ig.get("youtube_handle", ""), channel=cfg["channel"]["name"],
+            question=(question or "").strip()).strip()
         if msg.strip():
             out["comment"] = comment(out["reel"], msg)
     except Exception as e:  # noqa: BLE001
@@ -297,12 +303,13 @@ if __name__ == "__main__":   # python -m autotube.instagram --check | --end-card
     ap.add_argument("--text", default="", help="with --post: the caption text (hashtags are added)")
     ap.add_argument("--tags", default="", help="with --post: comma-separated hashtags without #")
     ap.add_argument("--link", default="", help="with --post: the full YouTube video link for the comment")
+    ap.add_argument("--question", default="", help="with --post: the viewers' question for the first comment")
     a = ap.parse_args()
     setup_logging()
     cfg = load_config()
     if a.post:
         res = share(cfg, Path(a.post), a.text, [t.strip() for t in a.tags.split(",") if t.strip()], a.link,
-                    Path(a.post).parent)
+                    Path(a.post).parent, question=a.question)
         print(json.dumps(res, indent=2))
         if not res.get("reel"):
             raise SystemExit("instagram reel was not published")

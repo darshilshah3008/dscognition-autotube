@@ -711,7 +711,8 @@ def main():
                     ig_text = (script.get("social_caption") or script["title"]).strip()
                     ig_tags = [t for t in script.get("tags", []) if t.isascii()][:6]
                     insta[lc["code"]] = instagram.share(cfg, Path(meta["short"]) if meta.get("short") else None,
-                                                        ig_text, ig_tags, link, workdir / lc["code"])
+                                                        ig_text, ig_tags, link, workdir / lc["code"],
+                                                        question=meta.get("comment") or "")
             except Exception as e:
                 log.warning("instagram share failed: %s", e)
 
