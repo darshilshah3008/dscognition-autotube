@@ -349,6 +349,16 @@ whenever a DS Cognition Hub run finishes. The `concurrency: daily-video` group s
 extra scheduled run exit without publishing, so no combination can publish twice. On 18 Nov layer 3 published the
 video at 19:25 IST.
 
+**Late timers (3 Dec 2026).** On 2 Dec GitHub's 16:41 IST start fired at 14:21 IST, more than 16 hours after the last
+video, so it published at once, off schedule. Now an automatic start (GitHub timer, or the Edge run chained after
+DS Cognition Hub) only makes a video between 10:30 and 13:30 UTC (16:00-19:00 IST); outside it the run logs
+"outside ... (a late timer)" and ends without publishing (`AUTO_START_UTC` in `run.py`). Manual starts, the Watchdog,
+cron-job.org and Claude's backup check are not limited.
+
+**Instagram Reels (3 Dec 2026).** At most 5 hashtags (Instagram's limit since Dec 2025): 2 from the story, 3 niche
+(`instagram.story_hashtags`). The first comment is the viewers' question, then the link (comment links are not
+clickable on Instagram). Captions name the channel, not the YouTube @handle. Edge's caption asks for the follow.
+
 ## Second channel: Edge Cognition (added 19 Nov 2026)
 
 The same pipeline now runs a second, separate channel: https://www.youtube.com/@EdgeCognition. It is in English, for

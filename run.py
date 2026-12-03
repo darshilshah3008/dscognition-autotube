@@ -300,6 +300,17 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
 
 
 IST = timezone(timedelta(hours=5, minutes=30))
+# An automatic start (GitHub's timer, or the Edge run chained after DS Cognition Hub) only makes a video between
+# 10:30 and 13:30 UTC (16:00-19:00 IST). GitHub's timer can fire many hours late: on 2 Dec 2026 the 16:41 IST
+# start fired at 14:21 IST, more than 16 hours after the last video, so it published at once, off schedule.
+# Manual starts (Run workflow, the Watchdog, cron-job.org, Claude's backup check) are not limited.
+AUTO_START_UTC = ((10, 30), (13, 30))
+
+
+def in_start_window(now: datetime) -> bool:
+    (h0, m0), (h1, m1) = AUTO_START_UTC
+    t = now.astimezone(timezone.utc)
+    return h0 * 60 + m0 <= t.hour * 60 + t.minute <= h1 * 60 + m1
 
 
 def release_time(cfg: dict, now: datetime | None = None) -> datetime | None:
@@ -505,6 +516,10 @@ def main():
     event = os.environ.get("GITHUB_EVENT_NAME")
     guarded = event in ("schedule", "workflow_run") or (
         event == "workflow_dispatch" and not args.dry_run and os.environ.get("FORCE", "").lower() != "true")
+    if event in ("schedule", "workflow_run") and not in_start_window(datetime.now(timezone.utc)):
+        log.info("automatic start at %s UTC is outside %02d:%02d-%02d:%02d UTC (a late timer); skipping this run",
+                 datetime.now(timezone.utc).strftime("%H:%M"), *AUTO_START_UTC[0], *AUTO_START_UTC[1])
+        return
     if guarded and hist.get("videos"):
         try:
             last = datetime.strptime(hist["videos"][-1]["date"], "%Y-%m-%d_%H%M").replace(tzinfo=timezone.utc)
@@ -711,7 +726,8 @@ def main():
                     ig_text = (script.get("social_caption") or script["title"]).strip()
                     ig_tags = [t for t in script.get("tags", []) if t.isascii()][:6]
                     insta[lc["code"]] = instagram.share(cfg, Path(meta["short"]) if meta.get("short") else None,
-                                                        ig_text, ig_tags, link, workdir / lc["code"])
+                                                        ig_text, ig_tags, link, workdir / lc["code"],
+                                                        question=meta.get("comment") or "")
             except Exception as e:
                 log.warning("instagram share failed: %s", e)
 

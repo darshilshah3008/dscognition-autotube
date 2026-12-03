@@ -165,10 +165,15 @@ instagram:
     badge: "on YouTube"
     handle: "@EdgeCognition"
     footer: "Link in bio"
-  caption_cta: "▶️ The full 3-level explainer is on YouTube: {handle} (link in bio) 🔔 Subscribe for one machine-AI story a day"
-  comment: "▶️ Full video on YouTube: {link}"
-  hashtags: ["Shorts", "Reels", "PhysicalAI", "Robotics", "SelfDrivingCars", "EdgeAI", "EmbeddedSystems", "AI", "Tech"]
-  max_hashtags: 12
+  # Instagram followers are the weak point (views come from non-followers), so the caption asks for the follow
+  # and points to YouTube with the same words as the bio link ("Full video on YouTube").
+  caption_cta: "🤖 Follow for one Physical AI story a day.\n▶️ Full video on YouTube: {channel} (link in bio)"
+  # first comment: the viewers' question, then the link (Instagram comment links are not clickable)
+  comment: "{question}\n\n▶️ Full video on YouTube: {link}"
+  # at most 5 hashtags per Reel (Instagram, Dec 2025): 2 from the story, then the niche; no #Shorts/#Reels
+  story_hashtags: 2
+  hashtags: ["PhysicalAI", "Robotics", "EmbeddedAI", "EdgeAI", "SelfDrivingCars"]
+  max_hashtags: 5
 
 # Discovery feeds. The Google News searches mirror the owner's Google Alerts, with no login needed.
 # To use a real Google Alert instead: in google.com/alerts set the alert's "Deliver to" to "RSS feed", copy the
