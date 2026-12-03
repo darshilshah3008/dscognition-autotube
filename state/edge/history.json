@@ -517,6 +517,38 @@
         "When a story revisits an earlier one, state which vehicles each figure covers and where it comes from, and point to the earlier video. The channel's Waymo videos cite 3,871 vehicles (the May recall), 4,488 vehicles (two recalls on one day, per NHTSA), and 'about 4,000' in the Zoox title. Say whether these are the same fleet. Apply this to the new Waymo AMD video too, including the '15 U.S. cities' claim and its source."
       ],
       "experiment": "In the next long video, make the first spoken sentence the title's claim with its named source and its number, and say 'company's own figure' where it applies. Write the Short's title and first line the same way. Compare day-3 retention with the Waymo (33%), Pony (32%) and Thor (40%) videos. Do not change anything else, such as thumbnail text or length."
+    },
+    {
+      "date": "2026-12-03_1116",
+      "topic": "Motional (Hyundai-owned) removes the safety driver from its Hyundai Ioniq 5 robotaxis on Uber in Las Vegas, so riders can now be matched with a car that has nobody behind the wheel, competing directly with Waymo in the same city.",
+      "kind": "news",
+      "youtube": {
+        "en": "7QB_PgHKOts",
+        "en_short": "X_WzEFoayDg"
+      },
+      "instagram": {
+        "en": "18065793731533754"
+      },
+      "category": "vehicles",
+      "title": "Your Vegas Uber May Have No Driver. Can You Say No?",
+      "series": "robotaxis",
+      "series_done": true,
+      "thumbnail_text": "MOTIONAL ROBOTAXI?",
+      "thumbnail_emotion": "curiosity",
+      "thumb_queries": [
+        "Hyundai Ioniq 5 robotaxi",
+        "Motional Ioniq 5",
+        "Las Vegas Strip"
+      ],
+      "hook": "Fewer than two dozen driverless Motional robotaxis are on Uber in Vegas. Reuters reports that count. Since December 2, riders there can get one. Would you get in? We explain it in three levels, ending with the numbers Motional has not publi",
+      "lessons_applied": [
+        "Keep testing a first spoken sentence that restates the title's claim with its named source, with one question only. Treat it as a test, not a rule. If the hook opens on a figure the title lacks, say why it matters. The Orin hook opens on '78 TOPS' while its title says '2x' and '16%'. Name the source of each of those numbers in the first sentence.",
+        "Keep titles factual, with numbers that match the source. Before publishing, check each figure against the primary source: the Orin '2x' vs '16%' claim, the '5 Things Still Not Public' count (it must match the items listed), '51x', and Zoox 'about 100' vs 'about 4,000'. If a title names one product but the finding covers several, name them all. Do not copy the AMD title style just because it got views.",
+        "Keep one distinct Shorts question per story, and optionally a second on a different angle. It should name the company and attribute the claim in the title text, because Search is where Shorts are found. Do not publish generic 'what did X release' or 'how does it sense' Shorts, or Shorts titled only with a date.",
+        "Keep the three-level format. Name the source of each figure on screen and in speech, and say plainly where a number is a company's own claim. Show the source document on screen when possible, because visible sourcing is the best answer to the 'Ai slop' comment. For tests such as Ollama, say who ran it, which apps and versions, and how the traffic was measured. For RoboTrack, credit the paper or project and the Hugging Face post identically in the long video and the Shorts (one Short says Ai2), and fix the empty category and hook fields before any re-upload.",
+        "When a story revisits an earlier one, state which vehicles each figure covers and where it comes from, and point to the earlier video. The channel's Waymo videos use 3,871 vehicles (the May recall), 4,488 (two recalls on one day, per NHTSA), 'about 4,000' (the Zoox title) and '15 U.S. cities' (the AMD video). Say whether these describe the same fleet, and source the 15-cities claim."
+      ],
+      "experiment": "In the next long video only, end with one honest line that names the next story and says what the viewer will learn from it, with no teaser the facts do not support. Then compare subs_gained and next-day views against the 0 gained so far. Keep the title and hook style unchanged, so any difference points to the closing line."
     }
   ],
   "used_urls": [
@@ -532,7 +564,8 @@
     "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4xN0I2WFltR3plWUZyT0tsQWZQRUY4LTd2UGxjWGFmcTljUlY2Q1FBd2h6RENMUGhyeVZudXZEckJ4NGpieGRkc2lsQ0NVdFU5WDlLRw?oc=5",
     "https://news.google.com/rss/articles/CBMic0FVX3lxTE1qSHA3dVhvOFBaREpNNDN4T0R0bXQ4UHVUWUdaWkhwWUpjTTdKOWZ6OG1YWTBRNHM1NzY0TXdrU0pSUzdHek14LXNQMV9nNzlEeHNYUDc3cDFpeDZSSmxuTnREcXJ3dnJuRzVVNXU2ZzFYVGc?oc=5",
     "https://news.google.com/rss/articles/CBMibEFVX3lxTE5MTk8yWlp2UEZTbEhBZE5iY2JRUHRiTmNaZlBFMGpIc0pWbDBkWm9ibURrX3h0NkhidmN4N1pzWG9RMTJLdkNWWGd4SU8yVFdxV0JGN2dvcVJpMnVoLXNqUExMWTJHa0tpbkg1bQ?oc=5",
-    "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5PVzFjQWRWSVI0eHNUbWdLbEN2VDB5QkZURHBqeXpuMktuXzN6aVNheG9jay1nanNvSmFFQUtqS0Foc2JDNHJwN0xZdktfVEUtaS1HeUplR091WUFRRUpvZGRMZw?oc=5"
+    "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5PVzFjQWRWSVI0eHNUbWdLbEN2VDB5QkZURHBqeXpuMktuXzN6aVNheG9jay1nanNvSmFFQUtqS0Foc2JDNHJwN0xZdktfVEUtaS1HeUplR091WUFRRUpvZGRMZw?oc=5",
+    "https://electrek.co/2026/12/02/motional-driverless-robotaxi-uber-las-vegas/"
   ],
   "used_evergreen": []
 }
