@@ -624,6 +624,39 @@
         "Make the thumbnail text match the specific item. Do not reuse one text across a whole story, for example 'GAGANYAAN VS CHINA' on a Short about the G1 test date. Keep it factual and do not credit it for any result."
       ],
       "experiment": "For the next story, publish one Short at 30 s or under, with its first sentence as a single sourced claim that differs from the long video's opening. Note its feed, Browse and Search views at 24 h and 48 h. Change nothing else, so the result can be compared with the 31-33 s Shorts."
+    },
+    {
+      "date": "2026-12-03_1117",
+      "topic": "China reportedly tested a new space weapon in orbit in October: what is known, what is not, and what it means for India's space security",
+      "kind": "news",
+      "youtube": {
+        "hi": "DzFHnBvMtiM",
+        "hi_short": "7yr9kGSqAbo"
+      },
+      "instagram": {
+        "hi": "17980126467169583"
+      },
+      "category": "space",
+      "title": "China का space weapon TEST? 245 military satellites vs 26",
+      "series": "india_china",
+      "series_done": true,
+      "thumbnail_text": "CHINA VS INDIA",
+      "thumbnail_emotion": "rivalry",
+      "thumb_queries": [
+        "Chinese satellite",
+        "Low Earth orbit",
+        "Satellite in orbit"
+      ],
+      "hook": "IISS counts 245 Chinese military satellites against India's 26. Reuters reports China tested a space weapon in orbit in October. Can India spot such threats? Not fully yet: its tracking network is still being built. Private firms will build",
+      "lessons_applied": [
+        "Keep one distinct lead Short per story, opening with a single sourced claim and the India stake in a different shape from the long video's first line. Aim for about 30 s, but do not cut a sourced figure or attribution to hit a time. In Studio, check Reach (impressions, viewed vs swiped away), look for any copyright, reused-content or limited-features notice, and confirm the 0-view Shorts (LR-1, Antariksh) are public. Record the navy-gap Short's Shorts-feed views at 48 h and 72 h.",
+        "Judge each story by its long-video views, retention and subscribers, not by Short views, and keep choosing timely stories with a clear India stake. Keep logging each Short's publish time, duration, first sentence and title. Flag repeated angles (Gaganyaan/China on 20 Nov and 30 Nov).",
+        "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source (ThePrint, The Hindu, India Today, the company, idrw, the IAF, the CDS), or say 'reportedly' or 'claimed' for anything unconfirmed. Do not loosen sourcing to chase the feed.",
+        "Open each long video with the one sourced fact and India stake that the title promises, within 15-20 s, before any statistic or background. Use 'stay to the end' only if the video delivers it. When retention appears for Gaganyaan vs Shenzhou, Fatah, NVIDIA and the navy gap, compare it with JWALA (26.4%), Antariksh (29.0%) and Rafale (23.5%). Confirm the source behind the '2028' claim in the 'ISRO 2028?' material.",
+        "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure (Rs 2.7 Lakh Crore, 290 km, '8x warship tonnage', '400 km', '1 million satellites'), say in the video where it comes from and whether it is reported, claimed or a stated target. Avoid framing a gap as certain if the source gives only a ceiling or a claim.",
+        "Make the thumbnail text match the specific item. Do not reuse one text across a whole story, for example 'GAGANYAAN VS CHINA' on a Short about the G1 test date. Keep it factual and do not credit it for any result."
+      ],
+      "experiment": "For the next story, publish one lead Short only, with no follow-up Shorts, opening with a single sourced claim and its India stake. Record its Shorts-feed views at 24 h and 48 h, and compare with the navy-gap Short (502 in under 1 day)."
     }
   ],
   "used_urls": [
@@ -643,7 +676,8 @@
     "https://theprint.in/defence/india-must-factor-in-china-backed-pakistan-space-push-52-satellite-surveillance-programme-has-begun-cds/3111637/",
     "https://theprint.in/defence/new-rocket-force-4-fatah-missiles-tracing-reset-in-pakistans-post-op-sindoor-military-strategy/3112429/",
     "https://www.space.com/space-exploration/satellites/the-heart-of-starmind-nvidia-announces-new-computing-platform-for-spacex-ai-satellites",
-    "https://theprint.in/defence/navy-chief-flags-indias-8x-warship-production-gap-with-china-backs-civil-military-shipbuilding-push/3114349/"
+    "https://theprint.in/defence/navy-chief-flags-indias-8x-warship-production-gap-with-china-backs-civil-military-shipbuilding-push/3114349/",
+    "https://www.thehindu.com/sci-tech/science/china-tested-new-space-weapon-in-orbit-in-october-report/article71766747.ece"
   ],
   "used_evergreen": [
     "Gaganyaan: how India's human spaceflight programme works and where it stands"
