@@ -6,6 +6,7 @@ import re
 
 import anthropic
 
+from . import programme
 from .common import domain, is_official, log, parse_json, prompt
 
 _client = None
@@ -139,7 +140,7 @@ Rules:
 - Every fact MUST be grounded in a citation. Do not state anything you cannot cite.
 - Keep exact numbers, units, dates and names as the sources give them. Note when sources disagree.
 - Do not include speculation, rumours, or unnamed-source claims unless clearly labelled as such by the source.
-- Aim for 40-70 facts in four groups:
+- Aim for 40-70 facts in five groups:
   1. THE NEWS: what happened, key specifications/numbers, who is involved, what comes next (as officially stated).
   2. INDIA TODAY: India's own programmes, capabilities, budgets, timelines and status in the SAME area
      (search ISRO, DRDO, MoD, PIB, HAL/BEL and reputable Indian outlets).
@@ -147,7 +148,13 @@ Rules:
   4. HOW INDIA CAN IMPROVE: recommendations made by official bodies (CAG reports, Parliamentary Standing
      Committee on Defence / on Science & Technology, MoD, ISRO, NITI Aayog) and recognised experts or think
      tanks (MP-IDSA, ORF, Takshashila, Carnegie India, CSIS, RAND, SIPRI, IISS). Each recommendation fact must
-     name who made it. Also any sourced industry/startup/career opportunities.
+     name who made it.
+  5. THE OPPORTUNITY (search for it: this group is the reason the channel exists). The Indian private
+     companies, startups and public-sector units that build, supply or could build this: who they are, what
+     they make, their contracts, funding and tests. The schemes that open the door: iDEX challenges, IN-SPACe
+     authorisations, indigenisation lists, defence corridors, the Technology Development Fund, ISRO technology
+     transfer. And the skills, roles, internships or openings these organisations have themselves published.
+     Only what a source states: never invent an opening, a salary or a requirement.
 - Prefix each fact with its group, e.g. "FACT: [INDIA TODAY] ..."."""
 
 
@@ -226,7 +233,8 @@ ABSOLUTE FACT RULES
 """
 
 
-def write_script(cfg, topic: str, angle: str, evidence: list[dict], lessons: str = "") -> dict:
+def write_script(cfg, topic: str, angle: str, evidence: list[dict], lessons: str = "",
+                 fmt: dict | None = None) -> dict:
     sys = prompt(cfg, "writer_sys", WRITER_SYS).format(name=cfg["channel"]["name"], niche=cfg["channel"]["niche"])
     words = cfg["video"]["target_words"]
     segs = cfg["video"].get("segments", "7-8")
@@ -234,6 +242,8 @@ def write_script(cfg, topic: str, angle: str, evidence: list[dict], lessons: str
     lessons_block = ("LESSONS FROM THIS CHANNEL'S OWN RESULTS (yesterday's analysis; follow them where they fit this "
                      "topic, but never at the cost of accuracy, sourcing or the format above):\n" + lessons + "\n\n"
                      ) if lessons else ""
+    # a series episode (autotube/programme.py) keeps the three-part shape but answers its own three questions
+    lessons_block = programme.writer_block(fmt or {}) + lessons_block
     user = f"""Topic: {topic}
 Angle: {angle}
 
@@ -250,7 +260,7 @@ intended tone and wording of the final video.
 THE FORMAT: "3 सवाल" (3 questions). The whole video answers three questions, in this order:
   Q1 क्या हुआ, और यह कैसे काम करता है?   (the news and the technology)
   Q2 भारत आज कहाँ खड़ा है?                (India's programmes, status and the honest gap)
-  Q3 भारत को आगे क्या करना चाहिए?         (attributed recommendations and opportunities)
+  Q3 आगे क्या, और आपके लिए मौका कहाँ है?    (the attributed next step, then the opportunity for the viewer)
 
 SEGMENT PLAN (set "part" on every segment exactly as shown)
 1. COLD OPEN, part 0, max 40 words (about 15 seconds; at 55 words it ran 26-31 seconds and 30-40% of viewers
@@ -268,9 +278,15 @@ SEGMENT PLAN (set "part" on every segment exactly as shown)
    One mechanism or one number per segment. Use one everyday comparison to make the hardest number click.
 4-5. Q2, part 2 (2 segments). What India has today, then the gap as a fair, sourced, like-for-like comparison
    (same unit, same year where the evidence allows). Neither boastful nor dismissive.
-6-7. Q3, part 3 (1-2 segments). Recommendations ONLY from the evidence and always attributed ("The Parliamentary
-   Standing Committee on Defence recommended...", "Analysts at MP-IDSA argue..."). Then what this opens up for
-   Indian engineers, students, startups or industry, only if the evidence supports it. Close the open loop here.
+6-7. Q3, part 3 (2 segments where the evidence allows). First, briefly, the next step: ONE recommendation from
+   the evidence, always attributed ("The Parliamentary Standing Committee on Defence recommended...", "Analysts
+   at MP-IDSA argue..."). Then THE OPPORTUNITY, which is the reason this channel exists: name the Indian private
+   companies, startups, public-sector units or schemes in the evidence that build or could build this, what
+   they make, and which skills or roles that work needs, so that a student or engineer watching knows where
+   they could fit in. Only what the evidence states: never invent an opening, a salary or a requirement. If the
+   evidence holds no opportunity facts, say plainly what kind of organisation does this work in India and stop
+   there. The viewer must finish this part informed and encouraged, not only worried about a gap. Close the
+   open loop here.
 Every segment after the cold open starts with its most concrete sentence, never with a lead-in such as "let us
 understand" or "now the question is". Cut any sentence that repeats an earlier one.
 Last. RECAP, part 0, max 70 words. Answer the title's question in one plain sentence. Then exactly three takeaways, one per
@@ -719,3 +735,79 @@ def pick_series(cfg, title: str, about: str = "") -> str | None:
         log.warning("series pick failed: %s", e)
         return None
     return k if k in series else None
+
+
+# ------------------------------------------------------------------ viewer value check
+VALUE_SYS = ("You review explainer-video scripts for one thing only: what the viewer gets. You did not write this "
+             "script and you owe it nothing. The channel exists so that viewers understand a subject and leave "
+             "with something they can use: a clear idea, and a sense of where the opportunity for them is. "
+             "Score what is on the page, strictly; a 5 is rare.")
+
+
+def value_check(cfg, script: dict, recent_titles: list[str], fmt: dict | None = None) -> dict:
+    """An independent look at the checked script before it is produced (added 4 Dec 2026). Views came from
+    Shorts but viewers left the long videos in under a minute and did not subscribe, and the analysis loop only
+    saw that afterwards. This asks, before publishing: would a newcomer understand it, does it give them
+    something to use, is every sentence earning its place, and is it different from the last videos?
+    Returns {"scores": {...}, "overall": float, "fix": str}. Facts are not judged here (fact_check does that)."""
+    body = "\n".join(f"[part {seg.get('part', 0)}] {seg.get('heading', '')}: {seg['narration']}"
+                     for seg in script["segments"])
+    mission = " ".join(str(cfg["channel"].get("mission") or cfg["channel"]["niche"]).split())
+    user = (f"CHANNEL PURPOSE: {mission}\n"
+            + (f"SERIES: {fmt.get('name')}\n" if (fmt or {}).get("name") else "")
+            + f"TITLE: {script.get('title', '')}\n\nSCRIPT:\n{body}\n\n"
+            "THE CHANNEL'S LAST VIDEOS (titles):\n- " + "\n- ".join(recent_titles[-10:] or ["(none)"]) + "\n\n"
+            "Score each from 1 (poor) to 5 (excellent):\n"
+            "- takeaway: after one viewing, could a newcomer say in one sentence what they learned, and does the "
+            "script deliver what its title promises early?\n"
+            "- opportunity: does the viewer leave with something concrete to use: a named company, programme, "
+            "skill, role, tool or next step that fits the channel's purpose, not a vague 'there are opportunities'?\n"
+            "- density: does every sentence earn its place (no filler, no repetition, no list of facts without a "
+            "point, terms explained when they first appear)?\n"
+            "- freshness: is the angle clearly different from the last videos listed (not the same comparison, "
+            "the same question or the same conclusion again)?\n"
+            'Return JSON: {"scores": {"takeaway": n, "opportunity": n, "density": n, "freshness": n}, '
+            '"fix": "the two or three most useful concrete changes for a rewrite, in plain sentences; each must be '
+            'doable from facts already in the script or by cutting; never ask for new facts", '
+            '"best_line": "the single sentence a viewer would repeat to a friend, copied from the script"}')
+    out = ask_json(cfg["models"]["checker"], VALUE_SYS, user, 3000, need=("scores",))
+    scores = {k: max(1, min(5, int(out["scores"].get(k, 3)))) for k in ("takeaway", "opportunity", "density", "freshness")}
+    return {"scores": scores, "overall": round(sum(scores.values()) / len(scores), 2),
+            "fix": str(out.get("fix") or "").strip(), "best_line": str(out.get("best_line") or "").strip()}
+
+
+# ------------------------------------------------------------------ distribution drafts
+def distribution(cfg, script: dict, link: str, fmt: dict | None = None) -> dict:
+    """Ready-to-post drafts for the places the automatic posts do not reach (added 4 Dec 2026): LinkedIn,
+    Telegram, an Instagram carousel and a community post. Built only from the checked script, so no new facts.
+    They go into the daily kit; a person posts them (Telegram is posted automatically when its secrets exist)."""
+    body = "\n".join(f"{seg.get('heading', '')}: {seg['narration']}" for seg in script["segments"])
+    ch = cfg["channel"]
+    d = cfg.get("distribution") or {}
+    user = (f"CHANNEL: {ch['name']}. {' '.join(str(ch.get('mission') or ch['niche']).split())}\n"
+            f"VIDEO TITLE: {script.get('title', '')}\nVIDEO LINK: {link}\n"
+            f"POSTS ARE WRITTEN IN: {d.get('language', 'English')}\n\nCHECKED SCRIPT (the only facts you may use):\n"
+            f"{body}\n\n"
+            "Write drafts that work ON each platform without needing the video, and that a reader would save or "
+            "forward. Use only facts from the script, keep every number exactly as written, and add no opinion "
+            "presented as the author's personal experience. No hype words, at most three hashtags where hashtags "
+            "are asked for, and no invented openings, salaries or deadlines.\n"
+            "Return JSON:\n"
+            '{"linkedin": "120-180 words for an engineer audience: line 1 a concrete fact or question that stops '
+            'the scroll; then 3-4 short lines of substance; then one line on what this opens up for engineers or '
+            'students; then one question to the reader. Do NOT include the link (it is added as the first '
+            'comment). End with up to three hashtags",\n'
+            ' "telegram": "50-80 words: the one fact, why it matters to the reader, and what they can look up or '
+            'do next; no hashtags; the link is added automatically",\n'
+            ' "carousel": ["6 slides for an Instagram or LinkedIn carousel, each max 22 words: slide 1 the hook, '
+            'slides 2-5 one idea each with its number, slide 6 the takeaway and a question"],\n'
+            ' "community_title": "a plain, specific title for a forum or community post, no clickbait, max 90 '
+            'characters",\n'
+            ' "community_body": "80-130 words that give the substance itself (what, the numbers, what is unknown) '
+            'and end by asking readers for their own experience or data; written to be useful even if nobody '
+            'clicks; no link, no self-promotion"}')
+    out = ask_json(cfg["models"]["picker"], "You write accurate, plain social posts for an educational channel.",
+                   user, 4000, need=("linkedin", "telegram"))
+    if not isinstance(out.get("carousel"), list):
+        out["carousel"] = []
+    return out

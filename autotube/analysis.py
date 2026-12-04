@@ -100,6 +100,23 @@ def _traffic(creds, channel_id: str, ids: list[str]) -> tuple[dict, list]:
     return per_video, daily
 
 
+def _impressions(creds, channel_id: str, ids: list[str]) -> dict:
+    """Thumbnail impressions and click-through rate per video, so the analysis can tell a weak title or thumbnail
+    (shown but not clicked) from a weak topic (not shown). Best effort: these metrics are newer in the Analytics
+    API and not offered to every project; returns {} when the request is refused, and nothing else changes."""
+    try:
+        ya = build("youtubeAnalytics", "v2", credentials=creds, cache_discovery=False)
+        end = datetime.now(timezone.utc).date()
+        resp = ya.reports().query(
+            ids=f"channel=={channel_id}", startDate=str(end - timedelta(days=90)), endDate=str(end),
+            metrics="videoThumbnailImpressions,videoThumbnailImpressionsClickRate",
+            dimensions="video", filters="video==" + ",".join(ids[:200]), maxResults=200).execute()
+        return {r[0]: {"impressions": r[1], "ctr_pct": r[2]} for r in resp.get("rows", [])}
+    except Exception as e:  # noqa: BLE001
+        log.info("impressions and click-through rate not available: %s", str(e)[:120])
+    return {}
+
+
 def collect(hist: dict) -> dict:
     """Current numbers for every video the pipeline has published, plus viewers' comments."""
     yt = youtube.service()
@@ -116,6 +133,7 @@ def collect(hist: dict) -> dict:
         stats.update({it["id"]: it for it in resp.get("items", [])})
     ret = _retention(youtube.credentials(), me["id"], ids) if ids else {}
     sources, daily_sources = _traffic(youtube.credentials(), me["id"], ids) if ids else ({}, [])
+    shown = _impressions(youtube.credentials(), me["id"], ids) if ids else {}
     now = datetime.now(timezone.utc)
     rows = []
     for v, key, vid in entries:
@@ -135,7 +153,8 @@ def collect(hist: dict) -> dict:
             "likes": int(it["statistics"].get("likeCount", 0)), "comments": int(it["statistics"].get("commentCount", 0)),
             "avg_view_s": r.get("averageViewDuration", ""), "avg_view_pct": r.get("averageViewPercentage", ""),
             "subs_gained": r.get("subscribersGained", ""), "topic": v.get("topic", ""), "hook": v.get("hook", ""),
-            "sources": sources.get(vid, {})})
+            "sources": sources.get(vid, {}), "format": v.get("format") or "news",
+            "value_score": v.get("value_score") or "", **shown.get(vid, {})})
     comments = []
     for row in [r for r in rows if r["comments"]][-8:]:
         try:
@@ -207,6 +226,19 @@ def analyse(cfg: dict, data: dict, prev: dict) -> dict:
         "Both are empty when the analytics permission is missing. Use them to say WHERE views were gained or "
         "lost: a Short with few views and no Shorts-feed views was not shown by the feed, which is a distribution "
         "problem, not a script problem.\n"
+        "WHAT COUNTS AS SUCCESS (from 4 Dec 2026). The channel's purpose is that viewers understand the subject "
+        "and that some of them act on it, so judge in this order: (1) subs_gained per long video, (2) avg_view_pct "
+        "of long videos, (3) viewer comments that ask a question or tell their own story, (4) long-video views from "
+        "Browse/home, Suggested and Search, and only then (5) Short views. A Short with many views whose long video "
+        "gained no subscribers is reach without value: say so. 'format' on each row is the series the video belongs "
+        "to ('news' for all videos before 4 Dec 2026); when two or more formats each have 3 or more long videos, "
+        "compare them on (1)-(3) in one observation and say which is ahead and how sure that is. 'value_score' is "
+        "the 1-5 score an independent reviewer gave the script before publishing; once 8 or more videos have one, "
+        "say whether higher scores went with better retention or subscribers, because if they do not, the "
+        "reviewer's questions need changing. 'impressions' and 'ctr_pct' (when present) are how often the "
+        "thumbnail was shown and how often it was clicked: many impressions with a low click rate points at the "
+        "title or thumbnail, few impressions at the topic or the channel's standing. The channel publishes on "
+        "some weekdays only, so a day without a new video is planned, not a fault.\n"
         "If 'shorts_feed_alert' is not empty, the summary must open with it, and at least one lesson must address "
         "it with a concrete change (fewer and more distinct Shorts, a different first sentence, a different "
         "subject), never 'keep the format steady'. Once the channel is past 300 views and 8 videos, 'the cause is "
@@ -215,7 +247,7 @@ def analyse(cfg: dict, data: dict, prev: dict) -> dict:
         '{"summary": "3-5 plain sentences: what happened since yesterday and what it means",\n'
         ' "yesterday": "one or two sentences on the most recent video and Short specifically",\n'
         ' "observations": ["up to 5 specific observations, each naming the numbers it rests on"],\n'
-        ' "lessons": [{"applies_to": "topic | title | thumbnail | hook | script | short",\n'
+        ' "lessons": [{"applies_to": "topic | title | thumbnail | hook | script | short | format",\n'
         '              "lesson": "one concrete instruction the next video should follow",\n'
         '              "evidence": "the numbers or comments behind it",\n'
         '              "confidence": "low | medium | high",\n'

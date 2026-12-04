@@ -419,3 +419,40 @@ there: it makes the whole video and keeps it as a download without uploading. Un
   YouTube shows a frame from the video. After verifying, run "Channel setup" with channel = `edge` and task =
   `thumbs` to put the designed thumbnail on the last five videos.
 - CNX Software's feed refuses GitHub's servers (403) and was removed.
+
+## Weekly programme, series, value check and distribution drafts (4 Dec 2026)
+
+**Why.** After about 18 days of one news video a day, DS Cognition Hub had 33 subscribers from 66 uploads and
+Edge Cognition had 1 from 42. Shorts brought viewers (up to 1,200 each) who did not watch the long video (3-129
+views) or subscribe; every upload had the same shape; and almost none showed what the channels exist for: the
+opportunity in the field. The one viewer comment on Edge Cognition was "Ai slop". The full review is in the
+Claude doc "DS Cognition Hub & Edge Cognition: Reach Analysis and Growth Plan".
+
+**What changed.**
+
+| Part | Before | Now |
+|---|---|---|
+| Cadence | One long video and one Short every day, per channel | A weekly programme (`programme.week` in each settings file): DS Mon news, Wed Bharat ke Builders, Fri news, Sun Mauka; Edge Tue news, Thu Run It Yourself, Sat Firmware to Edge AI. Other days: the run measures the channel, writes the daily report and stops |
+| Formats | One fixed format | `formats` in the settings file. A series has its own topic list (each used once, then the day falls back to news), research angle, three part-questions and playlist. The three-part shape is kept, so chips, chapters and Shorts work unchanged (`autotube/programme.py`) |
+| DS news script | Q3 = what India should do next | Q3 = the attributed next step, then the opportunity: the Indian companies, startups and schemes in the evidence and the skills that work needs. The research step collects a fifth group of facts, THE OPPORTUNITY |
+| Edge subject | AI inside any machine, mostly robotaxi and humanoid news | AI that runs on the device: local LLMs, on-device models, edge chips and boards, embedded software. A car or robot story qualifies only when the news is what runs on board. General car and farm feeds removed, an edge-boards search added |
+| Before publishing | Fact-check only | Fact-check, then a value check (`research.value_check`): the checker model scores takeaway, opportunity, density and freshness from 1 to 5. A first draft averaging under `video.min_value` (3.5) is rewritten once with the reviewer's notes, and the better draft is used. It never stops a fact-checked video. Scores are saved in `report.json` and in the history (`value_score`) |
+| Analysis | Compared views, mostly of Shorts | Judges in this order: subscribers gained per long video, share watched, viewer comments, long-video views from Browse, Suggested and Search, then Short views. Compares formats once each has 3 long videos, checks whether value scores go with results, and reads impressions and click-through rate when the Analytics API offers them |
+| Sharing | Facebook post and Reel, Instagram Reel, X text | The same, with three distinct hashtags, plus drafts in the daily kit and `state/posts/DATE.md`: a LinkedIn post, a Telegram message, six carousel slides and a community post (`research.distribution`). Telegram is posted automatically when `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` (`TELEGRAM_CHAT_ID_EDGE`) are set |
+
+**Controls.**
+
+- Change the days: `programme.week`. Delete the `programme` block to go back to a news video every day.
+- Add episodes: add lines to a series' `topics`. When a list is used up the log says so and that day is news.
+- Start one by hand whatever the weekday: Actions, the channel's workflow, Run workflow, `format` = a key under
+  `formats` (for example `builders`), optionally with a `topic`.
+- Switch the value check off: `video.value_check: false`. Make it stricter or looser: `video.min_value`.
+- Switch the drafts off: `distribution.enabled: false`.
+- Check the logic without any API call: `python tests/test_programme.py` and `python tests/test_programme.py edge`.
+
+**What the pipeline cannot do, and a person should.** The founder's own voice and face, real bench tests and
+measurements for Edge Cognition, interviews with founders, replies to comments, and posting the LinkedIn and
+community drafts under his own name. These are what turn viewers into subscribers; the series give them a place.
+
+**How to judge it.** Give the programme four weeks, then compare the series on subscribers gained per long
+video and share watched (the daily report does this). Keep the two strongest series and replace the weakest.

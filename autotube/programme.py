@@ -1,0 +1,83 @@
+"""The weekly programme: which kind of video each channel makes on which day.
+
+Until 4 Dec 2026 both channels made the same news explainer every day. Shorts brought passing viewers who did not
+subscribe (33 and 1 subscribers after about 18 days), every upload looked the same, and almost nothing showed the
+channel's actual purpose: the opportunities in the field. The programme replaces "one news video a day" with a
+few different series a week, each with its own topic list and its own three questions.
+
+Settings (config.yaml or channels/NAME.yaml):
+
+    programme:
+      week: {mon: news, tue: off, wed: builders, thu: off, fri: news, sat: off, sun: mauka}
+    formats:
+      news: {name: "News explainer", source: news}
+      builders:
+        name: "Bharat ke Builders"
+        source: topics          # topics come from the list below, each used once; falls back to the news
+        series: builders        # key under youtube.series: the playlist every episode goes into
+        angle: "..."            # what the research and the script should cover
+        parts: ["...", "...", "..."]   # what the three parts answer in this series
+        brief: "..."            # extra guidance for the writer
+        topics: ["...", "..."]
+
+A channel with no `programme` behaves exactly as before: a news video every day.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timedelta, timezone
+
+IST = timezone(timedelta(hours=5, minutes=30))
+DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+NEWS = {"name": "News explainer", "source": "news"}
+
+
+def formats(cfg: dict) -> dict:
+    out = {"news": dict(NEWS)}
+    for key, f in (cfg.get("formats") or {}).items():
+        out[key] = {**(out.get(key) or {}), **(f or {})}
+    return out
+
+
+def today(cfg: dict, now: datetime | None = None, forced: str | None = None) -> tuple[str, dict] | None:
+    """(format key, its settings) for today's video, or None when the programme has no video today.
+    `forced` (run.py --format) names a format directly and ignores the weekday."""
+    fm = formats(cfg)
+    if forced:
+        if forced not in fm:
+            raise SystemExit(f"unknown format '{forced}'; this channel has: {', '.join(fm)}")
+        return forced, fm[forced]
+    week = (cfg.get("programme") or {}).get("week")
+    if not week:
+        return "news", fm["news"]
+    day = DAYS[(now or datetime.now(timezone.utc)).astimezone(IST).weekday()]
+    key = str(week.get(day) or "off").strip().lower()
+    if key in ("off", "none", "false", ""):
+        return None
+    if key not in fm:      # a typing mistake in the settings must not stop the channel
+        return "news", fm["news"]
+    return key, fm[key]
+
+
+def next_topic(fmt: dict, used: list[str], covered) -> str | None:
+    """The first topic of a `source: topics` series that has not been made yet. `covered(topic)` is the
+    history's fuzzy check for a subject that already has a video."""
+    for t in fmt.get("topics") or []:
+        if t not in used and not covered(t):
+            return t
+    return None
+
+
+def writer_block(fmt: dict) -> str:
+    """Text for the script writer that turns the channel's fixed three-part format into this series' episode.
+    The parts keep their numbers, so the on-screen chips, chapters and Shorts work unchanged."""
+    parts = fmt.get("parts") or []
+    if not parts and not fmt.get("brief"):
+        return ""
+    lines = [f"TODAY'S SERIES: \"{fmt.get('name', 'series')}\". This is NOT a news video. "
+             "Keep the segment plan, the part numbers, the word limits and the JSON exactly as described, "
+             "but the three parts answer these instead (where this block and the format text disagree, "
+             "this block wins):"]
+    lines += [f"  Part {i + 1}: {p}" for i, p in enumerate(parts[:3])]
+    if fmt.get("brief"):
+        lines.append(" ".join(str(fmt["brief"]).split()))
+    return "\n".join(lines) + "\n\n"
