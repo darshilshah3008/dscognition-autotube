@@ -651,6 +651,11 @@ def main():
             log.warning("packaging step skipped: %s", e)
     (workdir / "evidence.json").write_text(json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
     (workdir / "script_en.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
+    # the settled script in the run log, so a dry run can be reviewed without downloading the artifact
+    log.info("SCRIPT title: %s | thumbnail: %s | category: %s", script.get("title"), script.get("thumbnail_text"),
+             script.get("category"))
+    for seg in script["segments"]:
+        log.info("SCRIPT [part %s] %s :: %s", seg.get("part"), seg.get("heading"), seg["narration"])
 
     ev = {e["id"]: e for e in evidence}
     for seg in script["segments"]:
