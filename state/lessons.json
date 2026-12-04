@@ -1,49 +1,49 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "lessons": [
     {
       "applies_to": "short",
-      "lesson": "Keep one distinct lead Short per story, opening with a single sourced claim and the India stake in a different shape from the long video's first line. Aim for about 30 s, but do not cut a sourced figure or attribution to hit a time. In Studio, check Reach (impressions, viewed vs swiped away), look for any copyright, reused-content or limited-features notice, and confirm the 0-view Shorts (LR-1, Antariksh) are public. Record the navy-gap Short's Shorts-feed views at 48 h and 72 h.",
-      "evidence": "The navy Short (33 s) got 502 views in 0.9 days, while feed views were 1-12 a day on 24-30 Nov, so the 30 s cap is not what limits distribution. Fatah got 42 and FCC 79 in the same period.",
+      "lesson": "Make one strong lead Short per story. Open it with one sourced India-vs-China or India-vs-world number, and say in the first sentence who reported it. Publish follow-up Shorts only for stories where the lead passes about 100 views in 24 hours, and give each a different first sentence. Never trim a source or attribution to hit 30 s.",
+      "evidence": "Navy-gap 563 views and China-245 174 views, both on a sourced comparison figure. Follow-ups usually get 1-167 views against 1,000+ for leads (Gaganyaan 55/59 vs 1,201). Only the Rafale follow-ups (611 and 614) broke this.",
       "confidence": "low",
       "status": "changed"
     },
     {
       "applies_to": "topic",
-      "lesson": "Judge each story by its long-video views, retention and subscribers, not by Short views, and keep choosing timely stories with a clear India stake. Keep logging each Short's publish time, duration, first sentence and title. Flag repeated angles (Gaganyaan/China on 20 Nov and 30 Nov).",
-      "evidence": "Short views of 1,183, 1,201 and 1,003 sat beside long-video views of 13, 87 and 129. Four cases show the same split, so lead-Short views do not predict long-video views.",
+      "lesson": "Judge each story by its long-video views, retention and subscribers, not by Short views. Keep timely stories with a clear India stake. Do not repeat an angle within two weeks unless there is a new development to report (Gaganyaan/China on 20 Nov and 30 Nov).",
+      "evidence": "Short views and long views diverge in six cases: Rafale 1,183 vs 13, navy 563 vs 46, China-245 174 vs 3, Gaganyaan 1,201 vs 87, corvettes 1,003 vs 129, Bagheera 131 vs 100. The repeat Gaganyaan story got 10 long and 1 Short views.",
       "confidence": "medium",
       "status": "changed"
     },
     {
       "applies_to": "script",
-      "lesson": "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source (ThePrint, The Hindu, India Today, the company, idrw, the IAF, the CDS), or say 'reportedly' or 'claimed' for anything unconfirmed. Do not loosen sourcing to chase the feed.",
-      "evidence": "JWALA, which flagged the 'idrw claimed' range, has retention of 26.36% and 46 Browse/home views. The feed collapse came on 24 Nov regardless of format.",
+      "lesson": "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source (ThePrint, The Hindu, India Today, Reuters, IISS, the company, idrw, the IAF, the CDS), or say 'reportedly' or 'claimed' for anything unconfirmed. For the China space-weapon story, say clearly that the test is a Reuters report and not confirmed. Do not loosen sourcing to chase the feed.",
+      "evidence": "JWALA (which flagged the 'idrw claimed' range) has 26.36% retention and 46 Browse/home views. The best-performing recent Shorts were still sourced comparisons, so accuracy has not cost reach.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "hook",
-      "lesson": "Open each long video with the one sourced fact and India stake that the title promises, within 15-20 s, before any statistic or background. Use 'stay to the end' only if the video delivers it. When retention appears for Gaganyaan vs Shenzhou, Fatah, NVIDIA and the navy gap, compare it with JWALA (26.4%), Antariksh (29.0%) and Rafale (23.5%). Confirm the source behind the '2028' claim in the 'ISRO 2028?' material.",
-      "evidence": "Retention runs from 6.57% (Voyager) to 29.01% (Antariksh). The newest videos have no retention yet, and SBS-3's 33% rests on 9 views.",
+      "lesson": "Open each long video with the one sourced fact and India stake that the title promises, within 15-20 s, before any background. Use 'stay to the end' only if the video delivers it. Compare new retention numbers for Gaganyaan vs Shenzhou, Fatah, NVIDIA, the navy gap and China 245 with JWALA (26.4%), Antariksh (29.0%) and Rafale (23.5%). Confirm the source behind the '2028' claim in the 'ISRO 2028?' material.",
+      "evidence": "Long-video retention ranges from 6.4% (Fatah) to 29% (Antariksh). Voyager (6.6%) and Fatah (6.4%) are the weakest. Videos from 2 Dec have no retention yet.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "title",
-      "lesson": "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure (Rs 2.7 Lakh Crore, 290 km, '8x warship tonnage', '400 km', '1 million satellites'), say in the video where it comes from and whether it is reported, claimed or a stated target. Avoid framing a gap as certain if the source gives only a ceiling or a claim.",
-      "evidence": "The only same-story pair, Starship English 11.48% (47 views) against Hindi 17.09% (22 views), is too small to read.",
+      "lesson": "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure ('8x warship tonnage', '245 vs 26', '400 km', '1 million satellites'), say in the video whether it is reported, claimed, an estimate or a ceiling, and by whom. Do not frame a gap as certain if the source gives only a claim or a ceiling.",
+      "evidence": "The only same-story pair, Starship English 11.48% (47 views) vs Hindi 17.09% (22 views), is too small to read. Titles with figures have a spread of 1 to 1,201 views.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "thumbnail",
       "lesson": "Make the thumbnail text match the specific item. Do not reuse one text across a whole story, for example 'GAGANYAAN VS CHINA' on a Short about the G1 test date. Keep it factual and do not credit it for any result.",
-      "evidence": "The same text sits on 3-5 items per story, and views under one text ranged from 0 to 1,201 (the 'GAGANYAAN TEST FIRST' story).",
+      "evidence": "The same text sits on 3-5 items per story, and views under one text range from 0 to 1,201.",
       "confidence": "low",
       "status": "kept"
     }
   ],
-  "experiment": "For the next story, publish one lead Short only, with no follow-up Shorts, opening with a single sourced claim and its India stake. Record its Shorts-feed views at 24 h and 48 h, and compare with the navy-gap Short (502 in under 1 day).",
-  "summary": "The channel is past the evidence thresholds (about 7,250 views across 59 items, versus 300 views and 8 videos), but most single-item gaps are still small. The Shorts feed collapsed after 23 Nov: it gave 2,088 views on 20 Nov and 1-12 a day from 24 to 30 Nov. Yesterday's China-vs-India warship Short got 502 views in under a day, the first sign the feed may be distributing again. Daily traffic data stops at 30 Nov, so this cannot be confirmed yet. Long videos are unaffected by this swing: they get 4-129 views, and the biggest Shorts (Rafale 1,183, Gaganyaan 1,201, Corvette 1,003) did not lift their long videos (13, 87 and 129 views). The channel has 31 subscribers, and Shorts brought roughly 1 subscriber per 1,000 views."
+  "experiment": "For the next story, publish one lead Short with a sourced India-vs-China or India-vs-world number in its first sentence, alongside the long video. Hold the follow-up Shorts until 24 hours later and publish them only if the lead has passed about 100 views. Then compare the lead's Shorts-feed views at 24 h and 48 h with the long video's Browse/home views.",
+  "summary": "The channel is past the evidence threshold (about 7,560 views across 21 long videos and roughly 40 Shorts, 32 subscribers), but individual videos are still small, so patterns below are hypotheses, not proof. The big feed wave of 19-23 Nov (about 440-2,090 Shorts-feed views a day) fell to 1-12 a day from 24 Nov, and daily data ends on 1 Dec. The newest Shorts suggest the feed is showing some Shorts again: the navy-gap Short has 563 views in 1.95 days and the China 245-satellites Short has 174 in 0.98 days. Long videos stay at 3-129 views each and get most of their views from Browse/home, not the Shorts feed. No viewer comments are in the data, and subscriber gains remain tiny (about 6 across all items)."
 }

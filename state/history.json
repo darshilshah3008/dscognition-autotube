@@ -657,6 +657,39 @@
         "Make the thumbnail text match the specific item. Do not reuse one text across a whole story, for example 'GAGANYAAN VS CHINA' on a Short about the G1 test date. Keep it factual and do not credit it for any result."
       ],
       "experiment": "For the next story, publish one lead Short only, with no follow-up Shorts, opening with a single sourced claim and its India stake. Record its Shorts-feed views at 24 h and 48 h, and compare with the navy-gap Short (502 in under 1 day)."
+    },
+    {
+      "date": "2026-12-04_1228",
+      "topic": "Navy Chief Adm Krishna Swaminathan renews push for India's third aircraft carrier: where the project stands and how India compares with China's carrier fleet",
+      "kind": "news",
+      "youtube": {
+        "hi": "-IkaRm7G2Nc",
+        "hi_short": "y09KeLEuFYY"
+      },
+      "instagram": {
+        "hi": "18481441369141187"
+      },
+      "category": "defence",
+      "title": "India के 2 aircraft carriers, China के 3: क्या THIRD carrier चाहिए?",
+      "series": "navy",
+      "series_done": true,
+      "thumbnail_text": "VIKRANT VS FUJIAN",
+      "thumbnail_emotion": "rivalry",
+      "thumb_queries": [
+        "INS Vikrant aircraft carrier",
+        "INS Vikramaditya",
+        "Chinese aircraft carrier Fujian"
+      ],
+      "hook": "Only one of India's two carriers is likely ready at any time. China has three. The Navy Chief says a third is needed to keep two deployed, but it still needs government approval. Should it come before submarines?",
+      "lessons_applied": [
+        "Make one strong lead Short per story. Open it with one sourced India-vs-China or India-vs-world number, and say in the first sentence who reported it. Publish follow-up Shorts only for stories where the lead passes about 100 views in 24 hours, and give each a different first sentence. Never trim a source or attribution to hit 30 s.",
+        "Judge each story by its long-video views, retention and subscribers, not by Short views. Keep timely stories with a clear India stake. Do not repeat an angle within two weeks unless there is a new development to report (Gaganyaan/China on 20 Nov and 30 Nov).",
+        "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source (ThePrint, The Hindu, India Today, Reuters, IISS, the company, idrw, the IAF, the CDS), or say 'reportedly' or 'claimed' for anything unconfirmed. For the China space-weapon story, say clearly that the test is a Reuters report and not confirmed. Do not loosen sourcing to chase the feed.",
+        "Open each long video with the one sourced fact and India stake that the title promises, within 15-20 s, before any background. Use 'stay to the end' only if the video delivers it. Compare new retention numbers for Gaganyaan vs Shenzhou, Fatah, NVIDIA, the navy gap and China 245 with JWALA (26.4%), Antariksh (29.0%) and Rafale (23.5%). Confirm the source behind the '2028' claim in the 'ISRO 2028?' material.",
+        "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure ('8x warship tonnage', '245 vs 26', '400 km', '1 million satellites'), say in the video whether it is reported, claimed, an estimate or a ceiling, and by whom. Do not frame a gap as certain if the source gives only a claim or a ceiling.",
+        "Make the thumbnail text match the specific item. Do not reuse one text across a whole story, for example 'GAGANYAAN VS CHINA' on a Short about the G1 test date. Keep it factual and do not credit it for any result."
+      ],
+      "experiment": "For the next story, publish one lead Short with a sourced India-vs-China or India-vs-world number in its first sentence, alongside the long video. Hold the follow-up Shorts until 24 hours later and publish them only if the lead has passed about 100 views. Then compare the lead's Shorts-feed views at 24 h and 48 h with the long video's Browse/home views."
     }
   ],
   "used_urls": [
@@ -677,7 +710,8 @@
     "https://theprint.in/defence/new-rocket-force-4-fatah-missiles-tracing-reset-in-pakistans-post-op-sindoor-military-strategy/3112429/",
     "https://www.space.com/space-exploration/satellites/the-heart-of-starmind-nvidia-announces-new-computing-platform-for-spacex-ai-satellites",
     "https://theprint.in/defence/navy-chief-flags-indias-8x-warship-production-gap-with-china-backs-civil-military-shipbuilding-push/3114349/",
-    "https://www.thehindu.com/sci-tech/science/china-tested-new-space-weapon-in-orbit-in-october-report/article71766747.ece"
+    "https://www.thehindu.com/sci-tech/science/china-tested-new-space-weapon-in-orbit-in-october-report/article71766747.ece",
+    "https://theprint.in/defence/we-havent-dropped-it-navy-chief-admiral-swaminathan-renews-push-for-indias-3rd-aircraft-carrier/3115900/"
   ],
   "used_evergreen": [
     "Gaganyaan: how India's human spaceflight programme works and where it stands"
