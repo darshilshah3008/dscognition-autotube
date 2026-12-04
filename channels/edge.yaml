@@ -156,6 +156,10 @@ formats:
     name: "Run It Yourself"
     source: topics                 # the next unused topic below; when the list runs out the day falls back to news
     series: run_local
+    title_rule: >
+      The title is phrased the way someone would search for this guide and names the tool and the hardware
+      ("Ollama on 8 GB or 16 GB RAM: Which Models Fit?"). It promises the practical answer; it is not a
+      curiosity question about one detail. The thumbnail text names the tool or board plus one word or number.
     angle: >
       A practical three-level guide for someone who wants to try this on their own hardware: what it lets them do
       and why it is worth doing locally (privacy, cost, offline, latency); what hardware it needs (RAM, storage,
@@ -195,6 +199,9 @@ formats:
     name: "Firmware to Edge AI"
     source: topics
     series: firmware
+    title_rule: >
+      The title names the subject the way someone would search for it ("... Explained", "What Is ...",
+      "How ... Works") with one concrete hook. The thumbnail text names the subject plus one word or number.
     angle: >
       A three-level explainer of one building block that an embedded or firmware engineer needs on the way to
       edge AI: what it is and where a viewer has already met it, how it works, and the engineer's view with real

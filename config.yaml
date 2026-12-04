@@ -205,6 +205,10 @@ formats:
     name: "Bharat ke Builders"
     source: topics                 # the next unused topic below; when the list runs out the day falls back to news
     series: builders
+    title_rule: >
+      The title names the company and promises what the viewer gets from the profile: what it built and where
+      an engineer or student could fit in. It is about the builders and the opening, never a doubt-the-claim
+      news question, and never India-vs-rival. The thumbnail text is the company's name plus one word.
     angle: >
       A profile of this Indian company for a student or engineer who has never heard of it: what it builds and
       how its main product works, who founded it and how it started (incubator, grants, first customers), its
@@ -250,6 +254,9 @@ formats:
     name: "Mauka"
     source: topics
     series: mauka
+    title_rule: >
+      The title is phrased the way a student or engineer would search for this route ("ISRO में engineer कैसे
+      बनें", "iDEX grant कैसे मिलता है") and promises the practical answer. The thumbnail text names the route.
     angle: >
       A practical, sourced guide for an Indian student, engineer or would-be founder: exactly how this route works
       (who is eligible, the steps, the dates and numbers as officially published), what it has produced so far

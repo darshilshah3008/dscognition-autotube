@@ -615,6 +615,7 @@ def main():
                 try:
                     val = research.value_check(cfg, cand, recent_titles, fmt)
                     log.info("value check (attempt %d): %s overall %.2f", attempt + 1, val["scores"], val["overall"])
+                    log.info("value check notes: %s | best line: %s", val["fix"][:600], val["best_line"][:200])
                 except Exception as e:  # noqa: BLE001
                     log.warning("value check skipped: %s", e)
             better = accepted is None or (val and (accepted[2] or {}).get("overall", 0) < val["overall"])
@@ -635,7 +636,12 @@ def main():
         script["value"] = val
         hindi = None
         try:  # title and thumbnail words get their own pass: six angles, scored, best one kept
-            pk = research.package(cfg, script, analysis.as_prompt(lessons))
+            # a series says what its titles must keep (dry run 4 Dec 2026: the packaging step turned the Skyroot
+            # profile's "Where Can You Join?" into the news question "Is it ready for paying customers?")
+            rule = ("\nTHIS VIDEO IS AN EPISODE OF THE SERIES \"" + str(fmt.get("name")) + "\", not a news video. "
+                    "Every option must follow this, and an option that breaks it scores promise 0: "
+                    + " ".join(str(fmt["title_rule"]).split()) + "\n") if fmt.get("title_rule") else ""
+            pk = research.package(cfg, script, analysis.as_prompt(lessons) + rule)
             log.info("packaging: '%s' / '%s' (was '%s' / '%s'): %s", pk["title"], pk["thumbnail_text"],
                      script.get("title"), script.get("thumbnail_text"), pk.get("why"))
             report["packaging"] = {"was": [script.get("title"), script.get("thumbnail_text")], **pk}
