@@ -549,6 +549,39 @@
         "When a story revisits an earlier one, state which vehicles each figure covers and where it comes from, and point to the earlier video. The channel's Waymo videos use 3,871 vehicles (the May recall), 4,488 (two recalls on one day, per NHTSA), 'about 4,000' (the Zoox title) and '15 U.S. cities' (the AMD video). Say whether these describe the same fleet, and source the 15-cities claim."
       ],
       "experiment": "In the next long video only, end with one honest line that names the next story and says what the viewer will learn from it, with no teaser the facts do not support. Then compare subs_gained and next-day views against the 0 gained so far. Keep the title and hook style unchanged, so any difference points to the closing line."
+    },
+    {
+      "date": "2026-12-04_1116",
+      "topic": "Tesla says its Robotaxi fleet has passed 10 million autonomous miles: what that number does and doesn't prove",
+      "kind": "news",
+      "youtube": {
+        "en": "kvT0Ldvzzxs",
+        "en_short": "13D0NRQRZQ0"
+      },
+      "instagram": {
+        "en": "17994231897118424"
+      },
+      "category": "vehicles",
+      "title": "Tesla's 10 Million Robotaxi Miles: How Many Had No Monitor?",
+      "series": "robotaxis",
+      "series_done": true,
+      "thumbnail_text": "WHO DRIVES TESLA?",
+      "thumbnail_emotion": "doubt",
+      "thumb_queries": [
+        "Tesla Model Y",
+        "Tesla Cybercab",
+        "Tesla Robotaxi Austin"
+      ],
+      "hook": "Tesla's Robotaxi account says its fleet passed 10 million autonomous miles. It is a company claim: Tesla gave no split between driverless and monitored miles. Why does the counting matter? Three levels: the simple version, how it works, and",
+      "lessons_applied": [
+        "Keep testing a first sentence that restates the title's claim with its named source, with one question only. Treat it as a test, not a rule. If the hook opens on a figure the title lacks, say why it matters. For the Orin video, which opens on '78 TOPS' while its title says '2x' and '16%', name the source of each figure in the first sentence of any follow-up.",
+        "Keep titles factual, with numbers that match the source. Check each figure against the primary source before publishing. Verify the 'Orin 2x vs 16%' claim and the '5 Things Still Not Public' count against the items actually listed. If a title names one product but the finding covers several, name them all. Do not copy the AMD title style just because it got views.",
+        "Keep one distinct Shorts question per story, with a second only for a different angle. Put the company and the attribution of the claim in the title. For example, the Motional Short should say 'Reuters says' or 'per Reuters'. Avoid generic 'what did X release' or 'how does it sense' Shorts, and date-led titles.",
+        "Keep the three-level format. Name the source of each figure on screen and in speech, and say plainly when a number is a company's own claim. Show the source document on screen when possible, as the visible answer to the 'Ai slop' comment. For tests such as Ollama, say who ran it, which apps and versions, and how the traffic was measured. For RoboTrack, credit the paper or project and the Hugging Face post the same way in the long video and the Shorts, and fill the empty category and hook fields before any re-upload.",
+        "When a story revisits an earlier one, point to the earlier video and state which vehicles each figure covers and where it comes from. Waymo figures on the channel: 3,871 (May recall), 4,488 (two recalls on one day, per NHTSA), 'about 4,000' (Zoox title) and '15 U.S. cities' (AMD/Waymo chip video). Say whether they describe the same fleet, and source the 15-cities claim.",
+        "Run one more story aimed at the viewer's own devices (local AI on a PC or phone, what apps send, what hardware can run) and keep the sourcing standard. Do not skimp on verification to chase the AMD view count, and do not drop robotaxi coverage on the strength of this one signal."
+      ],
+      "experiment": "For the next long video, pick one consumer-facing local-AI or PC-hardware story. Keep the format, sourcing and title rules unchanged, and put a named source in the first sentence. Then compare its Browse/home views and retention at day 3 with AMD and Ollama."
     }
   ],
   "used_urls": [
@@ -565,7 +598,8 @@
     "https://news.google.com/rss/articles/CBMic0FVX3lxTE1qSHA3dVhvOFBaREpNNDN4T0R0bXQ4UHVUWUdaWkhwWUpjTTdKOWZ6OG1YWTBRNHM1NzY0TXdrU0pSUzdHek14LXNQMV9nNzlEeHNYUDc3cDFpeDZSSmxuTnREcXJ3dnJuRzVVNXU2ZzFYVGc?oc=5",
     "https://news.google.com/rss/articles/CBMibEFVX3lxTE5MTk8yWlp2UEZTbEhBZE5iY2JRUHRiTmNaZlBFMGpIc0pWbDBkWm9ibURrX3h0NkhidmN4N1pzWG9RMTJLdkNWWGd4SU8yVFdxV0JGN2dvcVJpMnVoLXNqUExMWTJHa0tpbkg1bQ?oc=5",
     "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5PVzFjQWRWSVI0eHNUbWdLbEN2VDB5QkZURHBqeXpuMktuXzN6aVNheG9jay1nanNvSmFFQUtqS0Foc2JDNHJwN0xZdktfVEUtaS1HeUplR091WUFRRUpvZGRMZw?oc=5",
-    "https://electrek.co/2026/12/02/motional-driverless-robotaxi-uber-las-vegas/"
+    "https://electrek.co/2026/12/02/motional-driverless-robotaxi-uber-las-vegas/",
+    "https://news.google.com/rss/articles/CBMiREFVX3lxTFAzdlNCdXNxTmJuVVIwRUhCRzhFY25CN2xyNzNSOEdzYnBLLVRQNm5PVGFIc1EyLWY4QXFpLS1JMkNUQllr?oc=5"
   ],
   "used_evergreen": []
 }

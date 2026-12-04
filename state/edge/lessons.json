@@ -1,42 +1,49 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "lessons": [
     {
       "applies_to": "hook",
-      "lesson": "Keep testing a first spoken sentence that restates the title's claim with its named source, with one question only. Treat it as a test, not a rule. If the hook opens on a figure the title lacks, say why it matters. The Orin hook opens on '78 TOPS' while its title says '2x' and '16%'. Name the source of each of those numbers in the first sentence.",
-      "evidence": "Title-matching hooks: Waymo 33.5%, Pony 31%, Uber 37.9%, Tesla 1.8%. Off-title hooks: Thor 39.5%, GR00T 15.1%, Zoox 16.8%, XPeng 19%, Quectel 18%. The Ollama off-title hook has the best retention, 66.6%. Retention varies too much, and the counts are too small, to tie it to hook wording.",
+      "lesson": "Keep testing a first sentence that restates the title's claim with its named source, with one question only. Treat it as a test, not a rule. If the hook opens on a figure the title lacks, say why it matters. For the Orin video, which opens on '78 TOPS' while its title says '2x' and '16%', name the source of each figure in the first sentence of any follow-up.",
+      "evidence": "Title-matching hooks: Waymo 32%, Pony 31%, Uber 34.5%, Tesla 1.8%. Off-title hooks: Thor 39.5%, GR00T 15%, Zoox 17%, XPeng 23.6%, Quectel 18%, Ollama 53.7%. The counts are too small and too scattered to tie retention to hook wording.",
       "confidence": "low",
-      "status": "changed"
+      "status": "kept"
     },
     {
       "applies_to": "title",
-      "lesson": "Keep titles factual, with numbers that match the source. Before publishing, check each figure against the primary source: the Orin '2x' vs '16%' claim, the '5 Things Still Not Public' count (it must match the items listed), '51x', and Zoox 'about 100' vs 'about 4,000'. If a title names one product but the finding covers several, name them all. Do not copy the AMD title style just because it got views.",
-      "evidence": "AMD has 213 long views but only 22% retention. The Ollama title names one app while its Short says three were tested. The 'Ai slop' comment suggests viewers notice weak sourcing. A contrast title like the Orin one raises the risk of a mismatch if the two figures are not measured on the same basis.",
+      "lesson": "Keep titles factual, with numbers that match the source. Check each figure against the primary source before publishing. Verify the 'Orin 2x vs 16%' claim and the '5 Things Still Not Public' count against the items actually listed. If a title names one product but the finding covers several, name them all. Do not copy the AMD title style just because it got views.",
+      "evidence": "AMD got 215 long views but 22% retention and an 'Ai slop' comment on its Short. The Ollama title names one app while the test covered three. A contrast title such as the Orin one risks a mismatch if the two figures are not measured on the same basis.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "short",
-      "lesson": "Keep one distinct Shorts question per story, and optionally a second on a different angle. It should name the company and attribute the claim in the title text, because Search is where Shorts are found. Do not publish generic 'what did X release' or 'how does it sense' Shorts, or Shorts titled only with a date.",
-      "evidence": "Named-question Shorts: Isaac 59, AMD 40, GR00T-Dreams 29, XPeng 27 and 24, Ollama 19, Tesla 19, Waymo recall 17. Generic or date-led ones: 0, 1, 1, 2, 2, 7 (the Uber date Short, at 19, is an exception). Search supplies most Shorts views, and Shorts-feed views stay at 0 to 10 a day channel-wide.",
+      "lesson": "Keep one distinct Shorts question per story, with a second only for a different angle. Put the company and the attribution of the claim in the title. For example, the Motional Short should say 'Reuters says' or 'per Reuters'. Avoid generic 'what did X release' or 'how does it sense' Shorts, and date-led titles.",
+      "evidence": "Named-question Shorts: Isaac 59, Orin 48, AMD 41, GR00T-Dreams 29, XPeng 27/24, Motional 24, Tesla 21. Generic Shorts: 0, 1, 1, 2, 2, 7. Search supplies most Shorts views. The Uber date Short (19) is an exception.",
       "confidence": "medium",
       "status": "kept"
     },
     {
       "applies_to": "script",
-      "lesson": "Keep the three-level format. Name the source of each figure on screen and in speech, and say plainly where a number is a company's own claim. Show the source document on screen when possible, because visible sourcing is the best answer to the 'Ai slop' comment. For tests such as Ollama, say who ran it, which apps and versions, and how the traffic was measured. For RoboTrack, credit the paper or project and the Hugging Face post identically in the long video and the Shorts (one Short says Ai2), and fix the empty category and hook fields before any re-upload.",
-      "evidence": "One viewer comment ('Ai slop' on the AMD Short). Retention ranges from 1.8% to 66.6% and cannot be tied to the format. The RoboTrack long video and Short credit sources differently, and its category and hook fields are empty.",
+      "lesson": "Keep the three-level format. Name the source of each figure on screen and in speech, and say plainly when a number is a company's own claim. Show the source document on screen when possible, as the visible answer to the 'Ai slop' comment. For tests such as Ollama, say who ran it, which apps and versions, and how the traffic was measured. For RoboTrack, credit the paper or project and the Hugging Face post the same way in the long video and the Shorts, and fill the empty category and hook fields before any re-upload.",
+      "evidence": "One viewer comment ('Ai slop'). Retention ranges from 1.8% to 66.6% and cannot be tied to the format. The RoboTrack long video and Shorts credit sources differently, and its category and hook fields are empty.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "script",
-      "lesson": "When a story revisits an earlier one, state which vehicles each figure covers and where it comes from, and point to the earlier video. The channel's Waymo videos use 3,871 vehicles (the May recall), 4,488 (two recalls on one day, per NHTSA), 'about 4,000' (the Zoox title) and '15 U.S. cities' (the AMD video). Say whether these describe the same fleet, and source the 15-cities claim.",
+      "lesson": "When a story revisits an earlier one, point to the earlier video and state which vehicles each figure covers and where it comes from. Waymo figures on the channel: 3,871 (May recall), 4,488 (two recalls on one day, per NHTSA), 'about 4,000' (Zoox title) and '15 U.S. cities' (AMD/Waymo chip video). Say whether they describe the same fleet, and source the 15-cities claim.",
       "evidence": "Four different Waymo figures appear across the channel's videos with no stated link. I cannot confirm from this data whether the Dec 1 or Dec 2 scripts explain the difference.",
       "confidence": "low",
       "status": "kept"
+    },
+    {
+      "applies_to": "topic",
+      "lesson": "Run one more story aimed at the viewer's own devices (local AI on a PC or phone, what apps send, what hardware can run) and keep the sourcing standard. Do not skimp on verification to chase the AMD view count, and do not drop robotaxi coverage on the strength of this one signal.",
+      "evidence": "Local-LLM long videos: AMD 215 and Ollama 34 views (Browse/home 192 and 10). Other long videos: 3 to 69 views. Only two videos, one an outlier, so this is a hypothesis.",
+      "confidence": "low",
+      "status": "new"
     }
   ],
-  "experiment": "In the next long video only, end with one honest line that names the next story and says what the viewer will learn from it, with no teaser the facts do not support. Then compare subs_gained and next-day views against the 0 gained so far. Keep the title and hook style unchanged, so any difference points to the closing line.",
-  "summary": "The channel has 901 views, 35 uploads and 1 subscriber, with 0 subscribers gained on any video. That is past the 300-view and 8-video thresholds, but nearly every video has under 70 views, so most differences between videos are still noise. One video is a clear outlier: the AMD long video has 213 views, 192 of them from Browse/home. Without it the typical long video has 4 to 67 views. Shorts reach people mainly through Search, and the Shorts feed gives 0 to 10 views a day across the whole channel. The two newest stories (Dec 1 and Dec 2) are under 2 days old and cannot be judged yet."
+  "experiment": "For the next long video, pick one consumer-facing local-AI or PC-hardware story. Keep the format, sourcing and title rules unchanged, and put a named source in the first sentence. Then compare its Browse/home views and retention at day 3 with AMD and Ollama.",
+  "summary": "The channel has 968 views across 16 long videos and 26 Shorts, and only 1 subscriber, with none gained by any video. That clears the 300-view and 8-video thresholds, but nearly every item is under 70 views. One outlier (the AMD long video, 215 views, 192 of them from Browse/home) dominates any comparison, so I treat all findings as weak. Shorts keep outpacing the long videos on the newest uploads, mostly through Search. The Shorts feed gives only 0 to 10 views a day, so there is no feed alert. The last three long videos (Waymo police, Waymo chip, Orin) and yesterday's Motional video have 4 to 7 views each. They are too young to judge."
 }
