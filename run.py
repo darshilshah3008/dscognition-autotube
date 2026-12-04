@@ -22,7 +22,7 @@ from rapidfuzz import fuzz
 if "--channel" in sys.argv[:-1]:   # before autotube is imported: the channel decides the settings file and state folder
     os.environ["AUTOTUBE_CHANNEL"] = sys.argv[sys.argv.index("--channel") + 1]
 
-from autotube import analysis, dub, render, research, sources, tts, visuals  # noqa: E402
+from autotube import analysis, dub, programme, render, research, sources, tts, visuals  # noqa: E402
 from autotube.common import OUT, STATE, domain, is_official, load_config, log, setup_logging  # noqa: E402
 
 CLIPS: list[list[dict]] = []   # real footage per segment, filled in main() (empty = stills only)
@@ -337,7 +337,7 @@ def wait_for_release(cfg: dict, target: datetime | None, vid: str) -> None:
 
 
 def write_kit(cfg: dict, workdir: Path, stamp: str, lang: str, link: str, short_id: str | None, post: str, cap: str,
-              tags: str, sc: dict, script_en: dict, meta: dict) -> None:
+              tags: str, sc: dict, script_en: dict, meta: dict, drafts: dict | None = None) -> None:
     """The day's ready-to-use pack: post texts, the scripts as plain text, the Short and the English audio.
     Goes into the run's "daily-kit" artifact; the texts are also saved in state/posts/ so they can be read
     on GitHub without downloading anything."""
@@ -374,6 +374,26 @@ def write_kit(cfg: dict, workdir: Path, stamp: str, lang: str, link: str, short_
                                "2_facebook_reel_caption   upload short.mp4 as a Reel with this caption, then add the comment\n"
                                "3_x_post.txt              paste on X\n"
                                "script_english.txt        the full narration, for reference\n")
+    drafts = drafts or {}
+    extra_md = ""
+    if drafts.get("linkedin"):   # drafts for the places the automatic posts do not reach; a person posts these
+        slides = "\n\n".join(f"Slide {i + 1}: {t}" for i, t in enumerate(drafts.get("carousel") or []))
+        community = f"{drafts.get('community_title', '')}\n\n{drafts.get('community_body', '')}".strip()
+        files["4_linkedin_post.txt"] = (f"{drafts['linkedin']}\n\n--- then add this as the FIRST COMMENT ---\n"
+                                        f"Full video: {link}")
+        files["5_telegram.txt"] = f"{drafts.get('telegram', '')}\n\n{link}"
+        if slides:
+            files["6_carousel_slides.txt"] = slides
+        if community:
+            files["7_community_post.txt"] = community
+        files["README.txt"] += ("4_linkedin_post.txt       post on LinkedIn under your own name; link goes in the first comment\n"
+                                "5_telegram.txt            Telegram / WhatsApp channel (posted automatically when the bot is set up)\n"
+                                "6_carousel_slides.txt     text for a 6-slide Instagram or LinkedIn carousel\n"
+                                "7_community_post.txt      for a forum or community; read its self-promotion rules first\n")
+        extra_md = (f"\n## LinkedIn post (link in the first comment)\n\n```\n{drafts['linkedin']}\n```\n\n"
+                    f"## Telegram\n\n```\n{drafts.get('telegram', '')}\n\n{link}\n```\n"
+                    + (f"\n## Carousel slides\n\n```\n{slides}\n```\n" if slides else "")
+                    + (f"\n## Community post\n\n```\n{community}\n```\n" if community else ""))
     for name, body in files.items():
         (kit / name).write_text(body + "\n", encoding="utf-8")
     for key, name in (("short", "short.mp4"), ("audio_en", "audio_en.mp3")):
@@ -383,8 +403,24 @@ def write_kit(cfg: dict, workdir: Path, stamp: str, lang: str, link: str, short_
     posts.mkdir(parents=True, exist_ok=True)
     (posts / f"{stamp[:10]}.md").write_text(
         f"# Posts for {stamp[:10]}\n\nVideo: {link}  \nShort: {short_link}\n\n## Facebook post\n\n```\n{post}\n```\n\n"
-        f"## Facebook Reel (upload the Short)\n\n```\n{reel}\n```\n\n## X post\n\n```\n{x_post}\n```\n",
+        f"## Facebook Reel (upload the Short)\n\n```\n{reel}\n```\n\n## X post\n\n```\n{x_post}\n```\n" + extra_md,
         encoding="utf-8")
+
+
+def share_tags(script: dict, limit: int = 3) -> str:
+    """Hashtags for the Facebook, Reel and X texts: the script's own hashtags or its first search tags, without
+    near-duplicates. Until 4 Dec 2026 posts carried five such as #ThirdAircraftCarrier #IndiaThirdAircraftCarrier
+    #ThirdAircraftCarrierExplained, which reads as automated and adds no reach."""
+    out: list[str] = []
+    for t in list(script.get("hashtags") or []) + [t for t in script.get("tags", []) if t.isascii()]:
+        h = "".join(ch for ch in "".join(w[:1].upper() + w[1:] for w in str(t).split()) if ch.isalnum())
+        low = h.lower()
+        if not h or h.isdigit() or any(low in o.lower() or o.lower() in low for o in out):
+            continue
+        out.append(h)
+        if len(out) >= limit:
+            break
+    return " ".join("#" + h for h in out)
 
 
 SPACE_WORDS = ("isro", "space", "gaganyaan", "chandrayaan", "navic", "lvm3", "pslv", "gslv", "skyroot", "agnikul",
@@ -429,12 +465,21 @@ def performance(hist) -> list[str]:
         return []
 
 
-def choose_and_research(cfg, hist, forced_topic: str | None, category: str | None = None, lessons: dict | None = None):
-    """Returns (topic, angle, evidence, source_url) or raises."""
+def choose_and_research(cfg, hist, forced_topic: str | None, category: str | None = None, lessons: dict | None = None,
+                        fmt: dict | None = None):
+    """Returns (kind, topic, angle, evidence, source_url) or raises."""
     attempts, attempts_news = [], []
+    fmt = fmt or {}
     if forced_topic:
-        attempts.append(("forced", forced_topic, "Comprehensive fact-based explainer.", None))
+        attempts.append(("forced", forced_topic, fmt.get("angle") or "Comprehensive fact-based explainer.", None))
     else:
+        if fmt.get("source") == "topics":   # a series episode: the next topic of its list; the news is the fallback
+            nxt = programme.next_topic(fmt, hist["used_evergreen"], lambda t: sources.already_covered(t, hist))
+            if nxt:
+                attempts.append(("series", nxt, fmt.get("angle") or "Comprehensive fact-based explainer.", None))
+            else:
+                log.warning("series '%s' has no unused topic left: add topics to its list; using the news today",
+                            fmt.get("name"))
         cands = [c for c in sources.fetch_candidates(cfg)
                  if c["url"] not in hist["used_urls"] and not sources.already_covered(c["title"], hist)]
         perf = performance(hist)
@@ -476,6 +521,7 @@ def main():
     ap.add_argument("--offline", help="JSON with {topic, script, evidence}: skip research + fact-check")
     ap.add_argument("--topic", help="force a topic")
     ap.add_argument("--langs", default="", help="comma list, e.g. en or en,hi (default: all in config)")
+    ap.add_argument("--format", default="", help="make this series today whatever the weekday (a key under formats)")
     ap.add_argument("--channel", default="", help="channel profile, e.g. edge (default: DS Cognition Hub)")
     ap.add_argument("--check-feeds", action="store_true", help="list what each news feed returns, then stop (free)")
     args = ap.parse_args()
@@ -513,6 +559,19 @@ def main():
                 return
         except ValueError:
             pass
+    # the weekly programme (autotube/programme.py): which series today, or no video at all. A forced topic, an
+    # offline test, a dry run or a forced run always makes a video (the news format unless --format names one).
+    planned = programme.today(cfg, forced=args.format or None)
+    if planned is None and (args.topic or args.offline or args.dry_run or not guarded):
+        planned = programme.today({**cfg, "programme": {}})
+    if planned is None:
+        log.info("no video in today's programme; measuring the channel only")
+        done = analysis.REPORTS / f"{datetime.now(timezone.utc):%Y-%m-%d}.md"   # one report a day, not one per start
+        if os.environ.get("YT_REFRESH_TOKEN") and not done.exists():
+            analysis.run(cfg, hist)      # the daily report and metrics are still written and saved
+        return
+    fmt_key, fmt = planned
+    log.info("today's format: %s (%s)", fmt_key, fmt.get("name"))
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H%M")
     workdir = OUT / stamp
     workdir.mkdir(parents=True, exist_ok=True)
@@ -525,29 +584,64 @@ def main():
     else:
         # DS Cognition Hub alternates defence and space; a profile can switch that off and let the news decide
         alternate = cfg["channel"].get("alternate_categories", True)
-        category = None if args.topic or not alternate else day_category(hist)
+        category = None if args.topic or not alternate or fmt.get("source") == "topics" else day_category(hist)
         log.info("today's category: %s", category or "(forced topic)")
         # closed loop: measure what is published, write the daily report, carry its lessons into this video
         lessons = analysis.run(cfg, hist) if os.environ.get("YT_REFRESH_TOKEN") else analysis.previous_lessons()
-        kind, topic, angle, evidence, src_url = choose_and_research(cfg, hist, args.topic, category, lessons)
+        kind, topic, angle, evidence, src_url = choose_and_research(cfg, hist, args.topic, category, lessons, fmt)
+        if kind not in ("series", "forced") and fmt.get("source") == "topics":   # no series topic held up: news today
+            fmt_key, fmt = "news", programme.formats(cfg)["news"]
+            category = day_category(hist) if alternate else None
+        if fmt.get("source") == "topics" and alternate:   # DS Cognition Hub: the topic decides defence or space
+            category = "space" if is_space(topic) else "defence"
         v = cfg["video"]
+        recent_titles = [x.get("title") or x.get("topic", "") for x in hist.get("videos", [])]
+        notes, accepted = "", None
         for attempt in range(2):
-            draft = research.write_script(cfg, topic, angle, evidence, analysis.as_prompt(lessons))
+            draft = research.write_script(cfg, topic, angle, evidence, analysis.as_prompt(lessons) + notes, fmt)
             draft = research.fix_opening(cfg, draft)          # fact first; checked before the fact-check
-            script, fc = research.fact_check(cfg, draft, evidence)
+            cand, fc = research.fact_check(cfg, draft, evidence)
             if category:  # the day's category decides the playlist, whatever the writer labelled it
-                script["category"] = category
+                cand["category"] = category
+            if not (fc["removed_ratio"] <= v["max_unsupported_ratio"] and fc["words"] >= v["min_words"]
+                    and len(cand["segments"]) >= 5):
+                log.warning("script failed quality gate (attempt %d): removed %.0f%%, %d words",
+                            attempt + 1, fc["removed_ratio"] * 100, fc["words"])
+                continue
+            # viewer-value check: an independent look at what the viewer gets. A weak first draft is rewritten
+            # once with the reviewer's notes; it never stops a video that passed the fact-check.
+            val = None
+            if v.get("value_check", True):
+                try:
+                    val = research.value_check(cfg, cand, recent_titles, fmt)
+                    log.info("value check (attempt %d): %s overall %.2f", attempt + 1, val["scores"], val["overall"])
+                    log.info("value check notes: %s | best line: %s", val["fix"][:600], val["best_line"][:200])
+                except Exception as e:  # noqa: BLE001
+                    log.warning("value check skipped: %s", e)
+            better = accepted is None or (val and (accepted[2] or {}).get("overall", 0) < val["overall"])
+            if better:
+                accepted = (cand, fc, val)
+            if val and val["overall"] < float(v.get("min_value", 3.5)) and attempt == 0 and val["fix"]:
+                notes = ("\n- A REVIEWER READ THE FIRST DRAFT AND SCORED IT " + json.dumps(val["scores"]) +
+                         " OUT OF 5. Fix this in the new draft, using only the evidence: " + val["fix"])
+                report["value_first_draft"] = val
+                continue
+            break
+        if accepted is None:
             report.update(topic=topic, kind=kind, fact_check=fc)
-            if fc["removed_ratio"] <= v["max_unsupported_ratio"] and fc["words"] >= v["min_words"] and len(script["segments"]) >= 5:
-                break
-            log.warning("script failed quality gate (attempt %d): removed %.0f%%, %d words",
-                        attempt + 1, fc["removed_ratio"] * 100, fc["words"])
-        else:
             (workdir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
             sys.exit("Fact-check gate failed twice — nothing published today.")
+        script, fc, val = accepted
+        report.update(topic=topic, kind=kind, format=fmt_key, fact_check=fc, value=val)
+        script["value"] = val
         hindi = None
         try:  # title and thumbnail words get their own pass: six angles, scored, best one kept
-            pk = research.package(cfg, script, analysis.as_prompt(lessons))
+            # a series says what its titles must keep (dry run 4 Dec 2026: the packaging step turned the Skyroot
+            # profile's "Where Can You Join?" into the news question "Is it ready for paying customers?")
+            rule = ("\nTHIS VIDEO IS AN EPISODE OF THE SERIES \"" + str(fmt.get("name")) + "\", not a news video. "
+                    "Every option must follow this, and an option that breaks it scores promise 0: "
+                    + " ".join(str(fmt["title_rule"]).split()) + "\n") if fmt.get("title_rule") else ""
+            pk = research.package(cfg, script, analysis.as_prompt(lessons) + rule)
             log.info("packaging: '%s' / '%s' (was '%s' / '%s'): %s", pk["title"], pk["thumbnail_text"],
                      script.get("title"), script.get("thumbnail_text"), pk.get("why"))
             report["packaging"] = {"was": [script.get("title"), script.get("thumbnail_text")], **pk}
@@ -557,6 +651,11 @@ def main():
             log.warning("packaging step skipped: %s", e)
     (workdir / "evidence.json").write_text(json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
     (workdir / "script_en.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
+    # the settled script in the run log, so a dry run can be reviewed without downloading the artifact
+    log.info("SCRIPT title: %s | thumbnail: %s | category: %s", script.get("title"), script.get("thumbnail_text"),
+             script.get("category"))
+    for seg in script["segments"]:
+        log.info("SCRIPT [part %s] %s :: %s", seg.get("part"), seg.get("heading"), seg["narration"])
 
     ev = {e["id"]: e for e in evidence}
     for seg in script["segments"]:
@@ -581,7 +680,8 @@ def main():
         except Exception as e:
             log.warning("facebook link comments for scheduled reels failed: %s", e)
     # the topic series (youtube.series) this video belongs to, picked once from the English script
-    series = research.pick_series(cfg, script.get("title", ""), topic + " " + script["segments"][0]["narration"])
+    series = (fmt.get("series") if fmt.get("series") in (cfg["youtube"].get("series") or {}) else None) \
+        or research.pick_series(cfg, script.get("title", ""), topic + " " + script["segments"][0]["narration"])
     log.info("topic series: %s", series or "(none fits)")
     if not args.dry_run and os.environ.get("YT_REFRESH_TOKEN"):
         try:  # earlier videos go into their series once, a few per run; never blocks the day's video
@@ -670,15 +770,20 @@ def main():
                 log.warning("english localisation failed: %s", e)
             # texts for sharing: used by the Facebook step and saved in the daily kit for manual posting
             link = f"https://youtu.be/{uploads[lc['code']]}"
-            tags = " ".join("#" + "".join(ch for ch in t.title() if ch.isalnum())
-                            for t in script.get("tags", [])[:5] if t.isascii())
+            tags = share_tags(script)
             post = (script.get("social_post") or f"{script['title']}\n\n{script.get('description_intro', '')}")
             post = f"{post.strip()}\n\n{link}\n\n{tags} #{cfg['channel']['name'].replace(' ', '')}"
             cap = (script.get("social_caption") or script["title"]).strip()
             cap = f"{cap} Full video on YouTube: {cfg['channel']['name']}\n{tags}"
+            drafts = {}
+            try:  # drafts for LinkedIn, Telegram, a carousel and a community post, from the checked script
+                if (cfg.get("distribution") or {}).get("enabled", True):
+                    drafts = research.distribution(cfg, script, link, fmt)
+            except Exception as e:
+                log.warning("distribution drafts skipped: %s", e)
             try:
                 write_kit(cfg, workdir, stamp, lc["code"], link, uploads.get(lc["code"] + "_short"), post, cap, tags,
-                          sc, script, meta)
+                          sc, script, meta, drafts)
             except Exception as e:
                 log.warning("daily kit not written: %s", e)
             try:
@@ -686,6 +791,12 @@ def main():
                 youtube.post_deferred_comment(uploads[lc["code"]], meta)
             except Exception as e:
                 log.warning("release wait failed: %s", e)
+            try:  # Telegram channel (only when its secrets are set); never blocks the run
+                from autotube import telegram
+                if drafts.get("telegram") and telegram.send(f"{drafts['telegram']}\n\n{link}"):
+                    log.info("[%s] posted to Telegram", lc["code"])
+            except Exception as e:
+                log.warning("telegram post failed: %s", e)
             try:  # share on the Facebook Page (only when its secrets are set); never blocks the run
                 from autotube import facebook
                 if facebook.enabled():
@@ -725,7 +836,9 @@ def main():
                                **({"instagram": ig_ids} if ig_ids else {}),
                                **({"facebook_scheduled": fb_pending} if fb_pending else {}),
                                "category": script.get("category"), "title": titles.get("hi") or script.get("title"),
-                               "series": series, "series_done": True,
+                               "series": series, "series_done": True, "format": fmt_key,
+                               "value_score": (script.get("value") or {}).get("overall"),
+                               "value_scores": (script.get("value") or {}).get("scores"),
                                "thumbnail_text": script.get("thumbnail_text"),
                                "thumbnail_emotion": script.get("thumbnail_emotion"),
                                "thumb_queries": script["segments"][0].get("image_queries"),
@@ -734,7 +847,7 @@ def main():
                                "experiment": lessons.get("experiment")})
         if src_url:
             hist["used_urls"].append(src_url)
-        if kind == "evergreen":
+        if kind in ("evergreen", "series"):
             hist["used_evergreen"].append(topic)
         sources.save_history(hist)
     log.info("done: rendered %s, uploaded %s", made, uploads or "(dry run)")

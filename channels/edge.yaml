@@ -9,26 +9,34 @@ channel:
   name: "Edge Cognition"
   handle: "@EdgeCognition"         # the YouTube login is checked against this before anything is uploaded
   niche: >
-    One story a day about AI that leaves the data centre and goes into machines: self-driving and
-    software-defined vehicles, humanoid and industrial robots, edge-AI chips and embedded software, and
-    autonomous farm and construction machinery, and local LLMs: language models that run on your own laptop,
-    phone, PC, car or robot instead of in the cloud, and the growing number of products being built on them
-    (Llama, Gemma, Qwen, Mistral and Phi models; Ollama, llama.cpp and LM Studio; Apple Intelligence, Copilot+
-    PCs and phone NPUs). Each video explains the day's biggest development at three
-    levels: the simple version anyone can follow, how it actually works, and the engineer's view with the
-    real numbers and trade-offs. Audience: worldwide, English-speaking; curious viewers, hobbyists and
-    students, and working embedded, automotive and robotics engineers.
+    Edge AI, explained at three levels: AI that runs on the device itself instead of in a data centre. Local
+    LLMs and on-device models on laptops, phones, single-board computers and microcontrollers (Llama, Gemma,
+    Qwen, Mistral and Phi models; Ollama, llama.cpp and LM Studio; Apple Intelligence, Copilot+ PCs and phone
+    NPUs; Jetson, Raspberry Pi, ESP32 and STM32), the edge-AI chips and embedded software underneath, and the
+    computers inside cars and robots when the story is about what runs on board. Each video explains one
+    subject at three levels: the simple version anyone can follow, how it actually works, and the engineer's
+    view with the real numbers and trade-offs. Audience: worldwide, English-speaking; embedded and firmware
+    engineers, students and makers moving into AI, and curious viewers who want to run AI on their own hardware.
+  # Why the channel exists (4 Dec 2026). The value check before publishing and the post drafts are held to this.
+  mission: >
+    Edge AI is where AI meets real hardware, and embedded engineers will build it. The channel shows viewers
+    what can run on a device today, how it works and what it takes to build it, so that some of them get curious
+    enough to try it themselves. A viewer should leave every video understanding one thing clearly and holding
+    one concrete thing to try or learn next: a tool, a board, a model, a command, a concept.
   reach_signals: >
-    Aim at viewers in the USA, the UK and Europe first; they search for and argue about names they already know.
-    Between suitable stories prefer: Tesla FSD and Optimus, Waymo, Zoox and robotaxis, Figure, Boston Dynamics,
-    Agility, NVIDIA, Qualcomm, Mobileye, Apple and Google; for local LLMs Meta Llama, Google Gemma, Mistral, Qwen,
-    Microsoft Phi, Ollama, llama.cpp, Apple Intelligence, Copilot+ PCs, Snapdragon and NVIDIA RTX AI PCs; European makers and rules - Mercedes Drive Pilot, BMW,
-    Volkswagen, Stellantis, ASML, ABB, Siemens, the EU AI Act and Euro NCAP; and head-to-head rivalries with a
-    number on each side - USA vs China (Tesla vs BYD, Waymo vs Baidu Apollo, NVIDIA vs Huawei chips), Europe vs
-    the USA, robot vs human worker, local vs cloud AI (speed, cost, privacy), price against price, range against range. Put the known name and the number
-    in the title and the first sentence. Use American spelling and US units first (miles, dollars), adding metric
-    in brackets where it helps. Avoid stories only one country's insiders would recognise.
-  call_to_action: "If this made sense, subscribe to Edge Cognition: one machine-AI story a day, explained at three levels."
+    From the channel's own numbers (4 Dec 2026, 16 long videos, 1 subscriber): the two stories about AI on the
+    viewer's own hardware did best by far (an AMD chip's local-LLM speed 215 views; what local AI apps send out,
+    34 views with 54% watched, the highest retention), while nine robotaxi and humanoid news videos got 4-69
+    views each, a field every large tech channel covers the same day. Shorts found viewers through Search when
+    their title asked a named question (NVIDIA Isaac 59, Jetson Orin 48), not through the Shorts feed.
+    So, between suitable stories prefer, in this order: (1) something the viewer can run or buy: a model sized
+    for devices, a runtime or app release, a board, an NPU or AI PC, with measured speed, memory, power or price;
+    (2) how an edge-AI chip or embedded software stack works, with its numbers; (3) a car or robot story only
+    when the news is the on-board computer, model or software, never fleet sizes, service areas or funding.
+    Put the known name (Ollama, Llama, Gemma, NVIDIA Jetson, Raspberry Pi, Qualcomm, Apple, AMD, Intel, STM32,
+    ESP32) and the number in the title and the first sentence, phrased the way someone would search for it.
+    Use American spelling and US units first, adding metric in brackets where it helps.
+  call_to_action: "If this made sense, subscribe to Edge Cognition: edge AI and local models, explained at three levels."
   part_word: "Level"               # the on-screen chip reads "Level 2/3"
   alternate_categories: false      # the day's biggest story decides the subject; no fixed rotation
   evergreen_angle: "Clear three-level explainer: the simple version, how it works, and the engineer's view with real numbers and limits."
@@ -38,7 +46,7 @@ channel:
   description_footer: |
     Edge Cognition: AI inside machines, explained at three levels.
     Level 1: the simple version. Level 2: how it works. Level 3: the engineer's view.
-    Cars, robots, chips, farm machines and local AI models. One story a day.
+    Local LLMs, on-device AI, edge chips and embedded software.
 
     Transparency: narration uses an AI voice. The script is built only from the sources listed above and every sentence is checked against them before publishing. AI use is declared to YouTube on every upload.
     This channel reports public news only and is not affiliated with any company it covers.
@@ -102,6 +110,14 @@ youtube:
       title: "Local LLMs: AI That Runs on Your Own Device"
       about: "Local and on-device language models and the products built on them: Llama, Gemma, Qwen, Mistral, Phi, Ollama, llama.cpp, LM Studio, Apple Intelligence, Copilot+ PCs, phone and PC NPUs, quantization"
       description: "Local LLMs explained at three levels: how AI models run on laptops, phones and machines without the cloud, and what people are building with them."
+    run_local:
+      title: "Run It Yourself: Local AI on Your Own Hardware"
+      about: "Practical guides to running AI models on your own laptop, phone, Raspberry Pi, Jetson or microcontroller"
+      description: "Three-level guides to running AI on your own hardware: what you need, the steps from the official docs, and published speed and memory numbers."
+    firmware:
+      title: "Firmware to Edge AI: Embedded Fundamentals Explained"
+      about: "Embedded and edge-AI fundamentals for engineers: TinyML, quantization, NPUs, RTOS, CAN bus, functional safety, AUTOSAR, OTA"
+      description: "The building blocks between firmware and edge AI, each explained at three levels with real numbers, tools and a first project."
     europe:
       title: "Europe's AI Machines: Mercedes, BMW, VW & the EU AI Act"
       about: "Europe: Mercedes Drive Pilot, BMW, Volkswagen, Stellantis, ABB, Siemens, ASML, the EU AI Act and European robot makers"
@@ -115,7 +131,114 @@ models:
   web_search_tool: web_search_20250305
   max_web_searches: 8
 
+# Drafts for LinkedIn, Telegram, a carousel and a community post (r/LocalLLaMA, r/embedded and similar), written
+# from the checked script and saved in the daily kit (state/edge/posts/DATE.md). Telegram is posted automatically
+# when TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID_EDGE exist; the rest a person posts.
+distribution:
+  enabled: true
+  language: "English"
+
+# ---------------------------------------------------------------------------------------------------------------
+# The weekly programme (4 Dec 2026; autotube/programme.py). Three long videos a week (each with one Short): one
+# news explainer and two series aimed at people who want to run or build edge AI themselves. On the other days
+# the run only measures the channel and writes the daily report. Days are IST. To go back to a daily news video,
+# delete the `programme` block. Start one by hand: Actions -> Daily video (Edge Cognition) -> Run workflow ->
+# format: run_local (or firmware, news).
+# ---------------------------------------------------------------------------------------------------------------
+programme:
+  week: {mon: "off", tue: news, wed: "off", thu: run_local, fri: "off", sat: firmware, sun: "off"}
+
+formats:
+  news:
+    name: "News explainer"
+    source: news
+  run_local:
+    name: "Run It Yourself"
+    source: topics                 # the next unused topic below; when the list runs out the day falls back to news
+    series: run_local
+    title_rule: >
+      The title is phrased the way someone would search for this guide and names the tool and the hardware
+      ("Ollama on 8 GB or 16 GB RAM: Which Models Fit?"). It promises the practical answer; it is not a
+      curiosity question about one detail. The thumbnail text names the tool or board plus one word or number.
+    angle: >
+      A practical three-level guide for someone who wants to try this on their own hardware: what it lets them do
+      and why it is worth doing locally (privacy, cost, offline, latency); what hardware it needs (RAM, storage,
+      chip, price as published) and how the pieces fit (model size, quantization, runtime); the install and run
+      steps exactly as the official documentation gives them; published, attributed speed, memory and power
+      figures on named hardware (say who measured them and on what); and the limits and common failures. Use the
+      projects' own documentation and repositories, the hardware makers' pages, and independent published
+      benchmarks. Never state a command, a requirement or a benchmark that a source does not give.
+    parts:
+      - "LEVEL 1. What this lets you do on your own device, why run it locally, and what you need to own."
+      - "LEVEL 2. How it fits and runs: model size, quantization, memory, the runtime, and the steps as the official documentation gives them."
+      - "LEVEL 3. The engineer's numbers: published tokens per second, latency, memory and power on named hardware with who measured them, the trade-offs between settings, and the limits."
+    brief: >
+      This is a guide, not news. The cold open's first sentence is the most useful verified fact for someone
+      deciding whether to try it (what runs, on what, how fast). Any command is spoken in words and kept short
+      (the exact text goes in the description through the sources). Say plainly that the figures are published
+      ones, name who measured them, and invite viewers to post their own results in the comments. The recap's
+      last takeaway is the one thing to try first. The title is phrased the way someone would search for it.
+    topics:
+      - "Run a local LLM with Ollama on an ordinary laptop: which models fit in 8 GB and 16 GB of RAM"
+      - "Raspberry Pi 5 as a local AI box: which language models run on it and how fast"
+      - "llama.cpp and GGUF quantization: Q4 vs Q5 vs Q8, what you lose and what you save"
+      - "NVIDIA Jetson Orin Nano Super: running LLMs and vision models on a $249 board"
+      - "whisper.cpp: speech recognition on your own laptop, phone or Raspberry Pi without the cloud"
+      - "LiteRT for Microcontrollers (TensorFlow Lite Micro): keyword spotting in kilobytes on an ESP32 or STM32"
+      - "Local RAG: chat with your own documents on your own PC, with no data leaving it"
+      - "Apple MLX: why Macs with unified memory run local LLMs well"
+      - "Raspberry Pi AI HAT+ and Hailo: real-time vision AI on a Raspberry Pi"
+      - "Edge Impulse: from sensor data to a trained model on a microcontroller"
+      - "Google AI Edge and Gemma on a phone: what runs fully on-device"
+      - "STM32N6 and its Neural-ART accelerator: an NPU inside a microcontroller"
+      - "ExecuTorch: how PyTorch models get onto phones and microcontrollers"
+      - "LM Studio vs Ollama vs llama.cpp: three ways to run local models and how they differ"
+      - "Small language models on a Copilot+ PC NPU: what Phi Silica runs locally"
+      - "Vision-language models at the edge: running a small VLM on a Jetson or a laptop"
+  firmware:
+    name: "Firmware to Edge AI"
+    source: topics
+    series: firmware
+    title_rule: >
+      The title names the subject the way someone would search for it ("... Explained", "What Is ...",
+      "How ... Works") with one concrete hook. The thumbnail text names the subject plus one word or number.
+    angle: >
+      A three-level explainer of one building block that an embedded or firmware engineer needs on the way to
+      edge AI: what it is and where a viewer has already met it, how it works, and the engineer's view with real
+      numbers, the standards and tools involved, typical mistakes, a sensible first project using freely
+      available tools, and what published job postings, standards bodies or vendors say about where the skill
+      is used. Use standards bodies, vendor documentation, textbooks' publishers, and established engineering
+      outlets. Never invent a job requirement, a salary or a statistic.
+    parts:
+      - "LEVEL 1. What it is, in plain words, and where you have already met it without noticing."
+      - "LEVEL 2. How it works, as a chain of steps, with each term explained once."
+      - "LEVEL 3. The engineer's view: the real numbers and limits, the standards and tools, a first project to try with free tools, and where the skill is used according to the sources."
+    brief: >
+      This is a lesson, not news. The cold open's first sentence is the most surprising verified fact about the
+      subject. The recap's last takeaway is the first thing to try or read. The title names the subject the way
+      someone would search for it ("... explained", "what is ...", "how ... works").
+    topics:
+      - "TinyML explained: running AI on a microcontroller that costs a few dollars"
+      - "From firmware to edge AI: the skills an embedded engineer adds, according to vendors and job postings"
+      - "Quantization explained: how a neural network goes from 32-bit floats to 8-bit integers"
+      - "NPUs explained: the AI chip inside new phones, laptops and microcontrollers, and what it can really run"
+      - "RTOS explained: FreeRTOS, Zephyr and why machines need real-time software"
+      - "CAN bus explained: the 1980s network that still runs your car"
+      - "NVIDIA Jetson vs a microcontroller: where AI runs at the edge and why"
+      - "Functional safety and ISO 26262: why car software is held to a higher bar than phone apps"
+      - "CMSIS-NN and Arm Helium: how neural networks run fast on Cortex-M chips"
+      - "Over-the-air updates: how cars and devices get new software safely"
+      - "What an automotive ECU does: sensors in, decisions out, and the software layers in between"
+      - "AUTOSAR Classic vs Adaptive: the two software platforms inside modern cars"
+      - "Local vs cloud AI: speed, cost and privacy, with the numbers"
+      - "Zephyr RTOS: why the Linux Foundation's small operating system keeps growing"
+      - "Rust in embedded systems: where it is used today and what it changes"
+      - "Model compression beyond quantization: pruning and distillation for small devices"
+
 video:
+  value_check: true                # before producing, an independent model scores what the viewer gets (takeaway,
+                                   # opportunity, density, freshness; 1-5 each). The score is saved with the video
+  min_value: 3.5                   # a first draft averaging below this is rewritten once with the reviewer's notes
   min_words: 290                   # below this (after fact-check) the video is NOT published
   target_words: 440                # 29 Nov 2026: 520 words ran 3:08-4:01, watched for about 1:04 (31%); about 3
                                    # minutes lifts the share watched. Raise again once average view passes 40%
@@ -165,10 +288,10 @@ instagram:
     badge: "on YouTube"
     handle: "@EdgeCognition"
     footer: "Link in bio"
-  caption_cta: "▶️ The full 3-level explainer is on YouTube: {handle} (link in bio) 🔔 Subscribe for one machine-AI story a day"
+  caption_cta: "▶️ The full 3-level explainer is on YouTube: {handle} (link in bio) 🔔 Subscribe for edge AI at three levels"
   comment: "▶️ Full video on YouTube: {link}"
   hashtags: ["Shorts", "Reels", "PhysicalAI", "Robotics", "SelfDrivingCars", "EdgeAI", "EmbeddedSystems", "AI", "Tech"]
-  max_hashtags: 12
+  max_hashtags: 6
 
 # Discovery feeds. The Google News searches mirror the owner's Google Alerts, with no login needed.
 # To use a real Google Alert instead: in google.com/alerts set the alert's "Deliver to" to "RSS feed", copy the
@@ -181,25 +304,21 @@ feeds:
   - {name: "News: edge AI",            tier: press,    url: "https://news.google.com/rss/search?q=%22edge+AI%22+OR+TinyML+OR+%22on-device+AI%22+OR+%22AI+microcontroller%22+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
   - {name: "News: local LLMs",        tier: press,    url: "https://news.google.com/rss/search?q=%22local+LLM%22+OR+%22on-device+LLM%22+OR+%22small+language+model%22+OR+Ollama+OR+%22llama.cpp%22+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
   - {name: "News: on-device AI apps",  tier: press,    url: "https://news.google.com/rss/search?q=%22on-device+AI%22+OR+%22AI+PC%22+OR+%22Copilot%2B+PC%22+OR+%22Apple+Intelligence%22+OR+%22Gemini+Nano%22+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
+  - {name: "News: edge boards",        tier: press,    url: "https://news.google.com/rss/search?q=%22Raspberry+Pi%22+AI+OR+%22Jetson+Orin%22+OR+%22ESP32%22+AI+OR+%22STM32%22+AI+OR+%22Hailo%22+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
   - {name: "Hugging Face Blog",        tier: official, url: "https://huggingface.co/blog/feed.xml"}
   - {name: "News: embedded",           tier: press,    url: "https://news.google.com/rss/search?q=%22embedded+software%22+OR+%22embedded+systems%22+OR+RTOS+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
-  - {name: "News: farm autonomy",      tier: press,    url: "https://news.google.com/rss/search?q=%22autonomous+tractor%22+OR+%22agricultural+robot%22+OR+%22precision+agriculture%22+AI+when%3A2d&hl=en-US&gl=US&ceid=US:en"}
   - {name: "The Robot Report",         tier: press,    url: "https://www.therobotreport.com/feed/"}
   - {name: "IEEE Spectrum Robotics",   tier: press,    url: "https://spectrum.ieee.org/feeds/topic/robotics.rss"}
   - {name: "NVIDIA Blog",              tier: official, url: "https://blogs.nvidia.com/feed/"}
   - {name: "Embedded.com",             tier: press,    url: "https://www.embedded.com/feed/"}
   - {name: "EE Times",                 tier: press,    url: "https://www.eetimes.com/feed/"}
-  - {name: "Electrek",                 tier: press,    url: "https://electrek.co/feed/"}
-  - {name: "Ars Technica Cars",        tier: press,    url: "https://arstechnica.com/cars/feed/"}
-  - {name: "TechCrunch Transportation", tier: press,   url: "https://techcrunch.com/category/transportation/feed/"}
-  - {name: "Future Farming",           tier: press,    url: "https://www.futurefarming.com/feed/"}
 
 # A story must contain at least one of these to be considered (plain substring match, so no very short words).
 relevance_keywords:
   [robot, humanoid, autonomous, self-driving, driverless, robotaxi, adas, driver assistance, lidar,
    physical ai, embodied, edge ai, on-device ai, tinyml, microcontroller, embedded, rtos, zephyr, freertos,
    firmware, software-defined vehicle, automotive software, autosar, can bus, over-the-air,
-   jetson, drive thor, nvidia, qualcomm, mobileye, tesla, optimus, waymo, zoox, figure ai, boston dynamics,
+   jetson, raspberry pi, esp32, stm32, hailo, npu, executorch, litert, drive thor, nvidia, qualcomm, mobileye, tesla, optimus, waymo, zoox, figure ai, boston dynamics,
    unitree, agility robotics, tractor, precision agriculture, john deere, drone, ai chip, neural processing,
    vision-language-action, foundation model, sim-to-real, reinforcement learning, computer vision,
    local llm, on-device llm, small language model, open-weight, ollama, llama.cpp, lm studio, gguf, quantiz,
@@ -220,25 +339,16 @@ official_domains:
 
 # Used when the news has nothing new and strong. Each is used once.
 evergreen_topics:
+  - "Local LLMs explained: how a ChatGPT-style model runs on your own laptop with no internet"
   - "What is physical AI, and why NVIDIA calls robots the next wave of AI"
   - "How Tesla Full Self-Driving works: cameras, neural networks and the in-car computer"
   - "Lidar vs cameras vs radar: how self-driving cars see the road"
   - "How a humanoid robot learns to walk: simulation, reinforcement learning and sim-to-real"
   - "Vision-language-action models: how one AI model can control a robot"
-  - "TinyML explained: running AI on a microcontroller that costs a few dollars"
   - "Software-defined vehicles explained: why cars are becoming computers on wheels"
   - "How Waymo's robotaxi drives itself: sensors, maps and the Waymo Driver"
   - "How an autonomous tractor works: GPS, cameras and farming without a driver"
   - "See & Spray: how computer vision cut herbicide use on farms"
-  - "CAN bus explained: the 1980s network that still runs your car"
-  - "Functional safety and ISO 26262: why car software is held to a higher bar than phone apps"
-  - "RTOS explained: FreeRTOS, Zephyr and why machines need real-time software"
-  - "Over-the-air updates: how cars get new features after you buy them"
-  - "NVIDIA Jetson vs a microcontroller: where AI runs at the edge and why"
-  - "Local LLMs explained: how a ChatGPT-style model runs on your own laptop with no internet"
-  - "Quantization explained: how a 70-billion-parameter model shrinks to fit on a PC or phone"
-  - "Local vs cloud AI: speed, cost and privacy, and why companies are building products on local models"
-  - "NPUs explained: the AI chip inside new phones and laptops, and what it can really run"
 
 # ---------------------------------------------------------------------------------------------------------------
 # Prompts for this channel. They replace the DS Cognition Hub prompts built into autotube/research.py.
@@ -246,25 +356,26 @@ evergreen_topics:
 # ---------------------------------------------------------------------------------------------------------------
 prompts:
   pick_brief: >
-    Pick the ONE item that would make the most valuable 5-minute fact-based explainer for this audience:
-    English-speaking viewers worldwide, from curious beginners to working embedded, automotive and robotics
-    engineers. The story must be about AI or software inside a physical machine (vehicle, robot, chip or
-    embedded device, farm or industrial machine), OR about local LLMs: language models running on the user's own
-    device (laptop, PC, phone, car, robot, embedded board) rather than the cloud, and the products being built on
-    them (a model release sized for devices, a new app or product built on a local model, a runtime such as Ollama
-    or llama.cpp, an NPU or AI PC, measured speed, cost or privacy results).
-    ORDER OF PREFERENCE: (1) a concrete technical development with numbers: a product or chip launch, a
-    demonstration, a deployment, a test result, a safety or regulatory decision, a published research result;
-    (2) a major company move (acquisition, partnership, large funding round, factory or fleet expansion) that
-    changes what machines will be able to do, with real technical substance behind it; (3) only if nothing in
-    1 or 2 has enough substance, the most-discussed development in the field this week. A local-LLM story
-    must be about running models locally or products built on them; general cloud chatbot news does not count.
-    Within a level prefer names a general viewer already knows (Tesla, NVIDIA, Waymo, Boston Dynamics, Figure,
-    John Deere, Qualcomm, Toyota), a surprising number, and a story that can be explained from simple to deep.
-    REJECT, and return index null if nothing else is left: share-price, analyst and earnings notes; market-size
-    reports; opinion pieces; rumours and leaks; event and webinar announcements; press releases with no
-    technical detail; classic-car, motorsport or dealership stories; and items that only match a word by
-    accident (for example ECU meaning a university, or "embedded" meaning embedded finance or journalism).
+    Pick the ONE item that would make the most valuable 4-minute fact-based explainer for this audience:
+    English-speaking embedded and firmware engineers, students and makers moving into AI, and curious viewers
+    who want to run AI on their own hardware. The story must be about AI that runs on the device itself:
+    local LLMs and on-device models (a model release sized for devices, a runtime such as Ollama or llama.cpp,
+    an app or product built on a local model, an NPU or AI PC, measured speed, memory, cost or privacy results),
+    edge-AI chips and boards (Jetson, Raspberry Pi, microcontrollers with accelerators, phone and PC NPUs),
+    embedded software for AI, or the on-board computer, model or software of a car or robot.
+    ORDER OF PREFERENCE: (1) something a viewer could run, buy or try, with numbers: a model, runtime, app,
+    board or chip that is available, and how fast, how big or how much; (2) a concrete technical result about
+    an edge chip, an embedded AI stack or an on-board computer: a launch with specifications, an independent
+    benchmark, a published research result, a safety or regulatory finding about the software; (3) only if
+    nothing in 1 or 2 has enough substance, the most-discussed edge-AI development this week.
+    Within a level prefer names the viewer already searches for (Ollama, Llama, Gemma, NVIDIA Jetson,
+    Raspberry Pi, Qualcomm, Apple, AMD, Intel, STM32, ESP32, Tesla), a surprising number, and a story that can
+    be explained from simple to deep. A car or robot story qualifies only when the news is what runs on board.
+    REJECT, and return index null if nothing else is left: robotaxi fleet sizes, service-area expansions,
+    funding rounds and partnerships with no technical detail; general cloud chatbot news; share-price, analyst
+    and earnings notes; market-size reports; opinion pieces; rumours and leaks; event and webinar
+    announcements; press releases with no technical detail; and items that only match a word by accident
+    (for example ECU meaning a university, or "embedded" meaning embedded finance or journalism).
 
   research_sys: |
     You are a meticulous technology research analyst preparing a fact base for an explainer video about AI inside

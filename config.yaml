@@ -11,7 +11,14 @@ channel:
     tanks (MP-IDSA, ORF, Takshashila, CSIS, RAND, SIPRI, IISS), plus the opportunity areas
     for Indian engineers, startups and industry. Audience: Indian students, engineers and
     professionals who want to contribute to India's defence and space sectors.
-  call_to_action: "If this was useful, subscribe to DS Cognition Hub: one day defence, one day space, every day."
+  # Why the channel exists (4 Dec 2026). The value check before publishing and the post drafts are held to this.
+  mission: >
+    India's defence and space sectors were almost wholly government-run and are opening to private companies and
+    startups. The channel shows Indian students, engineers and professionals, in simple Hindi and with sources,
+    what is being built, who is building it and where the opportunity is for them, so that some of them start
+    building too. A viewer should leave every video understanding one thing clearly and knowing one concrete
+    place (a company, a scheme, a skill, a role) where they could fit in.
+  call_to_action: "If this was useful, subscribe to DS Cognition Hub: defence, space, and where the opportunity is for you."
   # What this audience watches, from the channel's own numbers (21 Nov 2026). Given to the topic picker to choose
   # between suitable stories; update it as the numbers change.
   reach_signals: >
@@ -24,6 +31,10 @@ channel:
     directly against China or Pakistan; big Indian defence or space money and contracts; concrete weapon or
     mission numbers (range, speed, payload, cost, dates); questions viewers argue about ("can India do this?",
     "who controls it?"). Prefer an Indian or India-vs-neighbour story over a purely foreign one even on a space day.
+    From 4 Dec 2026 (33 subscribers after 66 uploads: Shorts brought viewers who did not stay or subscribe):
+    between two stories of similar strength, prefer the one with a clear opening for Indian private industry,
+    startups or engineers (a contract to a private firm, a private launch or test, an iDEX or IN-SPACe decision,
+    a technology being indigenised), because that is the part of the story the big news channels leave out.
   description_footer: |
     नमस्कार दोस्तों, DS Cognition Hub में आपका स्वागत है।
 
@@ -32,7 +43,7 @@ channel:
     2) यह दिखाना कि आप एक creator और problem-solver बनकर भी society में contribute कर सकते हैं, सिर्फ़ job पर depend रहना ज़रूरी नहीं।
 
     Telegram: t.me/DS_Cognition_Hub
-    Facebook: https://www.facebook.com/DS_Cognition_Hub-428576724630693/
+    Facebook: https://www.facebook.com/profile.php?id=100064256642115
     Twitter: https://x.com/DSCognitionHub
 
     Transparency: narration uses an AI voice; research, facts and sources are human-checked and listed above. AI use is declared to YouTube on every upload.
@@ -95,6 +106,14 @@ youtube:
       title: "ISRO, Gaganyaan और India का Space"
       about: "Indian space: ISRO missions, Gaganyaan, Chandrayaan, rockets, Indian space startups"
       description: "ISRO, Gaganyaan, Chandrayaan और Indian space startups: हर mission आसान भाषा में."
+    builders:
+      title: "Bharat ke Builders | India की Private Defence और Space Companies"
+      about: "A profile of one Indian private company or startup in defence or space: what it builds, who founded it, and the roles it needs"
+      description: "हर episode में एक Indian private company या startup: क्या बनाती है, कैसे शुरू हुई, और engineers के लिए मौका कहाँ है."
+    mauka:
+      title: "Mauka | Defence और Space में Career और Startup"
+      about: "Careers and startup routes in Indian defence and space: ISRO and DRDO recruitment, iDEX, IN-SPACe, schemes, skills in demand"
+      description: "Defence और Space में career और startup के रास्ते: ISRO, DRDO, iDEX, IN-SPACe, और कौन सी skills काम आती हैं. Sources के साथ."
     world_space:
       title: "NASA, SpaceX और दुनिया का Space"
       about: "Space news outside India: NASA, SpaceX, China's space programme, ESA, Russia, telescopes and probes"
@@ -119,7 +138,14 @@ instagram:                         # the day's Short as a Reel on https://www.in
   caption_cta: "▶️ Full explainer on YouTube: {handle} (link in bio) 🔔 Subscribe करो!"
   comment: "▶️ पूरा वीडियो YouTube पर देखें: {link}"   # first comment; {link} = the full video
   hashtags: ["Shorts", "Reels", "IndianDefence", "IndianSpace", "DefenceNews", "SpaceNews", "India"]
-  max_hashtags: 12
+  max_hashtags: 6                  # 12 near-duplicate tags read as automated; fewer, distinct ones
+
+# Drafts for the places the automatic posts do not reach: LinkedIn, Telegram, a carousel and a community post.
+# They are written from the checked script and saved in the daily kit (state/posts/DATE.md). Telegram is posted
+# automatically when the secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID exist; the rest a person posts.
+distribution:
+  enabled: true
+  language: "English, with the Telegram message in simple Hinglish (Hindi in Latin script)"
 
 models:
   research: claude-sonnet-5-5
@@ -130,6 +156,10 @@ models:
   max_web_searches: 8
 
 video:
+  value_check: true                # before producing, an independent model scores what the viewer gets (takeaway,
+                                   # opportunity, density, freshness; 1-5 each). The score is saved with the video
+  min_value: 3.5                   # a first draft averaging below this is rewritten once with the reviewer's notes;
+                                   # the better of the two drafts is published (it never stops a fact-checked video)
   min_words: 250                   # below this (after fact-check) the video is NOT published
   target_words: 360                # 29 Nov 2026: 440 words ran 3:51-5:09 and viewers stayed 0:41-1:18 whatever the
                                    # length (17-25% watched); about 3 minutes lifts the share watched, which is what
@@ -156,6 +186,111 @@ video:
   max_clips: 5                     # source clips per video (each gives up to two 9-second pieces)
   music_file: assets/music.mp3     # optional; used only if the file exists (royalty-free only!)
   music_volume_db: -24
+
+# ---------------------------------------------------------------------------------------------------------------
+# The weekly programme (4 Dec 2026; autotube/programme.py). One news video every day gave 66 uploads that all
+# looked alike and almost none about the opportunity the channel exists to show. Now: four long videos a week
+# (each with one Short), two of them series that no news channel makes. On the other days the run only measures
+# the channel and writes the daily report. Days are IST. To go back to daily news, delete the `programme` block.
+# Start one by hand whatever the day: Actions -> Daily video -> Run workflow -> format: builders (or mauka, news).
+# ---------------------------------------------------------------------------------------------------------------
+programme:
+  week: {mon: news, tue: "off", wed: builders, thu: "off", fri: news, sat: "off", sun: mauka}
+
+formats:
+  news:
+    name: "News explainer"
+    source: news                   # the day's strongest defence or space story (defence and space alternate)
+  builders:
+    name: "Bharat ke Builders"
+    source: topics                 # the next unused topic below; when the list runs out the day falls back to news
+    series: builders
+    title_rule: >
+      The title names the company and promises what the viewer gets from the profile: what it built and where
+      an engineer or student could fit in. It is about the builders and the opening, never a doubt-the-claim
+      news question, and never India-vs-rival. The thumbnail text is the company's name plus one word.
+    angle: >
+      A profile of this Indian company for a student or engineer who has never heard of it: what it builds and
+      how its main product works, who founded it and how it started (incubator, grants, first customers), its
+      contracts, funding, tests and launches with dates and numbers, how it compares with an established Indian
+      or foreign player, what is still unproven, and the engineering disciplines, skills, roles, internships or
+      programmes the company itself or official schemes (iDEX, IN-SPACe, TDF) have published. Use the company's
+      own site and filings, PIB, IN-SPACe, iDEX and established outlets.
+    parts:
+      - "यह company क्या बनाती है, और वह कैसे काम करता है? Its main product, the technology in plain words, and the one number that shows its scale."
+      - "यह कहाँ तक पहुँची है? Founders and how it began, funding, contracts, tests or launches with dates, a fair comparison with an established player, and what is not yet proven."
+      - "आपके लिए मौका कहाँ है? Which engineering disciplines and skills this work needs, the roles, internships or programmes the company or official schemes have published, and what its path teaches someone who wants to build something similar."
+    brief: >
+      The cold open's first sentence names the company and its most striking verified fact. There is no
+      India-vs-rival gap to dramatise here: the tension is how a small team did something hard, and the payoff is
+      where the viewer could fit in. The title names the company and what is surprising about it; the thumbnail
+      text is the company's name plus one word. The comment question asks which company or skill viewers want next.
+    topics:
+      - "Skyroot Aerospace: India's first private rocket company, Vikram-S and Vikram-1"
+      - "Agnikul Cosmos: the 3D-printed rocket engine and India's first private launchpad"
+      - "Pixxel: hyperspectral imaging satellites built in Bengaluru"
+      - "ideaForge: India's largest drone maker and what its drones do for the Army"
+      - "Digantara: tracking space debris and satellites from India"
+      - "Dhruva Space: satellite platforms and deployers from Hyderabad"
+      - "Tata Advanced Systems: the C295 aircraft line in Vadodara and India's first private military aircraft plant"
+      - "GalaxEye: the Drishti satellite that combines radar and optical imaging"
+      - "Solar Industries: from industrial explosives to the Nagastra loitering munition and Pinaka rockets"
+      - "NewSpace Research and Technologies: drone swarms for the Indian armed forces"
+      - "Bharat Forge and Kalyani Strategic Systems: the ATAGS artillery gun"
+      - "Larsen and Toubro Defence: K9 Vajra, the Zorawar light tank and warship building"
+      - "Zen Technologies: anti-drone systems and combat training simulators"
+      - "Data Patterns: the electronics inside Indian radars, missiles and satellites"
+      - "Azista BST Aerospace: India's private satellite factory in Ahmedabad"
+      - "Tonbo Imaging: night-vision and thermal imaging systems designed in India"
+      - "Sagar Defence Engineering: autonomous boats and drones for the Indian Navy"
+      - "Manastu Space: green propulsion for satellites"
+      - "MTAR Technologies: precision parts for ISRO rocket engines and nuclear reactors"
+      - "Astra Microwave Products: radar and electronic warfare subsystems"
+      - "Bellatrix Aerospace: electric and green satellite thrusters"
+      - "Paras Defence and Space Technologies: optics for space cameras and defence electronics"
+      - "Raphe mPhibr: the drone maker building its own engines and flight controllers"
+      - "Ananth Technologies: the private firm that assembles satellites and rocket systems for ISRO"
+  mauka:
+    name: "Mauka"
+    source: topics
+    series: mauka
+    title_rule: >
+      The title is phrased the way a student or engineer would search for this route ("ISRO में engineer कैसे
+      बनें", "iDEX grant कैसे मिलता है") and promises the practical answer. The thumbnail text names the route.
+    angle: >
+      A practical, sourced guide for an Indian student, engineer or would-be founder: exactly how this route works
+      (who is eligible, the steps, the dates and numbers as officially published), what it has produced so far
+      (how many people, startups, grants or contracts, with examples by name), the honest difficulties, and the
+      skills or preparation that official notices, job postings and the organisations themselves say they look
+      for. Use official sites first (isro.gov.in, drdo.gov.in, idex.gov.in, inspace.gov.in, PIB, ministry
+      notifications), then established outlets. Never state an eligibility rule, date, salary or amount that a
+      source does not give.
+    parts:
+      - "यह रास्ता क्या है, और कैसे काम करता है? What it is, who it is for, and the steps, as officially published."
+      - "अब तक इससे क्या निकला? The numbers so far and named examples of people, startups or projects that came through it, with the honest difficulties."
+      - "आप कैसे शुरू करें? The eligibility, skills and preparation the official sources name, and the first concrete step a viewer can take this month."
+    brief: >
+      This is a guide, not news. The cold open's first sentence is the most useful verified fact for someone
+      deciding whether this route is for them (a number of posts, a grant amount, how many startups got through).
+      Speak to one viewer directly as "you". Where a rule or date changes every year, say so and tell the viewer
+      which official page to check. The title promises the practical answer; the thumbnail text names the route
+      (ISRO JOB?, iDEX GRANT, IN-SPACe).
+    topics:
+      - "How engineers get into ISRO: the ICRB Scientist/Engineer recruitment, eligibility and centres"
+      - "iDEX explained: how a startup wins a defence innovation grant, from challenge to contract"
+      - "IN-SPACe explained: what a private company needs to build, launch or operate a satellite in India"
+      - "DRDO Scientist B recruitment through RAC: the GATE route, the labs and what they work on"
+      - "India's defence industrial corridors in Uttar Pradesh and Tamil Nadu: what is being built and by whom"
+      - "DRDO's Technology Development Fund: funding for MSMEs and startups to build defence technology"
+      - "Indian Space Policy 2023 and the FDI rules: what changed for private space companies"
+      - "Positive indigenisation lists: what India stopped importing and who makes it now"
+      - "ISRO technology transfer: SSLV and the technologies private firms can license through IN-SPACe and NSIL"
+      - "India's drone industry: the PLI scheme, the drone rules and where the engineering work is"
+      - "India's record defence exports: what is exported, to whom, and the private sector's share"
+      - "Student satellites and rocketry in India: how college teams got hardware to space"
+      - "The IN-SPACe venture capital fund for space startups: size, rules and who can apply"
+      - "Engineering entries to the armed forces: TES, TGC, SSC Tech and the Navy and Air Force technical branches"
+      - "Space startups in India: how many there are, what they have raised and what they are hiring for"
 
 # Discovery feeds. tier "official" = primary source (government/agency).
 feeds:

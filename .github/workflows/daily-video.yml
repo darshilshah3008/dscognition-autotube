@@ -18,6 +18,9 @@ on:
       topic:
         description: "Optional: force a topic"
         required: false
+      format:
+        description: "Optional: make this series today whatever the weekday (a key under formats in the settings)"
+        required: false
       dry_run:
         description: "Render only, do not upload"
         type: boolean
@@ -86,11 +89,15 @@ jobs:
           DVIDS_API_KEY: ${{ secrets.DVIDS_API_KEY }}
           DVIDS_ORIGIN: ${{ vars.DVIDS_ORIGIN }}
           FORCE_TOPIC: ${{ inputs.topic }}
+          FORCE_FORMAT: ${{ inputs.format }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DRY_RUN: ${{ inputs.dry_run }}
           FORCE: ${{ inputs.force }}
         run: |
           ARGS=""
           if [ "$DRY_RUN" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ -n "$FORCE_FORMAT" ]; then ARGS="$ARGS --format $FORCE_FORMAT"; fi
           if [ -n "$FORCE_TOPIC" ]; then
             python run.py $ARGS --topic "$FORCE_TOPIC"
           else
@@ -126,7 +133,8 @@ jobs:
           if-no-files-found: ignore
 
       - name: Save publish history
-        if: success()
+        # not after a dry run: its report and metrics rows would be saved on whatever branch it was started from
+        if: success() && inputs.dry_run != true
         run: |
           git config user.name "autotube-bot"
           git config user.email "autotube-bot@users.noreply.github.com"

@@ -140,6 +140,20 @@ written as questions so the chapter list reads as a map of the video.
   story with a strong India comparison.
 - **Schedule:** both channels are released at exactly 18:30 IST. The runs start about 16:40 IST, upload the video as private with YouTube's scheduled publish at 18:30, and post Facebook and Instagram once it is public (`youtube.publish_at_ist` in each channel's settings).
 
+## Weekly programme and series (from 4 Dec 2026)
+
+The channels no longer publish a news video every day. Each settings file has a `programme.week` (which kind of
+video on which weekday, IST) and `formats` (the series: their topic lists, questions and playlists):
+
+| Channel | Days |
+|---|---|
+| DS Cognition Hub | Mon news, Wed **Bharat ke Builders** (one private company), Fri news, Sun **Mauka** (careers and startup routes) |
+| Edge Cognition | Tue news, Thu **Run It Yourself** (local AI on your own hardware), Sat **Firmware to Edge AI** |
+
+On other days the run only measures the channel and writes the daily report. Every script also passes a
+**value check** after the fact-check (what does the viewer get?), and the daily kit carries drafts for LinkedIn,
+Telegram, a carousel and a community post. Details and controls: `docs/SYSTEM.md`, last section.
+
 ## Defence and space on alternate days
 
 Each run looks at the last published video in `state/history.json` and makes the opposite kind: after a space video
