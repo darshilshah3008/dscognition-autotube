@@ -690,6 +690,47 @@
         "Make the thumbnail text match the specific item. Do not reuse one text across a whole story, for example 'GAGANYAAN VS CHINA' on a Short about the G1 test date. Keep it factual and do not credit it for any result."
       ],
       "experiment": "For the next story, publish one lead Short with a sourced India-vs-China or India-vs-world number in its first sentence, alongside the long video. Hold the follow-up Shorts until 24 hours later and publish them only if the lead has passed about 100 views. Then compare the lead's Shorts-feed views at 24 h and 48 h with the long video's Browse/home views."
+    },
+    {
+      "date": "2026-12-05_1353",
+      "topic": "ISRO's NVS-03 satellite operationalised: NavIC's constellation restored after atomic clock failures and the NVS-02 orbit problem",
+      "kind": "news",
+      "youtube": {
+        "hi": "opFGAP1jGYg",
+        "hi_short": "MUAJxiL9gqA"
+      },
+      "instagram": {
+        "hi": "18122057018044045"
+      },
+      "category": "space",
+      "title": "NavIC के 4 satellites, GPS के करीब 30: India SOLO जा पाएगा?",
+      "series": "isro",
+      "series_done": true,
+      "format": "news",
+      "value_score": 3.4,
+      "value_scores": {
+        "takeaway": 4,
+        "opportunity": 3,
+        "density": 3,
+        "freshness": 4,
+        "engagement": 3
+      },
+      "thumbnail_text": "NAVIC ALONE?",
+      "thumbnail_emotion": "doubt",
+      "thumb_queries": [
+        "GSLV launch",
+        "Satish Dhawan Space Centre",
+        "ISRO navigation satellite"
+      ],
+      "hook": "NavIC is back with only four satellites, the bare minimum. GPS has about 30. Can India's navigation stand alone without GPS? Not yet. Clock failures weakened NavIC, and the atomic clock is the part India still imports. Stay to the end to se",
+      "lessons_applied": [
+        "Keep one strong lead Short per story. Open with the one sourced India-vs-China or India-vs-world number and name the reporter or source in the first sentence. Do not add follow-up Shorts for a story unless the lead passes about 100 views in 24 hours, and then give each a different first sentence. If a lead gets almost no Shorts-feed views, treat it as distribution, not a script problem. Never trim sourcing to hit 30 s.",
+        "Judge each story first by its long video's retention and subscribers, and last by Short views. A Short with 300+ views and a long video with under 20 is reach without value, so do not repeat that angle just because the Short worked. Keep timely stories with a clear India stake. Do not repeat an angle within two weeks unless there is a new development. Re-check the carrier story once its long-video retention appears.",
+        "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source (ThePrint, The Hindu, India Today, Reuters, IISS, the company, idrw, the IAF, the CDS, the Navy Chief), or say 'reportedly' or 'claimed' for anything unconfirmed. For the China space-weapon story, say it is a Reuters report and not confirmed. Attribute carrier counts and the 'only one of two carriers ready' point to their source. Do not loosen sourcing to chase the feed.",
+        "Open each long video with the item the title names and its source within 15-20 s, before background. Use the same named item in the title and the hook (Fatah-III in the title but Fatah-II in the hook is the mismatch to avoid). Use 'stay to the end' only if the video delivers it. When retention arrives, compare the carrier and China-245 long videos with navy (30.2%) and Fatah (5.0%).",
+        "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure ('8x warship tonnage', '245 vs 26', '2 vs 3 carriers', '400 km'), say in the video whether it is reported, claimed, an estimate or a ceiling, and by whom. Do not present a gap as certain if the source gives only a claim or a ceiling."
+      ],
+      "experiment": "In the next long video, end with one specific, answerable question for viewers that the sources can support. Example: 'Should the third carrier come before submarines? Tell us why in the comments.' Do not promise anything the video does not deliver. Then check tomorrow whether any viewer comment (not the channel's own) appears, and whether the long video's retention and subscribers differ from the previous one."
     }
   ],
   "used_urls": [
@@ -711,7 +752,8 @@
     "https://www.space.com/space-exploration/satellites/the-heart-of-starmind-nvidia-announces-new-computing-platform-for-spacex-ai-satellites",
     "https://theprint.in/defence/navy-chief-flags-indias-8x-warship-production-gap-with-china-backs-civil-military-shipbuilding-push/3114349/",
     "https://www.thehindu.com/sci-tech/science/china-tested-new-space-weapon-in-orbit-in-october-report/article71766747.ece",
-    "https://theprint.in/defence/we-havent-dropped-it-navy-chief-admiral-swaminathan-renews-push-for-indias-3rd-aircraft-carrier/3115900/"
+    "https://theprint.in/defence/we-havent-dropped-it-navy-chief-admiral-swaminathan-renews-push-for-indias-3rd-aircraft-carrier/3115900/",
+    "https://www.thehindu.com/sci-tech/science/indias-nvs-03-satellite-operationalised-position-navigation-and-timing-services-resorted-gps-navic/article71775827.ece"
   ],
   "used_evergreen": [
     "Gaganyaan: how India's human spaceflight programme works and where it stands"
