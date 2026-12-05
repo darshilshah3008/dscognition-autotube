@@ -238,6 +238,7 @@ formats:
 video:
   value_check: true                # before producing, an independent model scores what the viewer gets (takeaway,
                                    # opportunity, density, freshness; 1-5 each). The score is saved with the video
+  min_part: 4                      # ...or scoring under this on any one of the four questions
   min_value: 3.5                   # a first draft averaging below this is rewritten once with the reviewer's notes
   min_words: 290                   # below this (after fact-check) the video is NOT published
   target_words: 440                # 29 Nov 2026: 520 words ran 3:08-4:01, watched for about 1:04 (31%); about 3
