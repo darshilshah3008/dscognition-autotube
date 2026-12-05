@@ -233,6 +233,23 @@ ABSOLUTE FACT RULES
 """
 
 
+# What makes a script worth watching, not only correct (5 Dec 2026). The dry-run scripts were accurate and useful
+# but read as organised lists of facts: no person, no example carried through, questions raised and never answered.
+ENGAGE = """WHAT MAKES PEOPLE STAY (applies to every video; the reviewer scores it):
+- Carry the video on ONE real person, team or concrete case from the evidence (a founder, an engineer, a
+  candidate facing the rule, one board on one desk, one test on one day) and come back to it in each part, so
+  the facts happen to someone. Never invent a person, a quote or a detail: use only what the evidence gives. If
+  the evidence has no such case, use one concrete worked example with the real numbers ("say you scored...").
+- Any question the script asks the viewer, above all the one in the cold open, gets a direct, plain answer
+  later, in words that echo the question.
+- Explain every term, acronym and unit in a few words the first time it is spoken, or leave it out.
+- One surprise per part: a number or fact that goes against what a newcomer would expect, set up before it lands.
+- Prefer three facts that connect to seven that are listed. Cut reference codes, lists of places and any detail
+  the viewer cannot use.
+
+"""
+
+
 def write_script(cfg, topic: str, angle: str, evidence: list[dict], lessons: str = "",
                  fmt: dict | None = None) -> dict:
     sys = prompt(cfg, "writer_sys", WRITER_SYS).format(name=cfg["channel"]["name"], niche=cfg["channel"]["niche"])
@@ -243,7 +260,7 @@ def write_script(cfg, topic: str, angle: str, evidence: list[dict], lessons: str
                      "topic, but never at the cost of accuracy, sourcing or the format above):\n" + lessons + "\n\n"
                      ) if lessons else ""
     # a series episode (autotube/programme.py) keeps the three-part shape but answers its own three questions
-    lessons_block = programme.writer_block(fmt or {}) + lessons_block
+    lessons_block = programme.writer_block(fmt or {}) + ENGAGE + lessons_block
     user = f"""Topic: {topic}
 Angle: {angle}
 
@@ -767,12 +784,17 @@ def value_check(cfg, script: dict, recent_titles: list[str], fmt: dict | None = 
             "point, terms explained when they first appear)?\n"
             "- freshness: is the angle clearly different from the last videos listed (not the same comparison, "
             "the same question or the same conclusion again)?\n"
-            'Return JSON: {"scores": {"takeaway": n, "opportunity": n, "density": n, "freshness": n}, '
+            "- engagement: would someone who did not need this information keep watching? Is there one real "
+            "person, team or concrete example that the script returns to, so that the facts happen to someone; is "
+            "every question the script asks (above all the opening one) answered directly later; is each term "
+            "explained when first used; is there at least one moment of surprise that is set up before it lands? "
+            "A correct, well-ordered list of facts with none of these is a 2.\n"
+            'Return JSON: {"scores": {"takeaway": n, "opportunity": n, "density": n, "freshness": n, "engagement": n}, '
             '"fix": "the two or three most useful concrete changes for a rewrite, in plain sentences; each must be '
             'doable from facts already in the script or by cutting; never ask for new facts", '
             '"best_line": "the single sentence a viewer would repeat to a friend, copied from the script"}')
     out = ask_json(cfg["models"]["checker"], VALUE_SYS, user, 3000, need=("scores",))
-    scores = {k: max(1, min(5, int(out["scores"].get(k, 3)))) for k in ("takeaway", "opportunity", "density", "freshness")}
+    scores = {k: max(1, min(5, int(out["scores"].get(k, 3)))) for k in ("takeaway", "opportunity", "density", "freshness", "engagement")}
     return {"scores": scores, "overall": round(sum(scores.values()) / len(scores), 2),
             "fix": str(out.get("fix") or "").strip(), "best_line": str(out.get("best_line") or "").strip()}
 
