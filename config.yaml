@@ -158,6 +158,7 @@ models:
 video:
   value_check: true                # before producing, an independent model scores what the viewer gets (takeaway,
                                    # opportunity, density, freshness; 1-5 each). The score is saved with the video
+  min_part: 4                      # ...or scoring under this on any one of the four questions
   min_value: 3.5                   # a first draft averaging below this is rewritten once with the reviewer's notes;
                                    # the better of the two drafts is published (it never stops a fact-checked video)
   min_words: 250                   # below this (after fact-check) the video is NOT published
@@ -273,7 +274,12 @@ formats:
       This is a guide, not news. The cold open's first sentence is the most useful verified fact for someone
       deciding whether this route is for them (a number of posts, a grant amount, how many startups got through).
       Speak to one viewer directly as "you". Where a rule or date changes every year, say so and tell the viewer
-      which official page to check. The title promises the practical answer; the thumbnail text names the route
+      which official page to check. If the latest round has already closed, do not open on it: open on the
+      standing rule or number that will still be true for the next round, and use the latest round as the worked
+      example. Part 2 is about results: how many people, startups or projects came through and who, by name, and
+      what each place they went to actually does. Leave out advertisement codes, reference numbers and
+      disagreements between websites about a figure; if the evidence has no results, say so in one sentence and
+      spend the part on what the work is. The title promises the practical answer; the thumbnail text names the route
       (ISRO JOB?, iDEX GRANT, IN-SPACe).
     topics:
       - "How engineers get into ISRO: the ICRB Scientist/Engineer recruitment, eligibility and centres"

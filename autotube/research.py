@@ -290,7 +290,8 @@ SEGMENT PLAN (set "part" on every segment exactly as shown)
 Every segment after the cold open starts with its most concrete sentence, never with a lead-in such as "let us
 understand" or "now the question is". Cut any sentence that repeats an earlier one.
 Last. RECAP, part 0, max 70 words. Answer the title's question in one plain sentence. Then exactly three takeaways, one per
-   question, each one sentence. Then one upcoming officially stated step to watch for. Then this call to action:
+   question, each one sentence that stands on its own: do not number them aloud ("one", "two", "first"), because
+   a takeaway removed by the fact-check would leave the count broken. Then one upcoming officially stated step to watch for. Then this call to action:
    "{cfg['channel']['call_to_action']}"
 
 RULES THAT KEEP PEOPLE WATCHING

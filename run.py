@@ -621,7 +621,11 @@ def main():
             better = accepted is None or (val and (accepted[2] or {}).get("overall", 0) < val["overall"])
             if better:
                 accepted = (cand, fc, val)
-            if val and val["overall"] < float(v.get("min_value", 3.5)) and attempt == 0 and val["fix"]:
+            # weak overall, or weak on any one question (dry runs 4 Dec 2026: drafts averaging 3.75 and 4.25 passed
+            # with density 3 and filler the reviewer had named, so the notes were never used)
+            weak = val and (val["overall"] < float(v.get("min_value", 3.5))
+                            or min(val["scores"].values()) < int(v.get("min_part", 4)))
+            if weak and attempt == 0 and val["fix"]:
                 notes = ("\n- A REVIEWER READ THE FIRST DRAFT AND SCORED IT " + json.dumps(val["scores"]) +
                          " OUT OF 5. Fix this in the new draft, using only the evidence: " + val["fix"])
                 report["value_first_draft"] = val
@@ -639,7 +643,8 @@ def main():
             # a series says what its titles must keep (dry run 4 Dec 2026: the packaging step turned the Skyroot
             # profile's "Where Can You Join?" into the news question "Is it ready for paying customers?")
             rule = ("\nTHIS VIDEO IS AN EPISODE OF THE SERIES \"" + str(fmt.get("name")) + "\", not a news video. "
-                    "Every option must follow this, and an option that breaks it scores promise 0: "
+                    "The title and the thumbnail words must both contain the subject's own name as the current "
+                    "title has it. Every option must follow this, and an option that breaks it scores promise 0: "
                     + " ".join(str(fmt["title_rule"]).split()) + "\n") if fmt.get("title_rule") else ""
             pk = research.package(cfg, script, analysis.as_prompt(lessons) + rule)
             log.info("packaging: '%s' / '%s' (was '%s' / '%s'): %s", pk["title"], pk["thumbnail_text"],
