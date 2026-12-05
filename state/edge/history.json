@@ -623,6 +623,45 @@
         "When a story revisits an earlier one, point to the earlier video and state which vehicles each figure covers and where it comes from. Waymo figures on the channel: 3,871 (May recall), 4,488 (two recalls on one day, per NHTSA), 'about 4,000' (Zoox title) and '15 U.S. cities' (AMD/Waymo chip video). Say whether they describe the same fleet, and source the 15-cities claim."
       ],
       "experiment": "In the next Short, end with one spoken sentence pointing to the full three-level video, for example 'The full three-level explainer is on the channel'. Then compare that long video's Browse/home, Suggested and Search views after 3 days with the 6 to 9 views of the last five long videos. Only a clear jump would mean anything."
+    },
+    {
+      "date": "2026-12-05_1354",
+      "topic": "From firmware to edge AI: the skills an embedded engineer adds, according to vendors and job postings",
+      "kind": "series",
+      "youtube": {
+        "en": "C-ctDbsmSLs",
+        "en_short": "EbSHBFkLF9Q"
+      },
+      "category": "chips",
+      "title": "Quantization Explained: Can 8 Bits Match 32? 79.9 vs 80.3",
+      "series": "firmware",
+      "series_done": true,
+      "format": "firmware",
+      "value_score": 3.4,
+      "value_scores": {
+        "takeaway": 4,
+        "opportunity": 4,
+        "density": 3,
+        "freshness": 3,
+        "engagement": 3
+      },
+      "thumbnail_text": "QUANTIZATION 79.9%",
+      "thumbnail_emotion": "doubt",
+      "thumb_queries": [
+        "microcontroller board",
+        "wireless earbuds",
+        "Arduino Nano 33 BLE"
+      ],
+      "hook": "Google's Assistant team can detect words with a 14-kilobyte model. Quantization, storing numbers as 8-bit integers, not 32-bit floats, helps models fit small chips. How does an earbud listen for a phrase? Three levels: the simple version, h",
+      "lessons_applied": [
+        "Keep testing a first sentence that restates the title's claim with its named source, with one question only. Treat it as a test, not a rule. If the hook opens on a figure the title lacks, say why it matters. For any Orin follow-up, name the source of '78 TOPS', '2x' and '16%' in the first sentence.",
+        "Keep titles factual, with numbers that match the source. Check each figure against the primary source before publishing. Verify the 'Orin 2x vs 16%' claim, and make sure the '5 Things Still Not Public' count matches the items actually listed. If a title names one product but the finding covers several, name them all. Do not copy the AMD title style just because it got views.",
+        "Keep one distinct Shorts question per story, with a second only for a different angle. Put the company and the attribution of the claim in the title ('Tesla says', 'per Reuters'). Avoid generic 'what did X release' or 'how does it sense' Shorts and date-led titles. Keep ending each Short by saying the three-level explainer is on the channel. Judge the line only by long-video views per Short on the next stories, and do not read it from one story.",
+        "Keep the three-level format. Name the source of each figure on screen and in speech, and say plainly when a number is a company's own claim. Show the source document on screen when possible. For the TinyML video, say that the 14 KB figure is from Google's Assistant team and link the source. Before any RoboTrack re-upload, credit the paper or project and the Hugging Face post the same way in the long video and the Shorts, and fill the empty category and hook fields first.",
+        "When a story revisits an earlier one, point to the earlier video and state which vehicles each figure covers and where it comes from. Waymo figures on the channel are 3,871 (May recall), 4,488 (two recalls on one day, per NHTSA), 'about 4,000' (Zoox title) and '15 U.S. cities' (AMD/Waymo chip video). Say whether they describe the same fleet, and source the 15-cities claim.",
+        "Try more topics where the viewer can check or act on their own hardware or apps, as with the AMD PC benchmark and the Ollama privacy test. Treat this as a test only. Judge it by subs and retention, not by raw views, and keep every claim sourced to the tester or vendor."
+      ],
+      "experiment": "In the TinyML long video, ask viewers one specific question at the end, for example 'Which device at home do you think runs a tiny model like this?', and pin it as the channel comment. Then check next report whether any viewer comment text appears. Comment questions are the third success measure and none are visible yet."
     }
   ],
   "used_urls": [
@@ -643,6 +682,7 @@
     "https://news.google.com/rss/articles/CBMiREFVX3lxTFAzdlNCdXNxTmJuVVIwRUhCRzhFY25CN2xyNzNSOEdzYnBLLVRQNm5PVGFIc1EyLWY4QXFpLS1JMkNUQllr?oc=5"
   ],
   "used_evergreen": [
-    "TinyML explained: running AI on a microcontroller that costs a few dollars"
+    "TinyML explained: running AI on a microcontroller that costs a few dollars",
+    "From firmware to edge AI: the skills an embedded engineer adds, according to vendors and job postings"
   ]
 }
