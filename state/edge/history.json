@@ -582,6 +582,47 @@
         "Run one more story aimed at the viewer's own devices (local AI on a PC or phone, what apps send, what hardware can run) and keep the sourcing standard. Do not skimp on verification to chase the AMD view count, and do not drop robotaxi coverage on the strength of this one signal."
       ],
       "experiment": "For the next long video, pick one consumer-facing local-AI or PC-hardware story. Keep the format, sourcing and title rules unchanged, and put a named source in the first sentence. Then compare its Browse/home views and retention at day 3 with AMD and Ollama."
+    },
+    {
+      "date": "2026-12-05_1116",
+      "topic": "TinyML explained: running AI on a microcontroller that costs a few dollars",
+      "kind": "series",
+      "youtube": {
+        "en": "Rr9MCXKOKAo",
+        "en_short": "vAnocD1kEoI"
+      },
+      "instagram": {
+        "en": "18110909888307320"
+      },
+      "category": "chips",
+      "title": "How TinyML Works: Can a Chip Hear Without Understanding?",
+      "series": "firmware",
+      "series_done": true,
+      "format": "firmware",
+      "value_score": 4.0,
+      "value_scores": {
+        "takeaway": 4,
+        "opportunity": 5,
+        "density": 3,
+        "freshness": 5,
+        "engagement": 3
+      },
+      "thumbnail_text": "TINYML GUESSES?",
+      "thumbnail_emotion": "curiosity",
+      "thumb_queries": [
+        "Arduino Nano 33 BLE Sense",
+        "microcontroller board",
+        "Arm Cortex-M"
+      ],
+      "hook": "Google's Assistant team detects spoken words with a 14-kilobyte model. TinyML means machine learning small enough for a microcontroller, a tiny chip. How can a chip that small recognise a word? Three levels: the simple version, how it works",
+      "lessons_applied": [
+        "Keep testing a first sentence that restates the title's claim with its named source, with one question only. Treat it as a test, not a rule. If the hook opens on a figure the title lacks, say why it matters. In any follow-up to the Orin video, which opens on '78 TOPS' while its title says '2x' and '16%', name the source of each figure in the first sentence.",
+        "Keep titles factual, with numbers that match the source. Check each figure against the primary source before publishing. Verify the 'Orin 2x vs 16%' claim and the '5 Things Still Not Public' count against the items actually listed. If a title names one product but the finding covers several, name them all. Do not copy the AMD title style just because it got views.",
+        "Keep one distinct Shorts question per story, with a second only for a different angle. Put the company and the attribution of the claim in the title, for example 'Tesla says' or 'per Reuters'. Avoid generic 'what did X release' or 'how does it sense' Shorts, and date-led titles. As a test, end each Short by saying that the three-level explainer is on the channel, so Short viewers have a path to the long video.",
+        "Keep the three-level format. Name the source of each figure on screen and in speech, and say plainly when a number is a company's own claim. Show the source document on screen when possible. For tests such as Ollama, say who ran it, which apps and versions, and how the traffic was measured. For RoboTrack, credit the paper or project and the Hugging Face post the same way in the long video and the Shorts, and fill the empty category and hook fields before any re-upload.",
+        "When a story revisits an earlier one, point to the earlier video and state which vehicles each figure covers and where it comes from. Waymo figures on the channel: 3,871 (May recall), 4,488 (two recalls on one day, per NHTSA), 'about 4,000' (Zoox title) and '15 U.S. cities' (AMD/Waymo chip video). Say whether they describe the same fleet, and source the 15-cities claim."
+      ],
+      "experiment": "In the next Short, end with one spoken sentence pointing to the full three-level video, for example 'The full three-level explainer is on the channel'. Then compare that long video's Browse/home, Suggested and Search views after 3 days with the 6 to 9 views of the last five long videos. Only a clear jump would mean anything."
     }
   ],
   "used_urls": [
@@ -601,5 +642,7 @@
     "https://electrek.co/2026/12/02/motional-driverless-robotaxi-uber-las-vegas/",
     "https://news.google.com/rss/articles/CBMiREFVX3lxTFAzdlNCdXNxTmJuVVIwRUhCRzhFY25CN2xyNzNSOEdzYnBLLVRQNm5PVGFIc1EyLWY4QXFpLS1JMkNUQllr?oc=5"
   ],
-  "used_evergreen": []
+  "used_evergreen": [
+    "TinyML explained: running AI on a microcontroller that costs a few dollars"
+  ]
 }
