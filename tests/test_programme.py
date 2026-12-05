@@ -86,7 +86,7 @@ def test_run(fmt_key: str, scores: list[float], fact_ok: list[bool]):
     def value_check(c, script, recent, fmt=None):
         s = scores[min(calls["value"], len(scores) - 1)]
         calls["value"] += 1
-        return {"scores": {"takeaway": s, "opportunity": s, "density": s, "freshness": s}, "overall": s,
+        return {"scores": {"takeaway": s, "opportunity": s, "density": s, "freshness": s, "engagement": s}, "overall": s,
                 "fix": "name the company in the first sentence", "best_line": ""}
 
     class Stop(Exception):
