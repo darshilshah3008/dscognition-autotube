@@ -99,6 +99,7 @@ def test_run(fmt_key: str, scores: list[float], fact_ok: list[bool]):
     research.evidence_ok = lambda ev: (True, "stand-in")
     research.pick_topic = lambda *a, **k: None
     research.write_script, research.fact_check, research.value_check = write_script, fact_check, value_check
+    research.revise = lambda c, script, notes, ev, fmt=None: write_script(c, "(edit of the first draft)", "", ev, notes, fmt)
     research.fix_opening = lambda c, s, *a, **k: s
     research.package = stop
     sources.load_history = lambda: hist
@@ -126,6 +127,7 @@ def test_value_loop():
     # weak first draft, better rewrite: the rewrite is told the reviewer's notes and is kept
     script, err, calls = test_run(series, [2.0, 4.0], [True])
     assert len(calls["write"]) == 2 and "REVIEWER" in calls["write"][1]["lessons"] and script["title"] == "draft 2"
+    assert calls["write"][1]["topic"] == "(edit of the first draft)"      # the second pass edits, it does not rewrite
     # weak first draft, rewrite even weaker: the first draft is kept
     script, err, calls = test_run(series, [3.0, 2.0], [True])
     assert script["title"] == "draft 1" and script["value"]["overall"] == 3.0

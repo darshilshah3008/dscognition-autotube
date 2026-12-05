@@ -834,3 +834,63 @@ def distribution(cfg, script: dict, link: str, fmt: dict | None = None) -> dict:
     if not isinstance(out.get("carousel"), list):
         out["carousel"] = []
     return out
+
+
+# ------------------------------------------------------------------ edit pass
+EDIT_SYS = ("You are a script editor for a spoken explainer video. You improve an existing, fact-checked script by "
+            "cutting, reordering and rewording. You keep what works. You never add a fact, number, name or claim "
+            "that is not in the evidence, and you never invent a person, a quote or a detail.")
+
+
+def revise(cfg, script: dict, notes: str, evidence: list[dict], fmt: dict | None = None) -> dict:
+    """Edit the checked first draft against the value reviewer's notes and return the script in the same shape.
+    Segment count, order and part numbers stay, so chips, chapters, pictures and the Short are unaffected; only
+    heading, narration, cited evidence and the on-screen number of each segment may change, plus the title."""
+    segs = script["segments"]
+    listing = "\n".join(f"[{i}] part {seg.get('part', 0)} | heading: {seg.get('heading', '')}\n    {seg['narration']}"
+                        for i, seg in enumerate(segs))
+    words = sum(_words(seg["narration"]) for seg in segs)
+    user = (f"EVIDENCE (the only facts you may use):\n{_ev_block(evidence)}\n\n"
+            + (f"SERIES: {fmt.get('name')}\n" if (fmt or {}).get("name") else "")
+            + f"TITLE: {script.get('title', '')}\n\nTHE DRAFT, by segment:\n{listing}\n\n"
+            f"THE REVIEWER'S NOTES:\n{notes.strip()}\n\n" + ENGAGE +
+            "EDIT THE DRAFT. Rules:\n"
+            "- Do every note that can be done from the evidence or by cutting. Where a note asks for something the "
+            "evidence does not hold, cut the weak passage instead.\n"
+            f"- Keep all {len(segs)} segments, in this order, with the same part numbers. Segment 0 stays the cold "
+            "open: its first sentence is the most striking verified fact in 12 words or fewer, its second the short "
+            "answer, and any question it asks must be answered in plain words later. The last segment stays the "
+            "recap and keeps the closing call to action word for word.\n"
+            "- Leave a sentence alone unless a note or the rules below give a reason to change it. Do not paraphrase "
+            "for its own sake, and do not introduce new faults: every sentence you write must be a complete, "
+            "natural spoken sentence.\n"
+            "- Cut: any sentence about the script or its sources having no data, repeated facts, reference codes, "
+            "lists of places the viewer cannot use, and a second definition of a term.\n"
+            "- If the draft follows one person, team or example, stay with it to the end; do not switch to another "
+            "example that does not apply to it.\n"
+            "- Keep every number, unit, date and name exactly as the evidence gives it, with its attribution.\n"
+            f"- Total length within 10% of {words} words; no segment longer than it is now by more than 15 words.\n"
+            'Return JSON: {"title": "the title, changed only if a note requires it", "changes": ["what you changed, '
+            'one short line each"], "segments": [{"i": 0, "heading": "...", "narration": "...", "evidence": ["E1"], '
+            '"key_stat": {"value": "a number spoken in this segment or null", "label": "..."}}]}  '
+            "with one entry for EVERY segment, in order.")
+    out = ask_json(cfg["models"]["writer"], EDIT_SYS, user, 16000, need=("segments",))
+    edits = {int(e["i"]): e for e in out["segments"] if isinstance(e, dict) and str(e.get("i", "")).lstrip("-").isdigit()}
+    if set(edits) != set(range(len(segs))):
+        raise ValueError(f"edit returned segments {sorted(edits)} for a {len(segs)}-segment script")
+    new = json.loads(json.dumps(script))
+    new.pop("value", None)
+    for i, seg in enumerate(new["segments"]):
+        e = edits[i]
+        if not isinstance(e.get("narration"), str) or not e["narration"].strip():
+            raise ValueError(f"edit left segment {i} without narration")
+        seg["narration"] = e["narration"].strip()
+        seg["heading"] = (e.get("heading") or seg.get("heading") or "").strip()
+        if isinstance(e.get("evidence"), list) and e["evidence"]:
+            seg["evidence"] = e["evidence"]
+        if "key_stat" in e:
+            seg["key_stat"] = e["key_stat"]
+    if isinstance(out.get("title"), str) and 8 <= len(out["title"].strip()) <= 70:
+        new["title"] = out["title"].strip()
+    log.info("edit pass: %s", "; ".join(str(c) for c in (out.get("changes") or [])[:8])[:900])
+    return new
