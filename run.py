@@ -598,7 +598,17 @@ def main():
         recent_titles = [x.get("title") or x.get("topic", "") for x in hist.get("videos", [])]
         notes, accepted = "", None
         for attempt in range(2):
-            draft = research.write_script(cfg, topic, angle, evidence, analysis.as_prompt(lessons) + notes, fmt)
+            draft = None
+            if attempt and accepted and notes:
+                # second pass = an edit of the checked first draft against the reviewer's notes, not a new draft
+                # (dry runs 5 Dec 2026: a draft written again from nothing fixed the notes and brought new faults,
+                # so the score stayed at 3.6 or fell)
+                try:
+                    draft = research.revise(cfg, accepted[0], notes, evidence, fmt)
+                except Exception as e:  # noqa: BLE001
+                    log.warning("edit pass failed, writing a new draft instead: %s", e)
+            if draft is None:
+                draft = research.write_script(cfg, topic, angle, evidence, analysis.as_prompt(lessons) + notes, fmt)
             draft = research.fix_opening(cfg, draft)          # fact first; checked before the fact-check
             cand, fc = research.fact_check(cfg, draft, evidence)
             if category:  # the day's category decides the playlist, whatever the writer labelled it
