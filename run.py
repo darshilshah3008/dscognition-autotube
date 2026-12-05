@@ -628,7 +628,9 @@ def main():
                     log.info("value check notes: %s | best line: %s", val["fix"][:600], val["best_line"][:200])
                 except Exception as e:  # noqa: BLE001
                     log.warning("value check skipped: %s", e)
-            better = accepted is None or (val and (accepted[2] or {}).get("overall", 0) < val["overall"])
+            # an edited draft that scores the same as the first is used: it has the reviewer's notes done
+            # (dry run 5 Dec 2026: the ISRO edit tied at 3.80 with fewer fact-check removals and was discarded)
+            better = accepted is None or (val and (accepted[2] or {}).get("overall", 0) <= val["overall"])
             if better:
                 accepted = (cand, fc, val)
             # weak overall, or weak on any one question (dry runs 4 Dec 2026: drafts averaging 3.75 and 4.25 passed
