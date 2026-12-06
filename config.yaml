@@ -68,8 +68,13 @@ youtube:
                                    # Facebook and Instagram are posted once it is public. Remove to publish on upload.
   max_wait_minutes: 110            # a run started more than this before 18:30 (e.g. by hand at noon) publishes at once
   base_tags:                       # added to EVERY upload (after the video's own tags); keep them true for any video
-    hi: ["DS Cognition Hub", "defence space news Hindi", "India defence and space", "defence aur space news", "Hindi explainer"]
-    en: ["DS Cognition Hub", "India defence and space news", "India explainer"]
+    hi: ["DS Cognition Hub", "India defence and space", "Hindi explainer"]
+    en: ["DS Cognition Hub", "India defence and space"]
+  # At most this many tags per upload, the script's most specific ones first (6 Dec 2026). YouTube's help page
+  # says tags play a minimal role in discovery; about 30 near-duplicate tags on every upload ("ISRO news", "ISRO
+  # latest news", "ISRO news Hindi"...) helps nobody find the video and is one of the marks of a mass-produced
+  # channel. Remove this line to go back to packing tags to YouTube's 500-character limit.
+  max_tags: 12
   privacy: public                  # public | unlisted | private
   category_id: "28"                # 28 = Science & Technology
   contains_synthetic_media: true   # AI voice disclosure
@@ -206,6 +211,14 @@ formats:
     name: "Bharat ke Builders"
     source: topics                 # the next unused topic below; when the list runs out the day falls back to news
     series: builders
+    # A LONGER EPISODE IS POSSIBLE BUT SWITCHED OFF (6 Dec 2026; docs/FACELESS_RULES_REVIEW.md, section 3). A
+    # series can set its own length with these three lines. A dry run of the Skyroot episode at 700 words ran
+    # 6:42 and passed the fact-check, but the value check gave it 3.0 and 3.2 out of 5 (density 2): a longer list
+    # of facts, with the part about roles and internships only at the end. Until a longer script scores at
+    # least video.min_value in a dry run, the series stays at the channel's length.
+    #   target_words: 700
+    #   segments: "11-13"            # cold open, three parts of 3-4 segments, recap
+    #   segment_words: "50-65"
     title_rule: >
       The title names the company and promises what the viewer gets from the profile: what it built and where
       an engineer or student could fit in. It is about the builders and the opening, never a doubt-the-claim

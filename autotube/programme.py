@@ -67,9 +67,25 @@ def next_topic(fmt: dict, used: list[str], covered) -> str | None:
     return None
 
 
+def episode(fmt: dict, topic: str, used: list[str], covered) -> dict | None:
+    """Where `topic` sits in its series: {"number": n, "next": the following unused topic or None}.
+    None when the topic is not from this series' list (a forced topic, or a news day).
+
+    A series only works as a show if each episode points to the next one (6 Dec 2026): a viewer who liked one
+    episode has to be told there is another, and what it is about. The number counts the episodes already made
+    plus this one; "next" is the topic the following run of this series will take."""
+    topics = list(fmt.get("topics") or [])
+    if topic not in topics:
+        return None
+    done = [t for t in topics if t != topic and (t in used or covered(t))]
+    nxt = next((t for t in topics if t != topic and t not in used and not covered(t)), None)
+    return {"number": len(done) + 1, "next": nxt}
+
+
 def writer_block(fmt: dict) -> str:
     """Text for the script writer that turns the channel's fixed three-part format into this series' episode.
-    The parts keep their numbers, so the on-screen chips, chapters and Shorts work unchanged."""
+    The parts keep their numbers, so the on-screen chips, chapters and Shorts work unchanged.
+    When `fmt["episode"]` is set (see `episode`), the recap hands the viewer on to the next episode."""
     parts = fmt.get("parts") or []
     if not parts and not fmt.get("brief"):
         return ""
@@ -80,4 +96,32 @@ def writer_block(fmt: dict) -> str:
     lines += [f"  Part {i + 1}: {p}" for i, p in enumerate(parts[:3])]
     if fmt.get("brief"):
         lines.append(" ".join(str(fmt["brief"]).split()))
+    ep = fmt.get("episode") or {}
+    if ep.get("next"):
+        subject = str(ep["next"]).split(":")[0].strip()
+        lines.append(
+            f"THIS IS A SHOW, NOT A ONE-OFF. It is episode {ep.get('number', 1)} of \"{fmt.get('name', 'series')}\". "
+            "In the recap, in place of the 'step to watch for' line, say in ONE short sentence that the next "
+            f"episode of this series is about {subject}, and say the series by its name. State no date, and "
+            "state no fact about that subject: only that it comes next. Keep the call to action after it.")
+    if fmt.get("target_words"):
+        lines.append(
+            f"THIS EPISODE IS A LONGER, DOCUMENTARY-STYLE VIDEO: about {fmt['target_words']} words"
+            + (f" in {fmt['segments']} segments" if fmt.get("segments") else "")
+            + (f" of {fmt['segment_words']} words each" if fmt.get("segment_words") else "")
+            + ". Where the segment plan gives a part 2 segments, give it 3 to 4. The cold open and the recap keep "
+            "their word limits. Tell it as a story in the order things happened where the evidence allows: how it "
+            "began, the hard problem, what was tried, what worked, where it stands now. Every segment must add "
+            "something new (a step in the story, a number, a decision, an obstacle) and end on a line that makes "
+            "the next segment wanted. If the evidence cannot fill this length with new facts, write a shorter "
+            "script: never repeat a fact and never pad.")
     return "\n".join(lines) + "\n\n"
+
+
+def length(cfg: dict, fmt: dict | None = None) -> tuple[int, str, str]:
+    """(target words, number of segments, words per segment) for today's script. A format may set its own
+    `target_words`, `segments` and `segment_words`; otherwise the channel's `video` settings apply."""
+    v, f = cfg["video"], fmt or {}
+    return (int(f.get("target_words") or v["target_words"]),
+            str(f.get("segments") or v.get("segments", "7-8")),
+            str(f.get("segment_words") or v.get("segment_words", "55-85")))

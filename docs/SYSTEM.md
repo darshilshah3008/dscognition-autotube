@@ -457,3 +457,17 @@ community drafts under his own name. These are what turn viewers into subscriber
 
 **How to judge it.** Give the programme four weeks, then compare the series on subscribers gained per long
 video and share watched (the daily report does this). Keep the two strongest series and replace the weakest.
+
+## Review against "The New Rules of Faceless YouTube" (6 Dec 2026)
+
+The owner asked for both channels to be checked against a video on what YouTube now rewards from faceless
+channels. The full review, rule by rule, is in `docs/FACELESS_RULES_REVIEW.md`. What changed in the pipeline:
+
+| Part | Before | Now |
+|---|---|---|
+| Tags | About 30 per upload, many near-duplicates; generic tags on every Edge Short | At most `youtube.max_tags` (12), the most specific first; standing tags and hashtags cut to ones true for every video; no generic Shorts tags |
+| Series | Each episode stood alone | The script is told its episode number and the next episode's subject, and the recap hands the viewer on to it (`programme.episode`) |
+| Titles | The packaging step did not see earlier titles, and nearly all had one sentence shape | On news days it is shown the latest eight and must vary the shape (`research.title_history`); a series title keeps its own rule |
+| Length | Every video about 3 minutes | Unchanged. A series can set its own length (`target_words` under its entry in `formats`), but a 6-minute dry run of Bharat ke Builders scored 3.2 out of 5 on the value check, so it is switched off |
+
+Not changed, and why: the voice (needs the owner's recording and a provider; section 4 of the review).
