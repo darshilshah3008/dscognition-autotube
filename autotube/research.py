@@ -258,9 +258,14 @@ SOURCES = """SOURCES (what a headline may rest on, and what is said aloud):
   organisation the fact is about; otherwise it is a site the viewer has never heard of.
 - The first sentence of the cold open, every key_stat and every number in the title must come from an item with
   a primary or established source (or the organisation's own site).
-- An item whose only sources are unknown [other] sites may be used at most twice in the whole script, only for a
-  detail no better item gives, and never for a number the video's promise depends on. If the promise can only be
-  kept from such items, narrow the promise to what the better sources support.
+- The channel's list is short, so judge each [other] source yourself. A national newspaper, a wire service, a
+  long-standing trade or defence publication, a think tank or the subject's own site is a good source even when it
+  is marked [other]: use it freely. A site you cannot place (a search-optimised explainer, a content farm, an
+  aggregator, a job-listing site, a blog with no named author) is a weak source: use a fact that rests only on
+  weak sources at most twice in the whole script, only for a detail no better item gives, and never for a number
+  the video's promise depends on.
+- Never thin the script to obey these rules. If good sources cannot fill a part, say less in that part and more
+  where the evidence is strong; do not repeat a well-sourced fact to fill the space.
 - Never say a web address or a site's domain aloud ("jacar.es", "llamaperf.com", "serverman.co.uk"). Name a
   source aloud only when it is the organisation itself ("ISRO says", "Ollama's documentation says") or a
   publication viewers know ("Reuters reports", "IEEE Spectrum"). For an unknown site, say once what kind of source
@@ -269,6 +274,19 @@ SOURCES = """SOURCES (what a headline may rest on, and what is said aloud):
   figure from the best source and attribute it once.
 
 """
+
+
+def sources_block(evidence: list[dict]) -> str:
+    """The SOURCES rules for today's evidence. When the channel's lists grade under half of the evidence as primary
+    or established (dry run 6 Dec 2026: a BrahMos script had 5 graded facts of 68, was held to them, and came out
+    as the same three facts said three times), the writer is told the grades are thin today."""
+    graded = sum(1 for e in evidence if evidence_grade(e) != "other")
+    if evidence and graded * 2 < len(evidence):
+        return SOURCES.rstrip("\n") + (
+            f"\n- TODAY the channel's list covers only {graded} of {len(evidence)} evidence items, so the grades "
+            "say little: rely on your own judgment of each source as described above, and use the whole evidence "
+            "list. The rule about web addresses spoken aloud still holds.\n\n")
+    return SOURCES
 
 
 _SPOKEN_SITE = re.compile(r"\b[a-z0-9][a-z0-9-]{1,40}\.(?:com|org|net|io|ai|in|es|tech|dev|co\.uk|co\.in|co|info|"
@@ -334,7 +352,7 @@ def write_script(cfg, topic: str, angle: str, evidence: list[dict], lessons: str
                      "topic, but never at the cost of accuracy, sourcing or the format above):\n" + lessons + "\n\n"
                      ) if lessons else ""
     # a series episode (autotube/programme.py) keeps the three-part shape but answers its own three questions
-    lessons_block = programme.writer_block(fmt or {}) + ENGAGE + SOURCES + lessons_block
+    lessons_block = programme.writer_block(fmt or {}) + ENGAGE + sources_block(evidence) + lessons_block
     user = f"""Topic: {topic}
 Angle: {angle}
 
@@ -947,7 +965,7 @@ def revise(cfg, script: dict, notes: str, evidence: list[dict], fmt: dict | None
     user = (f"EVIDENCE (the only facts you may use):\n{_ev_block(evidence)}\n\n"
             + (f"SERIES: {fmt.get('name')}\n" if (fmt or {}).get("name") else "")
             + f"TITLE: {script.get('title', '')}\n\nTHE DRAFT, by segment:\n{listing}\n\n"
-            f"THE REVIEWER'S NOTES:\n{notes.strip()}\n\n" + ENGAGE + SOURCES +
+            f"THE REVIEWER'S NOTES:\n{notes.strip()}\n\n" + ENGAGE + sources_block(evidence) +
             "EDIT THE DRAFT. Rules:\n"
             "- Do every note that can be done from the evidence or by cutting. Where a note asks for something the "
             "evidence does not hold, cut the weak passage instead.\n"

@@ -149,6 +149,10 @@ def test_sources():
     assert research.spoken_sites(script) == ["jacar.es", "serverman.co.uk"], research.spoken_sites(script)
     assert research.spoken_sites({"segments": [{"narration": "Reuters reports 3.5 million dollars a launch."}]}) == []
     assert "web address" in research.SOURCES and "SOURCE QUALITY" in research.SOURCE_RULES
+    # mostly ungraded evidence: the writer is told the grades say little today, and is not held to them
+    assert "TODAY" in research.sources_block([ev[1], ev[1], ev[0]]) and "1 of 3" in research.sources_block([ev[1], ev[1], ev[0]])
+    assert research.sources_block([ev[0], ev[0], ev[1]]) == research.SOURCES == research.sources_block([])
+    assert "Never thin the script" in research.SOURCES
 
 
 def test_title_history():

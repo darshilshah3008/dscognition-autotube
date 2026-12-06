@@ -330,6 +330,14 @@ feeds:
 # .edu, .ac.in), "established" (a publication on this list) or "other". The cold open, the on-screen numbers and
 # the title may only rest on primary or established sources, and a script never reads a web address aloud.
 # Add a publication here when the run log's "facts resting only on ungraded sites" line names one you trust.
+# Organisations whose own sites count as primary for this channel (added to the built-in government list).
+official_domains:
+  [brahmos.com, bdl-india.in, bharatdynamics.in, mazagondock.in, grse.in, goashipyard.in, cochinshipyard.in,
+   ltts.com, larsentoubro.com, tataadvancedsystems.com, bharatforge.com, skyroot.in, agnikul.in, pixxel.space,
+   ideaforgetech.com, digantara.co.in, dhruvaspace.com, idex.gov.in, makeinindiadefence.gov.in, spacex.com,
+   rocketlabusa.com, lockheedmartin.com, boeing.com, airbus.com, dassault-aviation.com, safran-group.com,
+   rolls-royce.com, csis.org, iiss.org, sipri.org, nti.org]
+
 known_outlets:
   [thehindu.com, indianexpress.com, hindustantimes.com, indiatimes.com, theprint.in, livemint.com,
    business-standard.com, ndtv.com, indiatoday.in, deccanherald.com, financialexpress.com, moneycontrol.com,
@@ -338,7 +346,10 @@ known_outlets:
    satellitetoday.com, breakingdefense.com, defensenews.com, janes.com, flightglobal.com, navalnews.com,
    thediplomat.com, techcrunch.com, arstechnica.com, spectrum.ieee.org, ieee.org, nature.com, science.org,
    orfonline.org, idsa.in, takshashila.org.in, carnegieendowment.org, csis.org, rand.org, iiss.org,
-   yourstory.com, inc42.com, entrackr.com, forbesindia.com]
+   yourstory.com, inc42.com, entrackr.com, forbesindia.com, tribuneindia.com, thewire.in, telegraphindia.com,
+   newindianexpress.com, scmp.com, gulfnews.com, aljazeera.com, theguardian.com, washingtonpost.com, cnn.com,
+   globalsecurity.org, armyrecognition.com, missiledefenseadvocacy.org, armscontrol.org, nti.org,
+   aviationweek.com, thedrive.com, twz.com, usni.org, nationaldefensemagazine.org, militarytimes.com]
 
 relevance_keywords:
   [isro, drdo, hal, bel, gaganyaan, chandrayaan, aditya, pslv, gslv, lvm3, sslv,
