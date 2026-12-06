@@ -289,9 +289,9 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
         except Exception as e:
             log.warning("[%s] english audio track skipped: %s", lang, e)
     if presenter:
-        note = {"hi": "\nWelcome: channel के founder की अपनी असली आवाज़; उनकी photo AI से बनाई गई है (उनकी permission से)। "
+        note = {"hi": "\nWelcome: channel के founder का AI avatar और उनकी cloned आवाज़ (HeyGen से, उनकी permission से)। "
                       "Narration AI voice में है।",
-                "en": "\nWelcome: the channel founder's own recorded voice; his photo is AI-generated with his consent. "
+                "en": "\nWelcome: the channel founder's AI avatar and cloned voice, made with HeyGen with his consent. "
                       "The narration uses an AI voice."}
         meta["description"] = (meta["description"] + note.get(lang, note["en"]))[:4990]
     (wd / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
