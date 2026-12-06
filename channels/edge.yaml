@@ -571,17 +571,28 @@ prompts:
     attribution, and never recommend clickbait that the facts do not support.
 
 # Used by channel_setup.py (the "Channel setup" workflow with channel = edge). Running it REPLACES the channel's
-# current description and keywords with these.
+# current description and keywords with these. The description is the purpose text published on YouTube on
+# 5 Dec 2026 (YouTube allows 1,000 characters; this is 999). docs/PROFILE_TEXT.md lists every place it appears.
 setup:
   language: en
   description: |
-    AI is leaving the data centre and moving into machines. Edge Cognition explains one story a day about self-driving cars, humanoid robots, edge-AI chips and smart farm machines, at three levels:
+    Edge Cognition: AI inside machines, explained at three levels.
 
-    Level 1: the simple version, for anyone.
+    Why this channel exists:
+    Edge AI is where AI meets real hardware: models that run on the device itself, not in a data center. Embedded engineers will build it. This channel shows what can run on a device today, how it works, and what it takes to build it.
+
+    Every video explains one subject at three levels:
+    Level 1: the simple version anyone can follow.
     Level 2: how it actually works.
-    Level 3: the engineer's view, with the real numbers and trade-offs.
+    Level 3: the engineer's view, with real numbers and trade-offs.
 
-    Every fact comes from a listed source and is checked before publishing. New video every day. Subscribe to keep up with physical AI.
+    You should leave each video understanding one thing clearly and holding one thing to try next: a tool, a board, a model, a command or a concept.
+
+    Who it is for: embedded and firmware engineers, students and makers moving into AI, and anyone who wants to run AI on their own hardware.
+
+    Topics: local LLMs, on-device AI, edge-AI chips, embedded software, and the computers inside cars and robots.
+
+    Narration uses an AI voice. Scripts are built from the sources listed under each video.
   keywords: ["Edge Cognition", "physical AI", "embodied AI", "AI in machines", "humanoid robot news", "robotics news",
              "self driving cars explained", "robotaxi", "Tesla FSD", "Tesla Optimus", "NVIDIA robotics", "edge AI",
              "TinyML", "embedded systems", "embedded AI", "software defined vehicle", "automotive software",

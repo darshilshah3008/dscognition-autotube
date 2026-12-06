@@ -19,14 +19,22 @@ log = logging.getLogger("channel_setup")
 ROOT = Path(__file__).parent
 ASSETS = ROOT / "assets" / "channel"
 
-DESCRIPTION = """नमस्कार दोस्तों! DS Cognition Hub पर मिलती है Defence और Space की हर बड़ी खबर, पूरे facts के साथ और बिल्कुल आसान भाषा में।
+# The channel's purpose text, as published on YouTube on 5 Dec 2026 (docs/PROFILE_TEXT.md lists every place it
+# appears). YouTube allows 1,000 characters. Running "Channel setup" REPLACES the live description with this.
+DESCRIPTION = """नमस्कार दोस्तों, DS Cognition Hub में आपका स्वागत है।
 
-हर video में 3 सवाल: क्या हुआ? India कहाँ खड़ा है? India को आगे क्या करना चाहिए?
-ISRO, DRDO, Indian Army, Air Force, Navy और दुनिया की नई technology, सब कुछ sources के साथ।
+यह channel क्यों है:
+India का Defence और Space sector पहले लगभग पूरी तरह सरकारी था। अब यह private companies और startups के लिए खुल रहा है। हम आसान हिंदी में, sources के साथ दिखाते हैं कि क्या बन रहा है, कौन बना रहा है, और उसमें आपके लिए मौका कहाँ है।
 
-हर दिन नया video: एक दिन Defence, एक दिन Space। Subscribe करें और bell icon दबाएँ।
+हर video से आपको दो चीज़ें मिलेंगी:
+1) एक बात जो साफ़ समझ आ जाए।
+2) एक ठोस जगह जहाँ आप fit हो सकते हैं: कोई company, scheme, skill या role।
 
-Defence and space news for India, explained in simple Hindi with sources."""
+किसके लिए: students, engineers और professionals जो India के Defence और Space में contribute करना चाहते हैं।
+
+हर दिन नया video। Sources हर video के description में।
+
+In English: Indian defence and space, explained in simple Hindi with sources: what is being built, who is building it, and where the opportunity is for you."""
 
 # old playlist title -> config key; renamed to the title in config.yaml
 RENAME = {"रक्षा समाचार | Defence News Hindi": "defence", "अंतरिक्ष समाचार | Space News Hindi": "space"}

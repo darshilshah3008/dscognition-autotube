@@ -229,7 +229,8 @@ On GitHub, open Actions, choose the workflow, and click "Run workflow".
 
 - **Daily video**: `dry_run` makes the whole video without uploading; `topic` forces a subject.
 - **Channel setup**: re-applies the channel description, banner, playlists and tags; `task = links` only fixes
-  the X link in descriptions.
+  the X link in descriptions. It replaces the live description with the one in this repository;
+  `docs/PROFILE_TEXT.md` says where each profile text lives and how to change it.
 
 ## 12. Where to look when something goes wrong
 
