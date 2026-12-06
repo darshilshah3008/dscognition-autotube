@@ -67,9 +67,25 @@ def next_topic(fmt: dict, used: list[str], covered) -> str | None:
     return None
 
 
+def episode(fmt: dict, topic: str, used: list[str], covered) -> dict | None:
+    """Where `topic` sits in its series: {"number": n, "next": the following unused topic or None}.
+    None when the topic is not from this series' list (a forced topic, or a news day).
+
+    A series only works as a show if each episode points to the next one (6 Dec 2026): a viewer who liked one
+    episode has to be told there is another, and what it is about. The number counts the episodes already made
+    plus this one; "next" is the topic the following run of this series will take."""
+    topics = list(fmt.get("topics") or [])
+    if topic not in topics:
+        return None
+    done = [t for t in topics if t != topic and (t in used or covered(t))]
+    nxt = next((t for t in topics if t != topic and t not in used and not covered(t)), None)
+    return {"number": len(done) + 1, "next": nxt}
+
+
 def writer_block(fmt: dict) -> str:
     """Text for the script writer that turns the channel's fixed three-part format into this series' episode.
-    The parts keep their numbers, so the on-screen chips, chapters and Shorts work unchanged."""
+    The parts keep their numbers, so the on-screen chips, chapters and Shorts work unchanged.
+    When `fmt["episode"]` is set (see `episode`), the recap hands the viewer on to the next episode."""
     parts = fmt.get("parts") or []
     if not parts and not fmt.get("brief"):
         return ""
@@ -80,4 +96,12 @@ def writer_block(fmt: dict) -> str:
     lines += [f"  Part {i + 1}: {p}" for i, p in enumerate(parts[:3])]
     if fmt.get("brief"):
         lines.append(" ".join(str(fmt["brief"]).split()))
+    ep = fmt.get("episode") or {}
+    if ep.get("next"):
+        subject = str(ep["next"]).split(":")[0].strip()
+        lines.append(
+            f"THIS IS A SHOW, NOT A ONE-OFF. It is episode {ep.get('number', 1)} of \"{fmt.get('name', 'series')}\". "
+            "In the recap, in place of the 'step to watch for' line, say in ONE short sentence that the next "
+            f"episode of this series is about {subject}, and say the series by its name. State no date, and "
+            "state no fact about that subject: only that it comes next. Keep the call to action after it.")
     return "\n".join(lines) + "\n\n"

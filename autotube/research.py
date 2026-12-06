@@ -335,7 +335,7 @@ RULES THAT KEEP PEOPLE WATCHING
   "comment_question": "one specific, easy-to-answer question for viewers about India's next step in this story; it is posted as the first comment, so it must make sense on its own",
   "thumbnail_text": "1-3 words, ENGLISH in capitals, the way big Hindi explainer channels do it. It MUST contain the name of the subject that viewers already know (TEJAS, ISRO, BRAHMOS, AGNI-5, RAFALE, CHANDRAYAAN...) plus one word of tension: e.g. 'TEJAS DELAY', 'ISRO NEXT?', 'INDIA VS CHINA', 'BRAHMOS 800 KM', 'RAFALE DEAL?'. Never only a date, a number or a generic phrase (not 'MARCH 2027', not 'BIG UPDATE'): someone who sees only these words must know what the video is about. Never a sentence, never a repeat of the title, nothing the facts do not support",
   "description_intro": "2-3 sentence factual summary for the description; the first sentence states the news",
-  "tags": ["28-32 search tags, most important first, each 1-4 words, every one true to this video's content. Cover, in this order: (1) the exact subject and its variants (e.g. 'Voyager 1', 'Voyager 1 latest news', 'Voyager 1 explained'); (2) the organisations, programmes and hardware named in the script (ISRO, NASA, DRDO, the specific rocket, missile, aircraft or mission); (3) the India comparison (e.g. 'ISRO vs NASA', 'India vs China defence'); (4) the broad searches for this field (e.g. 'space news India', 'defence news India', 'ISRO news'). No duplicates, no tags about things the video does not cover"],
+  "tags": ["10-12 search tags, most important first, each 1-4 words, every one true to this video's content. Cover, in this order: (1) the exact subject and its variants (e.g. 'Voyager 1', 'Voyager 1 latest news', 'Voyager 1 explained'); (2) the organisations, programmes and hardware named in the script (ISRO, NASA, DRDO, the specific rocket, missile, aircraft or mission); (3) the India comparison (e.g. 'ISRO vs NASA', 'India vs China defence'); (4) the broad searches for this field (e.g. 'space news India', 'defence news India', 'ISRO news'). No duplicates, no tags about things the video does not cover"],
   "segments": [{{"part": 0,
                 "heading": "on-screen heading, max 7 words, a question or concrete claim",
                 "narration": "spoken text",
@@ -403,6 +403,27 @@ PACKAGE_BRIEF = ("Write 6 title + thumbnail pairs, each from a DIFFERENT angle: 
                  "'would a curious 18-35 year old Indian tap this in a feed of other videos' and 1-10 for "
                  "'the video fully keeps this promise'. Then choose the pair with the highest click score among "
                  "those whose promise score is 9 or 10.\n")
+
+
+def title_history(recent: list[str], last: int = 8) -> str:
+    """Text for the packaging step: the channel's latest titles and the rule not to repeat their sentence shape.
+
+    6 Dec 2026: almost every recent DS Cognition Hub title was a rival comparison ending in a question with one
+    capitalised word ("India के 2 aircraft carriers, China के 3: क्या THIRD carrier चाहिए?"), and Edge Cognition's
+    were a statement followed by a short question ("NVIDIA Claims 2x AI Speed. Its Score Rose Only 16%. Why?").
+    One such title is a good title; a page full of them is what a viewer recognises as machine-made. The facts and the promise rules do not change:
+    only the shape of the sentence must vary."""
+    titles = [" ".join(str(t).split()) for t in (recent or []) if str(t or "").strip()][-last:]
+    if len(titles) < 3:
+        return ""
+    return ("\nTHE CHANNEL'S LATEST TITLES (oldest first):\n" + "\n".join(f"- {t}" for t in titles) +
+            "\nA channel page where every title has the same sentence shape reads as machine-made, and viewers "
+            "stop seeing the titles. Name to yourself the shape the last three share (for example 'A has N, B has "
+            "M: question?' or 'claim. short question?'). At least four of your options must use a clearly different "
+            "shape: a plain claim with the name and one number, a 'how' or 'why' statement, a named person or "
+            "company doing something, a single surprising fact with no question mark. Between options within one "
+            "click point of each other, choose the shape the channel has not used in these titles. A series rule "
+            "above, if there is one, still comes first.\n")
 
 
 def package(cfg, script: dict, lessons: str = "") -> dict:
@@ -565,7 +586,7 @@ def translate_hindi(cfg, script: dict) -> dict | None:
             "(e.g. 'ISRO का नया rocket कितना powerful है?'). Put ONE key word in CAPITALS for emphasis. "
             "THUMBNAIL_TEXT: copy it unchanged from the source (1-3 English words in capitals). "
             "HEADINGS: short Hinglish questions (e.g. 'Rocket हवा में कैसे पकड़ा?'). "
-            "TAGS: return 28-32 tags for Hindi viewers, most important first, covering only what the source tags "
+            "TAGS: return 10-12 tags for Hindi viewers, most important first, covering only what the source tags "
             "cover (add no new subject). Hindi viewers search in three ways, so use all three: (a) the English "
             "names as they are (ISRO, NASA, Voyager 1) plus '<subject> Hindi' and '<subject> latest news'; "
             "(b) romanised Hindi the way people type it (e.g. 'antriksh samachar', 'raksha samachar', "

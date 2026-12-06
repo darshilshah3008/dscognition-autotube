@@ -594,6 +594,13 @@ def main():
             category = day_category(hist) if alternate else None
         if fmt.get("source") == "topics" and alternate:   # DS Cognition Hub: the topic decides defence or space
             category = "space" if is_space(topic) else "defence"
+        # a series is a show: the script is told which episode this is and what the next one is about
+        ep = programme.episode(fmt, topic, hist["used_evergreen"], lambda t: sources.already_covered(t, hist)) \
+            if fmt.get("source") == "topics" else None
+        if ep:
+            fmt = {**fmt, "episode": ep}
+            report["episode"] = ep
+            log.info("series episode %d; next: %s", ep["number"], ep["next"] or "(list finished)")
         v = cfg["video"]
         recent_titles = [x.get("title") or x.get("topic", "") for x in hist.get("videos", [])]
         notes, accepted = "", None
@@ -658,7 +665,8 @@ def main():
                     "The title and the thumbnail words must both contain the subject's own name as the current "
                     "title has it. Every option must follow this, and an option that breaks it scores promise 0: "
                     + " ".join(str(fmt["title_rule"]).split()) + "\n") if fmt.get("title_rule") else ""
-            pk = research.package(cfg, script, analysis.as_prompt(lessons) + rule)
+            pk = research.package(cfg, script, analysis.as_prompt(lessons) + rule
+                                  + research.title_history(recent_titles))
             log.info("packaging: '%s' / '%s' (was '%s' / '%s'): %s", pk["title"], pk["thumbnail_text"],
                      script.get("title"), script.get("thumbnail_text"), pk.get("why"))
             report["packaging"] = {"was": [script.get("title"), script.get("thumbnail_text")], **pk}
@@ -854,6 +862,7 @@ def main():
                                **({"facebook_scheduled": fb_pending} if fb_pending else {}),
                                "category": script.get("category"), "title": titles.get("hi") or script.get("title"),
                                "series": series, "series_done": True, "format": fmt_key,
+                               **({"episode": fmt["episode"]["number"]} if fmt.get("episode") else {}),
                                "value_score": (script.get("value") or {}).get("overall"),
                                "value_scores": (script.get("value") or {}).get("scores"),
                                "thumbnail_text": script.get("thumbnail_text"),

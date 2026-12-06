@@ -64,17 +64,23 @@ youtube:
   publish_at_ist: "18:30"          # fixed daily release: uploaded early as private, YouTube makes it public at 18:30 IST;
                                    # Facebook and Instagram are posted once it is public. Remove to publish on upload.
   max_wait_minutes: 110            # a run started more than this before 18:30 (e.g. by hand at noon) publishes at once
+  # Tags (6 Dec 2026). YouTube's help page says tags play a minimal role in discovery, and its spam policy counts
+  # unrelated or excessive tags against a video. Until now every upload carried about 30 tags, and five of them
+  # ("robotics news", "physical AI", "AI news explained"...) were on a TinyML lesson too, where they were not
+  # true. Now: at most max_tags per upload, the script's most specific ones first, and two standing tags that
+  # are true for every video this channel makes.
   base_tags:
-    en: ["Edge Cognition", "physical AI", "AI in machines", "AI news explained", "robotics news"]
+    en: ["Edge Cognition", "edge AI"]
+  max_tags: 12
   # Hashtags in descriptions: the video's own (from the script), then these. YouTube shows the first three above
   # the title, ignores ALL hashtags on a video with more than 15, and removes videos whose hashtags are unrelated,
   # so keep them few and true. Shorts also get "#Shorts" first and shorts_hashtags.
-  hashtags: ["AI", "TechNews", "ArtificialIntelligence"]
-  shorts_hashtags: ["AINews", "TechShorts"]
-  max_hashtags: 8
-  # broad, high-traffic search tags added to every Short (after its 8 most specific tags)
-  shorts_tags: ["shorts", "ai shorts", "tech shorts", "ai news", "tech news", "artificial intelligence",
-                "future technology", "new technology"]
+  hashtags: ["EdgeAI"]             # was AI, TechNews, ArtificialIntelligence: a lesson or a guide is not news
+  shorts_hashtags: []              # was AINews, TechShorts
+  max_hashtags: 5
+  # Broad search tags added to every Short. Emptied 6 Dec 2026: "shorts", "ai shorts", "tech news", "future
+  # technology" and the like went on every Short whatever it was about, which is tag stuffing, not description.
+  shorts_tags: []
   privacy: public                  # public | unlisted | private
   category_id: "28"                # Science & Technology
   contains_synthetic_media: true   # AI voice disclosure
@@ -496,7 +502,7 @@ prompts:
       "comment_question": "one specific, easy-to-answer question for viewers about this story; it is posted as the first comment, so it must make sense on its own",
       "thumbnail_text": "1-3 words in CAPITALS. It MUST contain the name viewers already know (TESLA, NVIDIA, OPTIMUS, WAYMO, JOHN DEERE, FIGURE...) or the machine (ROBOTAXI, HUMANOID, TRACTOR) plus one word or number of tension: e.g. 'TESLA FSD?', 'ROBOT $20K', 'NVIDIA VS QUALCOMM', 'NO DRIVER'. Never only a date or a generic phrase (not 'BIG UPDATE'): someone who sees only these words must know what the video is about. Never a sentence, never a repeat of the title, nothing the facts do not support",
       "description_intro": "2-3 sentence factual summary for the description; the first sentence states the news",
-      "tags": ["28-32 search tags, most important first, each 1-4 words, every one true to this video's content. Cover, in this order: (1) the exact subject and its variants (e.g. 'Tesla Optimus', 'Tesla Optimus explained', 'Optimus robot news'); (2) the companies, products, chips and technologies named in the script; (3) the comparison if the video makes one (e.g. 'Waymo vs Tesla'); (4) the broad searches for this field (e.g. 'physical AI', 'humanoid robot news', 'self driving cars explained', 'edge AI', 'embedded systems', 'robotics news'). No duplicates, no tags about things the video does not cover"],
+      "tags": ["10-12 search tags, most important first, each 1-4 words, every one true to this video's content. Cover, in this order: (1) the exact subject and its variants (e.g. 'Tesla Optimus', 'Tesla Optimus explained', 'Optimus robot news'); (2) the companies, products, chips and technologies named in the script; (3) the comparison if the video makes one (e.g. 'Waymo vs Tesla'); (4) the broad searches for this field (e.g. 'physical AI', 'humanoid robot news', 'self driving cars explained', 'edge AI', 'embedded systems', 'robotics news'). No duplicates, no tags about things the video does not cover"],
       "segments": [{"part": 0,
                     "heading": "on-screen heading, max 7 words, a question or concrete claim",
                     "narration": "spoken text",

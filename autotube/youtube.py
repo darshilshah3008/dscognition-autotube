@@ -54,9 +54,12 @@ def _cost(t: str) -> int:
     return len(t) + (2 if " " in t else 0) + 1
 
 
-def _tags(tags: list[str], base: list[str] | None = None) -> list[str]:
+def _tags(tags: list[str], base: list[str] | None = None, limit: int | None = None) -> list[str]:
     """Video-specific tags first, then the channel's standing tags, de-duplicated and packed to the limit.
-    Room for the standing tags is reserved so they are on every upload."""
+    Room for the standing tags is reserved so they are on every upload.
+    `limit` (youtube.max_tags) caps the total number of tags: YouTube's help page says tags play a minimal role
+    in discovery, and thirty near-duplicate tags on every upload is one of the marks of a mass-produced channel.
+    The script lists its tags most important first, so the cap keeps the most specific ones."""
     def clean(xs):
         seen, out = set(), []
         for t in xs or []:
@@ -68,8 +71,9 @@ def _tags(tags: list[str], base: list[str] | None = None) -> list[str]:
     base = clean(base)
     specific = [t for t in clean(tags) if t.lower() not in {b.lower() for b in base}]
     budget = TAG_LIMIT - sum(_cost(b) for b in base)
+    room = max(0, int(limit) - len(base)) if limit else len(specific)
     out, used = [], 0
-    for t in specific:
+    for t in specific[:room]:
         if used + _cost(t) <= budget:
             out.append(t)
             used += _cost(t)
@@ -180,7 +184,8 @@ def upload(cfg: dict, video: Path, thumb: Path | None, srt: Path | None, meta: d
     y = cfg["youtube"]
     body = {
         "snippet": {"title": _clean(meta["title"])[:100], "description": _clean(meta["description"])[:4900],
-                    "tags": _tags(meta["tags"], (y.get("base_tags") or {}).get(lang)), "categoryId": y["category_id"],
+                    "tags": _tags(meta["tags"], (y.get("base_tags") or {}).get(lang), y.get("max_tags")),
+                    "categoryId": y["category_id"],
                     "defaultLanguage": lang, "defaultAudioLanguage": lang},
         "status": {"privacyStatus": y["privacy"], "selfDeclaredMadeForKids": y["made_for_kids"],
                    "containsSyntheticMedia": y["contains_synthetic_media"], "embeddable": True},
