@@ -471,3 +471,11 @@ channels. The full review, rule by rule, is in `docs/FACELESS_RULES_REVIEW.md`. 
 | Length | Every video about 3 minutes | Unchanged. A series can set its own length (`target_words` under its entry in `formats`), but a 6-minute dry run of Bharat ke Builders scored 3.2 out of 5 on the value check, so it is switched off |
 
 Not changed, and why: the voice (needs the owner's recording and a provider; section 4 of the review).
+
+## Source grades and spoken sources (6 Dec 2026)
+
+Scripts were reading web addresses aloud ("per jacar.es") and resting headline numbers on sites no viewer can
+weigh. Sources are now graded primary, established or other; the cold open, the on-screen numbers and the title
+may only rest on the first two; no web address is spoken; and a first draft that says one goes back to the editor
+once. The lists are `official_domains` and `known_outlets` in each settings file. Full description, and how to
+keep the lists right: `docs/SOURCES.md`.

@@ -644,10 +644,20 @@ def main():
             # with density 3 and filler the reviewer had named, so the notes were never used)
             weak = val and (val["overall"] < float(v.get("min_value", 3.5))
                             or min(val["scores"].values()) < int(v.get("min_part", 4)))
-            if weak and attempt == 0 and val["fix"]:
-                notes = ("\n- A REVIEWER READ THE FIRST DRAFT AND SCORED IT " + json.dumps(val["scores"]) +
-                         " OUT OF 5. Fix this in the new draft, using only the evidence: " + val["fix"])
-                report["value_first_draft"] = val
+            # web addresses that would be read aloud ("per jacar.es") also send the first draft back to the editor
+            said = research.spoken_sites(cand)
+            if said:
+                log.info("script says web addresses aloud (attempt %d): %s", attempt + 1, ", ".join(said))
+            if attempt == 0 and ((weak and val["fix"]) or said):
+                notes = ""
+                if weak and val["fix"]:
+                    notes += ("\n- A REVIEWER READ THE FIRST DRAFT AND SCORED IT " + json.dumps(val["scores"]) +
+                              " OUT OF 5. Fix this in the new draft, using only the evidence: " + val["fix"])
+                    report["value_first_draft"] = val
+                if said:
+                    notes += ("\n- THE DRAFT SAYS WEB ADDRESSES ALOUD (" + ", ".join(said) + "). Follow the SOURCES "
+                              "rules: name the organisation or a publication viewers know, say what kind of source "
+                              "an unknown site is, or cut the fact. No web address may be spoken.")
                 continue
             break
         if accepted is None:

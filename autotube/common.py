@@ -40,6 +40,9 @@ def load_config(path: Path | None = None) -> dict:
         UA = cfg["channel"]["user_agent"]
     if cfg.get("official_domains"):               # primary sources for this channel's subject
         OFFICIAL_DOMAINS = tuple(OFFICIAL_DOMAINS) + tuple(d.lower() for d in cfg["official_domains"])
+    if cfg.get("known_outlets"):                  # publications a viewer of this channel would recognise
+        global KNOWN_OUTLETS
+        KNOWN_OUTLETS = tuple(d.lower() for d in cfg["known_outlets"])
     return cfg
 
 
@@ -85,3 +88,23 @@ OFFICIAL_DOMAINS = (
 def is_official(url: str) -> bool:
     d = domain(url)
     return any(d == o or d.endswith("." + o) for o in OFFICIAL_DOMAINS) or d.endswith(".gov.in") or d.endswith(".nic.in")
+
+
+# Established publications, set per channel under `known_outlets` in its settings file (6 Dec 2026).
+KNOWN_OUTLETS: tuple = ()
+_PRIMARY_ENDINGS = (".gov", ".gov.in", ".nic.in", ".mil", ".edu", ".ac.in", ".int")
+
+
+def source_grade(url: str) -> str:
+    """How far a source can carry a fact: "primary" (the organisation itself, a government or agency, a
+    university, a standards body: `official_domains` plus the endings above), "established" (a publication on
+    the channel's `known_outlets` list) or "other" (anything else: it may be a company's own site, or an
+    explainer site nobody has heard of; the script writer is told to tell the two apart)."""
+    d = domain(url)
+    if not d:
+        return "other"
+    if is_official(url) or d.endswith(_PRIMARY_ENDINGS):
+        return "primary"
+    if any(d == o or d.endswith("." + o) for o in KNOWN_OUTLETS):
+        return "established"
+    return "other"

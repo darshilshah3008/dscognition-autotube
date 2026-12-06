@@ -124,6 +124,37 @@ def test_length():
                                                             str(v.get("segment_words", "55-85")))
 
 
+def test_sources():
+    """Sources are graded, the writer sees the grades, and a web address in the narration is caught."""
+    from autotube.common import source_grade
+    assert cfg.get("known_outlets") and len(set(cfg["known_outlets"])) == len(cfg["known_outlets"])
+    assert source_grade("https://www.isro.gov.in/x") == "primary" == source_grade("https://ocw.mit.edu/a")
+    assert source_grade("https://www.reuters.com/a") == "established"
+    assert source_grade("https://spectrum.ieee.org/a") in ("established", "primary")
+    for weak in ("https://jacar.es/a", "https://promptquorum.com/b", "https://serverman.co.uk/c", "",
+                 "https://en.wikipedia.org/wiki/X"):
+        assert source_grade(weak) == "other", weak
+    for known in cfg["known_outlets"]:
+        assert source_grade(f"https://www.{known}/story") in ("established", "primary"), known
+    ev = [{"id": "E1", "claim": "a", "quotes": ["q"], "urls": ["https://jacar.es/a", "https://www.reuters.com/b"],
+           "titles": ["", ""]},
+          {"id": "E2", "claim": "b", "quotes": ["q"], "urls": ["https://promptquorum.com/b"], "titles": [""]}]
+    assert research.evidence_grade(ev[0]) == "established" and research.evidence_grade(ev[1]) == "other"
+    block = research._ev_block(ev)
+    assert "jacar.es [other]" in block and "reuters.com [established]" in block
+    script = {"segments": [
+        {"narration": "Its download is 7.2 GB, per Ollama's docs. The 4.3 GB figure is another build, per jacar.es."},
+        {"narration": "Ollama uses llama.cpp underneath. Space.com calls it seven stories tall. Needs Ollama 0.20."},
+        {"narration": "About 14 GB at 16-bit, says Serverman.co.uk, and jacar.es again."}]}
+    assert research.spoken_sites(script) == ["jacar.es", "serverman.co.uk"], research.spoken_sites(script)
+    assert research.spoken_sites({"segments": [{"narration": "Reuters reports 3.5 million dollars a launch."}]}) == []
+    assert "web address" in research.SOURCES and "SOURCE QUALITY" in research.SOURCE_RULES
+    # mostly ungraded evidence: the writer is told the grades say little today, and is not held to them
+    assert "TODAY" in research.sources_block([ev[1], ev[1], ev[0]]) and "1 of 3" in research.sources_block([ev[1], ev[1], ev[0]])
+    assert research.sources_block([ev[0], ev[0], ev[1]]) == research.SOURCES == research.sources_block([])
+    assert "Never thin the script" in research.SOURCES
+
+
 def test_title_history():
     """The packaging step is shown the channel's latest titles once there are enough to show a pattern."""
     assert research.title_history([]) == "" and research.title_history(["one", "two"]) == ""
@@ -200,13 +231,22 @@ def test_value_loop():
     # weak first draft, rewrite fails the fact-check: the checked first draft is still published
     script, err, calls = test_run(series, [2.0], [True, False])
     assert not err and script["title"] == "draft 1"
+    # a good first draft that reads a web address aloud goes back to the editor once, and the edit is used
+    real, said = research.spoken_sites, [["jacar.es"], []]
+    research.spoken_sites = lambda s: said.pop(0) if said else []
+    try:
+        script, err, calls = test_run(series, [4.5, 4.5], [True])
+    finally:
+        research.spoken_sites = real
+    assert not err and len(calls["write"]) == 2 and script["title"] == "draft 2", (err, calls)
+    assert "WEB ADDRESSES" in calls["write"][1]["lessons"] and "REVIEWER READ" not in calls["write"][1]["lessons"]
     # both drafts fail the fact-check: nothing is published, as before
     script, err, calls = test_run("news", [5.0], [False])
     assert script is None and "Fact-check gate failed twice" in err and calls["value"] == 0
 
 
 if __name__ == "__main__":
-    for t in (test_week, test_formats, test_share_tags, test_upload_tags, test_episode, test_length, test_title_history,
+    for t in (test_week, test_formats, test_share_tags, test_upload_tags, test_episode, test_length, test_sources, test_title_history,
               test_value_loop):
         t()
         print("ok", t.__name__)
