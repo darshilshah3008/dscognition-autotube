@@ -1,42 +1,42 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "lessons": [
     {
       "applies_to": "short",
-      "lesson": "Keep one strong lead Short per story. Open with the one sourced India-vs-China or India-vs-world number and name the reporter or source in the first sentence. Do not add follow-up Shorts for a story unless the lead passes about 100 views in 24 hours, and then give each a different first sentence. If a lead gets almost no Shorts-feed views, treat it as distribution, not a script problem. Never trim sourcing to hit 30 s.",
-      "evidence": "Leads with 260-1,200 views: Rafale 1,183, Gaganyaan 1,201, corvettes 1,003, navy 563, China-245 263, carrier 416 after 1 day. Quiet-feed leads got 0-8 views (LR-1 0, Antariksh 0, BrahMos 3, SBS 3), when daily feed views were 1-12.",
+      "lesson": "Keep one strong lead Short per story. Open with the one sourced India-vs-China or India-vs-world number and name the reporter or source in the first sentence. Add follow-up Shorts only if the lead passes about 100 views in 24 hours, and give each a different first sentence. If a lead gets almost no Shorts-feed views, treat it as distribution, not a script problem. Never trim sourcing to hit 30 s.",
+      "evidence": "Leads with 260-1,200 views: Rafale 1,183, Gaganyaan 1,201, corvettes 1,003, carrier 585, navy 563, China-245 266. Quiet-feed leads got 0-8 views (LR-1 0, Antariksh 0, BrahMos 3, SBS 3) on days with 1-12 feed views. Rafale follow-ups got 611 and 614 once the lead passed 100.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "topic",
-      "lesson": "Judge each story first by its long video's retention and subscribers, and last by Short views. A Short with 300+ views and a long video with under 20 is reach without value, so do not repeat that angle just because the Short worked. Keep timely stories with a clear India stake. Do not repeat an angle within two weeks unless there is a new development. Re-check the carrier story once its long-video retention appears.",
-      "evidence": "Short vs long views: China-245 263 vs 5, carrier 416 vs 18, Rafale 1,183 vs 13, Gaganyaan 1,201 vs 87. Only 2 of 22 long videos gained a subscriber, while the corvettes (1,003) and navy (563) Shorts gained 0.",
+      "lesson": "Judge each story first by its long video's retention and subscribers, and last by Short views. A Short with 300+ views and a long video under 20 is reach without value, so don't repeat that angle just because the Short worked. Keep timely stories with a clear India stake. Do not repeat an angle within two weeks without a new development. Re-check carrier and NavIC once their long-video retention appears.",
+      "evidence": "Short vs long views: Rafale 1,183 vs 13, Gaganyaan 1,201 vs 87, China-245 266 vs 6, carrier 585 vs 30. Only 3 of 23 long videos gained a subscriber (LR-1, JWALA, SBS-3), while the corvette and navy Shorts gained 0.",
       "confidence": "medium",
       "status": "kept"
     },
     {
       "applies_to": "script",
-      "lesson": "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source (ThePrint, The Hindu, India Today, Reuters, IISS, the company, idrw, the IAF, the CDS, the Navy Chief), or say 'reportedly' or 'claimed' for anything unconfirmed. For the China space-weapon story, say it is a Reuters report and not confirmed. Attribute carrier counts and the 'only one of two carriers ready' point to their source. Do not loosen sourcing to chase the feed.",
-      "evidence": "The navy long video, built on a sourced 8x figure, has 30.2% retention, the best of the long videos. JWALA, which flagged 'idrw claimed', has 26.4%. Accuracy has not cost reach.",
+      "lesson": "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source (ThePrint, The Hindu, India Today, Reuters, IISS, the company, idrw, the IAF, the CDS, the Navy Chief), or say 'reportedly' or 'claimed' for anything unconfirmed. For NavIC, say who reports the satellite count and the clock failures. Do not loosen sourcing to chase the feed.",
+      "evidence": "Sourced stories sit among the best retention: NVIDIA 30.95%, SBS-3 30.36%, JWALA ('idrw claimed') 26.36%, Navy 20.07% (sourced 8x figure). Accuracy has not cost reach. The earlier claim that navy was the best (30.2%) no longer holds.",
       "confidence": "low",
-      "status": "kept"
+      "status": "changed"
     },
     {
       "applies_to": "hook",
-      "lesson": "Open each long video with the item the title names and its source within 15-20 s, before background. Use the same named item in the title and the hook (Fatah-III in the title but Fatah-II in the hook is the mismatch to avoid). Use 'stay to the end' only if the video delivers it. When retention arrives, compare the carrier and China-245 long videos with navy (30.2%) and Fatah (5.0%).",
-      "evidence": "Fatah 5.01% (avg view 12 s of 246 s) and Voyager 6.37% are the weakest. Navy 30.2%, Antariksh 26.9%, JWALA 26.4%, NVIDIA 25.6% and Vulcan 25.3% are the strongest. Fatah is one case, so the cause is a hypothesis. Retention for the 2-4 Dec long videos is still empty.",
+      "lesson": "Open each long video with the item the title names and its source within 15-20 s, before any background. Use the same named item in title and hook. Use 'stay to the end' only if the video delivers it. When retention arrives, compare carrier and NavIC with China-245 (22%) and Fatah (4.58%).",
+      "evidence": "Fatah 4.58% (avg view 11 s of 246 s) and Voyager 6.37% are the weakest. China-245 is 22% on 6 views. Carrier and NavIC retention is empty. The Fatah title/hook mismatch is one case, so the cause is a hypothesis.",
       "confidence": "low",
-      "status": "kept"
+      "status": "changed"
     },
     {
-      "applies_to": "title",
-      "lesson": "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure ('8x warship tonnage', '245 vs 26', '2 vs 3 carriers', '400 km'), say in the video whether it is reported, claimed, an estimate or a ceiling, and by whom. Do not present a gap as certain if the source gives only a claim or a ceiling.",
-      "evidence": "The only same-story language pair, Starship English 11.48% (47 views) vs Hindi 17.09% (22 views), is too small to read. Titles with figures range from 1 to 1,201 views.",
+      "applies_to": "script",
+      "lesson": "Tighten long videos to about 200-230 s. Put the source, the headline number and the India stake in the first 30-40 s, because viewers stay about 48 s whatever the length. Cut background, not sourcing or attribution.",
+      "evidence": "Median avg view is about 48 s in both length groups. Median retention is about 20% under 260 s against about 14% at 270 s and above. Voyager (489 s) is 6.4% and Starship (416 s) 11.5%, against NVIDIA (225 s) 31% and SBS-3 (220 s) 30%.",
       "confidence": "low",
-      "status": "kept"
+      "status": "new"
     }
   ],
-  "experiment": "In the next long video, end with one specific, answerable question for viewers that the sources can support. Example: 'Should the third carrier come before submarines? Tell us why in the comments.' Do not promise anything the video does not deliver. Then check tomorrow whether any viewer comment (not the channel's own) appears, and whether the long video's retention and subscribers differ from the previous one.",
-  "summary": "The channel now has 8,366 views and 53 items, so comparisons are allowed. Individual long videos are still tiny (5-166 views), so most lessons stay low confidence. The main pattern holds: Shorts get bursts of Shorts-feed reach (navy Short 563 views, carrier Short 416 in its first day), while long videos get 5-166 views and almost no subscribers. Only 2 of 22 long videos have gained a subscriber (LR-1 and JWALA, 1 each). The Shorts-feed alert is empty. Daily feed views fell from 2,088 on 20 Nov to 1-12 a day for 24 Nov-1 Dec, then jumped to 599 on 2 Dec. That is a per-Short distribution pattern, not a script problem. The traffic data stops at 2 Dec, so I cannot say what the 3-4 Dec Shorts got from the feed."
+  "experiment": "Make the next long video about 210 s. In the first 30 s, state the sourced headline number, its source and the India stake. Then see whether avg view time rises above the channel's usual ~48 s and whether retention % reaches 25% or more.",
+  "summary": "The channel is past the 300-view and 8-video thresholds, so comparisons are readable, though most single videos still have under 100 views. Reach comes almost entirely from a few Shorts. The Shorts feed is bursty: it gave 598 and 238 views on 2-3 Dec after eight quiet days (1-12 feed views a day, 24 Nov-1 Dec). Long videos are the weak point: 3 of 23 gained a subscriber, and viewers watch about 48 s of a long video whatever its length. The newest items (carrier, NavIC) have no retention or subscriber data yet, so I can't judge them. Keep the sourced 'where does India stand' format and tighten the first minute."
 }

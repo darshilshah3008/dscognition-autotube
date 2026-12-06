@@ -731,6 +731,45 @@
         "Do not conclude that Hindi, English or mixed titles work better. When a title carries a figure ('8x warship tonnage', '245 vs 26', '2 vs 3 carriers', '400 km'), say in the video whether it is reported, claimed, an estimate or a ceiling, and by whom. Do not present a gap as certain if the source gives only a claim or a ceiling."
       ],
       "experiment": "In the next long video, end with one specific, answerable question for viewers that the sources can support. Example: 'Should the third carrier come before submarines? Tell us why in the comments.' Do not promise anything the video does not deliver. Then check tomorrow whether any viewer comment (not the channel's own) appears, and whether the long video's retention and subscribers differ from the previous one."
+    },
+    {
+      "date": "2026-12-06_1116",
+      "topic": "How engineers get into ISRO: the ICRB Scientist/Engineer recruitment, eligibility and centres",
+      "kind": "series",
+      "youtube": {
+        "hi": "pPZ3aB67gjg",
+        "hi_short": "ftXMkks3Yh4"
+      },
+      "category": "space",
+      "title": "ISRO में 2,800+ vacancies! Engineer कैसे करे APPLY?",
+      "series": "mauka",
+      "series_done": true,
+      "format": "mauka",
+      "episode": 1,
+      "value_score": 3.2,
+      "value_scores": {
+        "takeaway": 3,
+        "opportunity": 4,
+        "density": 2,
+        "freshness": 5,
+        "engagement": 2
+      },
+      "thumbnail_text": "ISRO 2,800 POSTS",
+      "thumbnail_emotion": "curiosity",
+      "thumb_queries": [
+        "ISRO headquarters Bengaluru",
+        "Satish Dhawan Space Centre",
+        "ISRO engineers"
+      ],
+      "hook": "ISRO units have over 2,800 vacant posts, a parliamentary committee heard. So yes, ISRO recruits engineers, in rounds that each centre announces. Stay to see one real round, from notice to closing date, and where to find the next.",
+      "lessons_applied": [
+        "Keep one strong lead Short per story. Open with the one sourced India-vs-China or India-vs-world number and name the reporter or source in the first sentence. Add follow-up Shorts only if the lead passes about 100 views in 24 hours, and give each a different first sentence. If a lead gets almost no Shorts-feed views, treat it as distribution, not a script problem. Never trim sourcing to hit 30 s.",
+        "Judge each story first by its long video's retention and subscribers, and last by Short views. A Short with 300+ views and a long video under 20 is reach without value, so don't repeat that angle just because the Short worked. Keep timely stories with a clear India stake. Do not repeat an angle within two weeks without a new development. Re-check carrier and NavIC once their long-video retention appears.",
+        "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source (ThePrint, The Hindu, India Today, Reuters, IISS, the company, idrw, the IAF, the CDS, the Navy Chief), or say 'reportedly' or 'claimed' for anything unconfirmed. For NavIC, say who reports the satellite count and the clock failures. Do not loosen sourcing to chase the feed.",
+        "Open each long video with the item the title names and its source within 15-20 s, before any background. Use the same named item in title and hook. Use 'stay to the end' only if the video delivers it. When retention arrives, compare carrier and NavIC with China-245 (22%) and Fatah (4.58%).",
+        "Tighten long videos to about 200-230 s. Put the source, the headline number and the India stake in the first 30-40 s, because viewers stay about 48 s whatever the length. Cut background, not sourcing or attribution."
+      ],
+      "experiment": "Make the next long video about 210 s. In the first 30 s, state the sourced headline number, its source and the India stake. Then see whether avg view time rises above the channel's usual ~48 s and whether retention % reaches 25% or more."
     }
   ],
   "used_urls": [
@@ -756,6 +795,7 @@
     "https://www.thehindu.com/sci-tech/science/indias-nvs-03-satellite-operationalised-position-navigation-and-timing-services-resorted-gps-navic/article71775827.ece"
   ],
   "used_evergreen": [
-    "Gaganyaan: how India's human spaceflight programme works and where it stands"
+    "Gaganyaan: how India's human spaceflight programme works and where it stands",
+    "How engineers get into ISRO: the ICRB Scientist/Engineer recruitment, eligibility and centres"
   ]
 }
