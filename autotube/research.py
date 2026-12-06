@@ -987,6 +987,43 @@ EDIT_SYS = ("You are a script editor for a spoken explainer video. You improve a
             "that is not in the evidence, and you never invent a person, a quote or a detail.")
 
 
+def _edit_entries(raw, n: int) -> dict[int, dict]:
+    """The editor's reply as {segment number: entry}. On 6 Dec 2026 the edit pass failed in three dry runs of
+    six with "edit returned segments []": the entries came back without the "i" field, so none was recognised
+    and the run wrote a new draft that ignored the reviewer's notes. Accepted now: entries as JSON strings, a
+    mapping keyed by segment number, the number under "i", "index", "segment" or "id", and, when there is exactly
+    one entry per segment and none carries a number, the entries in order."""
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except json.JSONDecodeError:
+            return {}
+    if isinstance(raw, dict):
+        raw = [{**v, "i": k} for k, v in raw.items() if isinstance(v, dict)]
+    if not isinstance(raw, list):
+        return {}
+    items = []
+    for e in raw:
+        if isinstance(e, str):
+            try:
+                e = json.loads(e)
+            except json.JSONDecodeError:
+                continue
+        if isinstance(e, dict):
+            items.append(e)
+    out, unnumbered = {}, 0
+    for e in items:
+        num = next((str(e[k]).strip().lstrip("Ss[").rstrip("]") for k in ("i", "index", "segment", "id")
+                    if k in e and str(e[k]).strip().lstrip("Ss[").rstrip("]").isdigit()), None)
+        if num is None:
+            unnumbered += 1
+        else:
+            out[int(num)] = e
+    if unnumbered == len(items) == n:          # no numbers at all, one entry per segment: they are in order
+        return dict(enumerate(items))
+    return out
+
+
 def revise(cfg, script: dict, notes: str, evidence: list[dict], fmt: dict | None = None) -> dict:
     """Edit the checked first draft against the value reviewer's notes and return the script in the same shape.
     Segment count, order and part numbers stay, so chips, chapters, pictures and the Short are unaffected; only
@@ -1019,8 +1056,13 @@ def revise(cfg, script: dict, notes: str, evidence: list[dict], fmt: dict | None
             'one short line each"], "segments": [{"i": 0, "heading": "...", "narration": "...", "evidence": ["E1"], '
             '"key_stat": {"value": "a number spoken in this segment or null", "label": "..."}}]}  '
             "with one entry for EVERY segment, in order.")
-    out = ask_json(cfg["models"]["writer"], EDIT_SYS, user, 16000, need=("segments",))
-    edits = {int(e["i"]): e for e in out["segments"] if isinstance(e, dict) and str(e.get("i", "")).lstrip("-").isdigit()}
+    def shape(reply: dict) -> None:   # a reply in the wrong shape is asked for again (ask_json retries on ValueError)
+        got = _edit_entries(reply.get("segments"), len(segs))
+        if set(got) != set(range(len(segs))):
+            raise ValueError(f"edit returned segments {sorted(got)} for a {len(segs)}-segment script")
+
+    out = ask_json(cfg["models"]["writer"], EDIT_SYS, user, 16000, need=("segments",), check=shape)
+    edits = _edit_entries(out["segments"], len(segs))
     if set(edits) != set(range(len(segs))):
         raise ValueError(f"edit returned segments {sorted(edits)} for a {len(segs)}-segment script")
     new = json.loads(json.dumps(script))

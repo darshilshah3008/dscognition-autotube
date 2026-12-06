@@ -569,6 +569,12 @@ def main():
                 return
         except ValueError:
             pass
+    # one attempt a day at the publishing floor: the second scheduled start must not research and write the same
+    # subject again an hour later (the first start already found the day's script too weak to publish)
+    if guarded and hist.get("floor_last") == f"{datetime.now(timezone.utc):%Y-%m-%d}":
+        log.info("today's script was held back by the publishing floor; not trying again today "
+                 "(tick force to make and publish a video anyway)")
+        return
     # the weekly programme (autotube/programme.py): which series today, or no video at all. A forced topic, an
     # offline test, a dry run or a forced run always makes a video (the news format unless --format names one).
     planned = programme.today(cfg, forced=args.format or None)
@@ -701,11 +707,19 @@ def main():
             else:
                 skips = hist.setdefault("floor_skips", {})
                 skips[topic] = int(skips.get(topic, 0)) + 1
+                hist["floor_last"] = stamp[:10]
                 if src_url:
                     hist["used_urls"].append(src_url)      # the same story is not tried again tomorrow
                 sources.save_history(hist)
                 log.warning("value %.2f is below the publishing floor %.2f: NOTHING PUBLISHED TODAY. Topic: %s. "
                             "Reviewer: %s", val["overall"], floor, topic, val["fix"][:500])
+                try:   # tell the owner on Telegram when it is set up; a missing video should not be a surprise
+                    from autotube import telegram
+                    telegram.send(f"{cfg['channel']['name']}: no video today. The script on \"{topic[:120]}\" "
+                                  f"scored {val['overall']:.1f} of 5, under the publishing floor of {floor:.1f}. "
+                                  "To publish anyway, start the workflow by hand with force ticked.")
+                except Exception as e:  # noqa: BLE001
+                    log.warning("telegram notice failed: %s", e)
                 return
         hindi = None
         try:  # title and thumbnail words get their own pass: six angles, scored, best one kept

@@ -276,7 +276,16 @@ def test_floor():
     script, err, calls = test_run(series, [floor - 1, floor - 0.6], [True], dry=False, hist=hist)
     assert script is None and err is None and not calls["made"], (err, calls)
     assert hist["floor_skips"] == {first: 1} and calls["saved"][-1]["floor_skips"] == {first: 1}
+    assert hist["floor_last"] == f"{datetime.now(timezone.utc):%Y-%m-%d}"
     assert programme.next_topic(fm[series], run.series_used(hist), lambda t: False) == first      # tried again once
+    # a second scheduled start on the same day does nothing: no research, no script
+    os.environ["GITHUB_EVENT_NAME"] = "schedule"
+    try:
+        script, err, calls = test_run(series, [5.0], [True], dry=False, hist=hist)
+    finally:
+        os.environ.pop("GITHUB_EVENT_NAME", None)
+    assert script is None and not calls["made"] and not calls["write"] and hist["floor_skips"] == {first: 1}
+    hist["floor_last"] = "2026-01-01"                 # another day: the subject is tried again
     # a second skip of the same subject lets the series move on
     script, err, calls = test_run(series, [floor - 1], [True], dry=False, hist=hist)
     assert hist["floor_skips"] == {first: 2} and not calls["made"]
@@ -288,6 +297,19 @@ def test_floor():
     # dry run under the floor: it is still made, so it can be reviewed
     script, err, calls = test_run(series, [floor - 1, floor - 1], [True])
     assert calls["made"] and script is not None and "saved" not in calls
+
+
+def test_edit_entries():
+    """The editor's reply is understood in the shapes it has come back in, and a wrong one is caught."""
+    a, b, c = {"narration": "one"}, {"narration": "two"}, {"narration": "three"}
+    f = research._edit_entries
+    assert f([{**a, "i": 0}, {**b, "i": "1"}, {**c, "i": 2}], 3) == {0: {**a, "i": 0}, 1: {**b, "i": "1"}, 2: {**c, "i": 2}}
+    assert f([a, b, c], 3) == {0: a, 1: b, 2: c}                       # no numbers, one per segment: in order
+    assert f([a, b], 3) == {}                                           # no numbers and one missing: not usable
+    assert set(f([{**a, "index": 0}, {**b, "segment": "S1"}, {**c, "id": "[2]"}], 3)) == {0, 1, 2}
+    assert set(f({"0": a, "1": b, "2": c}, 3)) == {0, 1, 2}             # a mapping keyed by segment number
+    assert set(f(json.dumps([{**a, "i": 0}, {**b, "i": 1}]), 2)) == {0, 1} and set(f([json.dumps(a), json.dumps(b)], 2)) == {0, 1}
+    assert f(None, 3) == {} == f("not json", 3) == f([1, "x"], 2)
 
 
 def test_value_loop():
@@ -323,6 +345,6 @@ def test_value_loop():
 
 if __name__ == "__main__":
     for t in (test_week, test_formats, test_share_tags, test_upload_tags, test_episode, test_length, test_sources, test_title_history,
-              test_variation, test_view, test_thumbnail_styles, test_value_loop, test_floor):
+              test_variation, test_view, test_thumbnail_styles, test_edit_entries, test_value_loop, test_floor):
         t()
         print("ok", t.__name__)
