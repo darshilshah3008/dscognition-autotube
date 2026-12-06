@@ -665,8 +665,10 @@ def main():
                     "The title and the thumbnail words must both contain the subject's own name as the current "
                     "title has it. Every option must follow this, and an option that breaks it scores promise 0: "
                     + " ".join(str(fmt["title_rule"]).split()) + "\n") if fmt.get("title_rule") else ""
-            pk = research.package(cfg, script, analysis.as_prompt(lessons) + rule
-                                  + research.title_history(recent_titles))
+            # the latest titles are shown on news days only: a series title follows its own rule (dry run 6 Dec
+            # 2026: asked for a new shape, the Skyroot profile was titled after an intern stipend from a listing site)
+            shapes = "" if fmt.get("title_rule") else research.title_history(recent_titles)
+            pk = research.package(cfg, script, analysis.as_prompt(lessons) + rule + shapes)
             log.info("packaging: '%s' / '%s' (was '%s' / '%s'): %s", pk["title"], pk["thumbnail_text"],
                      script.get("title"), script.get("thumbnail_text"), pk.get("why"))
             report["packaging"] = {"was": [script.get("title"), script.get("thumbnail_text")], **pk}

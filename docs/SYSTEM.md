@@ -466,7 +466,7 @@ channels. The full review, rule by rule, is in `docs/FACELESS_RULES_REVIEW.md`. 
 |---|---|---|
 | Tags | About 30 per upload, many near-duplicates; generic tags on every Edge Short | At most `youtube.max_tags` (12), the most specific first; standing tags and hashtags cut to ones true for every video; no generic Shorts tags |
 | Series | Each episode stood alone | The script is told its episode number and the next episode's subject, and the recap hands the viewer on to it (`programme.episode`) |
-| Titles | The packaging step did not see earlier titles, and nearly all had one sentence shape | It is shown the latest eight and must vary the shape (`research.title_history`) |
-| Length | Every video about 3 minutes | Unchanged, except Bharat ke Builders: about 6 minutes (700 words) for four episodes as a test, judged on seconds watched (`formats.builders.target_words`; delete it to end the test) |
+| Titles | The packaging step did not see earlier titles, and nearly all had one sentence shape | On news days it is shown the latest eight and must vary the shape (`research.title_history`); a series title keeps its own rule |
+| Length | Every video about 3 minutes | Unchanged. A series can set its own length (`target_words` under its entry in `formats`), but a 6-minute dry run of Bharat ke Builders scored 3.2 out of 5 on the value check, so it is switched off |
 
 Not changed, and why: the voice (needs the owner's recording and a provider; section 4 of the review).
