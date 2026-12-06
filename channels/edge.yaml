@@ -342,7 +342,23 @@ official_domains:
   [nvidia.com, tesla.com, waymo.com, bostondynamics.com, figure.ai, deere.com, qualcomm.com, mobileye.com,
    nxp.com, st.com, infineon.com, ti.com, renesas.com, arm.com, bosch.com, continental.com, zf.com,
    huggingface.co, ollama.com, mistral.ai, ai.meta.com, ai.google.dev, machinelearning.apple.com, microsoft.com,
-   nhtsa.gov, dot.gov, sae.org, iso.org, ieee.org, nature.com, science.org, arxiv.org, sec.gov]
+   nhtsa.gov, dot.gov, sae.org, iso.org, ieee.org, nature.com, science.org, arxiv.org, sec.gov,
+   # projects, runtimes and board makers whose own documentation the guides are built on (6 Dec 2026)
+   github.com, raspberrypi.com, lmstudio.ai, pytorch.org, tensorflow.org, apple.com, google.com, amd.com,
+   intel.com, espressif.com, hailo.ai, edgeimpulse.com, zephyrproject.org, freertos.org, mlcommons.org,
+   openai.com, anthropic.com, mozilla.org, linuxfoundation.org, kernel.org, autosar.org]
+
+# Source grades (6 Dec 2026; autotube/common.py source_grade, docs/SOURCES.md). A fact's source is graded
+# "primary" (official_domains above, plus .gov, .mil, .edu and the like), "established" (a publication on this
+# list) or "other". The cold open, the on-screen numbers and the title may only rest on primary or established
+# sources, and a script never reads a web address aloud. Add a publication here when the run log's "facts
+# resting only on ungraded sites" line names one you trust.
+known_outlets:
+  [reuters.com, apnews.com, bloomberg.com, bbc.com, bbc.co.uk, nytimes.com, wsj.com, ft.com, cnbc.com,
+   theverge.com, arstechnica.com, techcrunch.com, wired.com, technologyreview.com, theregister.com, zdnet.com,
+   engadget.com, venturebeat.com, tomshardware.com, pcworld.com, phoronix.com, hackaday.com, cnx-software.com,
+   therobotreport.com, embedded.com, eetimes.com, edn.com, semiengineering.com, electronicdesign.com,
+   electrek.co, spectrum.ieee.org, acm.org, theinformation.com, 9to5mac.com, 9to5google.com, androidauthority.com]
 
 # Used when the news has nothing new and strong. Each is used once.
 evergreen_topics:

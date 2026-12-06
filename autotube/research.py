@@ -7,7 +7,7 @@ import re
 import anthropic
 
 from . import programme
-from .common import domain, is_official, log, parse_json, prompt
+from .common import domain, is_official, log, parse_json, prompt, source_grade
 
 _client = None
 
@@ -170,7 +170,7 @@ def research(cfg, topic: str, angle: str, docs: list[dict]) -> list[dict]:
     blocks = []
     for _ in range(4):  # server tools may pause long turns
         r = client().messages.create(model=cfg["models"]["research"], max_tokens=16000,
-                                     system=prompt(cfg, "research_sys", RESEARCH_SYS),
+                                     system=prompt(cfg, "research_sys", RESEARCH_SYS).rstrip() + SOURCE_RULES,
                                      messages=messages, tools=tools)
         blocks.extend(r.content)
         if r.stop_reason != "pause_turn":
@@ -197,6 +197,11 @@ def research(cfg, topic: str, angle: str, docs: list[dict]) -> list[dict]:
         evidence.append({"id": f"E{len(evidence) + 1}", "claim": claim, "quotes": quotes, "urls": urls, "titles": titles})
     log.info("research produced %d cited facts from %d sources", len(evidence),
              len({u for e in evidence for u in e["urls"]}))
+    grades = [evidence_grade(e) for e in evidence]
+    log.info("source grades: %s", ", ".join(f"{grades.count(g)} {g}" for g in _GRADES))
+    weak = sorted({domain(u) for e in evidence if evidence_grade(e) == "other" for u in e["urls"] if u})
+    if weak:
+        log.info("facts resting only on ungraded sites: %s", ", ".join(weak)[:600])
     return evidence
 
 
@@ -210,13 +215,78 @@ def evidence_ok(evidence: list[dict]) -> tuple[bool, str]:
     return True, f"{len(evidence)} facts, {len(domains)} domains"
 
 
+_GRADES = ("primary", "established", "other")
+
+
+def evidence_grade(e: dict) -> str:
+    """The best grade among an evidence item's sources (common.source_grade)."""
+    grades = {source_grade(u) for u in e.get("urls") or [] if u}
+    return next((g for g in _GRADES if g in grades), "other")
+
+
 def _ev_block(evidence: list[dict]) -> str:
+    """The evidence as the writer sees it. Each source carries its grade, so the writer knows which facts can
+    carry a headline and which come from a site no viewer has heard of (SOURCES below)."""
     lines = []
     for e in evidence:
-        srcs = "; ".join(sorted({domain(u) for u in e["urls"] if u}))
+        srcs = "; ".join(sorted({f"{domain(u)} [{source_grade(u)}]" for u in e["urls"] if u}))
         q = " | ".join(f'"{q[:300]}"' for q in e["quotes"][:3])
         lines.append(f"{e['id']}: {e['claim']}\n    quotes: {q}\n    sources: {srcs}")
     return "\n".join(lines)
+
+
+# Added to every research request, whichever channel's research instructions are in use (6 Dec 2026). The dry
+# runs took speed figures from promptquorum.com and jacar.es and a salary from a job-listing site.
+SOURCE_RULES = """
+- SOURCE QUALITY. Take facts from: the organisation the fact is about (its own website, documentation, code
+  repository, filings, press releases); governments, regulators, standards bodies and universities; and established
+  publications with named reporters or editors. Do NOT record a fact from: search-optimised explainer or "top 10"
+  sites, content farms, machine-written summaries, job-listing or salary aggregators, forum posts, or any site you
+  cannot identify as one of the kinds above. Use Wikipedia only to find the primary source, then cite that source.
+  If a figure can only be found on such a site, leave it out and, if it matters, record that no reliable source
+  gives it. A benchmark counts only when the page says who ran it, on what hardware, and how."""
+
+
+# What the viewer hears about sources (6 Dec 2026). Scripts said "per jacar.es", "says serverman.co.uk", "one
+# explainer site, akkaias" and "Viestories says": web addresses read aloud, and headline numbers resting on sites
+# no viewer can weigh. Every source is still listed in the description; this is about what is spoken and what a
+# headline may rest on.
+SOURCES = """SOURCES (what a headline may rest on, and what is said aloud):
+- Every evidence item lists its sources with a grade. [primary] = the organisation itself, a government, agency,
+  regulator, standards body or university. [established] = a publication viewers know. [other] = not on the
+  channel's list: treat it as primary only when it is plainly the website, documentation or repository of the
+  organisation the fact is about; otherwise it is a site the viewer has never heard of.
+- The first sentence of the cold open, every key_stat and every number in the title must come from an item with
+  a primary or established source (or the organisation's own site).
+- An item whose only sources are unknown [other] sites may be used at most twice in the whole script, only for a
+  detail no better item gives, and never for a number the video's promise depends on. If the promise can only be
+  kept from such items, narrow the promise to what the better sources support.
+- Never say a web address or a site's domain aloud ("jacar.es", "llamaperf.com", "serverman.co.uk"). Name a
+  source aloud only when it is the organisation itself ("ISRO says", "Ollama's documentation says") or a
+  publication viewers know ("Reuters reports", "IEEE Spectrum"). For an unknown site, say once what kind of source
+  it is ("one independent benchmark", "a job-listing site") or leave the fact out. Never say "Wikipedia says".
+- Do not walk the viewer through disagreements between sources unless the disagreement is the story: pick the
+  figure from the best source and attribute it once.
+
+"""
+
+
+_SPOKEN_SITE = re.compile(r"\b[a-z0-9][a-z0-9-]{1,40}\.(?:com|org|net|io|ai|in|es|tech|dev|co\.uk|co\.in|co|info|"
+                          r"xyz|me|app|blog)\b", re.I)
+# publications that are known by their web address
+_SAID_ALOUD = {"space.com"}
+
+
+def spoken_sites(script: dict) -> list[str]:
+    """Web addresses that would be read aloud ("per jacar.es"), in the order they appear. A publication known
+    by its address (Space.com) is left alone; product names such as llama.cpp do not match."""
+    found = []
+    for seg in script.get("segments") or []:
+        for m in _SPOKEN_SITE.finditer(str(seg.get("narration") or "")):
+            site = m.group(0).lower()
+            if site not in _SAID_ALOUD and site not in found:
+                found.append(site)
+    return found
 
 
 # ------------------------------------------------------------------ 3. write
@@ -264,7 +334,7 @@ def write_script(cfg, topic: str, angle: str, evidence: list[dict], lessons: str
                      "topic, but never at the cost of accuracy, sourcing or the format above):\n" + lessons + "\n\n"
                      ) if lessons else ""
     # a series episode (autotube/programme.py) keeps the three-part shape but answers its own three questions
-    lessons_block = programme.writer_block(fmt or {}) + ENGAGE + lessons_block
+    lessons_block = programme.writer_block(fmt or {}) + ENGAGE + SOURCES + lessons_block
     user = f"""Topic: {topic}
 Angle: {angle}
 
@@ -877,7 +947,7 @@ def revise(cfg, script: dict, notes: str, evidence: list[dict], fmt: dict | None
     user = (f"EVIDENCE (the only facts you may use):\n{_ev_block(evidence)}\n\n"
             + (f"SERIES: {fmt.get('name')}\n" if (fmt or {}).get("name") else "")
             + f"TITLE: {script.get('title', '')}\n\nTHE DRAFT, by segment:\n{listing}\n\n"
-            f"THE REVIEWER'S NOTES:\n{notes.strip()}\n\n" + ENGAGE +
+            f"THE REVIEWER'S NOTES:\n{notes.strip()}\n\n" + ENGAGE + SOURCES +
             "EDIT THE DRAFT. Rules:\n"
             "- Do every note that can be done from the evidence or by cutting. Where a note asks for something the "
             "evidence does not hold, cut the weak passage instead.\n"

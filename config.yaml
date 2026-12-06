@@ -325,6 +325,21 @@ feeds:
   - {name: "The Hindu Sci-Tech",  tier: press,    url: "https://www.thehindu.com/sci-tech/science/feeder/default.rss"}
   - {name: "Space.com",           tier: press,    url: "https://www.space.com/feeds/all"}
 
+# Source grades (6 Dec 2026; autotube/common.py source_grade, docs/SOURCES.md). A fact's source is graded
+# "primary" (official bodies: built in, plus any `official_domains` here, plus .gov, .gov.in, .nic.in, .mil,
+# .edu, .ac.in), "established" (a publication on this list) or "other". The cold open, the on-screen numbers and
+# the title may only rest on primary or established sources, and a script never reads a web address aloud.
+# Add a publication here when the run log's "facts resting only on ungraded sites" line names one you trust.
+known_outlets:
+  [thehindu.com, indianexpress.com, hindustantimes.com, indiatimes.com, theprint.in, livemint.com,
+   business-standard.com, ndtv.com, indiatoday.in, deccanherald.com, financialexpress.com, moneycontrol.com,
+   theweek.in, ptinews.com, aninews.in, livefistdefence.com, reuters.com, apnews.com, bbc.com, bbc.co.uk,
+   bloomberg.com, nytimes.com, ft.com, wsj.com, spacenews.com, space.com, spaceflightnow.com, nasaspaceflight.com,
+   satellitetoday.com, breakingdefense.com, defensenews.com, janes.com, flightglobal.com, navalnews.com,
+   thediplomat.com, techcrunch.com, arstechnica.com, spectrum.ieee.org, ieee.org, nature.com, science.org,
+   orfonline.org, idsa.in, takshashila.org.in, carnegieendowment.org, csis.org, rand.org, iiss.org,
+   yourstory.com, inc42.com, entrackr.com, forbesindia.com]
+
 relevance_keywords:
   [isro, drdo, hal, bel, gaganyaan, chandrayaan, aditya, pslv, gslv, lvm3, sslv,
    missile, agni, brahmos, prithvi, astra, tejas, amca, rafale, frigate, destroyer,
