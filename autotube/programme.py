@@ -104,4 +104,24 @@ def writer_block(fmt: dict) -> str:
             "In the recap, in place of the 'step to watch for' line, say in ONE short sentence that the next "
             f"episode of this series is about {subject}, and say the series by its name. State no date, and "
             "state no fact about that subject: only that it comes next. Keep the call to action after it.")
+    if fmt.get("target_words"):
+        lines.append(
+            f"THIS EPISODE IS A LONGER, DOCUMENTARY-STYLE VIDEO: about {fmt['target_words']} words"
+            + (f" in {fmt['segments']} segments" if fmt.get("segments") else "")
+            + (f" of {fmt['segment_words']} words each" if fmt.get("segment_words") else "")
+            + ". Where the segment plan gives a part 2 segments, give it 3 to 4. The cold open and the recap keep "
+            "their word limits. Tell it as a story in the order things happened where the evidence allows: how it "
+            "began, the hard problem, what was tried, what worked, where it stands now. Every segment must add "
+            "something new (a step in the story, a number, a decision, an obstacle) and end on a line that makes "
+            "the next segment wanted. If the evidence cannot fill this length with new facts, write a shorter "
+            "script: never repeat a fact and never pad.")
     return "\n".join(lines) + "\n\n"
+
+
+def length(cfg: dict, fmt: dict | None = None) -> tuple[int, str, str]:
+    """(target words, number of segments, words per segment) for today's script. A format may set its own
+    `target_words`, `segments` and `segment_words`; otherwise the channel's `video` settings apply."""
+    v, f = cfg["video"], fmt or {}
+    return (int(f.get("target_words") or v["target_words"]),
+            str(f.get("segments") or v.get("segments", "7-8")),
+            str(f.get("segment_words") or v.get("segment_words", "55-85")))

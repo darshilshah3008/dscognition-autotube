@@ -253,9 +253,13 @@ ENGAGE = """WHAT MAKES PEOPLE STAY (applies to every video; the reviewer scores 
 def write_script(cfg, topic: str, angle: str, evidence: list[dict], lessons: str = "",
                  fmt: dict | None = None) -> dict:
     sys = prompt(cfg, "writer_sys", WRITER_SYS).format(name=cfg["channel"]["name"], niche=cfg["channel"]["niche"])
-    words = cfg["video"]["target_words"]
-    segs = cfg["video"].get("segments", "7-8")
-    seg_words = cfg["video"].get("segment_words", "55-85")
+    words, segs, seg_words = programme.length(cfg, fmt)
+    # the channel's videos are short on purpose; a series that sets its own target_words is the longer test
+    pace = ("This episode is longer than the channel's news videos on purpose (see the series block below): length "
+            "must come from new facts and the story's steps, never from repeating or padding."
+            if (fmt or {}).get("target_words") else
+            "Viewers of the earlier, longer videos left after 22-105 seconds: this one is short on purpose. Cut "
+            "anything a\nviewer would not miss.")
     lessons_block = ("LESSONS FROM THIS CHANNEL'S OWN RESULTS (yesterday's analysis; follow them where they fit this "
                      "topic, but never at the cost of accuracy, sourcing or the format above):\n" + lessons + "\n\n"
                      ) if lessons else ""
@@ -268,8 +272,7 @@ EVIDENCE (the only facts you may use):
 {_ev_block(evidence)}
 
 Write a ~{words}-word narration in {segs} segments (each {seg_words} words) using the channel's FIXED FORMAT below.
-Viewers of the earlier, longer videos left after 22-105 seconds: this one is short on purpose. Cut anything a
-viewer would not miss.
+{pace}
 The same format every day is deliberate: viewers learn it, and it lets them follow a hard topic step by step.
 Write the script in English; it is translated into Hindi afterwards. The Hindi phrases below only show the
 intended tone and wording of the final video.

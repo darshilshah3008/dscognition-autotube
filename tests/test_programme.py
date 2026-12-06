@@ -104,6 +104,26 @@ def test_episode():
         assert "THIS IS A SHOW" not in programme.writer_block({**f, "episode": {"number": len(t), "next": None}})
 
 
+def test_length():
+    """Only a format that sets its own length differs from the channel's; the writer is told why."""
+    v = cfg["video"]
+    assert programme.length(cfg) == (int(v["target_words"]), str(v.get("segments", "7-8")),
+                                     str(v.get("segment_words", "55-85")))
+    assert programme.length(cfg, fm["news"]) == programme.length(cfg)
+    longer = [k for k, f in fm.items() if f.get("target_words")]
+    assert len(longer) <= 1, longer                                # a test on one series, not a new default
+    for k in longer:
+        words, segs, seg_words = programme.length(cfg, fm[k])
+        assert 1.5 * v["target_words"] <= words <= 1000 and segs == fm[k]["segments"] and seg_words
+        block = programme.writer_block(fm[k])
+        assert str(words) in block and "never pad" in block
+    for k, f in fm.items():
+        if not f.get("target_words"):
+            assert "DOCUMENTARY" not in programme.writer_block(f), k
+    assert programme.length(cfg, {"target_words": 900}) == (900, str(v.get("segments", "7-8")),
+                                                            str(v.get("segment_words", "55-85")))
+
+
 def test_title_history():
     """The packaging step is shown the channel's latest titles once there are enough to show a pattern."""
     assert research.title_history([]) == "" and research.title_history(["one", "two"]) == ""
@@ -186,7 +206,7 @@ def test_value_loop():
 
 
 if __name__ == "__main__":
-    for t in (test_week, test_formats, test_share_tags, test_upload_tags, test_episode, test_title_history,
+    for t in (test_week, test_formats, test_share_tags, test_upload_tags, test_episode, test_length, test_title_history,
               test_value_loop):
         t()
         print("ok", t.__name__)

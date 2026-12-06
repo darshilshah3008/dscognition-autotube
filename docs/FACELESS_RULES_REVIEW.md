@@ -37,29 +37,34 @@ rules are about.
 |---|---|---|---|---|
 | 1 | Be unique or be ignored: a recognisable voice, opinions and character | Fixed, recognisable formats and colours. Stock Microsoft voices (`hi-IN-MadhurNeural`, `en-US-AndrewNeural`) that many automated channels use. Nearly every title has the same sentence shape. The founder's welcome clip is off; Edge shows no person at all | **Weakest point** | Titles: the packaging step now sees the latest titles and must vary the shape. The voice and the founder's presence need the owner (section 4) |
 | 2 | Make videos for TV, not only the phone | 1920x1080 at 30 fps. Photos must be at least 1,000 pixels wide and are enlarged; footage is taken at about 720p | Acceptable | Nothing. Sharper source pictures would cost more failed picture searches |
-| 3 | Go long form (8 minutes and more), documentary style | About 3 minutes (360 and 440 words), cut on 29 Nov because viewers stayed 41-78 seconds whatever the length | **The channel's numbers disagree with the video** | Nothing. See section 3 |
+| 3 | Go long form (8 minutes and more), documentary style | About 3 minutes (360 and 440 words), cut on 29 Nov because viewers stayed 41-78 seconds whatever the length | **The channel's numbers disagree with the video for news; the rule fits the series** | One series, Bharat ke Builders, is made at about 6 minutes as a four-episode test. See section 3 |
 | 4 | Do not copy your own niche; borrow what works from other niches | DS news topics are steered toward India against China or Pakistan, which is what every large Hindi defence channel makes. The series added on 4 Dec (Bharat ke Builders, Mauka, Run It Yourself, Firmware to Edge AI) are the part nobody else makes | Partly done | Title shapes, as in rule 1 |
 | 5 | Build a show, not a channel | Weekly programme with four series since 4 Dec, each with its own playlist | Done, but each episode stood alone | Each series script is now told its episode number and what the next episode is about, and the recap hands the viewer on to it. The number is saved in the history |
 | 6 | Go global with automatic dubbing | DS: English subtitles, title and description automatically; an English audio track that a person must attach by hand. Edge: nothing | Not used | Nothing in code: this is a switch in YouTube Studio (section 4) |
 | 7 | Use AI for quality, not quantity | Cut on 4 Dec from 7 long videos a week to 4 (DS) and 3 (Edge), with a value check before publishing | Done | Nothing. Note that on 5 Dec two Edge videos went out and DS published on a day the programme marks as off; runs started by hand bypass the programme |
 | 8 | Stop spending effort on tags and SEO | About 30 tags on every upload, many near-duplicates; five standing tags on every Edge upload that were no longer true ("robotics news" on a TinyML lesson); eight generic tags ("shorts", "tech news", "future technology") pushed onto every Edge Short | **Looked automated** | At most 12 tags per upload, the most specific first. Standing tags cut to ones that are true for every video. Generic Shorts tags and generic hashtags removed. The script is asked for 10-12 tags, not 28-32 |
 
-## 3. Length: why this was not changed
+## 3. Length: a test on one series, not a new default
 
 The video says to make videos of 8 minutes and more. This channel tried longer videos first: 4 to 5 minutes, and
 viewers left after 41 to 78 seconds whatever the length. A longer video does not hold a viewer who leaves in the
 first minute; it only lowers the share watched. Mid-roll adverts, the video's main argument for 8 minutes, need a
-monetised channel, which needs 1,000 subscribers first.
+monetised channel, which needs 1,000 subscribers first. So the news videos stay at about 3 minutes.
 
-Where the rule does fit is the series. A "Run It Yourself" guide or a company profile cannot do its job in 3
-minutes, and those are the videos people would sit down for. The honest way to test it:
+Where the rule does fit is the series. A company's story cannot be told in 3 minutes, and a documentary-style
+episode is the kind of video people sit down for. So one series is now made longer, as a test:
 
-1. Pick one series on one channel.
-2. Make four episodes at about 6 minutes.
-3. Judge them on **seconds watched**, not on the percentage, against the same series at 3 minutes.
+| | |
+|---|---|
+| Series | Bharat ke Builders (DS Cognition Hub, Wednesdays) |
+| Length | About 700 words, about 6 minutes, in 11-13 segments (`target_words`, `segments`, `segment_words` under `formats.builders` in `config.yaml`) |
+| What the script is told | Tell it as a story in the order it happened; every segment adds something new; never pad; write shorter if the facts run out |
+| How long | Four episodes: 9, 16, 23 and 30 December 2026 |
+| Judge it on | Seconds watched and subscribers gained per episode, against the 3-minute videos. Not the percentage watched, which falls on any longer video |
+| To end it | Delete the three lines under `formats.builders` |
 
-That needs the script instructions rewritten for the longer shape and checked with dry runs, which cost model
-calls, so it was left for the owner to decide.
+DS Cognition Hub was chosen over Edge Cognition because its long videos get more views (5-166 against 0-69 for
+most of Edge's), so four episodes say more.
 
 ## 4. What the repository cannot fix
 
@@ -100,7 +105,8 @@ comes from sections 3 and 4.
 | Script asked for 10-12 tags | `autotube/research.py`, `channels/edge.yaml` |
 | Episode number and next-episode hand-off | `autotube/programme.py` (`episode`, `writer_block`), `run.py` |
 | Latest titles shown to the packaging step | `autotube/research.py` (`title_history`), `run.py` |
-| Checks, no API calls | `tests/test_programme.py` (`test_upload_tags`, `test_episode`, `test_title_history`) |
+| Length test on one series | `config.yaml` (`formats.builders`), `autotube/programme.py` (`length`, `writer_block`), `autotube/research.py` (`write_script`) |
+| Checks, no API calls | `tests/test_programme.py` (`test_upload_tags`, `test_episode`, `test_length`, `test_title_history`) |
 
-To undo the tag cap, remove `max_tags` from the settings file. The other two changes only add text to what the
-model is told; they cannot stop a video.
+To undo the tag cap, remove `max_tags` from the settings file. The other changes only alter what the model is
+told; they cannot stop a video.
