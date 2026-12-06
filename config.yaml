@@ -217,6 +217,7 @@ video:
 # ---------------------------------------------------------------------------------------------------------------
 programme:
   week: {mon: news, tue: "off", wed: builders, thu: "off", fri: news, sat: "off", sun: mauka}
+  dates: {"2026-12-07": "off"}       # one-day changes by IST date; 7 Dec: owner asked for Edge Cognition only
 
 formats:
   news:
