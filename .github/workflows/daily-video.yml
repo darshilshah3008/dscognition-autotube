@@ -21,6 +21,9 @@ on:
       format:
         description: "Optional: make this series today whatever the weekday (a key under formats in the settings)"
         required: false
+      take:
+        description: "Optional: your own view on today's subject, in a sentence or two. The script says it as 'My take'"
+        required: false
       dry_run:
         description: "Render only, do not upload"
         type: boolean
@@ -90,6 +93,7 @@ jobs:
           DVIDS_ORIGIN: ${{ vars.DVIDS_ORIGIN }}
           FORCE_TOPIC: ${{ inputs.topic }}
           FORCE_FORMAT: ${{ inputs.format }}
+          OWNER_TAKE: ${{ inputs.take }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DRY_RUN: ${{ inputs.dry_run }}

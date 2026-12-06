@@ -37,6 +37,15 @@ channel:
     ESP32) and the number in the title and the first sentence, phrased the way someone would search for it.
     Use American spelling and US units first, adding metric in brackets where it helps.
   call_to_action: "If this made sense, subscribe to Edge Cognition: edge AI and local models, explained at three levels."
+  # Closing lines (6 Dec 2026). Every video ended on the sentence above, word for word. One of these is chosen
+  # for each video (autotube/programme.py, variation); the line above is used only if this list is removed.
+  # Keep each one true for any video.
+  call_to_actions:
+    - "If this made sense, subscribe to Edge Cognition: edge AI and local models, explained at three levels."
+    - "If you try this, post what you ran it on in the comments. And subscribe to Edge Cognition for the next one."
+    - "Edge Cognition explains AI that runs on real hardware, at three levels. Subscribe if that is your kind of thing."
+    - "Disagree with our read? Tell us why in the comments. Subscribe to Edge Cognition for the next one."
+    - "That is one building block. Subscribe to Edge Cognition and we will add the next one to it."
   part_word: "Level"               # the on-screen chip reads "Level 2/3"
   alternate_categories: false      # the day's biggest story decides the subject; no fixed rotation
   evergreen_angle: "Clear three-level explainer: the simple version, how it works, and the engineer's view with real numbers and limits."
@@ -247,6 +256,12 @@ video:
   min_part: 4                      # ...or scoring under this on any one of the four questions
   min_value: 3.5                   # a first draft averaging below this is rewritten once with the reviewer's notes
   min_words: 290                   # below this (after fact-check) the video is NOT published
+  publish_floor: 3.0               # 6 Dec 2026: a script the value check scores below this (out of 5) is NOT
+                                   # published on a scheduled run; the log says so and the day has no video. Dry
+                                   # runs, forced topics and forced runs still go through. Remove the line (or
+                                   # set 0) to publish every fact-checked video as before
+  target_words_range: [400, 520]   # 6 Dec 2026: each video's length is chosen inside this range, so the videos
+                                   # are not all the same length to the second. target_words is the fallback
   target_words: 440                # 29 Nov 2026: 520 words ran 3:08-4:01, watched for about 1:04 (31%); about 3
                                    # minutes lifts the share watched. Raise again once average view passes 40%
   max_unsupported_ratio: 0.15

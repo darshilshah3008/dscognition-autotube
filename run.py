@@ -14,6 +14,7 @@ import os
 import json
 import re
 import sys
+import zlib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -256,7 +257,9 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     thumb = render.thumbnail(script["thumbnail_text"], first_img, cfg["channel"]["name"], wd / f"thumb_{lang}.jpg",
                              presenter=cut, variant=(day + day // max(1, len(cuts))) % 6,
                              tricolour=cfg["video"].get("thumbnail_tricolour", True),
-                             presenter_scale=cfg["video"].get("thumbnail_presenter_scale", 1.0), emotion=emotion)
+                             presenter_scale=cfg["video"].get("thumbnail_presenter_scale", 1.0), emotion=emotion,
+                             # where the words sit follows the words themselves, so it differs from video to video
+                             style=zlib.crc32(str(script["thumbnail_text"]).encode("utf-8")) % 6)
     log.info("[%s] thumbnail emotion: %s, presenter photo: %s", lang, emotion, cut.name if cut else None)
     meta = {"title": script["title"], "tags": script.get("tags", []), "category": script.get("category"),
             "comment": script.get("comment_question"),
@@ -465,6 +468,13 @@ def performance(hist) -> list[str]:
         return []
 
 
+def series_used(hist) -> list[str]:
+    """Series topics that are done: made, or held back twice by the publishing floor (video.publish_floor), so
+    one subject that keeps producing a weak script cannot stop a series for good."""
+    twice = [t for t, n in (hist.get("floor_skips") or {}).items() if int(n) >= 2]
+    return list(hist.get("used_evergreen") or []) + twice
+
+
 def choose_and_research(cfg, hist, forced_topic: str | None, category: str | None = None, lessons: dict | None = None,
                         fmt: dict | None = None):
     """Returns (kind, topic, angle, evidence, source_url) or raises."""
@@ -474,7 +484,7 @@ def choose_and_research(cfg, hist, forced_topic: str | None, category: str | Non
         attempts.append(("forced", forced_topic, fmt.get("angle") or "Comprehensive fact-based explainer.", None))
     else:
         if fmt.get("source") == "topics":   # a series episode: the next topic of its list; the news is the fallback
-            nxt = programme.next_topic(fmt, hist["used_evergreen"], lambda t: sources.already_covered(t, hist))
+            nxt = programme.next_topic(fmt, series_used(hist), lambda t: sources.already_covered(t, hist))
             if nxt:
                 attempts.append(("series", nxt, fmt.get("angle") or "Comprehensive fact-based explainer.", None))
             else:
@@ -559,6 +569,12 @@ def main():
                 return
         except ValueError:
             pass
+    # one attempt a day at the publishing floor: the second scheduled start must not research and write the same
+    # subject again an hour later (the first start already found the day's script too weak to publish)
+    if guarded and hist.get("floor_last") == f"{datetime.now(timezone.utc):%Y-%m-%d}":
+        log.info("today's script was held back by the publishing floor; not trying again today "
+                 "(tick force to make and publish a video anyway)")
+        return
     # the weekly programme (autotube/programme.py): which series today, or no video at all. A forced topic, an
     # offline test, a dry run or a forced run always makes a video (the news format unless --format names one).
     planned = programme.today(cfg, forced=args.format or None)
@@ -595,13 +611,24 @@ def main():
         if fmt.get("source") == "topics" and alternate:   # DS Cognition Hub: the topic decides defence or space
             category = "space" if is_space(topic) else "defence"
         # a series is a show: the script is told which episode this is and what the next one is about
-        ep = programme.episode(fmt, topic, hist["used_evergreen"], lambda t: sources.already_covered(t, hist)) \
+        ep = programme.episode(fmt, topic, series_used(hist), lambda t: sources.already_covered(t, hist)) \
             if fmt.get("source") == "topics" else None
         if ep:
             fmt = {**fmt, "episode": ep}
             report["episode"] = ep
             log.info("series episode %d; next: %s", ep["number"], ep["next"] or "(list finished)")
         v = cfg["video"]
+        # what varies from one video to the next: the closing line, the length and the shape of the recap
+        style = programme.variation(cfg, f"{stamp[:10]} {topic}")
+        cfg["channel"]["call_to_action"] = style["call_to_action"]
+        if not fmt.get("target_words"):
+            v["target_words"] = style["target_words"]
+        if os.environ.get("OWNER_TAKE", "").strip():
+            v["owner_take"] = os.environ["OWNER_TAKE"].strip()
+        fmt = {**fmt, "style": style}
+        report["style"] = style
+        log.info("today's variation: %d words, recap style %d, closing line: %s", v["target_words"],
+                 programme.RECAPS.index(style["recap"]), style["call_to_action"])
         recent_titles = [x.get("title") or x.get("topic", "") for x in hist.get("videos", [])]
         notes, accepted = "", None
         for attempt in range(2):
@@ -667,6 +694,33 @@ def main():
         script, fc, val = accepted
         report.update(topic=topic, kind=kind, format=fmt_key, fact_check=fc, value=val)
         script["value"] = val
+        # the publishing floor (6 Dec 2026): a script the reviewer scores this low is not published. A weak video
+        # costs more than a missing one: it is what viewers and YouTube take for mass-produced content.
+        floor = float(v.get("publish_floor") or 0)
+        if val and floor and val["overall"] < floor:
+            report["below_floor"] = {"overall": val["overall"], "floor": floor}
+            (workdir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+            if args.dry_run or args.topic or os.environ.get("FORCE", "").lower() == "true":
+                log.warning("value %.2f is below the publishing floor %.2f: a scheduled run would NOT publish this "
+                            "(continuing because this is a dry run, a forced topic or a forced run)",
+                            val["overall"], floor)
+            else:
+                skips = hist.setdefault("floor_skips", {})
+                skips[topic] = int(skips.get(topic, 0)) + 1
+                hist["floor_last"] = stamp[:10]
+                if src_url:
+                    hist["used_urls"].append(src_url)      # the same story is not tried again tomorrow
+                sources.save_history(hist)
+                log.warning("value %.2f is below the publishing floor %.2f: NOTHING PUBLISHED TODAY. Topic: %s. "
+                            "Reviewer: %s", val["overall"], floor, topic, val["fix"][:500])
+                try:   # tell the owner on Telegram when it is set up; a missing video should not be a surprise
+                    from autotube import telegram
+                    telegram.send(f"{cfg['channel']['name']}: no video today. The script on \"{topic[:120]}\" "
+                                  f"scored {val['overall']:.1f} of 5, under the publishing floor of {floor:.1f}. "
+                                  "To publish anyway, start the workflow by hand with force ticked.")
+                except Exception as e:  # noqa: BLE001
+                    log.warning("telegram notice failed: %s", e)
+                return
         hindi = None
         try:  # title and thumbnail words get their own pass: six angles, scored, best one kept
             # a series says what its titles must keep (dry run 4 Dec 2026: the packaging step turned the Skyroot

@@ -164,12 +164,12 @@ def test_title_history():
     assert "different" in block and research.title_history(["a", None, "", "b", "c"]).count("\n- ") == 3
 
 
-def test_run(fmt_key: str, scores: list[float], fact_ok: list[bool]):
+def test_run(fmt_key: str, scores: list[float], fact_ok: list[bool], dry: bool = True, hist: dict | None = None):
     """One dry run through main() with stand-ins: returns (script written to disk, report)."""
     sample = json.loads((ROOT / "tests" / ("sample_edge.json" if os.environ.get("AUTOTUBE_CHANNEL") else
                                            "sample_script.json")).read_text(encoding="utf-8"))
     calls = {"write": [], "value": 0, "fact": 0}
-    hist = {"videos": [], "used_urls": [], "used_evergreen": []}
+    hist = hist if hist is not None else {"videos": [], "used_urls": [], "used_evergreen": []}
 
     def write_script(c, topic, angle, evidence, lessons="", fmt=None):
         calls["write"].append({"topic": topic, "lessons": lessons, "fmt": (fmt or {}).get("name")})
@@ -200,18 +200,116 @@ def test_run(fmt_key: str, scores: list[float], fact_ok: list[bool]):
     research.fix_opening = lambda c, s, *a, **k: s
     research.package = stop
     sources.load_history = lambda: hist
+    sources.save_history = lambda h: calls.setdefault("saved", []).append(json.loads(json.dumps(h)))
+    from autotube import youtube
+    youtube.check_channel = lambda c: None            # no login is needed: the run stops before any upload
     sources.fetch_candidates = lambda c: []
     analysis.previous_lessons = lambda: {"lessons": []}
     visuals.find_images = stop                        # the run ends once the script is settled
-    sys.argv = ["run.py", "--dry-run", "--format", fmt_key]
+    sys.argv = ["run.py"] + (["--dry-run"] if dry else []) + ["--format", fmt_key]
+    calls["made"] = False
     try:
         run.main()
     except Stop:
-        pass
+        calls["made"] = True                          # the script was settled and production began
     except SystemExit as e:
         return None, str(e), calls
+    if not calls["made"]:                             # main() returned early: nothing was produced
+        return None, None, calls
     out = sorted((ROOT / "out").glob("*/script_en.json"))[-1]
     return json.loads(out.read_text(encoding="utf-8")), None, calls
+
+
+def test_variation():
+    """Closing line, length and recap change from video to video, and stay the same within one video."""
+    ctas = cfg["channel"]["call_to_actions"]
+    lo, hi = cfg["video"]["target_words_range"]
+    assert len(ctas) >= 4 and len(set(ctas)) == len(ctas) and cfg["channel"]["call_to_action"] in ctas
+    assert all(cfg["channel"]["name"].split()[0] in c or "friend" in c for c in ctas), ctas
+    picks = [programme.variation(cfg, f"2026-12-{d:02d} topic {d}") for d in range(1, 29)]
+    assert programme.variation(cfg, "2026-12-07 x") == programme.variation(cfg, "2026-12-07 x")
+    assert len({p["call_to_action"] for p in picks}) >= 3 and all(p["call_to_action"] in ctas for p in picks)
+    assert len({p["target_words"] for p in picks}) >= 3 and all(lo <= p["target_words"] <= hi for p in picks)
+    assert {p["recap"] for p in picks} == set(programme.RECAPS)
+    assert cfg["video"]["min_words"] < lo
+    # no list and no range: exactly the old behaviour
+    plain = {"channel": {"call_to_action": "x"}, "video": {"target_words": 400}}
+    got = programme.variation(plain, "any")
+    assert got["call_to_action"] == "x" and got["target_words"] == 400
+    assert programme.style_block({}) == "" == programme.style_block({"style": {"recap": ""}})
+    assert "Do not list three takeaways" in programme.style_block({"style": {"recap": programme.RECAPS[1]}})
+
+
+def test_view():
+    """The script is asked for the channel's view, or given the owner's own take when he wrote one."""
+    assert "Our read:" in research.view_block(cfg) and "prediction" in research.view_block(cfg)
+    mine = research.view_block({**cfg, "video": {**cfg["video"], "owner_take": "  Ship engines are the\n real gap. "}})
+    assert "My take:" in mine and "Ship engines are the real gap." in mine and "Our read:" not in mine
+
+
+def test_thumbnail_styles():
+    """Where the words sit differs from one thumbnail to the next; every style draws a full-size image."""
+    from PIL import Image
+    from autotube import render
+    wd = ROOT / "out" / "test_thumbs"
+    wd.mkdir(parents=True, exist_ok=True)
+    seen = set()
+    for st in range(6):
+        out = render.thumbnail("EDGE TEST?", None, "Channel", wd / f"t{st}.jpg", presenter=None, tricolour=False, style=st)
+        im = Image.open(out).convert("L")
+        assert im.size == (1280, 720)
+        # which third of the frame, top to bottom and left to right, holds the bright words
+        rows = [sum(im.crop((0, k * 240, 1280, k * 240 + 240)).point(lambda v: 255 if v > 235 else 0).getdata()) for k in range(3)]
+        cols = [sum(im.crop((k * 427, 0, k * 427 + 427, 720)).point(lambda v: 255 if v > 235 else 0).getdata()) for k in range(3)]
+        seen.add((rows.index(max(rows)), cols.index(max(cols))))
+    assert len(seen) >= 4, seen
+
+
+def test_floor():
+    """A script scored under the publishing floor is not published on a real run, and a dry run still goes on."""
+    floor = cfg["video"]["publish_floor"]
+    assert 2.5 <= floor <= 3.5
+    series = next(k for k, f in fm.items() if f.get("source") == "topics")
+    first = fm[series]["topics"][0]
+    # real run, both drafts weak: nothing is produced, the skip is recorded and saved
+    hist = {"videos": [], "used_urls": [], "used_evergreen": []}
+    script, err, calls = test_run(series, [floor - 1, floor - 0.6], [True], dry=False, hist=hist)
+    assert script is None and err is None and not calls["made"], (err, calls)
+    assert hist["floor_skips"] == {first: 1} and calls["saved"][-1]["floor_skips"] == {first: 1}
+    assert hist["floor_last"] == f"{datetime.now(timezone.utc):%Y-%m-%d}"
+    assert programme.next_topic(fm[series], run.series_used(hist), lambda t: False) == first      # tried again once
+    # a second scheduled start on the same day does nothing: no research, no script
+    os.environ["GITHUB_EVENT_NAME"] = "schedule"
+    try:
+        script, err, calls = test_run(series, [5.0], [True], dry=False, hist=hist)
+    finally:
+        os.environ.pop("GITHUB_EVENT_NAME", None)
+    assert script is None and not calls["made"] and not calls["write"] and hist["floor_skips"] == {first: 1}
+    hist["floor_last"] = "2026-01-01"                 # another day: the subject is tried again
+    # a second skip of the same subject lets the series move on
+    script, err, calls = test_run(series, [floor - 1], [True], dry=False, hist=hist)
+    assert hist["floor_skips"] == {first: 2} and not calls["made"]
+    assert programme.next_topic(fm[series], run.series_used(hist), lambda t: False) == fm[series]["topics"][1]
+    # real run at or above the floor: production starts, nothing is recorded as skipped
+    hist = {"videos": [], "used_urls": [], "used_evergreen": []}
+    script, err, calls = test_run(series, [floor], [True], dry=False, hist=hist)
+    assert calls["made"] and "floor_skips" not in hist and script["value"]["overall"] == floor
+    # dry run under the floor: it is still made, so it can be reviewed
+    script, err, calls = test_run(series, [floor - 1, floor - 1], [True])
+    assert calls["made"] and script is not None and "saved" not in calls
+
+
+def test_edit_entries():
+    """The editor's reply is understood in the shapes it has come back in, and a wrong one is caught."""
+    a, b, c = {"narration": "one"}, {"narration": "two"}, {"narration": "three"}
+    f = research._edit_entries
+    assert f([{**a, "i": 0}, {**b, "i": "1"}, {**c, "i": 2}], 3) == {0: {**a, "i": 0}, 1: {**b, "i": "1"}, 2: {**c, "i": 2}}
+    assert f([a, b, c], 3) == {0: a, 1: b, 2: c}                       # no numbers, one per segment: in order
+    assert f([a, b], 3) == {}                                           # no numbers and one missing: not usable
+    assert set(f([{**a, "index": 0}, {**b, "segment": "S1"}, {**c, "id": "[2]"}], 3)) == {0, 1, 2}
+    assert set(f({"0": a, "1": b, "2": c}, 3)) == {0, 1, 2}             # a mapping keyed by segment number
+    assert set(f(json.dumps([{**a, "i": 0}, {**b, "i": 1}]), 2)) == {0, 1} and set(f([json.dumps(a), json.dumps(b)], 2)) == {0, 1}
+    assert f(None, 3) == {} == f("not json", 3) == f([1, "x"], 2)
 
 
 def test_value_loop():
@@ -247,6 +345,6 @@ def test_value_loop():
 
 if __name__ == "__main__":
     for t in (test_week, test_formats, test_share_tags, test_upload_tags, test_episode, test_length, test_sources, test_title_history,
-              test_value_loop):
+              test_variation, test_view, test_thumbnail_styles, test_edit_entries, test_value_loop, test_floor):
         t()
         print("ok", t.__name__)

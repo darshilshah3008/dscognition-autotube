@@ -338,6 +338,35 @@ ENGAGE = """WHAT MAKES PEOPLE STAY (applies to every video; the reviewer scores 
 """
 
 
+# The channel has a point of view (6 Dec 2026). The scripts were accurate lists of sourced facts with nothing a
+# viewer could agree or disagree with, which is what a machine-made script sounds like. The view is a judgment
+# about facts already spoken, never a new fact, and the fact-check keeps it only on that condition.
+VIEW = """THE CHANNEL HAS A VIEW (a script that only lists facts gives the viewer nothing to agree or disagree with):
+- Once, in the last segment before the recap, say in one or two sentences what the evidence adds up to, in the
+  channel's own voice, beginning with the words "Our read:". It is a judgment a careful person could defend from
+  facts already spoken in this script: what the real bottleneck is, what matters more than it seems, what is
+  over-rated or under-rated, what a newcomer should do first. It is NOT a new fact, a prediction, a number, or
+  praise or blame of a person, a party, a government or a country.
+- Follow it with one sentence giving the strongest point against that read, taken from the evidence where the
+  evidence has one.
+- The comment_question asks viewers whether they agree with that read, in plain words.
+
+"""
+
+
+def view_block(cfg) -> str:
+    """The VIEW rules, or the owner's own take when he has written one for this video (workflow input `take`)."""
+    take = " ".join(str((cfg.get("video") or {}).get("owner_take") or "").split())
+    if not take:
+        return VIEW
+    return ("THE OWNER'S OWN TAKE. The channel's owner, an embedded-software engineer, wrote this about today's "
+            "subject. In the last segment before the recap, say it as his view, beginning \"My take:\", in his "
+            "words, tightened for speech. Keep his meaning; add nothing to it. If it states a fact that is not in "
+            "the evidence, leave that fact out and keep the opinion. Then one sentence giving the strongest point "
+            "against it, from the evidence where the evidence has one. The comment_question asks viewers whether "
+            f"they agree with him.\nHIS TAKE: {take[:900]}\n\n")
+
+
 def write_script(cfg, topic: str, angle: str, evidence: list[dict], lessons: str = "",
                  fmt: dict | None = None) -> dict:
     sys = prompt(cfg, "writer_sys", WRITER_SYS).format(name=cfg["channel"]["name"], niche=cfg["channel"]["niche"])
@@ -352,7 +381,8 @@ def write_script(cfg, topic: str, angle: str, evidence: list[dict], lessons: str
                      "topic, but never at the cost of accuracy, sourcing or the format above):\n" + lessons + "\n\n"
                      ) if lessons else ""
     # a series episode (autotube/programme.py) keeps the three-part shape but answers its own three questions
-    lessons_block = programme.writer_block(fmt or {}) + ENGAGE + sources_block(evidence) + lessons_block
+    lessons_block = (programme.writer_block(fmt or {}) + programme.style_block(fmt or {}) + ENGAGE
+                     + view_block(cfg) + sources_block(evidence) + lessons_block)
     user = f"""Topic: {topic}
 Angle: {angle}
 
@@ -604,6 +634,9 @@ SCRIPT SENTENCES:
 For every sentence return a verdict:
 - "supported": all specific claims are backed by the evidence quotes (any evidence ID counts, not only the cited ones)
 - "general": no specific factual claim (connective, explanatory, call to action, widely known definition)
+- "view": a sentence that begins "Our read:" or "My take:" (or directly continues one) and states the channel's own
+  judgment about facts stated elsewhere in the script, with no specific claim of its own (no number, date, name,
+  spec or event that the evidence does not back). A judgment that smuggles in such a claim is "unsupported"
 - "unsupported": contains any specific claim (number, date, name, spec, event, comparison) not backed by evidence
 - "contradicted": conflicts with the evidence
 Return JSON: {{"verdicts": [{{"id": "S0.0", "verdict": "...", "reason": "short"}}]}}"""
@@ -614,7 +647,7 @@ Return JSON: {{"verdicts": [{{"id": "S0.0", "verdict": "...", "reason": "short"}
     report = {"total": len(rows), "removed": []}
     for r in rows:
         v = verdicts.get(r["id"], {"verdict": "unsupported", "reason": "no verdict"})
-        ok = v["verdict"] in ("supported", "general")
+        ok = v["verdict"] in ("supported", "general", "view")
         # hard rule: every number spoken must literally appear somewhere in the evidence
         missing = [n for n in _nums(r["text"]) if n not in all_quotes]
         if ok and missing:
@@ -954,6 +987,43 @@ EDIT_SYS = ("You are a script editor for a spoken explainer video. You improve a
             "that is not in the evidence, and you never invent a person, a quote or a detail.")
 
 
+def _edit_entries(raw, n: int) -> dict[int, dict]:
+    """The editor's reply as {segment number: entry}. On 6 Dec 2026 the edit pass failed in three dry runs of
+    six with "edit returned segments []": the entries came back without the "i" field, so none was recognised
+    and the run wrote a new draft that ignored the reviewer's notes. Accepted now: entries as JSON strings, a
+    mapping keyed by segment number, the number under "i", "index", "segment" or "id", and, when there is exactly
+    one entry per segment and none carries a number, the entries in order."""
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except json.JSONDecodeError:
+            return {}
+    if isinstance(raw, dict):
+        raw = [{**v, "i": k} for k, v in raw.items() if isinstance(v, dict)]
+    if not isinstance(raw, list):
+        return {}
+    items = []
+    for e in raw:
+        if isinstance(e, str):
+            try:
+                e = json.loads(e)
+            except json.JSONDecodeError:
+                continue
+        if isinstance(e, dict):
+            items.append(e)
+    out, unnumbered = {}, 0
+    for e in items:
+        num = next((str(e[k]).strip().lstrip("Ss[").rstrip("]") for k in ("i", "index", "segment", "id")
+                    if k in e and str(e[k]).strip().lstrip("Ss[").rstrip("]").isdigit()), None)
+        if num is None:
+            unnumbered += 1
+        else:
+            out[int(num)] = e
+    if unnumbered == len(items) == n:          # no numbers at all, one entry per segment: they are in order
+        return dict(enumerate(items))
+    return out
+
+
 def revise(cfg, script: dict, notes: str, evidence: list[dict], fmt: dict | None = None) -> dict:
     """Edit the checked first draft against the value reviewer's notes and return the script in the same shape.
     Segment count, order and part numbers stay, so chips, chapters, pictures and the Short are unaffected; only
@@ -986,8 +1056,13 @@ def revise(cfg, script: dict, notes: str, evidence: list[dict], fmt: dict | None
             'one short line each"], "segments": [{"i": 0, "heading": "...", "narration": "...", "evidence": ["E1"], '
             '"key_stat": {"value": "a number spoken in this segment or null", "label": "..."}}]}  '
             "with one entry for EVERY segment, in order.")
-    out = ask_json(cfg["models"]["writer"], EDIT_SYS, user, 16000, need=("segments",))
-    edits = {int(e["i"]): e for e in out["segments"] if isinstance(e, dict) and str(e.get("i", "")).lstrip("-").isdigit()}
+    def shape(reply: dict) -> None:   # a reply in the wrong shape is asked for again (ask_json retries on ValueError)
+        got = _edit_entries(reply.get("segments"), len(segs))
+        if set(got) != set(range(len(segs))):
+            raise ValueError(f"edit returned segments {sorted(got)} for a {len(segs)}-segment script")
+
+    out = ask_json(cfg["models"]["writer"], EDIT_SYS, user, 16000, need=("segments",), check=shape)
+    edits = _edit_entries(out["segments"], len(segs))
     if set(edits) != set(range(len(segs))):
         raise ValueError(f"edit returned segments {sorted(edits)} for a {len(segs)}-segment script")
     new = json.loads(json.dumps(script))
