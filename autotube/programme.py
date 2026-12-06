@@ -50,8 +50,14 @@ def today(cfg: dict, now: datetime | None = None, forced: str | None = None) -> 
     week = (cfg.get("programme") or {}).get("week")
     if not week:
         return "news", fm["news"]
-    day = DAYS[(now or datetime.now(timezone.utc)).astimezone(IST).weekday()]
+    ist = (now or datetime.now(timezone.utc)).astimezone(IST)
+    day = DAYS[ist.weekday()]
     key = str(week.get(day) or "off").strip().lower()
+    # programme.dates: a one-day change to the week, keyed by the IST date ("2026-12-06": "off" or a format name).
+    # It needs no undoing: the next day the week applies again.
+    one_day = {str(k): v for k, v in ((cfg.get("programme") or {}).get("dates") or {}).items()}
+    if f"{ist:%Y-%m-%d}" in one_day:
+        key = str(one_day[f"{ist:%Y-%m-%d}"] or "off").strip().lower()
     if key in ("off", "none", "false", ""):
         return None
     if key not in fm:      # a typing mistake in the settings must not stop the channel

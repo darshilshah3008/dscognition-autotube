@@ -162,6 +162,7 @@ distribution:
 # ---------------------------------------------------------------------------------------------------------------
 programme:
   week: {mon: "off", tue: news, wed: "off", thu: run_local, fri: "off", sat: firmware, sun: "off"}
+  dates: {"2026-12-07": run_local}   # one-day changes by IST date; 7 Dec: owner asked for an Edge video this Monday
 
 formats:
   news:
