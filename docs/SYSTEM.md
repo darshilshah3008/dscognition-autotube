@@ -479,3 +479,18 @@ weigh. Sources are now graded primary, established or other; the cold open, the 
 may only rest on the first two; no web address is spoken; and a first draft that says one goes back to the editor
 once. The lists are `official_domains` and `known_outlets` in each settings file. Full description, and how to
 keep the lists right: `docs/SOURCES.md`.
+
+## Videos that do not all look alike, and a publishing floor (6 Dec 2026)
+
+From a second video on what marks a channel as mass-produced; the mark-by-mark review is section 8 of
+`docs/FACELESS_RULES_REVIEW.md`.
+
+| Part | Before | Now |
+|---|---|---|
+| Closing line | One sentence, word for word, in every video | One of five per channel (`channel.call_to_actions`) |
+| Length | 360 or 440 words every time | Chosen per video inside `video.target_words_range` |
+| Recap | Always the answer and three takeaways | Three shapes (`programme.RECAPS`) |
+| Point of view | None: sourced facts only | "Our read:" once per script, with the strongest point against it; or the owner's own words through the workflow input `take` |
+| Thumbnail | Words always at the top; on Edge Cognition always top-left | Top or bottom, and left, right or centred without a face |
+| Before publishing | The value check never stopped a video | `video.publish_floor` (3.0 out of 5): a scheduled run below it publishes nothing that day. Dry runs, forced topics and runs with `force` ticked still go through. Set it to 0 to switch it off |
+

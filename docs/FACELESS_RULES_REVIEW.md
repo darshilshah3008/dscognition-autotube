@@ -125,3 +125,46 @@ Two dry runs on this branch, nothing uploaded.
 Not caused by this branch, and still open: scripts name little-known websites aloud as sources ("per jacar.es",
 "one explainer site, akkaias", "Viestories says"), and the Edge guide told 8 GB viewers to start with one model
 and then install another. Both lower trust more than any tag does.
+
+## 8. Second video: what marks a channel as mass-produced (6 Dec 2026)
+
+- Video: "New YouTube's Algorithm ENDS Faceless AI YouTube Channels", Tim Danilov Biz, December 2026, 25:45,
+  https://www.youtube.com/watch?v=aZWjjdFuH-U
+- Read from its transcript on 6 Dec 2026.
+
+**How far to trust it.** Its maker sells a tool and a paid workshop, and the video pitches both. Its account of
+how YouTube reviews channels (a score from an AI model, then a contractor pressing a button) is his own
+reconstruction; he says so himself ("I might be wrong here"). What it describes well, from channels he tracked
+losing monetisation, is what a mass-produced channel looks like from outside. Neither channel here is monetised,
+so the risk today is not losing income. It is that the same marks make viewers leave, and they will count
+against the channels when they do apply.
+
+### The marks, against both channels
+
+| # | The mark | Both channels before 6 Dec | What changed |
+|---|---|---|---|
+| 1 | The same thumbnail layout every time | Edge Cognition: every thumbnail had its words in the same top-left corner. DS Cognition Hub: the face moved, the words stayed at the top | The words now sit at the top or the bottom, and on a thumbnail without a face also left, right or centred (`render.thumbnail`, `style`) |
+| 2 | The same title formula | Fixed earlier the same day for news titles (`research.title_history`) | Nothing more |
+| 3 | The same script framework, opening and ending | One skeleton for every video: fact-first opening, three parts, three takeaways, and a closing sentence that was word for word the same in every video | The closing line is one of five per channel (`channel.call_to_actions`); the recap has three shapes (`programme.RECAPS`). The three-part body and the fact-first opening stay: they are the format, and the channel's own retention numbers are why the opening is what it is |
+| 4 | Scripts with no opinion | Sourced facts only, by rule | Each script now states the channel's read of the evidence once ("Our read:") and the strongest point against it (`research.VIEW`). It may not add a fact, a number, a prediction, or praise or blame of a person, party, government or country, and the fact-check drops it if it does. The owner can give his own view for a run started by hand (workflow input `take`) |
+| 5 | Nobody reads the script before it is published | A fact-check and a value check ran, but the value check never stopped a video; scripts scoring 2.2 to 2.6 out of 5 would have gone out | `video.publish_floor` (3.0): a scheduled run does not publish a script scored below it. The day has no video and the log says why |
+| 6 | Too many uploads | 4 long videos a week (DS) and 3 (Edge), cut from 7 on 4 Dec. The video calls 1 to 3 a week safe | Not changed. The floor will hold back the weakest videos |
+| 7 | Every video the same length | 360 words (DS) and 440 (Edge) every time: videos the same length to within seconds | Length is chosen per video inside `video.target_words_range` (320-440 and 400-520 words) |
+| 8 | No brand and no real person | A presenter cut-out on DS thumbnails; no person anywhere on Edge | Not in code. The owner made a HeyGen avatar of himself on 6 Dec; it waits for his identity check. The video's own answer to this mark is a 15-second clip of a person at the start of each video |
+| 9 | A stock AI voice | Microsoft's stock voices on both channels | Not in code. The avatar came with a clone of the owner's voice |
+
+**Not taken from the video.**
+
+- It suggests collecting opinions from Reddit and fan sites and presenting them as the script's own. The scripts
+  here state a read that follows from cited evidence, or the owner's own words. They do not borrow strangers'
+  opinions and pass them off as the channel's.
+- It suggests cutting pauses out of an AI voice so the voice is harder to detect. Both channels declare AI use
+  on every upload; nothing here is done to hide it.
+
+### What the owner should expect
+
+- **Some days will have no video.** That is the floor working. The run's log ends with "NOTHING PUBLISHED TODAY"
+  and the reviewer's notes. To publish that day anyway, start the run by hand with `force` ticked.
+- **A series subject that is held back twice is passed over**, so one hard subject cannot stop a series.
+- **The view is the pipeline's, not his, unless he writes one.** For a run started by hand, the `take` box
+  takes a sentence or two of his own, which the script says as "My take".
