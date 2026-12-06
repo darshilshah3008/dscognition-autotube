@@ -73,6 +73,8 @@ item's views came from (Shorts feed, home page, suggested, search) plus the chan
 If the five newest Shorts that are a day old or more all have under 20 views while an older Short once passed
 100, the report opens with a "SHORTS FEED STOPPED" warning and the lessons must answer it.
 
+**HeyGen welcome** (6 December 2026). The welcome after the hook is now 4 seconds of the founder's HeyGen avatar and cloned voice, switched on for DS Cognition Hub (`video.presenter_intro: true`), with the HeyGen watermark left visible; Edge Cognition has none. It replaces the clip described next.
+
 **The founder's real voice** (29 November 2026). A 3-second welcome in his own recorded voice, over his photo with his name and role, plays right after the opening hook of every full video (`video.presenter_intro`, `assets/presenter/01_welcome.mp4`). Its loudness is measured and matched to the narration, and it fades in and out.
 
 **Face first in every Short** (`video.short_host`, since 29 November 2026). The presenter photo whose expression fits the story's emotion pops in large at the bottom right for the first 2.6 seconds of the Short, under the captions: viewers decide in about a second whether to keep watching, and the same face on Shorts and thumbnails makes the channel recognisable. Edge Cognition shows no face.

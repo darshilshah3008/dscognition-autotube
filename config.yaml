@@ -194,9 +194,9 @@ video:
                                    # missile and the words fill the frame, as on the big Hindi defence channels
   thumbnail_emotion: true          # thumbnail follows the title's feeling (alarm, doubt, pride, rivalry, curiosity):
                                    # colour grade, key-word colour, a graphic, and a fitting presenter photo
-  presenter_intro: false           # OFF until the founder re-records the line: the 29 Nov take says "India ka sabse
-                                   # bada defence channel", which is not true yet and leaves out space. Record a new
-                                   # line, rebuild assets/presenter/01_welcome.mp4 with tools/welcome_clip.py, set true
+  presenter_intro: true            # the 4-second greeting (assets/presenter/01_welcome.mp4) plays after the hook.
+                                   # Since 6 Dec 2026 it is the founder's HeyGen avatar and cloned voice (free plan,
+                                   # HeyGen watermark left visible). Set false to switch it off.
   shorts: true                     # also upload a vertical Short made from the cold open, linking to the full video
   # ONE Short per story (29 Nov 2026). With 3 per story the channel put out 4 uploads a day, all re-cut from the same
   # video in the same voice; from 24 Nov the Shorts feed stopped testing new Shorts (every Short 0-9 views, against

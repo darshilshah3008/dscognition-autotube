@@ -32,3 +32,11 @@ transparent background, about 754 px high) and put the expression in the file na
 over his photo with his name and role, a slow zoom and short fades, built with `tools/welcome_clip.py`. It plays
 right after the opening hook in every full video. It replaced `01_suit.mp4`, an AI-avatar clip. To change the
 line, record a new one and run the tool again.
+
+## Welcome clip (6 Dec 2026)
+
+`01_welcome.mp4` is now the first 4 seconds of the founder's HeyGen avatar video (his avatar and cloned
+voice): "Namaskar doston, main Darshil Shah, aur yeh hai DS Cognition Hub". It was made on HeyGen's free plan, so
+the HeyGen watermark is part of the picture and must stay visible. The 29 Nov clip it replaces said "India ka
+sabse bada defence channel", which was not true. The video description says the welcome is an AI avatar, and
+uploads carry YouTube's AI-use flag (`youtube.contains_synthetic_media`).
