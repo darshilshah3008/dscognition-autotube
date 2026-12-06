@@ -26,11 +26,13 @@ fm = programme.formats(cfg)
 
 
 def test_week():
-    week = cfg["programme"]["week"]
+    live = cfg                                         # the settings as they are, one-day changes included
+    week = live["programme"]["week"]
     assert set(week) == set(programme.DAYS), week
+    plain = {**live, "programme": {k: v for k, v in live["programme"].items() if k != "dates"}}   # the plain week
     made = 0
     for i, day in enumerate(programme.DAYS):          # 7 Dec 2026 is a Monday
-        got = programme.today(cfg, datetime(2026, 12, 7 + i, 11, 30, tzinfo=timezone.utc))
+        got = programme.today(plain, datetime(2026, 12, 7 + i, 11, 30, tzinfo=timezone.utc))
         if str(week[day]).lower() in ("off", "false"):
             assert got is None, (day, got)
         else:
@@ -38,10 +40,20 @@ def test_week():
             made += 1
     assert 2 <= made <= 5, made
     # 19:00 UTC on Sunday is already Monday in India
-    late = programme.today(cfg, datetime(2026, 12, 6, 19, 0, tzinfo=timezone.utc))
+    late = programme.today(plain, datetime(2026, 12, 6, 19, 0, tzinfo=timezone.utc))
     assert (late[0] if late else "off") == str(week["mon"]).lower()
-    assert programme.today({**cfg, "programme": {}})[0] == "news"          # no programme: news every day
-    assert programme.today(cfg, forced="news")[0] == "news"
+    assert programme.today({**plain, "programme": {}})[0] == "news"          # no programme: news every day
+    assert programme.today(plain, forced="news")[0] == "news"
+    # programme.dates: one IST date changed, the days around it untouched
+    wed = datetime(2026, 12, 9, 11, 30, tzinfo=timezone.utc)
+    one = lambda v: {**plain, "programme": {**plain["programme"], "dates": {"2026-12-09": v}}}
+    assert programme.today(one("off"), wed) is None
+    assert programme.today(one("news"), wed)[0] == "news"
+    assert programme.today(one("news"), datetime(2026, 12, 9, 19, 0, tzinfo=timezone.utc)) == \
+        programme.today(plain, datetime(2026, 12, 9, 19, 0, tzinfo=timezone.utc))      # already Thursday in India
+    assert programme.today(one("off"), forced="news")[0] == "news"                  # a forced format still wins
+    for d in (live["programme"].get("dates") or {}).values():                       # what is set today is valid
+        assert str(d).lower() in ("off", "none", "false", "") or d in fm, d
 
 
 def test_formats():
