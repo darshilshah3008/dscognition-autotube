@@ -662,6 +662,48 @@
         "Try more topics where the viewer can check or act on their own hardware or apps, as with the AMD PC benchmark and the Ollama privacy test. Treat this as a test only. Judge it by subs and retention, not by raw views, and keep every claim sourced to the tester or vendor."
       ],
       "experiment": "In the TinyML long video, ask viewers one specific question at the end, for example 'Which device at home do you think runs a tiny model like this?', and pin it as the channel comment. Then check next report whether any viewer comment text appears. Comment questions are the third success measure and none are visible yet."
+    },
+    {
+      "date": "2026-12-06_1914",
+      "topic": "Run a local LLM with Ollama on an ordinary laptop: which models fit in 8 GB and 16 GB of RAM",
+      "kind": "series",
+      "youtube": {
+        "en": "pzbI2az4lBQ",
+        "en_short": "JblLgGAoj8s"
+      },
+      "instagram": {
+        "en": "18111912314251042"
+      },
+      "category": "llm",
+      "title": "Ollama on a Laptop: How Much RAM Do You Need, 8 or 16 GB?",
+      "series": "run_local",
+      "series_done": true,
+      "format": "run_local",
+      "episode": 1,
+      "value_score": 3.6,
+      "value_scores": {
+        "takeaway": 4,
+        "opportunity": 4,
+        "density": 3,
+        "freshness": 4,
+        "engagement": 3
+      },
+      "thumbnail_text": "OLLAMA AT HOME",
+      "thumbnail_emotion": "curiosity",
+      "thumb_queries": [
+        "Laptop computer",
+        "Ollama",
+        "RAM module"
+      ],
+      "hook": "Ollama lists Llama 3.2's three-billion model at 2.0 gigabytes. Yes, your laptop can be your chatbot, if the file fits in memory. Three levels: the simple version, how it works, and the engineer's view. In level three: how fast it talks, and",
+      "lessons_applied": [
+        "Keep testing a first sentence that restates the title's claim with its named source, with one question only. Treat it as a test, not a rule. If the hook opens on a figure the title lacks, say why it matters. For TinyML and Quantization, name Google's Assistant team and the paper or post behind '14 KB' and '79.9 vs 80.3' in the first sentence.",
+        "Keep titles factual, with numbers that match the source. Check each figure against its primary source before publishing, including '79.9 vs 80.3' and the Orin '2x vs 16%' contrast, which must be measured on the same basis. Make the title, topic field and Short of a video describe the same story, and correct the Quantization video's topic field now. Do not copy the AMD title style just because it got views.",
+        "Keep one distinct Shorts question per story, with a second only for a genuinely different angle. Put the company and who made the claim in the title ('Tesla says', 'per Reuters') and use the product or search terms people would type. Avoid generic 'what did X release' or 'how does it sense' Shorts. Keep ending each Short by saying the three-level explainer is on the channel. Judge the line by long-video views per Short over several stories, and treat Short views as the lowest success measure.",
+        "Keep the three-level format. Name the source of each figure on screen and in speech, and say plainly when a number is a company's own claim. Show the source document on screen when possible. For TinyML and Quantization, credit Google's Assistant team and link the source. Before any RoboTrack re-upload, credit the paper or project and the Hugging Face post the same way in the long video and the Shorts, and fill the empty category and hook fields first.",
+        "When a story revisits an earlier one, point to the earlier video and state which vehicles each figure covers and where it comes from. Waymo figures on the channel are 3,871 (May recall), 4,488 (two recalls on one day, per NHTSA), 'about 4,000' (Zoox title) and '15 U.S. cities' (AMD/Waymo chip video). Say whether they describe the same fleet, and source the 15-cities claim."
+      ],
+      "experiment": "For the next long video, name the claim's source and what it covers in the first sentence, put the source document on screen within the first 15 seconds, and publish only one long video that day with one named-question Short. Then compare its avg_view_pct and Browse/home or Search views with the 15% to 39% range of earlier videos once retention data is available."
     }
   ],
   "used_urls": [
@@ -683,6 +725,7 @@
   ],
   "used_evergreen": [
     "TinyML explained: running AI on a microcontroller that costs a few dollars",
-    "From firmware to edge AI: the skills an embedded engineer adds, according to vendors and job postings"
+    "From firmware to edge AI: the skills an embedded engineer adds, according to vendors and job postings",
+    "Run a local LLM with Ollama on an ordinary laptop: which models fit in 8 GB and 16 GB of RAM"
   ]
 }
