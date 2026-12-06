@@ -19,6 +19,15 @@ channel:
     building too. A viewer should leave every video understanding one thing clearly and knowing one concrete
     place (a company, a scheme, a skill, a role) where they could fit in.
   call_to_action: "If this was useful, subscribe to DS Cognition Hub: defence, space, and where the opportunity is for you."
+  # Closing lines (6 Dec 2026). Every video ended on the sentence above, word for word. One of these is chosen
+  # for each video (autotube/programme.py, variation); the line above is used only if this list is removed.
+  # They are written in English and translated with the script. Keep each one true for any video.
+  call_to_actions:
+    - "If this was useful, subscribe to DS Cognition Hub: defence, space, and where the opportunity is for you."
+    - "Disagree with our read? Tell us why in the comments. And subscribe to DS Cognition Hub for the next one."
+    - "DS Cognition Hub follows what India is building in defence and space, and where you could fit in. Subscribe to follow it with us."
+    - "If you learned one new thing today, send this to one friend who is preparing for a career in defence or space."
+    - "That is the story, with its sources in the description. Subscribe to DS Cognition Hub for the next one."
   # What this audience watches, from the channel's own numbers (21 Nov 2026). Given to the topic picker to choose
   # between suitable stories; update it as the numbers change.
   reach_signals: >
@@ -167,10 +176,16 @@ video:
   min_value: 3.5                   # a first draft averaging below this is rewritten once with the reviewer's notes;
                                    # the better of the two drafts is published (it never stops a fact-checked video)
   min_words: 250                   # below this (after fact-check) the video is NOT published
+  publish_floor: 3.0               # 6 Dec 2026: a script the value check scores below this (out of 5) is NOT
+                                   # published on a scheduled run; the log says so and the day has no video. Dry
+                                   # runs, forced topics and forced runs still go through. Remove the line (or
+                                   # set 0) to publish every fact-checked video as before
+  target_words_range: [320, 440]   # 6 Dec 2026: each video's length is chosen inside this range, so the videos
+                                   # are not all the same length to the second. target_words is the fallback
   target_words: 360                # 29 Nov 2026: 440 words ran 3:51-5:09 and viewers stayed 0:41-1:18 whatever the
                                    # length (17-25% watched); about 3 minutes lifts the share watched, which is what
                                    # suggested and browse traffic reward. Raise again once average view passes 40%
-  segments: "6-7"                  # cold open, 3 questions (Q3 may be one segment), recap
+  segments: "6-8"                  # cold open, 3 questions (Q3 may be one segment), recap
   segment_words: "40-60"
   short_host: true                 # the presenter's photo (matching the story's emotion) opens every Short for 2.6 s
   max_unsupported_ratio: 0.15      # abort if >15% of sentences fail fact-check

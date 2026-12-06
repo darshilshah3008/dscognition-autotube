@@ -24,6 +24,7 @@ A channel with no `programme` behaves exactly as before: a news video every day.
 """
 from __future__ import annotations
 
+import zlib
 from datetime import datetime, timedelta, timezone
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -125,3 +126,45 @@ def length(cfg: dict, fmt: dict | None = None) -> tuple[int, str, str]:
     return (int(f.get("target_words") or v["target_words"]),
             str(f.get("segments") or v.get("segments", "7-8")),
             str(f.get("segment_words") or v.get("segment_words", "55-85")))
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Day-to-day variation (6 Dec 2026). Every video had the same length to within seconds, the same recap of three
+# takeaways and the same closing sentence, word for word. A viewer who watches two videos hears it, and so does
+# anything that reads the transcripts. The three-part body stays (it is the channel's format); what frames it varies.
+# ---------------------------------------------------------------------------------------------------------------
+RECAPS = (
+    "",   # as the segment plan says: the answer, three takeaways, the step to watch, the call to action
+    "TODAY'S RECAP (this replaces the recap wording in the segment plan; its word limit stays): answer the "
+    "title's question in one plain sentence. Then the ONE thing worth remembering a week from now, said the way "
+    "you would say it to a friend. Then the step to watch for (or the next episode, if a series block above asks "
+    "for it). Then the call to action. Do not list three takeaways today.",
+    "TODAY'S RECAP (this replaces the recap wording in the segment plan; its word limit stays): answer the "
+    "title's question in one plain sentence. Then two short sentences: what is settled, and what is still open. "
+    "Then the step to watch for (or the next episode, if a series block above asks for it). Then the call to "
+    "action. Do not list three takeaways today.",
+)
+
+
+def variation(cfg: dict, key: str) -> dict:
+    """What changes from one video to the next, chosen from `key` (the date and the topic), so a second draft
+    on the same day gets the same choices: {"call_to_action", "target_words", "recap"}.
+
+    `channel.call_to_actions` is a list of closing lines (the single `call_to_action` is used when it is absent);
+    `video.target_words_range` is [lowest, highest] script length (`target_words` is used when it is absent)."""
+    seed = zlib.crc32(str(key).encode("utf-8"))
+    ch, v = cfg["channel"], cfg["video"]
+    ctas = [c for c in (ch.get("call_to_actions") or []) if str(c).strip()] or [ch["call_to_action"]]
+    rng = v.get("target_words_range")
+    words = int(v["target_words"])
+    if isinstance(rng, (list, tuple)) and len(rng) == 2 and int(rng[1]) > int(rng[0]):
+        lo, hi = int(rng[0]), int(rng[1])
+        words = lo + ((seed // 7) % ((hi - lo) // 20 + 1)) * 20
+    return {"call_to_action": ctas[seed % len(ctas)], "target_words": words,
+            "recap": RECAPS[(seed // 3) % len(RECAPS)]}
+
+
+def style_block(fmt: dict) -> str:
+    """Text for the script writer for today's variation (`fmt["style"]`, set by run.py from `variation`)."""
+    recap = ((fmt or {}).get("style") or {}).get("recap") or ""
+    return recap + "\n\n" if recap else ""

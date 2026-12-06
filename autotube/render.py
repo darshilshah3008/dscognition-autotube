@@ -600,11 +600,14 @@ def _behind_face(bg: Image.Image, emotion: str, face_box: tuple[int, int, int, i
 
 def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: Path | None = None,
               variant: int = 0, tricolour: bool = True, presenter_scale: float = 1.0,
-              emotion: str | None = None) -> Path:
+              emotion: str | None = None, style: int = 0) -> Path:
     """Mass-channel thumbnail: the topic photo at full strength, 1-3 huge words in capitals (white and
     yellow, heavy black outline) and the presenter's face. `variant` changes the composition from video to
     video: face on the right, on the left (mirrored) or in the centre, chest-up or close-up, slightly tilted.
-    `presenter_scale` below 1 makes the face smaller, so the hardware and the words get more of the frame."""
+    `presenter_scale` below 1 makes the face smaller, so the hardware and the words get more of the frame.
+    `style` (6 Dec 2026) moves the words: an odd value puts them at the bottom of the frame, not the top, and on a
+    thumbnail with no presenter it also sets left, right or centred words. Until then every thumbnail without a
+    face had the same words in the same top-left corner, which is what a templated channel looks like."""
     tw, th = 1280, 720
     yellow, red = (255, 222, 0), (225, 29, 46)
     pos = ("right", "left", "center")[variant % 3] if presenter else "none"
@@ -625,10 +628,16 @@ def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: P
     face_box = None
     shade = Image.new("RGBA", (tw, th))
     sd = ImageDraw.Draw(shade)
-    for y in range(th):  # darker at the top, where the words sit
-        sd.line([(0, y), (tw, y)], fill=(0, 0, 0, int(150 * max(0.0, 1 - y / (th * 0.62)))))
+    low = int(style) % 2 == 1 and pos != "center"      # words at the bottom of the frame
+    for y in range(th):  # darker where the words sit: the top, or the bottom
+        a = max(0.0, (y - th * 0.38) / (th * 0.62)) if low else max(0.0, 1 - y / (th * 0.62))
+        sd.line([(0, y), (tw, y)], fill=(0, 0, 0, int((175 if low else 150) * a)))
     bg = Image.alpha_composite(bg, shade)
     x0, text_w, max_size, align = 44, int(tw * 0.92), 190, "left"
+    if pos == "none":
+        align = ("left", "right", "center")[(int(style) // 2) % 3]
+        if align == "center":
+            max_size = 170
     if presenter:
         try:
             cut = Image.open(presenter).convert("RGBA")
@@ -680,7 +689,7 @@ def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: P
         d.text((x + wh, 30), tail, font=f, fill=accent, stroke_width=sw, stroke_fill=(0, 0, 0))
     else:
         lh = int(size * 1.08)
-        y = 34
+        y = th - (64 if tricolour else 46) - lh * len(lines) if low else 34
         for k, line in enumerate(lines):
             lw = d.textlength(line, font=f)
             x = {"left": x0, "right": tw - 44 - lw, "center": (tw - lw) / 2}[align]
@@ -689,9 +698,10 @@ def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: P
             y += lh
     bf = font(28, "Bold")
     bw = d.textlength(channel.upper(), font=bf)
-    bx = tw - 40 - bw - 32 if pos == "left" else 40
-    d.rounded_rectangle([bx, th - 86, bx + bw + 32, th - 38], 10, fill=red)
-    d.text((bx + 16, th - 82), channel.upper(), font=bf, fill="white")
+    bx = tw - 40 - bw - 32 if pos == "left" or (pos == "none" and align == "right" and not low) else 40
+    by = 38 if low else th - 86                        # the badge takes the corner the words leave free
+    d.rounded_rectangle([bx, by, bx + bw + 32, by + 48], 10, fill=red)
+    d.text((bx + 16, by + 4), channel.upper(), font=bf, fill="white")
     for k, col in enumerate([(255, 153, 51), (255, 255, 255), (19, 136, 8)] if tricolour else []):   # tricolour strip
         d.rectangle([0, th - 18 + k * 6, tw, th - 12 + k * 6], fill=col)
     bg.convert("RGB").save(out, "JPEG", quality=92)
