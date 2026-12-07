@@ -611,6 +611,22 @@ prompts:
 # 5 Dec 2026 (YouTube allows 1,000 characters; this is 999). docs/PROFILE_TEXT.md lists every place it appears.
 setup:
   language: en
+  # The channel trailer (assets/trailer/edge.mp4), uploaded and set by the "Channel trailer" workflow.
+  trailer:
+    title: "Welcome to Edge Cognition: AI Inside Machines, Explained at Three Levels"
+    description: |
+      Edge Cognition explains AI that runs on real hardware: robots, self-driving cars, and the laptop or phone in front of you.
+
+      Every video takes one piece of that and explains it at three levels, from the simple idea to the engineering detail, with real numbers and the sources in the description.
+
+      Twice a week it gets practical:
+      Run It Yourself: guides to running AI on your own hardware.
+      Firmware to Edge AI: the fundamentals between firmware and edge AI.
+
+      About this video: the presenter is the channel founder's AI avatar with his cloned voice, made with HeyGen with his consent.
+
+      #EdgeAI
+    tags: ["Edge Cognition", "edge AI", "local AI", "robotics", "self-driving cars", "embedded systems", "TinyML"]
   description: |
     Edge Cognition: AI inside machines, explained at three levels.
 

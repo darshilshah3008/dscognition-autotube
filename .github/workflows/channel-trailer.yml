@@ -1,0 +1,37 @@
+name: Channel trailer
+
+# Manual only. Uploads assets/trailer/<channel>.mp4 as a public video (subscribers are not notified) and sets it as
+# the trailer shown to visitors who have not subscribed. Settings: setup.trailer in the channel's settings file.
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Leave empty for DS Cognition Hub. Type edge for Edge Cognition."
+        default: ""
+      video:
+        description: "Optional: an existing video id to set as the trailer instead of uploading the clip"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  trailer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Upload and set the trailer
+        env:
+          AUTOTUBE_CHANNEL: ${{ inputs.channel }}
+          YT_CLIENT_ID: ${{ inputs.channel == 'edge' && secrets.YT_CLIENT_ID_EDGE || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ inputs.channel == 'edge' && secrets.YT_CLIENT_SECRET_EDGE || secrets.YT_CLIENT_SECRET }}
+          # each channel has its own login and there is no fallback from one to the other
+          YT_REFRESH_TOKEN: ${{ inputs.channel == 'edge' && secrets.YT_REFRESH_TOKEN_EDGE || inputs.channel == '' && secrets.YT_REFRESH_TOKEN || '' }}
+          VIDEO_ID: ${{ inputs.video }}
+        run: python tools/channel_trailer.py
