@@ -1,31 +1,31 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "lessons": [
     {
       "applies_to": "hook",
       "lesson": "Keep testing a first sentence that restates the title's claim with its named source, with one question only. Treat it as a test, not a rule. If the hook opens on a figure the title lacks, say why it matters. For TinyML and Quantization, name Google's Assistant team and the paper or post behind '14 KB' and '79.9 vs 80.3' in the first sentence.",
-      "evidence": "Retention: title-matching hooks Waymo recall 31.8%, Pony 29.9%, Uber 30.2%, Motional 28.9%, Tesla Dallas 1.8%, Waymo police 3.3%. Off-title hooks Thor 39.5%, Ollama 38.7%, Orin 26.3%, Zoox 16.8%, GR00T 15.1%, Quectel 15.5%. The lowest values have 6 to 10 views, mostly Direct/unknown, so the hook cannot be separated from audience mix. The last three long videos have no retention.",
+      "evidence": "Title-matching hooks: Waymo recall 31.8%, Pony 31.3%, Uber 30.2%, Motional 17.9%, Tesla Dallas 1.8%, Waymo police 3.9%, Tesla 10M 7.8%. Off-title hooks: Thor 39.5%, Ollama privacy 36.5%, Orin 18.0%, Zoox 16.8%, GR00T 15.1%, Quectel 13.6%. The weakest values have 7 to 17 views, mostly Direct/unknown, so hook and audience cannot be separated. The last 3 long videos have no retention.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "title",
       "lesson": "Keep titles factual, with numbers that match the source. Check each figure against its primary source before publishing, including '79.9 vs 80.3' and the Orin '2x vs 16%' contrast, which must be measured on the same basis. Make the title, topic field and Short of a video describe the same story, and correct the Quantization video's topic field now. Do not copy the AMD title style just because it got views.",
-      "evidence": "AMD got 216 long views but 22.1% retention and 0 subs, mostly from one Browse/home push. The Quantization row (title and Short about 8-bit vs 32-bit and 14 KB) still carries a topic field about embedded-engineer skills. Nothing in the data contradicts the factual-title rule.",
+      "evidence": "AMD got 216 long views, 22.1% retention and 0 subs, mostly from one Browse/home push. The Quantization row (title and Short about 8-bit vs 32-bit and 14 KB) still carries a topic field about embedded-engineer skills. Nothing in the data contradicts the factual-title rule.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "short",
-      "lesson": "Keep one distinct Shorts question per story, with a second only for a genuinely different angle. Put the company and who made the claim in the title ('Tesla says', 'per Reuters') and use the product or search terms people would type. Avoid generic 'what did X release' or 'how does it sense' Shorts. Keep ending each Short by saying the three-level explainer is on the channel. Judge the line by long-video views per Short over several stories, and treat Short views as the lowest success measure.",
-      "evidence": "Named-question Shorts: Isaac 62, Orin 57, AMD 42, Motional 39, GR00T-Dreams 29, XPeng 27/24, TinyML 26, Tesla Dallas 22. Generic or date-led Shorts: 0, 1, 1, 2, 2, 7. Counter-case: Tesla 10M named-question Short has 3 views after 2.3 days. Short views come mostly from Search, and the Short-to-long gaps (57 v 9, 39 v 11, 26 v 2) show no lift for long videos or subs (0).",
+      "lesson": "Keep one distinct Shorts question per story, with a second only for a genuinely different angle. Put the company and who made the claim in the title ('Tesla says', 'per Reuters') and use the product or search terms people would type. Avoid generic 'what did X release' or 'how does it sense' Shorts. End each Short by saying the three-level explainer is on the channel. Judge the line by long-video views and subscribers per Short over several stories, and treat Short views alone as the lowest success measure.",
+      "evidence": "Named-question Shorts: Orin 57, AMD 42, Motional 40, TinyML 34, Tesla Dallas 22. Generic or date-led Shorts: 0, 1, 1, 2, 2, 7. Counter-case: the Tesla 10M named-question Short has 3 views. Short-to-long gaps (57 v 9, 40 v 12, 34 v 2) show no lift for long videos, and subs are 0.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "script",
       "lesson": "Keep the three-level format. Name the source of each figure on screen and in speech, and say plainly when a number is a company's own claim. Show the source document on screen when possible. For TinyML and Quantization, credit Google's Assistant team and link the source. Before any RoboTrack re-upload, credit the paper or project and the Hugging Face post the same way in the long video and the Shorts, and fill the empty category and hook fields first.",
-      "evidence": "No viewer comment text is visible (comments list empty; the 1 comment on most videos is the channel's own), so there is no sign whether the earlier 'AI slop' concern has recurred. Retention (1.8% to 39.5%) cannot be tied to the format. RoboTrack category and hook are still empty. Only 2 firmware long videos exist, so the series cannot be compared with news.",
+      "evidence": "The comments list is empty (the single comment on most videos is the channel's own), so there is no viewer feedback on the format or on any 'AI slop' concern. Retention (1.8% to 39.5%) cannot be tied to the format. The RoboTrack category and hook are still empty. Firmware and run_local have too few long videos (2 and 1) to compare with news.",
       "confidence": "low",
       "status": "kept"
     },
@@ -37,6 +37,6 @@
       "status": "kept"
     }
   ],
-  "experiment": "For the next long video, name the claim's source and what it covers in the first sentence, put the source document on screen within the first 15 seconds, and publish only one long video that day with one named-question Short. Then compare its avg_view_pct and Browse/home or Search views with the 15% to 39% range of earlier videos once retention data is available.",
-  "summary": "The channel has 1,086 total views, 19 long videos and 1 subscriber. That is past the 300-view and 8-video thresholds, but individual videos are still small (most long videos have 2 to 70 views), so differences between them are weak evidence. No video has gained a subscriber, and no viewer comment text is visible. Retention is missing again for the last three long videos, so yesterday's two long videos cannot be judged on quality. The Shorts feed is not the problem: there is no shorts_feed_alert. It supplied only 0 to 10 views a day in the data up to 3 Dec, and Shorts views come mostly from Search. Keep the current rules and fix the known title and topic mismatch."
+  "experiment": "In the next long video, show the primary source document on screen within the first 15 seconds, while saying whose claim the headline figure is. Do not change anything else in the script, so avg_view_pct can be compared with the 2-18% of the recent news videos. This only works if the analytics permission is restored.",
+  "summary": "The channel has 1,097 views and 1 subscriber across 41 items, so it is past the 300-view and 8-video minimum. Even so, most long videos have only 2 to 35 views, so differences between them are mostly noise. No long video has gained a subscriber, which is the top success measure. Long-video retention ranges from 1.8% to 39.5%, and the lowest values come from videos with 7 to 12 views, mostly Direct/unknown. Shorts keep out-viewing their long videos, for example 34 against 2 for TinyML and 57 against 9 for Orin. Those Short views come mostly from Search and have not lifted the long videos or subscribers. There is no Shorts-feed alert, and viewer comments are still absent, so I recommend no format change."
 }
