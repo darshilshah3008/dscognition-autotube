@@ -563,6 +563,16 @@ def main():
     event = os.environ.get("GITHUB_EVENT_NAME")
     guarded = event in ("schedule", "workflow_run") or (
         event == "workflow_dispatch" and not args.dry_run and os.environ.get("FORCE", "").lower() != "true")
+    # GitHub's timer can fire many hours late (22-25 Nov and 6 Dec 2026: after 19:00 UTC). A timed start, or one
+    # chained after it, that arrives outside the afternoon window would publish at once, in the middle of the
+    # night in India, because the 18:30 IST release time has passed. On 6 Dec such a start published an Edge
+    # Cognition video at 01:05 IST. Only a manual start may make a video outside the window.
+    if event in ("schedule", "workflow_run") and not args.dry_run:
+        hm = datetime.now(timezone.utc).hour * 100 + datetime.now(timezone.utc).minute
+        if not 1030 <= hm <= 1245:
+            log.info("timed start at %04d UTC, outside 10:30-12:45 UTC: not making a video (start it by hand to "
+                     "publish now)", hm)
+            return
     if guarded and hist.get("videos"):
         try:
             last = datetime.strptime(hist["videos"][-1]["date"], "%Y-%m-%d_%H%M").replace(tzinfo=timezone.utc)
