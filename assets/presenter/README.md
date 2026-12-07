@@ -40,3 +40,9 @@ voice): "Namaskar doston, main Darshil Shah, aur yeh hai DS Cognition Hub". It w
 the HeyGen watermark is part of the picture and must stay visible. The 29 Nov clip it replaces said "India ka
 sabse bada defence channel", which was not true. The video description says the welcome is an AI avatar, and
 uploads carry YouTube's AI-use flag (`youtube.contains_synthetic_media`).
+
+## Edge Cognition greeting (7 Dec 2026)
+
+`edge_welcome.mp4` is the English one: the first 3 seconds of the founder's HeyGen video for Edge Cognition
+("Hi, I'm Darshil Shah, and this is Edge Cognition"), watermark left visible. Each channel names its own clips
+in `video.presenter_clips`, so the Hindi greeting never plays on the English channel or the other way round.
