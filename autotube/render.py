@@ -425,8 +425,10 @@ def presenter_intro(clip: Path, channel: str, workdir: Path) -> tuple[Path, floa
     stream-copied in front of them. The frame is scaled to cover 1920x1080 and gets the channel bar."""
     bar = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(bar)
-    d.rectangle([0, H - 96, W, H], fill=(*NAVY, 235))
-    d.rectangle([0, H - 96, W, H - 90], fill=(*ACCENT, 255))
+    # the bar stops at 60% of the width: an avatar clip made on a free plan carries the maker's watermark at the
+    # bottom right, and that mark must stay fully visible
+    d.rectangle([0, H - 96, int(W * 0.6), H], fill=(*NAVY, 235))
+    d.rectangle([0, H - 96, int(W * 0.6), H - 90], fill=(*ACCENT, 255))
     d.text((48, H - 74), channel, font=font(44), fill="white")
     bar_png = workdir / "presenter_bar.png"
     bar.save(bar_png)

@@ -183,6 +183,8 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     # Presenter welcome: one clip per outfit in assets/presenter/, rotated daily. It plays AFTER the cold-open
     # segment, never before it: the first 30 seconds must deliver what the title and thumbnail promised.
     clips = render.presenter_clips() if cfg["video"].get("presenter_intro", True) else []
+    if cfg["video"].get("presenter_clips"):      # each channel names its own clips: the folder is shared, the language is not
+        clips = [c for c in clips if c.name in cfg["video"]["presenter_clips"]]
     presenter = clips[datetime.now(timezone.utc).toordinal() % len(clips)] if clips else None
     # the presenter's face opens every Short (video.short_host): the photo whose expression fits the story's emotion
     host = None

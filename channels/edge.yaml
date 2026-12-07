@@ -267,7 +267,9 @@ video:
                                    # minutes lifts the share watched. Raise again once average view passes 40%
   max_unsupported_ratio: 0.15
   burn_captions: true
-  presenter_intro: false
+  presenter_intro: true            # 3-second greeting after the hook: the founder's HeyGen avatar and cloned voice
+                                   # (free plan, HeyGen watermark left visible). Since 7 Dec 2026. false switches it off
+  presenter_clips: ["edge_welcome.mp4"]   # the English greeting; 01_welcome.mp4 in the same folder is the Hindi one
   presenter_thumbnail: false       # no face on thumbnails; set true to use the cut-outs in assets/presenter/
   thumbnail_emotion: true          # colour grade, key-word colour and graphic follow the title's feeling
   thumbnail_tricolour: false       # the Indian tricolour strip belongs to DS Cognition Hub's thumbnails
