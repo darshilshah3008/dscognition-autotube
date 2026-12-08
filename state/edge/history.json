@@ -746,6 +746,48 @@
         "When a story revisits an earlier one, point to the earlier video and state which vehicles each figure covers and where it comes from. Waymo figures on the channel are 3,871 (May recall), 4,488 (two recalls on one day, per NHTSA), 'about 4,000' (Zoox title) and '15 U.S. cities' (AMD/Waymo chip video). Say whether they describe the same fleet, and source the 15-cities claim."
       ],
       "experiment": "In the next long video, show the primary source document on screen within the first 15 seconds, while saying whose claim the headline figure is. Do not change anything else in the script, so avg_view_pct can be compared with the 2-18% of the recent news videos. This only works if the analytics permission is restored."
+    },
+    {
+      "date": "2026-12-08_1116",
+      "topic": "OnLogic Helix HN800: a fanless edge AI PC built on NVIDIA Jetson AGX Orin, and what that means for running AI models on a box you can buy",
+      "kind": "news",
+      "youtube": {
+        "en": "AU_DUraqHNY",
+        "en_short": "uXA6PxfR-hM"
+      },
+      "instagram": {
+        "en": "18160345039600337"
+      },
+      "category": "llm",
+      "title": "A Tester Couldn't Reproduce Jetson Orin's 52 Tokens/Second",
+      "series": "chips",
+      "series_done": true,
+      "format": "news",
+      "value_score": 3.4,
+      "value_scores": {
+        "takeaway": 4,
+        "opportunity": 3,
+        "density": 3,
+        "freshness": 4,
+        "engagement": 3
+      },
+      "thumbnail_text": "ORIN SPEED?",
+      "thumbnail_emotion": "doubt",
+      "thumb_queries": [
+        "Nvidia Jetson AGX Orin",
+        "Nvidia Jetson",
+        "industrial fanless computer"
+      ],
+      "hook": "OnLogic says its fanless Helix HN800 delivers up to 275 TOPS. Short answer: you can pre-order it, as a preview. TOPS means trillions of operations a second. Want AI beside your sensors? Picture one inspection cell: cameras in, a model on th",
+      "lessons_applied": [
+        "Stop treating the title-matching first sentence as a likely winner. For the next few videos, state the single claim and its named source in the first sentence, and show the source on screen within the first 15 seconds. Then compare retention on videos with more than 30 views only.",
+        "Keep titles factual, with numbers that match the source and the same basis on both sides of a comparison (e.g. '79.9 vs 80.3', Orin '2x vs 16%'). Make the title, topic field and Short of each video describe the same story, and correct the Quantization row's topic field, which still describes embedded-engineer skills. Do not copy the AMD title style just because it got views.",
+        "Keep one named-question Short per story, with a second only for a genuinely different angle. Put the company and who made the claim in the title, use terms people would search for, and end by saying the three-level explainer is on the channel. Judge the approach by long-video views and subscribers, not Short views.",
+        "Keep the three-level format. Name the source of each figure on screen and in speech, and say plainly when a number is a company's own claim. For TinyML and Quantization, credit Google's Assistant team and link the paper or post. Before any RoboTrack re-upload, credit the paper or project and the Hugging Face post in the long video and the Shorts, and fill in the empty category and hook fields first. End the long video with one specific question viewers can answer from their own setup (e.g. 'how much RAM does your laptop have, and which model do you run?').",
+        "When a story revisits an earlier one, point to the earlier video and state which vehicles each figure covers and its source. Waymo figures on the channel are 3,871 (May recall), 4,488 (two recalls in one day, per NHTSA), 'about 4,000' (Zoox title) and '15 U.S. cities' (AMD chip video). Say whether they describe the same fleet, and source the 15-cities claim.",
+        "Keep publishing firmware and run_local episodes alongside news for now, and do not judge either format until each has at least 3 long videos with retention data. Don't change the format mix based on current numbers."
+      ],
+      "experiment": "In the next long video, put the claim and its named source in the first sentence and show the source document on screen in the first 15 seconds. End with one specific question viewers can answer from their own setup, such as how much RAM their laptop has and which model they run. Then check avg_view_pct and whether any real viewer comment appears."
     }
   ],
   "used_urls": [
@@ -763,7 +805,8 @@
     "https://news.google.com/rss/articles/CBMibEFVX3lxTE5MTk8yWlp2UEZTbEhBZE5iY2JRUHRiTmNaZlBFMGpIc0pWbDBkWm9ibURrX3h0NkhidmN4N1pzWG9RMTJLdkNWWGd4SU8yVFdxV0JGN2dvcVJpMnVoLXNqUExMWTJHa0tpbkg1bQ?oc=5",
     "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5PVzFjQWRWSVI0eHNUbWdLbEN2VDB5QkZURHBqeXpuMktuXzN6aVNheG9jay1nanNvSmFFQUtqS0Foc2JDNHJwN0xZdktfVEUtaS1HeUplR091WUFRRUpvZGRMZw?oc=5",
     "https://electrek.co/2026/12/02/motional-driverless-robotaxi-uber-las-vegas/",
-    "https://news.google.com/rss/articles/CBMiREFVX3lxTFAzdlNCdXNxTmJuVVIwRUhCRzhFY25CN2xyNzNSOEdzYnBLLVRQNm5PVGFIc1EyLWY4QXFpLS1JMkNUQllr?oc=5"
+    "https://news.google.com/rss/articles/CBMiREFVX3lxTFAzdlNCdXNxTmJuVVIwRUhCRzhFY25CN2xyNzNSOEdzYnBLLVRQNm5PVGFIc1EyLWY4QXFpLS1JMkNUQllr?oc=5",
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxQckVBYl9JdkhRYUh6bHdXUkhNR2tTaWRkbUxGQm9QZ05FU3d0RFJjREpnVmZ3Nkt1YnpaOF9QZ015d1VLNzNqRE5mTTF2VDFlbTllbTJSNU12TWs2ZHp1ZTA2WF9nanlyQ3RrZHRwS2FFM1luVzEzOWowXzgtZmktZFVXbXJVVkFzSUtKcDZsRVVMNmdDc1NsWFFPSzl5aTN6MnQ4V2xIbDJhVkltU1RmTFJaTjc?oc=5"
   ],
   "used_evergreen": [
     "TinyML explained: running AI on a microcontroller that costs a few dollars",
