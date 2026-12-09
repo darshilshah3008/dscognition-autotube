@@ -770,6 +770,49 @@
         "Tighten long videos to about 200-230 s. Put the source, the headline number and the India stake in the first 30-40 s, because viewers stay about 48 s whatever the length. Cut background, not sourcing or attribution."
       ],
       "experiment": "Make the next long video about 210 s. In the first 30 s, state the sourced headline number, its source and the India stake. Then see whether avg view time rises above the channel's usual ~48 s and whether retention % reaches 25% or more."
+    },
+    {
+      "date": "2026-12-09_1300",
+      "topic": "Agnikul Cosmos: the 3D-printed rocket engine and India's first private launchpad",
+      "kind": "forced",
+      "youtube": {
+        "hi": "VYwJcy7ODfw",
+        "hi_short": "GlMBAlugYXo"
+      },
+      "instagram": {
+        "hi": "18434943052152360"
+      },
+      "category": "space",
+      "title": "Agnikul का 3-day PRINTED engine: आप कहाँ fit हो सकते हैं?",
+      "series": "builders",
+      "series_done": true,
+      "format": "builders",
+      "episode": 1,
+      "value_score": 3.6,
+      "value_scores": {
+        "takeaway": 4,
+        "opportunity": 3,
+        "density": 3,
+        "freshness": 5,
+        "engagement": 3
+      },
+      "thumbnail_text": "AGNIKUL PRINTED",
+      "thumbnail_emotion": "curiosity",
+      "thumb_queries": [
+        "Agnikul Cosmos rocket",
+        "3D printed rocket engine",
+        "Satish Dhawan Space Centre"
+      ],
+      "hook": "Agnikul Cosmos flew India's first semi-cryogenic rocket, with a 3D-printed engine. Has it reached orbit? Not yet. Stay to see which government scheme has put ₹200 crore behind its next rocket.",
+      "lessons_applied": [
+        "Keep one lead Short per story. Open with the one sourced India-vs-China or India-vs-world number and name the source in the first sentence. Add a follow-up only if the lead passes about 100 views in 24 hours, with a different first sentence. If a lead gets few Shorts-feed views, call it distribution, not a script problem. Never trim sourcing to hit 30 s.",
+        "Judge each story by its long video's subscribers and retention first, and by Short views last. A Short with 300+ views and a long video with 0 subs is reach without value, so do not repeat that angle just because the Short worked. Pick timely stories with a clear India stake, and do not repeat an angle within two weeks without a new development.",
+        "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source, or say 'reportedly' or 'claimed' for anything unconfirmed. For ISRO recruitment, say who reports each figure and send viewers to the official notice. Do not loosen sourcing to chase the feed.",
+        "Open each long video with the item the title names and its source within 15-20 s, before any background. Use the same named item in the title and the hook. Use 'stay to the end' only if the video delivers it. Compare each new video with carrier (22.4%), NavIC (11.9%), vacancies (14.2%) and Fatah (3.9%).",
+        "Tighten long videos to about 200-230 s. Put the source, the headline number and the India stake in the first 30-40 s. Cut background, not sourcing or attribution. At the end, ask viewers one specific question about the India stake, so comments can be measured.",
+        "Do not judge the 'mauka' format or the reviewer's value_score yet. Run mauka until it has 3 long videos with retention data and 8 videos have a score. Then compare mauka with news on subs_gained, avg_view_pct and comments. Until then, keep the news format as it is."
+      ],
+      "experiment": "End the next long video with one specific, answerable question tied to the story's India stake. Examples: 'Should the third carrier come before submarines, and why?' or 'Which official notice would you check first?'. Pin the same question as the first comment. Tomorrow, count viewer comments with text. Keep all sourcing and the hook as they are."
     }
   ],
   "used_urls": [

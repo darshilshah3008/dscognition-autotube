@@ -4,46 +4,46 @@
     {
       "applies_to": "short",
       "lesson": "Keep one lead Short per story. Open with the one sourced India-vs-China or India-vs-world number and name the source in the first sentence. Add a follow-up only if the lead passes about 100 views in 24 hours, with a different first sentence. If a lead gets few Shorts-feed views, call it distribution, not a script problem. Never trim sourcing to hit 30 s.",
-      "evidence": "Lead Shorts since 2 Dec: 91, 563, 267, 615, 80 and 28 views, nearly all from the Shorts feed. Most multi-Short stories from 24 Nov to 1 Dec got under 10 views each, while 19-22 Nov multi-Short stories got 600-1,200. Feed views per day were 51 on 6 Dec, down from 287-598 on 2-5 Dec. The cause is unproven.",
+      "evidence": "Lead Shorts since 2 Dec: 91, 563, 267, 615, 80 and 28 views. Feed views fell from 287 on 5 Dec to 51 on 6 Dec. Multi-Short stories on 24 Nov-1 Dec got under 10 views each, but the feed was near zero for the whole channel then, so Short count is not proven as the cause.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "topic",
-      "lesson": "Judge each story by its long video's subscribers and retention first, and by Short views last. A Short with 300+ views and a long video with 0 subs is reach without value, so don't repeat that angle just because the Short worked. Keep timely stories with a clear India stake, and don't repeat an angle within two weeks without a new development.",
-      "evidence": "Carrier Short 615 views, 2 subs; its long video 44 views, 0 subs. Navy Short 563 and long 178 views: 0 subs each. NavIC long 404 views, 0 subs, 11.9% retention. Only 3 of 24 long videos with data gained a subscriber.",
+      "lesson": "Judge each story by its long video's subscribers and retention first, and by Short views last. A Short with 300+ views and a long video with 0 subs is reach without value, so do not repeat that angle just because the Short worked. Pick timely stories with a clear India stake, and do not repeat an angle within two weeks without a new development.",
+      "evidence": "Carrier Short 615 views, long video 0 subs. Navy Short 563 views, long 0 subs. NavIC long 404 views, 0 subs. Only 3 of 24 long videos gained a sub, and all three had under 70 views.",
       "confidence": "medium",
       "status": "kept"
     },
     {
       "applies_to": "script",
       "lesson": "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source, or say 'reportedly' or 'claimed' for anything unconfirmed. For ISRO recruitment, say who reports each figure and send viewers to the official notice. Do not loosen sourcing to chase the feed.",
-      "evidence": "Sourced stories sit among the best retention: SBS-3 38.7%, JWALA ('idrw claimed') 26.4%, Antariksh 26.9%, NVIDIA 24.4%, carrier 22.4%. The sourced navy 8x and carrier stories got 560+ Short views, so accuracy has not cost reach.",
+      "evidence": "The best long-video retention comes from sourced stories: SBS-3 38.7%, Antariksh 26.9%, JWALA 26.4%, NVIDIA 24.4%. The sourced navy and carrier Shorts got 560-615 views, so accuracy has not cost reach.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "hook",
       "lesson": "Open each long video with the item the title names and its source within 15-20 s, before any background. Use the same named item in the title and the hook. Use 'stay to the end' only if the video delivers it. Compare each new video with carrier (22.4%), NavIC (11.9%), vacancies (14.2%) and Fatah (3.9%).",
-      "evidence": "NavIC fell from 15.7% to 11.9% as views rose from 288 to 404, so its early figure overstated retention. Fatah 3.93% and Voyager 6.4% remain the weakest. The vacancies video is at 14.2% after 2.9 days. Hook effects are a hypothesis from single cases.",
+      "evidence": "Vacancies is at 14.2% after 3 days, with 9 views. Fatah (3.9%) and Voyager (6.4%) are still the weakest. Hook effects come from single cases and are a hypothesis only.",
+      "confidence": "low",
+      "status": "kept"
+    },
+    {
+      "applies_to": "script",
+      "lesson": "Tighten long videos to about 200-230 s. Put the source, the headline number and the India stake in the first 30-40 s. Cut background, not sourcing or attribution. At the end, ask viewers one specific question about the India stake, so comments can be measured.",
+      "evidence": "Viewers watch about 30-85 s whatever the length: carrier 47 s of 210 s, NavIC 33 s of 280 s, Starship 47 s of 416 s. There is no viewer comment text on any video, so the audience is not yet talking back. The length signal is weak.",
       "confidence": "low",
       "status": "changed"
     },
     {
-      "applies_to": "script",
-      "lesson": "Tighten long videos to about 200-230 s. Put the source, the headline number and the India stake in the first 30-40 s. Cut background, not sourcing or attribution.",
-      "evidence": "Viewers watch about 30-80 s however long the video is: carrier 47 s of 210 s, NavIC 33 s of 280 s, Starship 47 s of 416 s, Voyager 31 s of 489 s. The groups differ in topic and timing, so this is a weak signal.",
-      "confidence": "low",
-      "status": "kept"
-    },
-    {
       "applies_to": "format",
       "lesson": "Do not judge the 'mauka' format or the reviewer's value_score yet. Run mauka until it has 3 long videos with retention data and 8 videos have a score. Then compare mauka with news on subs_gained, avg_view_pct and comments. Until then, keep the news format as it is.",
-      "evidence": "One mauka long video (ISRO vacancies: 9 views, 14.2%, 0 subs, about 3 days old) and 2 scored stories (NavIC 3.4, ISRO 3.2), against the thresholds of 3 mauka long videos and 8 scored videos.",
+      "evidence": "One mauka long video (vacancies: 9 views, 14.2%, 0 subs) and 2 scored stories (NavIC 3.4, ISRO 3.2), against the thresholds of 3 mauka long videos and 8 scored videos.",
       "confidence": "low",
       "status": "kept"
     }
   ],
-  "experiment": "End the next long video with one specific, answerable question about the India stake, such as 'which should come first, a third carrier or submarines?', and ask viewers to answer in the comments. This tests whether viewer comments appear at all, since the data holds none yet. Keep the sourcing and the rest of the script unchanged.",
-  "summary": "The channel is past 300 views and 8 videos, so comparisons are allowed. Most single-video gaps are still small and noisy. The data runs to 6 Dec. The newest items are the mauka ISRO-vacancies long video (9 views, 14.2% average view, 0 subs) and its Short (28 views), and nothing newer has been published. The recent reach came from Shorts-feed views on comparison Shorts (carrier 615, navy 563, China-vs-India satellites 267). Reach did not turn into subscribers: of 24 long videos only 3 have gained one, and NavIC's long video has 404 views with 0 subs. No viewer comments exist in the data, so nothing from the audience points to an error or a question."
+  "experiment": "End the next long video with one specific, answerable question tied to the story's India stake. Examples: 'Should the third carrier come before submarines, and why?' or 'Which official notice would you check first?'. Pin the same question as the first comment. Tomorrow, count viewer comments with text. Keep all sourcing and the hook as they are.",
+  "summary": "The newest upload is still the ISRO vacancies pair from 6 Dec. Both are small: the long video has 9 views and the Short has 28. The channel is past 300 views (9,364) and 8 videos, but most long videos have fewer than 100 views each, so comparisons between them are weak. Shorts-feed views peaked at 287-598 a day on 2-5 Dec and fell to 51 on 6 Dec. The data ends on 6 Dec, so that fall is not yet confirmed as a trend. Subscribers are 36. Only 3 of 24 long videos gained one, and no viewer has left a comment. Keep the format and sourcing as they are, and use the next long video to test whether viewers will answer a question."
 }
