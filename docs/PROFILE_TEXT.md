@@ -4,7 +4,7 @@ Each channel says why it exists in one place in this project (its `mission`), an
 six public profiles. Only the two YouTube descriptions are applied from this repository. Everything else is typed
 into the site by hand. This page says where each text lives, what it says now, and how to change it safely.
 
-Last applied: 5 Dec 2026, in the browser, by hand.
+Last applied: 9 Dec 2026. YouTube descriptions, keywords and the Edge banner from this repository; the Edge Cognition description, both channels' links and the Edge Facebook cover in the browser, by hand.
 
 ## 1. Where the purpose comes from
 
@@ -112,5 +112,9 @@ One subject, 3 levels: simple • how it works • engineer's view
 - Instagram links can only be changed in the mobile app; the bio can be changed on the web.
 - Not affected by any of this: the `description_footer` added under every video (same config files), and the
   channel keywords.
-- Open on 5 Dec 2026: the Edge Cognition YouTube channel's "X (Twitter)" link points to an X search page, not a
-  profile.
+- 9 Dec 2026: on Edge Cognition the "Channel setup" run reported OK but the description did not change (its keywords
+  and banner did). The description was pasted into Studio by hand from `setup.description`. Cause not found; until
+  it is, check the live text after a run and paste it by hand if it is unchanged.
+- 9 Dec 2026: each channel's YouTube links now include the other channel ("Edge Cognition (English)" on DS,
+  "DS Cognition Hub (Hindi)" on Edge, which replaced an X search link). Links are set in Studio, not from this repo.
+- The Edge Cognition Facebook cover is `assets/channel/edge/channel_banner.jpg`, uploaded by hand.
