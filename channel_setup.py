@@ -34,7 +34,9 @@ India का Defence और Space sector पहले लगभग पूरी 
 
 हर दिन नया video। Sources हर video के description में।
 
-In English: Indian defence and space, explained in simple Hindi with sources: what is being built, who is building it, and where the opportunity is for you."""
+In English: Indian defence and space, explained in simple Hindi with sources: what is being built, who is building it, and where the opportunity is for you.
+
+हमारा दूसरा channel (English): Edge Cognition, device पर चलने वाला AI, तीन levels में: youtube.com/@EdgeCognition"""
 
 # old playlist title -> config key; renamed to the title in config.yaml
 RENAME = {"रक्षा समाचार | Defence News Hindi": "defence", "अंतरिक्ष समाचार | Space News Hindi": "space"}

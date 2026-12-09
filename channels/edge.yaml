@@ -315,7 +315,8 @@ instagram:
     footer: "Link in bio"
   caption_cta: "▶️ The full 3-level explainer is on YouTube: {handle} (link in bio) 🔔 Subscribe for edge AI at three levels"
   comment: "▶️ Full video on YouTube: {link}"
-  hashtags: ["Shorts", "Reels", "PhysicalAI", "Robotics", "SelfDrivingCars", "EdgeAI", "EmbeddedSystems", "AI", "Tech"]
+  # 9 Dec 2026: was PhysicalAI, Robotics, SelfDrivingCars, from before the channel moved to local and on-device AI
+  hashtags: ["Shorts", "Reels", "EdgeAI", "LocalLLM", "OnDeviceAI", "EmbeddedSystems", "AI", "Tech"]
   max_hashtags: 6
 
 # Discovery feeds. The Google News searches mirror the owner's Google Alerts, with no login needed.
@@ -634,17 +635,19 @@ setup:
     Edge AI is where AI meets real hardware: models that run on the device itself, not in a data center. Embedded engineers will build it. This channel shows what can run on a device today, how it works, and what it takes to build it.
 
     Every video explains one subject at three levels:
-    Level 1: the simple version anyone can follow.
-    Level 2: how it actually works.
+    Level 1: the simple version.
+    Level 2: how it works.
     Level 3: the engineer's view, with real numbers and trade-offs.
 
-    You should leave each video understanding one thing clearly and holding one thing to try next: a tool, a board, a model, a command or a concept.
+    You leave each video understanding one thing clearly, with one thing to try next: a tool, a board, a model or a command.
 
-    Who it is for: embedded and firmware engineers, students and makers moving into AI, and anyone who wants to run AI on their own hardware.
+    For: embedded and firmware engineers, students and makers moving into AI, and anyone running AI on their own hardware.
 
-    Topics: local LLMs, on-device AI, edge-AI chips, embedded software, and the computers inside cars and robots.
+    Topics: local LLMs, on-device AI, edge-AI chips, embedded software, and the computers in cars and robots.
 
-    Narration uses an AI voice. Scripts are built from the sources listed under each video.
+    Narration uses an AI voice. Scripts are built from the sources under each video.
+
+    Our Hindi channel on India's defence and space: youtube.com/@dscognitionhub7968
   keywords: ["Edge Cognition", "physical AI", "embodied AI", "AI in machines", "humanoid robot news", "robotics news",
              "self driving cars explained", "robotaxi", "Tesla FSD", "Tesla Optimus", "NVIDIA robotics", "edge AI",
              "TinyML", "embedded systems", "embedded AI", "software defined vehicle", "automotive software",
