@@ -648,10 +648,11 @@ setup:
     Narration uses an AI voice. Scripts are built from the sources under each video.
 
     Our Hindi channel on India's defence and space: youtube.com/@dscognitionhub7968
-  keywords: ["Edge Cognition", "physical AI", "embodied AI", "AI in machines", "humanoid robot news", "robotics news",
-             "self driving cars explained", "robotaxi", "Tesla FSD", "Tesla Optimus", "NVIDIA robotics", "edge AI",
-             "TinyML", "embedded systems", "embedded AI", "software defined vehicle", "automotive software",
-             "autonomous tractor", "precision agriculture", "AI explained", "tech news explained"]
+  # 9 Dec 2026: was led by robotaxi, Tesla FSD, Tesla Optimus and humanoid/robotics news, from before the channel
+  # moved to local and on-device AI (see reach_signals). Cars and robots stay only as the on-board computer.
+  keywords: ["Edge Cognition", "edge AI", "local LLM", "on-device AI", "run AI locally", "Ollama", "llama.cpp",
+             "NVIDIA Jetson", "Raspberry Pi AI", "AI PC", "NPU", "edge AI chips", "TinyML", "embedded systems",
+             "embedded AI", "AI in machines", "automotive software", "robotics", "AI explained"]
   playlist_descriptions:
     vehicles: "Self-driving, robotaxis and software-defined vehicles: each story explained at three levels, with sources."
     robots: "Humanoid and industrial robots and the AI that runs them: each story explained at three levels, with sources."
