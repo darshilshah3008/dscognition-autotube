@@ -254,7 +254,12 @@ def test_variation():
 
 def test_view():
     """The script is asked for the channel's view, or given the owner's own take when he wrote one."""
-    assert "Our read:" in research.view_block(cfg) and "prediction" in research.view_block(cfg)
+    off = {**cfg, "video": {**cfg["video"], "owner_voice": False}}
+    assert "Our read:" in research.view_block(off) and "prediction" in research.view_block(off)
+    voiced = research.view_block({**cfg, "channel": {**cfg["channel"], "owner_profile": "a firmware\n engineer."},
+                                  "video": {**cfg["video"], "owner_voice": True}})
+    assert "My take:" in voiced and "a firmware engineer." in voiced and "prediction" in voiced
+    assert "Our read:" not in voiced and "strongest point against" in voiced and "{profile}" not in voiced
     mine = research.view_block({**cfg, "video": {**cfg["video"], "owner_take": "  Ship engines are the\n real gap. "}})
     assert "My take:" in mine and "Ship engines are the real gap." in mine and "Our read:" not in mine
 

@@ -22,9 +22,15 @@ channel:
   # Closing lines (6 Dec 2026). Every video ended on the sentence above, word for word. One of these is chosen
   # for each video (autotube/programme.py, variation); the line above is used only if this list is removed.
   # They are written in English and translated with the script. Keep each one true for any video.
+  # 10 Dec 2026: who the owner is, for the view each video states in his name ("My take:", video.owner_voice).
+  # Edit this to change the standpoint his takes are written from.
+  owner_profile: >
+    an embedded-software engineer who follows India's defence and space programmes
+    for what they mean for Indian students, engineers and startups. He cares about what is actually built,
+    tested and delivered, more than about announcements.
   call_to_actions:
     - "If this was useful, subscribe to DS Cognition Hub: defence, space, and where the opportunity is for you."
-    - "Disagree with our read? Tell us why in the comments. And subscribe to DS Cognition Hub for the next one."
+    - "Disagree with that take? Tell us why in the comments. And subscribe to DS Cognition Hub for the next one."
     - "DS Cognition Hub follows what India is building in defence and space, and where you could fit in. Subscribe to follow it with us."
     - "If you learned one new thing today, send this to one friend who is preparing for a career in defence or space."
     - "That is the story, with its sources in the description. Subscribe to DS Cognition Hub for the next one."
@@ -170,6 +176,10 @@ models:
   max_web_searches: 8
 
 video:
+  owner_voice: true                # 10 Dec 2026: the view near the end of each video is written for the owner and said
+                                   # as his own ("My take: ..."), from channel.owner_profile, with the strongest point
+                                   # against it. He does not see it before it is published. false = the channel's
+                                   # voice again ("Our read: ..."). His own words (workflow input `take`) still win
   value_check: true                # before producing, an independent model scores what the viewer gets (takeaway,
                                    # opportunity, density, freshness; 1-5 each). The score is saved with the video
   min_part: 4                      # ...or scoring under this on any one of the four questions

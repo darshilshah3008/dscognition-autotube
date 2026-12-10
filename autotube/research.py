@@ -354,10 +354,37 @@ VIEW = """THE CHANNEL HAS A VIEW (a script that only lists facts gives the viewe
 """
 
 
+# The view in the owner's name (10 Dec 2026). The owner cannot know each day's subject in advance, so he asked for
+# the view to be written for him and said as his own. Same limits as "Our read:": a judgment about facts already
+# spoken, with the strongest point against it. Switched on by video.owner_voice; channel.owner_profile says who
+# he is, so the judgment comes from his standpoint and not from nowhere.
+OWNER_VIEW = """THE OWNER'S VIEW, WRITTEN FOR HIM (a script that only lists facts gives the viewer nothing to agree or disagree with):
+The channel's owner presents these videos. He is {profile}
+- Once, in the last segment before the recap, give his view in two or three short sentences, beginning with the
+  words "My take:". First the judgment, plainly, in the first person. Then the ONE fact already spoken in this
+  script that it rests on, joined with "because" or "so". Where it honestly applies, say what his own field makes
+  him notice (what is hard to build, test, certify or keep running; what a newcomer should learn first). Never
+  claim an experience, a job, an employer or a credential for him.
+- It is a judgment a careful engineer could defend from facts already spoken in this script: what the real
+  bottleneck is, what matters more than it seems, what is over-rated or under-rated, what a newcomer should do
+  first. It is NOT a new fact, a prediction, a number, or praise or blame of a person, a party, a government or a
+  country. Measured, specific and calm: no "I think maybe", no slogans, no outrage.
+- Follow it with one sentence giving the strongest point against that view, taken from the evidence where the
+  evidence has one.
+- The comment_question asks viewers whether they agree with his take, in plain words.
+
+"""
+OWNER_DEFAULT = "an embedded-software engineer who explains this field to students and working engineers."
+
+
 def view_block(cfg) -> str:
-    """The VIEW rules, or the owner's own take when he has written one for this video (workflow input `take`)."""
+    """The VIEW rules; or the owner's own take when he has written one for this video (workflow input `take`);
+    or, with video.owner_voice on, a view written for him and said as "My take:"."""
     take = " ".join(str((cfg.get("video") or {}).get("owner_take") or "").split())
     if not take:
+        if (cfg.get("video") or {}).get("owner_voice"):
+            profile = " ".join(str((cfg.get("channel") or {}).get("owner_profile") or OWNER_DEFAULT).split())
+            return OWNER_VIEW.replace("{profile}", profile)
         return VIEW
     return ("THE OWNER'S OWN TAKE. The channel's owner, an embedded-software engineer, wrote this about today's "
             "subject. In the last segment before the recap, say it as his view, beginning \"My take:\", in his "

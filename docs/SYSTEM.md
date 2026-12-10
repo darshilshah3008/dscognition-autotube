@@ -514,3 +514,16 @@ weekly programme began on 4 Dec (four and three videos a week). It now says what
 `video.short_subscribe_line` in each settings file (one text, or one per language). Reason: in the 28 days to
 9 Dec the Shorts feed gave DS Cognition Hub 7,274 views and the channel gained 16 subscribers, so the line a
 passing viewer sees should give a reason to subscribe. Judge it by subscribers gained from Shorts, not Short views.
+
+## The owner's take, written for him (10 Dec 2026)
+
+Each script already ended with one judgment in the channel's voice ("Our read: ...") and the strongest point
+against it. The owner asked for that view to be given in his name, since he cannot know each day's subject in
+advance. With `video.owner_voice: true` (now on for both channels) the script says it as "My take: ...": the
+judgment, the one spoken fact it rests on, and what an embedded-software engineer would notice, written from
+`channel.owner_profile`. The limits are unchanged: no new fact, no prediction, no number, no praise or blame of a
+person, party, government or country, and the fact-check still deletes a take that smuggles in a claim. It never
+claims an experience, job or credential for him. He does not see the take before it is published; to stop that,
+set `owner_voice: false`. His own words (workflow input `take`) still replace it for that video. The closing line
+"Disagree with our read?" became "Disagree with that take?" so it fits either voice.
+Not yet seen in a real script: the first check is the next video on each channel (or a dry run).
