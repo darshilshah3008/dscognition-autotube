@@ -276,6 +276,9 @@ video:
   # Uploads have their own YouTube allowance since June 2026 (100 a day per Google project, 1 unit each), so both
   # channels' videos and Shorts fit in the shared project with lots of room.
   shorts: true
+  # 10 Dec 2026: second line at the bottom of every Short. It said "new video every day", which the weekly
+  # programme (three videos a week) made untrue.
+  short_subscribe_line: "Subscribe · edge AI, explained at 3 levels"
   reel: true                       # the vertical cold-open video is made even with Shorts off (for the Facebook Reel)
   # Reach (25 Nov 2026): Shorts got 0-12 views each. Fewer, stronger Shorts on a new channel: the one released with
   # the video plus one the next day, with full-screen footage/photos and a new picture every 2.5 seconds.

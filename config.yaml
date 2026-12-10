@@ -199,6 +199,11 @@ video:
                                    # HeyGen watermark left visible). Set false to switch it off.
   presenter_clips: ["01_welcome.mp4"]   # this channel's greeting (Hindi); Edge Cognition has its own in the same folder
   shorts: true                     # also upload a vertical Short made from the cold open, linking to the full video
+  # 10 Dec 2026: second line at the bottom of every Short, under "पूरा वीडियो चैनल पर देखें". It said "रोज़ शाम 6:30",
+  # which was no longer true once the weekly programme began. It now tells a passing viewer what they get.
+  short_subscribe_line:            # one line per language
+    hi: "Subscribe करें · Defence और Space, हिंदी में"
+    en: "Subscribe · India's defence and space, explained"
   # ONE Short per story (29 Nov 2026). With 3 per story the channel put out 4 uploads a day, all re-cut from the same
   # video in the same voice; from 24 Nov the Shorts feed stopped testing new Shorts (every Short 0-9 views, against
   # 130-1,200 for the lead Shorts of 19-23 Nov) and follow-up Shorts had mostly drawn 0-170 views even before that.

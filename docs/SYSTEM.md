@@ -505,3 +505,12 @@ ran 26-31 seconds and 30-40% of viewers had left by second 10. The opening rewri
 asks for 40 words in English too (Hinglish keeps 55, because it needs more words for the same sentence).
 The setting is the SEGMENT PLAN in `channels/edge.yaml`. Edge videos still have 5 to 15 views each, so judge this
 only on long videos with more than 30 views, as the daily report already does.
+
+## The subscribe line on Shorts (10 Dec 2026)
+
+Every Short shows two lines at the bottom: where the full video is, and a subscribe line. The subscribe line said
+"रोज़ शाम 6:30" on DS Cognition Hub and "new video every day" on Edge Cognition. Neither has been true since the
+weekly programme began on 4 Dec (four and three videos a week). It now says what the channel is, and is a setting:
+`video.short_subscribe_line` in each settings file (one text, or one per language). Reason: in the 28 days to
+9 Dec the Shorts feed gave DS Cognition Hub 7,274 views and the channel gained 16 subscribers, so the line a
+passing viewer sees should give a reason to subscribe. Judge it by subscribers gained from Shorts, not Short views.

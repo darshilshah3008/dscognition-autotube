@@ -138,6 +138,18 @@ def short_title(meta: dict) -> str:
     return own[:90] + " #Shorts"
 
 
+def short_more(cfg, lang: str) -> str:
+    """The two lines at the bottom of every Short: where the full video is, and why to subscribe.
+    10 Dec 2026: the second line used to promise a video every day at 6:30 pm, which stopped being true when the
+    weekly programme began (4 Dec). It now says what the channel is, from video.short_subscribe_line."""
+    first = "पूरा वीडियो चैनल पर देखें" if lang == "hi" else "Full video on the channel"
+    line = cfg["video"].get("short_subscribe_line")
+    if isinstance(line, dict):          # one line per language code: {hi: "...", en: "..."}
+        line = line.get(lang)
+    second = line or ("Subscribe करें · Defence और Space, हिंदी में" if lang == "hi" else "Subscribe for more")
+    return f"{first}\n{second}"
+
+
 def make_short(cfg, lang_cfg, seg, imgs, mp3, dur, cues, hook, more, wd: Path, name: str, clips, fake_tts,
                host: Path | None = None):
     """A Short that loops: its own 20-35 second voice-over, written from this segment only, whose last sentence
@@ -214,8 +226,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
         t += dur + 0.25
         if i == 0 and (cfg["video"].get("shorts", True) or cfg["video"].get("reel")):
             try:  # vertical Short / Reel from the cold open; made here because the segment audio is deleted later
-                more = ("पूरा वीडियो चैनल पर देखें\nSubscribe करें · रोज़ शाम 6:30" if lang == "hi" else
-                        "Full video on the channel\nSubscribe · new video every day")
+                more = short_more(cfg, lang)
                 short = make_short(cfg, lang_cfg, seg, images[0], mp3, dur, small, script["thumbnail_text"], more,
                                    wd, "short", CLIPS[0] if CLIPS else None, fake_tts, host=host)
             except Exception as e:
@@ -225,8 +236,7 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
             seen_parts.add(pn)
             if 1 + len(extra_shorts) < max_shorts and 12 <= dur <= 90:
                 try:
-                    more = ("पूरा वीडियो चैनल पर देखें\nSubscribe करें · रोज़ शाम 6:30" if lang == "hi" else
-                        "Full video on the channel\nSubscribe · new video every day")
+                    more = short_more(cfg, lang)
                     sp = make_short(cfg, lang_cfg, seg, images[i], mp3, dur, small, seg["heading"], more, wd,
                                     f"short_q{pn}", CLIPS[i] if i < len(CLIPS) else None, fake_tts, host=host)
                     extra_shorts.append({"path": str(sp), "heading": seg["heading"], "part": pn,
