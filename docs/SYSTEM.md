@@ -527,3 +527,20 @@ claims an experience, job or credential for him. He does not see the take before
 set `owner_voice: false`. His own words (workflow input `take`) still replace it for that video. The closing line
 "Disagree with our read?" became "Disagree with that take?" so it fits either voice.
 Not yet seen in a real script: the first check is the next video on each channel (or a dry run).
+
+## YouTube, Facebook and Instagram working together (10 Dec 2026)
+
+What already ran: after each video goes public, the run publishes a Facebook link post, the Short as a Facebook
+Reel and as an Instagram Reel (each with an end card naming the YouTube channel), and a comment with the link.
+What was missing, and is added:
+
+- **Links the other way.** Every YouTube description now links to the channel's Instagram and Facebook
+  (`channel.description_footer`; Edge Cognition had no social links at all, DS Cognition Hub lacked Instagram).
+- **A measure.** Nothing showed whether Facebook and Instagram send anyone to YouTube. The daily report now has
+  "Views from outside YouTube (last 28 days)" by site (`analysis._external`, from YouTube Analytics), and the
+  analysis must say in one observation what Facebook and Instagram sent. On 10 Dec, YouTube Studio showed 11
+  external views in 28 days for DS Cognition Hub and 5 for Edge Cognition, so the starting point is close to zero.
+
+Still by hand (the run cannot do them): the link in each Instagram bio must be the YouTube channel, because links
+in Instagram captions and comments cannot be clicked; and the YouTube handle `@dscognitionhub7968`, which the end
+cards ask Reel viewers to look up, is hard to type next to Instagram's `dscognitionhub`.

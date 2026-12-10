@@ -100,6 +100,24 @@ def _traffic(creds, channel_id: str, ids: list[str]) -> tuple[dict, list]:
     return per_video, daily
 
 
+def _external(creds, channel_id: str) -> list:
+    """Which outside sites sent viewers in the last 28 days: [{"site", "views", "watch_minutes"}], most views first.
+    Added 10 Dec 2026: every video is also posted on Facebook and Instagram, and nothing showed whether those posts
+    send anyone to YouTube. Best effort: [] when the analytics permission is missing or the request is refused."""
+    try:
+        ya = build("youtubeAnalytics", "v2", credentials=creds, cache_discovery=False)
+        end = datetime.now(timezone.utc).date()
+        resp = ya.reports().query(ids=f"channel=={channel_id}", startDate=str(end - timedelta(days=28)),
+                                  endDate=str(end), metrics="views,estimatedMinutesWatched",
+                                  dimensions="insightTrafficSourceDetail",
+                                  filters="insightTrafficSourceType==EXT_URL", sort="-views",
+                                  maxResults=15).execute()
+        return [{"site": str(r[0]), "views": int(r[1]), "watch_minutes": int(r[2])} for r in resp.get("rows", [])]
+    except Exception as e:  # noqa: BLE001
+        log.info("external traffic sources not available: %s", str(e)[:120])
+    return []
+
+
 def _impressions(creds, channel_id: str, ids: list[str]) -> dict:
     """Thumbnail impressions and click-through rate per video, so the analysis can tell a weak title or thumbnail
     (shown but not clicked) from a weak topic (not shown). Best effort: these metrics are newer in the Analytics
@@ -134,6 +152,7 @@ def collect(hist: dict) -> dict:
     ret = _retention(youtube.credentials(), me["id"], ids) if ids else {}
     sources, daily_sources = _traffic(youtube.credentials(), me["id"], ids) if ids else ({}, [])
     shown = _impressions(youtube.credentials(), me["id"], ids) if ids else {}
+    external = _external(youtube.credentials(), me["id"]) if ids else []
     now = datetime.now(timezone.utc)
     rows = []
     for v, key, vid in entries:
@@ -169,7 +188,8 @@ def collect(hist: dict) -> dict:
             pass
     return {"date": now.strftime("%Y-%m-%d"), "subscribers": int(me["statistics"].get("subscriberCount", 0)),
             "channel_views": int(me["statistics"].get("viewCount", 0)), "videos": rows, "comments": comments[:40],
-            "has_retention": bool(ret), "daily_sources": daily_sources, "shorts_feed_alert": feed_alert(rows)}
+            "has_retention": bool(ret), "daily_sources": daily_sources, "shorts_feed_alert": feed_alert(rows),
+            "external_sources": external}
 
 
 def feed_alert(rows: list[dict]) -> str:
@@ -226,6 +246,12 @@ def analyse(cfg: dict, data: dict, prev: dict) -> dict:
         "Both are empty when the analytics permission is missing. Use them to say WHERE views were gained or "
         "lost: a Short with few views and no Shorts-feed views was not shown by the feed, which is a distribution "
         "problem, not a script problem.\n"
+        "'external_sources' is the channel's views in the last 28 days that came from outside YouTube, by site "
+        "(facebook.com, instagram.com, Google Search, WhatsApp...). Every video is also posted on the channel's "
+        "Facebook Page and Instagram as a Reel that points to YouTube, so this is the only measure of whether "
+        "those posts bring viewers. In one observation say how many views Facebook and Instagram sent; if it is "
+        "close to nothing, say so plainly and do not recommend more posting there. An empty list means the data "
+        "was not available, not that there were no such views.\n"
         "WHAT COUNTS AS SUCCESS (from 4 Dec 2026). The channel's purpose is that viewers understand the subject "
         "and that some of them act on it, so judge in this order: (1) subs_gained per long video, (2) avg_view_pct "
         "of long videos, (3) viewer comments that ask a question or tell their own story, (4) long-video views from "
@@ -272,6 +298,10 @@ def _markdown(data: dict, rep: dict) -> str:
     if data.get("daily_sources"):
         L += ["## Daily views by source", "", "| Day | Shorts feed | Everything else |", "|---|---|---|"]
         L += [f"| {d['day']} | {d['shorts_feed']} | {d['other']} |" for d in data["daily_sources"][-14:]] + [""]
+    if data.get("external_sources"):
+        L += ["## Views from outside YouTube (last 28 days)", "", "| Site | Views | Minutes watched |", "|---|---|---|"]
+        L += [f"| {str(x['site'])[:60].replace('|', '/')} | {x['views']} | {x['watch_minutes']} |"
+              for x in data["external_sources"]] + [""]
     L += [
          "## Numbers", "", "| Published | Type | Category | Title | Views | /day | Likes | Comments | Avg view |",
          "|---|---|---|---|---|---|---|---|---|"]

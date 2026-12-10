@@ -876,6 +876,7 @@ def main():
                                                 "Audio: Hindi. English subtitles are available, and an English audio "
                                                 "track where offered (player settings -> Audio track).\n"
                                                 "Facebook: https://www.facebook.com/profile.php?id=100064256642115\n"
+                                                "Instagram: https://www.instagram.com/dscognitionhub/\n"
                                                 "X: https://x.com/DSCognitionHub\nTelegram: https://t.me/DS_Cognition_Hub")
                     _yt.add_english(uploads[lc["code"]], script["title"], desc_en, Path(meta["srt_en"]))
                     log.info("[%s] english title, description and subtitles added", lc["code"])
