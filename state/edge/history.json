@@ -788,6 +788,49 @@
         "Keep publishing firmware and run_local episodes alongside news for now, and do not judge either format until each has at least 3 long videos with retention data. Don't change the format mix based on current numbers."
       ],
       "experiment": "In the next long video, put the claim and its named source in the first sentence and show the source document on screen in the first 15 seconds. End with one specific question viewers can answer from their own setup, such as how much RAM their laptop has and which model they run. Then check avg_view_pct and whether any real viewer comment appears."
+    },
+    {
+      "date": "2026-12-10_1118",
+      "topic": "llama.cpp and GGUF quantization: Q4 vs Q5 vs Q8, what you lose and what you save",
+      "kind": "series",
+      "youtube": {
+        "en": "JFHcyRV6VAQ",
+        "en_short": "iJ11RsZoJcA"
+      },
+      "instagram": {
+        "en": "17915228520305678"
+      },
+      "category": "llm",
+      "title": "llama.cpp on a 16 GB Mac mini: 32.1 GB Model in 4.9 GB",
+      "series": "run_local",
+      "series_done": true,
+      "format": "run_local",
+      "episode": 3,
+      "value_score": 3.0,
+      "value_scores": {
+        "takeaway": 3,
+        "opportunity": 4,
+        "density": 3,
+        "freshness": 2,
+        "engagement": 3
+      },
+      "thumbnail_text": "LLAMA.CPP 4.9 GB",
+      "thumbnail_emotion": "curiosity",
+      "thumb_queries": [
+        "Mac mini",
+        "llama.cpp",
+        "laptop terminal"
+      ],
+      "hook": "llama.cpp's docs list an eight-billion model shrinking from 32.1 to 4.9 gigabytes. Short answer: a 16 gigabyte Mac mini can run the small version, not the original. Three levels follow: the simple version, how it works, and the engineer's v",
+      "lessons_applied": [
+        "Keep the test: in the first sentence state the single claim and its named source, and show the source on screen within the first 15 seconds. Compare retention only on long videos with more than 30 views, and do not change the hook style until several more videos have been published under this rule.",
+        "Keep titles factual, and make the title, topic field, hook and Short describe the same story. Check the published OnLogic video: if the script has no named source for the tester and the 52 tokens/second claim, retitle it to the 275-TOPS pre-order story. Also correct the Quantization row's topic field, which still describes embedded-engineer skills. Do not copy the AMD title style just because it got views.",
+        "Keep one named-question Short per story, with the company and who made the claim in the title and terms people would search for. Have the Short end by saying the three-level explainer is on the channel. Judge it by long-video views and subscribers, not Short views. In each report, name Shorts with many views whose long video gained no subscribers as reach without value.",
+        "Keep the three-level format. Name the source of each figure on screen and in speech, and say plainly when a number is a company's own claim. For TinyML and Quantization, credit Google's Assistant team and link the paper or post. Before any RoboTrack re-upload, credit the paper or project and the Hugging Face post, and fill in the empty category and hook fields. End each long video with one specific question viewers can answer from their own setup (e.g. 'how much RAM does your laptop have, and which model do you run?').",
+        "When a story revisits an earlier one, point to the earlier video and state which vehicles each figure covers and its source. Waymo figures on the channel are 3,871 (May recall), 4,488 (two recalls in one day, per NHTSA), 'about 4,000' (Zoox title) and '15 U.S. cities' (AMD chip video). Say whether they describe the same fleet, and source the 15-cities claim. Do the same for the Google 14-KB model in the TinyML and Quantization hooks.",
+        "Keep publishing firmware and run_local episodes alongside news and do not judge any format yet. Wait until each has at least 3 long videos with retention data, then compare on subscribers, retention and comments."
+      ],
+      "experiment": "End the next long video with one specific question tied to the viewer's own setup (for a run_local episode: 'how much RAM does your laptop have, and which model do you run?'). Tomorrow, check the comments list for any viewer comment with text, as opposed to the channel's own automatic comment."
     }
   ],
   "used_urls": [
@@ -812,6 +855,7 @@
     "TinyML explained: running AI on a microcontroller that costs a few dollars",
     "From firmware to edge AI: the skills an embedded engineer adds, according to vendors and job postings",
     "Run a local LLM with Ollama on an ordinary laptop: which models fit in 8 GB and 16 GB of RAM",
-    "Raspberry Pi 5 as a local AI box: which language models run on it and how fast"
+    "Raspberry Pi 5 as a local AI box: which language models run on it and how fast",
+    "llama.cpp and GGUF quantization: Q4 vs Q5 vs Q8, what you lose and what you save"
   ]
 }
