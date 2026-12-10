@@ -496,3 +496,12 @@ From a second video on what marks a channel as mass-produced; the mark-by-mark r
 | Thumbnail | Words always at the top; on Edge Cognition always top-left | Top or bottom, and left, right or centred without a face |
 | Before publishing | The value check never stopped a video | `video.publish_floor` (3.0 out of 5): a scheduled run below it publishes nothing that day. Dry runs, forced topics and runs with `force` ticked still go through. Set it to 0 to switch it off |
 
+
+## Edge Cognition: shorter cold open (10 Dec 2026)
+
+Edge Cognition's cold open is now at most 40 words (was 55) and no longer speaks the "Three levels: ..." roadmap;
+the on-screen level chips already show it. This is the rule DS Cognition Hub has used since its 55-word openings
+ran 26-31 seconds and 30-40% of viewers had left by second 10. The opening rewrite (`research.fix_opening`) now
+asks for 40 words in English too (Hinglish keeps 55, because it needs more words for the same sentence).
+The setting is the SEGMENT PLAN in `channels/edge.yaml`. Edge videos still have 5 to 15 views each, so judge this
+only on long videos with more than 30 views, as the daily report already does.

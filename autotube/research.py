@@ -819,7 +819,7 @@ def fix_opening(cfg, script: dict, lang: str = "en", reference: str = "") -> dic
                 "plain statement in 12 words or fewer. It must not be a question, and must not start with "
                 "'imagine', 'what if', 'think', a greeting, or their Hindi forms (सोचिए, कल्पना, अगर, मान लीजिए, "
                 "दोस्तों, नमस्कार). A question that raises the stakes may come as the second or third sentence. "
-                "Keep it to 55 words at most.\n\n" + src + '\n\nReturn {"narration": "..."}')
+                f"Keep it to {55 if lang == 'hi' else 40} words at most.\n\n" + src + '\n\nReturn {"narration": "..."}')
         try:
             new = ask_json(cfg["models"]["writer"], "You edit the opening of a fact-checked news explainer.", user,
                            2000, need=("narration",))["narration"].strip()
