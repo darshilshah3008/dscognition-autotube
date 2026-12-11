@@ -813,6 +813,45 @@
         "Do not judge the 'mauka' format or the reviewer's value_score yet. Run mauka until it has 3 long videos with retention data and 8 videos have a score. Then compare mauka with news on subs_gained, avg_view_pct and comments. Until then, keep the news format as it is."
       ],
       "experiment": "End the next long video with one specific, answerable question tied to the story's India stake. Examples: 'Should the third carrier come before submarines, and why?' or 'Which official notice would you check first?'. Pin the same question as the first comment. Tomorrow, count viewer comments with text. Keep all sourcing and the hook as they are."
+    },
+    {
+      "date": "2026-12-11_1333",
+      "topic": "Zen Technologies unveils VYOMRAK, an AI-powered autonomous quad-rotor 'drone-killer' that claims to take on drone swarms (Raksha Expo 2026)",
+      "kind": "news",
+      "youtube": {
+        "hi": "StDUicBwjw0",
+        "hi_short": "bFpQAEBWDow"
+      },
+      "category": "defence",
+      "title": "VYOMRAK बिना impact drones को कैसे मारता है? Zen चुप है",
+      "series": "missiles",
+      "series_done": true,
+      "format": "news",
+      "value_score": 3.6,
+      "value_scores": {
+        "takeaway": 4,
+        "opportunity": 4,
+        "density": 3,
+        "freshness": 4,
+        "engagement": 3
+      },
+      "thumbnail_text": "VYOMRAK HOW?",
+      "thumbnail_emotion": "curiosity",
+      "thumb_queries": [
+        "Zen Technologies Hyderabad",
+        "quadcopter drone",
+        "counter-drone system"
+      ],
+      "hook": "Bhargavastra neutralised threats at 2.5 kilometres in a published test. Zen's VYOMRAK claims to kill drones without direct impact, but cites no trial results. Is it a capability or only a claim?",
+      "lessons_applied": [
+        "Keep one lead Short per story. Open with the one sourced India-vs-China or India-vs-world number and name the source in the first sentence. Add a follow-up only if the lead passes about 100 views in 24 hours, with a different first sentence. If a lead gets few Shorts-feed views, call it distribution, not a script problem. Never trim sourcing to hit 30 s.",
+        "Judge each story by its long video's subscribers and retention first, and by Short or Browse views last. A long video with 100+ views and 0 subs is reach without value, so do not repeat that angle just because it was shown widely. Pick timely stories with a clear India stake, and do not repeat an angle within two weeks without a new development.",
+        "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source, or say 'reportedly' or 'claimed' for anything unconfirmed. For ISRO recruitment, startup and company claims, say who reports each figure and send viewers to the official notice. Do not loosen sourcing to chase the feed.",
+        "Open each long video with the item the title names and its source within 15-20 s, before any background. Use the same named item in the title and the hook. Use 'stay to the end' only if the video delivers it. Compare each new video with carrier (20.8%), NavIC (20.75%), vacancies (15.0%) and Fatah (3.9%).",
+        "Tighten long videos to about 200-230 s. Put the source, the headline number and the India stake in the first 30-40 s. Cut background, not sourcing or attribution. End by asking viewers one specific question about the India stake, so comments can be measured.",
+        "Do not judge the 'mauka' or 'builders' formats or the reviewer's value_score yet. Run each until it has 3 long videos with retention data and 8 videos have a score. Then compare the formats with news on subs_gained, avg_view_pct and comments. Until then keep the news format as it is."
+      ],
+      "experiment": "In the next long video, state the sourced headline item and the India stake in the first 20 s. Then end with one specific, answerable question about the India stake (for example 'Should India build X before Y? Tell us why'). Tomorrow's numbers can then show whether the ending question produces any viewer comment text, and whether early retention beats the 15-21% band."
     }
   ],
   "used_urls": [
@@ -835,7 +874,8 @@
     "https://theprint.in/defence/navy-chief-flags-indias-8x-warship-production-gap-with-china-backs-civil-military-shipbuilding-push/3114349/",
     "https://www.thehindu.com/sci-tech/science/china-tested-new-space-weapon-in-orbit-in-october-report/article71766747.ece",
     "https://theprint.in/defence/we-havent-dropped-it-navy-chief-admiral-swaminathan-renews-push-for-indias-3rd-aircraft-carrier/3115900/",
-    "https://www.thehindu.com/sci-tech/science/indias-nvs-03-satellite-operationalised-position-navigation-and-timing-services-resorted-gps-navic/article71775827.ece"
+    "https://www.thehindu.com/sci-tech/science/indias-nvs-03-satellite-operationalised-position-navigation-and-timing-services-resorted-gps-navic/article71775827.ece",
+    "https://theprint.in/defence/hyderabad-firm-unveils-autonomous-drone-killer-that-can-take-on-swarms-claims-a-1st-for-india/3122458/"
   ],
   "used_evergreen": [
     "Gaganyaan: how India's human spaceflight programme works and where it stands",
