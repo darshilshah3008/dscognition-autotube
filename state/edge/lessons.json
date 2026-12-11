@@ -1,49 +1,49 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "lessons": [
     {
       "applies_to": "hook",
-      "lesson": "Keep the test: in the first sentence state the single claim and its named source, and show the source on screen within the first 15 seconds. Compare retention only on long videos with more than 30 views, and do not change the hook style until several more videos have been published under this rule.",
-      "evidence": "Only 5 long videos have more than 30 views (retention 21.5% to 36.5%). The newest videos have 5 to 15 views and retention from 0.8% to 29%, which is too little to judge the rule.",
+      "lesson": "Keep the rule: state the single claim and its named source in the first sentence and show the source on screen within 15 seconds. Compare retention only on long videos with more than 30 views, and do not change hook style yet. Check where viewers leave in the near-zero-retention videos (TinyML, Ollama on a laptop, Waymo police) before drawing a conclusion.",
+      "evidence": "Retention ranges from 1.0% to 36.5%. Videos with more than 30 views: Waymo 71, Pony 58, AMD 216, Ollama privacy 35 (31.8%, 35.1%, 21.5%, 36.5%). The near-zero ones have only 6 to 14 views.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "title",
-      "lesson": "Keep titles factual, and make the title, topic field, hook and Short describe the same story. Check the published OnLogic video: if the script has no named source for the tester and the 52 tokens/second claim, retitle it to the 275-TOPS pre-order story. Also correct the Quantization row's topic field, which still describes embedded-engineer skills. Do not copy the AMD title style just because it got views.",
-      "evidence": "The OnLogic title (tester, 52 tokens/s) differs from its topic and hook (Helix HN800, 275 TOPS, pre-order). The Quantization topic mismatch is unchanged. The Zoox long title compares fleet sizes while its hook is about the no-steering-wheel car. AMD's 216 views came from one Browse/home push (192) with 0 subscribers.",
+      "lesson": "Before the next publish, fix the OnLogic title: if no named source supports the tester and the 52 tokens/second claim, retitle it to the Helix HN800 275-TOPS pre-order story. Also correct the Quantization row's topic field. Keep titles factual, and keep title, topic, hook and Short describing the same story. Do not copy the AMD title style because it got views.",
+      "evidence": "The OnLogic title still disagrees with its topic and hook. The Quantization topic still describes embedded-engineer skills, not 8-bit versus 32-bit. The AMD long's 216 views were one Browse/home push and 0 subscribers.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "short",
-      "lesson": "Keep one named-question Short per story, with the company and who made the claim in the title and terms people would search for. Have the Short end by saying the three-level explainer is on the channel. Judge it by long-video views and subscribers, not Short views. In each report, name Shorts with many views whose long video gained no subscribers as reach without value.",
-      "evidence": "Search gave Orin Nano 2 Short 49 of 67 views, Motional 42 of 44, TinyML 40 of 49, AMD 40 of 44. Their long videos got 13, 15, 6 and 216 views and 0 subscribers. Shorts-feed views are only 0 to 10 a day.",
+      "lesson": "Keep one named-question Short per story, with company and claim in the title using terms people search for. End it by saying the three-level explainer is on the channel. Judge Shorts by long-video views and subscribers, and in each report call out Shorts with many views whose long video gained nothing as reach without value.",
+      "evidence": "Search supplied 52 of 70 views for Orin Nano 2, 45 of 56 for TinyML and 43 of 49 for Motional. Their long videos got 13, 6 and 17 views and no subscribers.",
+      "confidence": "medium",
+      "status": "kept"
+    },
+    {
+      "applies_to": "script",
+      "lesson": "Keep the three-level format. Name each figure's source on screen and in speech, and say plainly when a number is a company's own claim. Credit Google's Assistant team and link the paper or post for TinyML and Quantization. Fill in RoboTrack's empty category and hook, and credit the paper and the Hugging Face post before any re-upload. End each long video with one specific question viewers can answer from their own setup (e.g. how much RAM their laptop has, which model they run).",
+      "evidence": "There are no viewer comments in the data. Each video's comment count is just the channel's own first comment. RoboTrack's category and hook are still empty.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "script",
-      "lesson": "Keep the three-level format. Name the source of each figure on screen and in speech, and say plainly when a number is a company's own claim. For TinyML and Quantization, credit Google's Assistant team and link the paper or post. Before any RoboTrack re-upload, credit the paper or project and the Hugging Face post, and fill in the empty category and hook fields. End each long video with one specific question viewers can answer from their own setup (e.g. 'how much RAM does your laptop have, and which model do you run?').",
-      "evidence": "There are no viewer comments in the data, so there is no feedback on the format. The RoboTrack category and hook are still empty. Comments rank third in the success order.",
-      "confidence": "low",
-      "status": "kept"
-    },
-    {
-      "applies_to": "script",
-      "lesson": "When a story revisits an earlier one, point to the earlier video and state which vehicles each figure covers and its source. Waymo figures on the channel are 3,871 (May recall), 4,488 (two recalls in one day, per NHTSA), 'about 4,000' (Zoox title) and '15 U.S. cities' (AMD chip video). Say whether they describe the same fleet, and source the 15-cities claim. Do the same for the Google 14-KB model in the TinyML and Quantization hooks.",
-      "evidence": "Several figures and one claim repeat across videos with no stated link, and the data does not show whether the scripts explain it.",
+      "lesson": "When a story revisits an earlier one, point to the earlier video and state which vehicles each figure covers and its source. Waymo figures on the channel: 3,871 (May recall), 4,488 (two recalls in one day, per NHTSA), 'about 4,000' (Zoox title) and '15 U.S. cities' (AMD chip video). Say whether they describe the same fleet and source the 15-cities claim.",
+      "evidence": "Four different Waymo figures appear across videos, and the data does not show that any script links them.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "format",
-      "lesson": "Keep publishing firmware and run_local episodes alongside news and do not judge any format yet. Wait until each has at least 3 long videos with retention data, then compare on subscribers, retention and comments.",
-      "evidence": "Firmware has 2 long videos (6 and 5 views) and run_local has 2 (6 and 15). Only 5 long videos have a value_score, below the 8 needed. Subscribers gained are 0 on all of them.",
+      "lesson": "Keep publishing firmware and run_local episodes alongside news and do not judge any format yet. Compare formats on subscribers, retention and comments once each has 3 long videos with retention data (run_local reaches this when the llama.cpp video gets its data, firmware needs one more).",
+      "evidence": "Run_local: 3 long videos with views 6, 30 and 5, retention 1.1% and 22.6% (third pending). Firmware: 2 long videos with 6 and 5 views. All subs_gained are 0.",
       "confidence": "low",
       "status": "kept"
     }
   ],
-  "experiment": "End the next long video with one specific question tied to the viewer's own setup (for a run_local episode: 'how much RAM does your laptop have, and which model do you run?'). Tomorrow, check the comments list for any viewer comment with text, as opposed to the channel's own automatic comment.",
-  "summary": "The channel has 1,297 views and 1 subscriber, and no video has gained a subscriber. That is past the 300-view and 8-video thresholds, but individual videos are still tiny: the 22 long videos total about 657 views and most have 5 to 35. Almost all differences between videos are therefore noise, so every lesson stays at low confidence. No Shorts-feed alert is active. The visible pattern is that Search-driven Shorts (Orin Nano 2 67 views, TinyML 49, Motional 44, AMD 44) bring views, but their long videos got only 13, 6, 15 and 216 views and 0 subscribers. That is reach without value. Keep the format steady, fix the title and topic mismatches, and collect more data."
+  "experiment": "In the next long video, show the named source on screen within the first 15 seconds and end with one specific, answerable question tied to the viewer's own setup. Tomorrow, check whether any viewer comment appears (beyond the channel's own) and whether retention at the 30-second mark beats the 1% to 5% of recent weak videos.",
+  "summary": "The channel is past the minimum sample (about 1,350 views, 27 long videos with their Shorts), but individual videos still sit at 5 to 35 views. Only a few outliers stand out: the AMD long video (216, mostly one Browse/home push) and the two early Waymo and Pony AI videos (71 and 58). The whole channel has 1 subscriber and no video has gained one, so none of the 1,350 views has turned into a follower. The newest uploads (Mac mini llama.cpp, 10 Dec) are under a day old and have no retention data. Differences between videos of 5 to 30 views are mostly noise, so I am keeping every lesson at low confidence, except the reach-without-value finding, which is medium. Nothing here justifies changing the format."
 }
