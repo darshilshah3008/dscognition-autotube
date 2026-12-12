@@ -831,6 +831,49 @@
         "Keep publishing firmware and run_local episodes alongside news and do not judge any format yet. Wait until each has at least 3 long videos with retention data, then compare on subscribers, retention and comments."
       ],
       "experiment": "End the next long video with one specific question tied to the viewer's own setup (for a run_local episode: 'how much RAM does your laptop have, and which model do you run?'). Tomorrow, check the comments list for any viewer comment with text, as opposed to the channel's own automatic comment."
+    },
+    {
+      "date": "2026-12-12_1116",
+      "topic": "Quantization explained: how a neural network goes from 32-bit floats to 8-bit integers",
+      "kind": "series",
+      "youtube": {
+        "en": "S3Pr_x62GWM",
+        "en_short": "L40PlCkhzh4"
+      },
+      "instagram": {
+        "en": "18086633885742675"
+      },
+      "category": "chips",
+      "title": "How Quantization Works: Shrink a Model Up to 75%",
+      "series": "firmware",
+      "series_done": true,
+      "format": "firmware",
+      "episode": 3,
+      "value_score": 3.0,
+      "value_scores": {
+        "takeaway": 4,
+        "opportunity": 4,
+        "density": 3,
+        "freshness": 2,
+        "engagement": 2
+      },
+      "thumbnail_text": "QUANTIZATION 75%?",
+      "thumbnail_emotion": "curiosity",
+      "thumb_queries": [
+        "STM32 Nucleo board",
+        "Arm Cortex-M microcontroller",
+        "microcontroller circuit board"
+      ],
+      "hook": "Google says quantization can shrink a model by up to 75 percent. It stores each number as an 8-bit integer instead of a 32-bit float. Why was it once impractical, until one change? Level three answers.",
+      "lessons_applied": [
+        "Keep the rule: state the single claim and its named source in the first sentence and show the source on screen within 15 seconds. Do not change hook style yet. Compare retention only on long videos with over 30 views (Waymo 71, Pony 59, AMD 216, Ollama privacy 35, Pi 38, Uber 32). Where analytics allow, check the retention curve of TinyML, Ollama laptop and Waymo police (1.0%, 1.1%, 5.0%) to see where viewers leave before concluding anything.",
+        "Retitle the already published OnLogic video now in YouTube Studio: if no named source supports the 'tester' and 52 tokens/second claim, use the Helix HN800 275-TOPS pre-order story. Also correct the Quantization row's topic field. Keep title, topic, hook and Short describing the same story, and keep titles factual. Do not copy the AMD title style because it got views.",
+        "Keep one named-question Short per story, with company and claim in the title using terms people search for, and end it by saying the three-level explainer is on the channel. Judge Shorts by long-video views and subscribers, and call out Shorts with many views whose long video gained nothing as reach without value.",
+        "Keep the three-level format. Name each figure's source on screen and in speech, and say plainly when a number is a company's own claim. Credit Google's Assistant team and link the paper or post for TinyML and Quantization. Fill in RoboTrack's empty category and hook, and credit the paper and the Hugging Face post. End each long video with one specific question viewers can answer from their own setup (RAM, model, board).",
+        "When a story revisits an earlier one, point to the earlier video and state which vehicles each figure covers and its source. Waymo figures on the channel: 3,871 (May recall), 4,488 (two recalls in one day, per NHTSA), 'about 4,000' (Zoox title) and '15 U.S. cities' (AMD chip video). Say whether they describe the same fleet and source the 15-cities claim.",
+        "Keep publishing firmware and run_local episodes alongside news and do not judge any format yet. Compare news and run_local on subscribers, retention and comments once llama.cpp has retention data, and add firmware when it has a third long video. Say which is ahead only if the gap is large and consistent."
+      ],
+      "experiment": "End the next long video by asking one specific question viewers can answer from their own setup (e.g. 'How much RAM does your laptop have?'), and pin that question as the channel's first comment. Tomorrow's data then shows whether any viewer comment (not the channel's own) appears."
     }
   ],
   "used_urls": [
@@ -856,6 +899,7 @@
     "From firmware to edge AI: the skills an embedded engineer adds, according to vendors and job postings",
     "Run a local LLM with Ollama on an ordinary laptop: which models fit in 8 GB and 16 GB of RAM",
     "Raspberry Pi 5 as a local AI box: which language models run on it and how fast",
-    "llama.cpp and GGUF quantization: Q4 vs Q5 vs Q8, what you lose and what you save"
+    "llama.cpp and GGUF quantization: Q4 vs Q5 vs Q8, what you lose and what you save",
+    "Quantization explained: how a neural network goes from 32-bit floats to 8-bit integers"
   ]
 }
