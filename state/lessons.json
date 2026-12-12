@@ -1,19 +1,19 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "lessons": [
     {
       "applies_to": "short",
       "lesson": "Keep one lead Short per story. Open with the one sourced India-vs-China or India-vs-world number and name the source in the first sentence. Add a follow-up only if the lead passes about 100 views in 24 hours, with a different first sentence. If a lead gets few Shorts-feed views, call it distribution, not a script problem. Never trim sourcing to hit 30 s.",
-      "evidence": "Shorts-feed views fell from 444 (4 Dec) to 2 (8 Dec) while the sourced lead Shorts kept their sourcing and still reached 563-615 views when the feed was open. Rafale follow-ups got 611 and 614 views on 19 Nov, so follow-ups are not bad in themselves; the feed level decides.",
+      "evidence": "Feed views fell from 444 (4 Dec) to 2 (8 Dec) while the sourced carrier Short still reached 615 views (605 from the feed) when the feed was open. Agnikul Short: 72 views on a low-feed day (50 from the feed). Rafale follow-ups got 611 and 614 views on 19 Nov.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "topic",
-      "lesson": "Judge each story by its long video's subscribers and retention first, and by Short or Browse views last. A long video with 100+ views and 0 subs is reach without value, so do not repeat that angle just because it was shown widely. Pick timely stories with a clear India stake, and do not repeat an angle within two weeks without a new development.",
-      "evidence": "NavIC 404 views, Navy 178, Corvette 129, Bagheera 100: all 0 subs. LR-1, JWALA and SBS-3 each gained 1 sub with under 70 views. 3 of about 26 long videos gained a sub; the numbers are too small to find which topics convert.",
+      "lesson": "Judge each story by subscribers and retention first, and by Short or Browse views last. Check the long video's subscribers and retention first, but also note which Short brought subscribers. A long video with 100+ views and 0 subs is reach without value, so do not repeat that angle just because it was shown widely. Pick timely stories with a clear India stake, and do not repeat an angle within two weeks without a new development.",
+      "evidence": "NavIC 404, Navy 178, Corvette 129 and Bagheera 100 views all gained 0 subs on the long video. LR-1, JWALA and SBS-3 each gained 1 sub with under 70 views. Shorts credited 8 subs against 3 for long videos, but the counts are too small to say which topics convert.",
       "confidence": "low",
-      "status": "kept"
+      "status": "changed"
     },
     {
       "applies_to": "script",
@@ -24,26 +24,26 @@
     },
     {
       "applies_to": "hook",
-      "lesson": "Open each long video with the item the title names and its source within 15-20 s, before any background. Use the same named item in the title and the hook. Use 'stay to the end' only if the video delivers it. Compare each new video with carrier (20.8%), NavIC (20.75%), vacancies (15.0%) and Fatah (3.9%).",
-      "evidence": "Fatah (3.9%) and the space-weapon video (11.6%) are the weakest of the recent long videos. Agnikul has no retention yet. Hook effects come from single cases and remain a hypothesis.",
+      "lesson": "Open each long video with the item the title names and its source within 15-20 s, before any background. Use the same named item in the title and the hook. Use 'stay to the end' only if the video delivers it. Compare each new video with SBS-3 (36.8%), carrier (20.8%), NavIC (20.75%), vacancies (13.2%) and Fatah (3.9%).",
+      "evidence": "Fatah (3.9%), the space-weapon video (11.6%) and Gaganyaan-vs-Shenzhou (12.2%) are the weakest recent long videos. Agnikul got 19.0%. VYOMRAK has no retention yet. Hook effects come from single cases and remain a hypothesis.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "script",
       "lesson": "Tighten long videos to about 200-230 s. Put the source, the headline number and the India stake in the first 30-40 s. Cut background, not sourcing or attribution. End by asking viewers one specific question about the India stake, so comments can be measured.",
-      "evidence": "Average watch is 25-80 s whatever the length (carrier 43 s of 210, NavIC 58 s of 280). Videos over 400 s all sit under 17.1% retention. There is no viewer comment text on any video. The length signal is weak.",
+      "evidence": "Videos over 400 s all sit under 17.1% retention. Videos of 200-230 s range from 3.9% to 36.8%, so length alone does not decide retention. No viewer comment text exists on any video, so the closing question is untested.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "format",
-      "lesson": "Do not judge the 'mauka' or 'builders' formats or the reviewer's value_score yet. Run each until it has 3 long videos with retention data and 8 videos have a score. Then compare the formats with news on subs_gained, avg_view_pct and comments. Until then keep the news format as it is.",
-      "evidence": "1 mauka long video (vacancies: 10 views, 15.0%, 0 subs) and 1 builders long video (Agnikul: 9 views, no analytics yet). Only 3 stories have a value_score (NavIC 3.4, vacancies 3.2, Agnikul 3.6), well short of 8 videos.",
+      "lesson": "Do not judge the 'mauka' or 'builders' formats or the reviewer's value_score yet. Run each until it has 3 long videos with retention data and 8 stories have a score. Then compare the formats with news on subs_gained, avg_view_pct and comments. Until then keep the news format as it is.",
+      "evidence": "1 mauka long video (vacancies: 10 views, 13.2%, 0 subs) and 1 builders long video (Agnikul: 11 views, 19.0%, 0 subs). Only 4 stories have a value_score (NavIC 3.4, vacancies 3.2, Agnikul 3.6, VYOMRAK 3.6), short of 8.",
       "confidence": "low",
       "status": "kept"
     }
   ],
-  "experiment": "In the next long video, state the sourced headline item and the India stake in the first 20 s. Then end with one specific, answerable question about the India stake (for example 'Should India build X before Y? Tell us why'). Tomorrow's numbers can then show whether the ending question produces any viewer comment text, and whether early retention beats the 15-21% band.",
-  "summary": "No new video has gone up since the Agnikul pair on 9 Dec, so today's change is mostly that older videos have kept collecting views. The channel is past 300 views and 8 videos, but each individual video is still small, so only large gaps mean anything. The clearest pattern is that Shorts reach is far larger than long-video reach, and the long videos that got wide reach (NavIC 404, Navy 178) still gained 0 subscribers. Only 3 of about 26 long videos have gained a subscriber, each with under 70 views, so no topic can yet be said to convert. Shorts-feed views fell to near zero by 7-8 Dec, but views from other sources rose to 186 and 135 a day, which fits the NavIC and Navy long videos being shown on Browse/home. Facebook and Instagram sent almost nothing."
+  "experiment": "In the next long video, name the story's item and its source in the first 15 s, and end with one specific question about the India stake. Pin that question as the channel's first comment. Then check tomorrow whether any viewer comment text appears, and compare retention with the 20% benchmark.",
+  "summary": "No Shorts-feed alert today, and the channel is well past 300 views (9,538 channel views, about 60 uploads), so comparisons are possible. Individual videos still have tiny numbers, so every lesson stays at low confidence. Shorts-feed views fell from 237-598 a day (2-5 Dec) to 51, 10, 2 and 50 (6-9 Dec). Long videos did not follow that drop. The channel has 36 subscribers, and the data shows almost no viewer response beyond views. Facebook and Instagram sent close to nothing."
 }
