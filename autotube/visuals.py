@@ -20,7 +20,7 @@ def _clean(html: str) -> str:
     return re.sub(r"^(Unknown author)+", "Unknown author", t)[:80]
 
 
-def commons(query: str, n: int = 12) -> list[dict]:
+def commons(query: str, n: int = 12, landscape: bool = True) -> list[dict]:
     p = {"action": "query", "format": "json", "generator": "search", "gsrsearch": f"{query} filetype:bitmap",
          "gsrnamespace": 6, "gsrlimit": n, "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1920}   # a standard Wikimedia thumbnail size; other sizes get rate-limited (429)
     pages = None
@@ -41,8 +41,8 @@ def commons(query: str, n: int = 12) -> list[dict]:
         lic = md.get("LicenseShortName", {}).get("value", "")
         if not ALLOWED.match(lic) or re.search(r"\b(nc|nd)\b", lic, re.I):
             continue
-        if ii.get("width", 0) < 1000 or ii.get("width", 0) < ii.get("height", 1) * 1.1:  # want landscape, large
-            continue
+        if ii.get("width", 0) < 1000 or (landscape and ii.get("width", 0) < ii.get("height", 1) * 1.1):
+            continue   # want large and landscape; a portrait of a person (autotube/person.py) may be upright
         title = re.sub(r"^File:|\.[A-Za-z]{3,4}$", "", pg.get("title", ""))
         if JUNK.search(title):
             continue

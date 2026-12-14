@@ -23,7 +23,7 @@ from rapidfuzz import fuzz
 if "--channel" in sys.argv[:-1]:   # before autotube is imported: the channel decides the settings file and state folder
     os.environ["AUTOTUBE_CHANNEL"] = sys.argv[sys.argv.index("--channel") + 1]
 
-from autotube import analysis, dub, programme, render, research, sources, tts, visuals  # noqa: E402
+from autotube import analysis, dub, person, programme, render, research, sources, tts, visuals  # noqa: E402
 from autotube.common import OUT, STATE, domain, is_official, load_config, log, setup_logging  # noqa: E402
 
 CLIPS: list[list[dict]] = []   # real footage per segment, filled in main() (empty = stills only)
@@ -266,13 +266,18 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
     if cfg["video"].get("thumbnail_emotion", True):
         emotion = script.get("thumbnail_emotion") or render.guess_emotion(script["thumbnail_text"], script["title"])
     cut = render.pick_cutout(cuts, emotion, day) if emotion else (cuts[day % len(cuts)] if cuts else None)
+    who = script.get("thumb_person") or (script_en or {}).get("thumb_person")
+    inset = bool(who and Path(who["card"]).exists())
+    if inset:                                # one face per thumbnail: the named person's card takes the presenter's
+        cut = Path(who["card"])              # place, whole inside the frame, upright and never mirrored
     thumb = render.thumbnail(script["thumbnail_text"], first_img, cfg["channel"]["name"], wd / f"thumb_{lang}.jpg",
-                             presenter=cut, variant=(day + day // max(1, len(cuts))) % 6,
+                             presenter=cut, variant=(day + day // max(1, len(cuts))) % 6, inset=inset,
                              tricolour=cfg["video"].get("thumbnail_tricolour", True),
                              presenter_scale=cfg["video"].get("thumbnail_presenter_scale", 1.0), emotion=emotion,
                              # where the words sit follows the words themselves, so it differs from video to video
                              style=zlib.crc32(str(script["thumbnail_text"]).encode("utf-8")) % 6)
-    log.info("[%s] thumbnail emotion: %s, presenter photo: %s", lang, emotion, cut.name if cut else None)
+    log.info("[%s] thumbnail emotion: %s, presenter photo: %s%s", lang, emotion, cut.name if cut else None,
+             f" (named person: {who['name']})" if inset else "")
     meta = {"title": script["title"], "tags": script.get("tags", []), "category": script.get("category"),
             "comment": script.get("comment_question"),
             "description": build_description(lang, script, chapters, evidence, images,
@@ -786,6 +791,14 @@ def main():
                                           choose=lambda l: research.choose_clips(cfg, l),
                                           max_total=int(cfg["video"].get("max_clips", 5)))
             log.info("footage: %d of %d segments have real video", sum(1 for c in CLIPS if c), len(CLIPS))
+        try:   # a named person on the thumbnail, only when the video is about what they said (autotube/person.py)
+            who = person.find(cfg, script, evidence, workdir, fmt_key)
+        except Exception as e:
+            log.warning("thumbnail person skipped: %s", e)
+            who = None
+        if who:    # the same photo is shown in the segment that names them, and credited with the other images
+            images[who["segment"]] = images[who["segment"]][:1] + [who["photo"]] + images[who["segment"]][1:]
+            script["thumb_person"] = {"name": who["name"], "card": who["card"]}
     if not args.dry_run:
         try:  # earlier runs' scheduled Facebook Reels that are now live get their full-video link comment
             from autotube import facebook

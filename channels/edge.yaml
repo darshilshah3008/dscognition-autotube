@@ -289,6 +289,13 @@ video:
   thumbnail_presenter_scale: 0.72  # same size as DS Cognition Hub, so the board or chip and the number stay the subject
   short_host: false                # Shorts stay as they were (no presenter photo at the start), so the thumbnail
                                    # is the only thing that changes in this test
+  thumbnail_person: [news]         # 14 Dec 2026 (owner's request; autotube/person.py). On a news explainer that is
+                                   # about what a named person said or announced (NVIDIA's chief executive launching
+                                   # a Jetson board), a licensed Wikimedia Commons photo of that person, with their
+                                   # name, takes the founder's place on the thumbnail and is shown inside the video.
+                                   # Only when the fact-checked script and the evidence both name them and the photo
+                                   # has one clear face; otherwise the thumbnail is made as usual. Never on the
+                                   # guides and lessons (run_local, firmware). [] or removing the line switches it off
   thumbnail_emotion: true          # colour grade, key-word colour and graphic follow the title's feeling
   thumbnail_tricolour: false       # the Indian tricolour strip belongs to DS Cognition Hub's thumbnails
   # Uploads have their own YouTube allowance since June 2026 (100 a day per Google project, 1 unit each), so both

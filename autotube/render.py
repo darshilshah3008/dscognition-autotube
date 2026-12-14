@@ -602,8 +602,10 @@ def _behind_face(bg: Image.Image, emotion: str, face_box: tuple[int, int, int, i
 
 def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: Path | None = None,
               variant: int = 0, tricolour: bool = True, presenter_scale: float = 1.0,
-              emotion: str | None = None, style: int = 0) -> Path:
-    """Mass-channel thumbnail: the topic photo at full strength, 1-3 huge words in capitals (white and
+              emotion: str | None = None, style: int = 0, inset: bool = False) -> Path:
+    """`inset` (14 Dec 2026): `presenter` is a framed photo card of a named person (autotube/person.py), not a
+    cut-out. It stands whole inside the frame, bottom right, upright and never mirrored.
+    Mass-channel thumbnail: the topic photo at full strength, 1-3 huge words in capitals (white and
     yellow, heavy black outline) and the presenter's face. `variant` changes the composition from video to
     video: face on the right, on the left (mirrored) or in the centre, chest-up or close-up, slightly tilted.
     `presenter_scale` below 1 makes the face smaller, so the hardware and the words get more of the frame.
@@ -615,6 +617,8 @@ def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: P
     pos = ("right", "left", "center")[variant % 3] if presenter else "none"
     close = (variant // 3) % 2 == 1
     tilt = (0, -4, 3, 0, 4, -3)[variant % 6]
+    if presenter and inset:
+        pos, close, tilt = "right", False, 0
     focus = {"right": 0.35, "left": 0.65, "center": 0.5, "none": 0.5}[pos]
     bg = background(img["path"] if img else None, 3, (tw, th)).convert("RGB")
     if img:
@@ -652,7 +656,11 @@ def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: P
             if tilt:
                 st = st.rotate(tilt, resample=Image.BICUBIC, expand=True)
             drop = int((60 + (150 if close else 0)) * scale)   # close-up: more of the chest falls below the frame
-            if pos == "right":
+            if inset:
+                st = _sticker(cut, 500, 8)
+                at = (tw - st.width + 6, th - st.height + 4)      # the sticker's own margin keeps it off the edges
+                text_w = int(tw * 0.64)
+            elif pos == "right":
                 at = (tw - int(st.width * 0.80), th - st.height + drop)
                 text_w = int(tw * (0.60 + grow))
             elif pos == "left":
