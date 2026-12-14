@@ -604,7 +604,7 @@ def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: P
               variant: int = 0, tricolour: bool = True, presenter_scale: float = 1.0,
               emotion: str | None = None, style: int = 0, inset: bool = False) -> Path:
     """`inset` (14 Dec 2026): `presenter` is a framed photo card of a named person (autotube/person.py), not a
-    cut-out. It stands whole inside the frame, bottom right, upright and never mirrored.
+    cut-out. It fills the right side at full height, fading into the topic photo, upright and never mirrored.
     Mass-channel thumbnail: the topic photo at full strength, 1-3 huge words in capitals (white and
     yellow, heavy black outline) and the presenter's face. `variant` changes the composition from video to
     video: face on the right, on the left (mirrored) or in the centre, chest-up or close-up, slightly tilted.
@@ -656,10 +656,10 @@ def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: P
             if tilt:
                 st = st.rotate(tilt, resample=Image.BICUBIC, expand=True)
             drop = int((60 + (150 if close else 0)) * scale)   # close-up: more of the chest falls below the frame
-            if inset:
-                st = _sticker(cut, 500, 8)
-                at = (tw - st.width + 6, th - st.height + 4)      # the sticker's own margin keeps it off the edges
-                text_w = int(tw * 0.64)
+            if inset:                                              # a full-height panel that fades into the photo
+                st = cut.resize((round(cut.width * th / cut.height), th), Image.LANCZOS)
+                at = (tw - st.width, 0)
+                text_w = int(tw * 0.58)
             elif pos == "right":
                 at = (tw - int(st.width * 0.80), th - st.height + drop)
                 text_w = int(tw * (0.60 + grow))
@@ -670,7 +670,7 @@ def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: P
                 at = ((tw - st.width) // 2, th - st.height + drop)
                 text_w, max_size, align = int(tw * 0.94), 130, "center"
             face_box = (max(0, at[0]), max(0, at[1]), min(tw, at[0] + st.width), th)
-            if emotion:
+            if emotion and not inset:
                 _behind_face(bg, emotion, face_box)
             bg.alpha_composite(st, at)
         except Exception as e:

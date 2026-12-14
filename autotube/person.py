@@ -78,28 +78,36 @@ def one_face(path: Path) -> tuple[int, int, int, int] | None:
 
 
 def card(photo: Path, face: tuple[int, int, int, int], name: str, out: Path) -> Path:
-    """A 600x800 framed card: the photo cropped around the face, with the person's name on a strip below it."""
+    """A 580x720 panel for the right side of the thumbnail: the photo cropped around the face at full frame
+    height, fading into the background on its left edge, with a small name tag. (The first version, a framed card
+    with a name strip, looked like an ID badge stuck on the corner; 14 Dec 2026.)"""
+    pw, ph = 580, 720
     im = Image.open(photo).convert("RGB")
     W, H = im.size
     fx, fy, fw, fh = face
-    bw = min(W, 2.5 * fw)
-    bh = bw * 4 / 3
-    if bh > H:
-        bh, bw = H, H * 3 / 4
-    left = min(max(0, fx + fw / 2 - bw / 2), W - bw)
-    top = min(max(0, fy + fh / 2 - bh * 0.36), H - bh)             # the face sits a little above the middle
-    crop = im.crop((round(left), round(top), round(left + bw), round(top + bh))).resize((600, 800), Image.LANCZOS)
-    d = ImageDraw.Draw(crop, "RGBA")
-    d.rectangle([0, 690, 600, 800], fill=(10, 16, 34, 235))
-    label, size = name.upper(), 64
-    while size > 28 and d.textlength(label, font=render.font(size, "Bold")) > 560:
-        size -= 2
-    f = render.font(size, "Bold")
-    d.text(((600 - d.textlength(label, font=f)) / 2, 745 - size * 0.72), label, font=f, fill="white")
-    mask = Image.new("L", (600, 800), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, 599, 799], 30, fill=255)
+    bh = min(H, 2.6 * fh)                                           # the face fills well over a third of the height
+    bw = bh * pw / ph
+    if bw > W:
+        bw, bh = W, W * ph / pw
+    left = min(max(0, fx + fw / 2 - bw * 0.56), W - bw)             # the face sits right of the panel's fading edge
+    top = min(max(0, fy + fh / 2 - bh * 0.42), H - bh)
+    crop = im.crop((round(left), round(top), round(left + bw), round(top + bh))).resize((pw, ph), Image.LANCZOS)
+    mask = Image.new("L", (pw, ph), 255)
+    md = ImageDraw.Draw(mask)
+    fade = 210
+    for x in range(fade):
+        md.line([(x, 0), (x, ph)], fill=int(255 * (x / fade) ** 1.6))
     crop = crop.convert("RGBA")
     crop.putalpha(mask)
+    d = ImageDraw.Draw(crop, "RGBA")
+    label, size = name.upper(), 34
+    while size > 20 and d.textlength(label, font=render.font(size, "Bold")) > 330:
+        size -= 2
+    f = render.font(size, "Bold")
+    lw = d.textlength(label, font=f)
+    x1, y1 = pw - 28, ph - 34
+    d.rounded_rectangle([x1 - lw - 32, y1 - size - 22, x1, y1], 10, fill=(10, 16, 34, 225))
+    d.text((x1 - lw - 16, y1 - size - 16), label, font=f, fill="white")
     crop.save(out, "PNG")
     return out
 
