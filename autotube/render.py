@@ -657,7 +657,8 @@ def thumbnail(text: str, img: dict | None, channel: str, out: Path, presenter: P
                 st = st.rotate(tilt, resample=Image.BICUBIC, expand=True)
             drop = int((60 + (150 if close else 0)) * scale)   # close-up: more of the chest falls below the frame
             if pos == "right":
-                at = (tw - int(st.width * 0.80), th - st.height + drop)
+                # a named person's cut-out stays whole inside the frame, so a long name on its tag is never cut off
+                at = (tw - int(st.width * (0.97 if inset else 0.80)), th - st.height + drop)
                 text_w = int(tw * (0.60 + grow))
             elif pos == "left":
                 at = (-int(st.width * 0.20), th - st.height + drop)
