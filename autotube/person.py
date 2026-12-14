@@ -26,7 +26,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 from . import render, visuals
-from .common import http, log
+from .common import http, log, prompt
 
 SYS = ("You decide whether a named real person belongs on the thumbnail of a fact-checked explainer video. "
        "Answer with a person ONLY when the video is about something that one person personally said, claimed, "
@@ -146,7 +146,9 @@ def find(cfg: dict, script: dict, evidence: list[dict], workdir: Path, fmt_key: 
         from . import research
         ask = lambda sys, user: research.ask_json(cfg["models"]["picker"], sys, user, 600)   # noqa: E731
     spoken = "\n".join(f"[{i}] {s.get('narration', '')}" for i, s in enumerate(script.get("segments") or []))
-    reply = ask(SYS, f"Title: {script.get('title')}\nThumbnail words: {script.get('thumbnail_text')}\n\n"
+    # a channel may add its own limit (video.thumbnail_person_rule), e.g. DS Cognition Hub: no serving politicians
+    sys = (prompt(cfg, "person_sys", SYS) + " " + str(cfg["video"].get("thumbnail_person_rule") or "")).strip()
+    reply = ask(sys, f"Title: {script.get('title')}\nThumbnail words: {script.get('thumbnail_text')}\n\n"
                      f"Script as spoken:\n{spoken}\n\n"
                      'Return {"person": "Full Name" or null, "reason": "one sentence"}.') or {}
     name = (reply.get("person") or "").strip() if isinstance(reply.get("person"), str) else ""
@@ -157,7 +159,8 @@ def find(cfg: dict, script: dict, evidence: list[dict], workdir: Path, fmt_key: 
     if seg is None or not in_evidence(name, evidence):
         log.info("thumbnail person: %s is not named in both the script and the evidence; no person", name)
         return None
-    for k, c in enumerate(visuals.commons(f'"{name}"', 12, landscape=False)):
+    found = visuals.commons(f'"{name}"', 12, landscape=False) or visuals.commons(name, 12, landscape=False)
+    for k, c in enumerate(found):
         if not named_in(name, f"{c.get('title', '')} {c.get('desc', '')}"):
             continue
         path = workdir / f"person_{k}.jpg"

@@ -205,6 +205,21 @@ video:
                                    # missile and the words fill the frame, as on the big Hindi defence channels
   thumbnail_emotion: true          # thumbnail follows the title's feeling (alarm, doubt, pride, rivalry, curiosity):
                                    # colour grade, key-word colour, a graphic, and a fitting presenter photo
+  # 14 Dec 2026 (owner's request; autotube/person.py), the same as on Edge Cognition. When a news or builders video
+  # is about what a named person said, announced or built (an ISRO chairman, a service chief, a company founder, or a
+  # figure such as A. P. J. Abdul Kalam in a video about his own work), a licensed Wikimedia Commons photo of that
+  # person, cut out of its background and with a name tag, takes the founder's place on the thumbnail and is shown
+  # inside the video. Only when the fact-checked script and the evidence both name them and the photo has one clear
+  # face; otherwise the thumbnail is made as usual. Never on mauka. [] or removing the line switches it off.
+  thumbnail_person: [news, builders]
+  # Politicians are left out on purpose: a political face draws clicks and comments about the party, not the
+  # subject, and those viewers leave a neutral, sourced explainer quickly. Delete the rule to allow them.
+  thumbnail_person_rule: >
+    On this channel never answer with a serving politician, minister, head of government, head of state or party
+    leader of any country: when the story is a government's decision, answer null and the thumbnail shows the
+    aircraft, ship, rocket or missile. Scientists, engineers, heads of ISRO, DRDO and other agencies, service
+    chiefs, astronauts, company founders and executives, and historical figures in a video about their own work
+    are all fine.
   presenter_intro: true            # the 4-second greeting (assets/presenter/01_welcome.mp4) plays after the hook.
                                    # Since 6 Dec 2026 it is the founder's HeyGen avatar and cloned voice (free plan,
                                    # HeyGen watermark left visible). Set false to switch it off.

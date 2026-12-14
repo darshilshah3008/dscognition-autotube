@@ -77,6 +77,8 @@ jobs:
       - name: Python packages
         run: |
           pip install -r requirements.txt
+          # a named person's photo on the thumbnail (autotube/person.py); the video is made without it if this fails
+          pip install -r requirements-person.txt || echo "::warning::requirements-person.txt did not install; thumbnails are made as usual"
           python -c "from PIL import features; assert features.check('raqm'), 'raqm missing: Hindi text would render incorrectly'"
 
       - name: Make video(s)

@@ -1,5 +1,5 @@
 # Only for a named person's photo on the thumbnail (autotube/person.py, video.thumbnail_person). Kept out of
 # requirements.txt so that a problem installing these can never stop a daily video: without them the thumbnail is
-# simply made as usual. Installed by the Edge Cognition workflow as a step that is allowed to fail.
+# simply made as usual. Installed by both daily-video workflows as a step that is allowed to fail.
 opencv-python-headless>=4.8,<5   # checks the photo has exactly one clear face
 rembg[cpu]>=2.0.50               # cuts the person out of the photo's background (fetches a 176 MB model when used)

@@ -66,3 +66,10 @@ def test_no_face_is_rejected(tmp_path, monkeypatch):
     monkeypatch.setattr(visuals, "commons", lambda q, n=12, landscape=True: [PHOTO])
     monkeypatch.setattr(person, "_download", lambda url, path: Image.new("RGB", (1200, 800), (30, 60, 90)).save(path) or True)
     assert person.find(CFG, SCRIPT, EVIDENCE, tmp_path, "news", ask=lambda s, u: {"person": "Jensen Huang"}) is None
+
+
+def test_channel_rule_reaches_the_model(tmp_path, monkeypatch):
+    seen = {}
+    cfg = {"video": {"thumbnail_person": ["news"], "thumbnail_person_rule": "never a serving politician"}, "models": {}}
+    person.find(cfg, SCRIPT, EVIDENCE, tmp_path, "news", ask=lambda s, u: seen.update(sys=s) or {"person": None})
+    assert "never a serving politician" in seen["sys"] and "ONLY when the video is about" in seen["sys"]
