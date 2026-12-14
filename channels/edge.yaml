@@ -282,7 +282,13 @@ video:
   presenter_intro: true            # 3-second greeting after the hook: the founder's HeyGen avatar and cloned voice
                                    # (free plan, HeyGen watermark left visible). Since 7 Dec 2026. false switches it off
   presenter_clips: ["edge_welcome.mp4"]   # the English greeting; 01_welcome.mp4 in the same folder is the Hindi one
-  presenter_thumbnail: false       # no face on thumbnails; set true to use the cut-outs in assets/presenter/
+  presenter_thumbnail: true        # 14 Dec 2026 (owner's request): the founder's cut-out (assets/presenter/) is on
+                                   # every thumbnail, as on DS Cognition Hub. A test: the channel had no returning
+                                   # viewers and no face to recognise it by. Compare thumbnail click-through on the
+                                   # videos from 15 Dec with the ones before; false takes the face off again
+  thumbnail_presenter_scale: 0.72  # same size as DS Cognition Hub, so the board or chip and the number stay the subject
+  short_host: false                # Shorts stay as they were (no presenter photo at the start), so the thumbnail
+                                   # is the only thing that changes in this test
   thumbnail_emotion: true          # colour grade, key-word colour and graphic follow the title's feeling
   thumbnail_tricolour: false       # the Indian tricolour strip belongs to DS Cognition Hub's thumbnails
   # Uploads have their own YouTube allowance since June 2026 (100 a day per Google project, 1 unit each), so both
