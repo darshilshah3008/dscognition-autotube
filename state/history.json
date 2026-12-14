@@ -895,6 +895,48 @@
         "Do not judge the 'mauka' or 'builders' formats or the reviewer's value_score yet. Run each until it has 3 long videos with retention data and 8 stories have a score. Then compare with news on subs_gained, avg_view_pct and comments. Until then keep the news format as it is. Do not add Facebook or Instagram posting effort."
       ],
       "experiment": "In the next long video, end with one concrete India-stake question that can be answered in one line (for example 'Should the third carrier come before submarines? Reply A or B'), and say it aloud in the last 15 s. Check tomorrow whether any viewer comment appears beyond the channel's own."
+    },
+    {
+      "date": "2026-12-14_1116",
+      "topic": "How India's NavIC compares with GPS, Galileo and BeiDou",
+      "kind": "evergreen",
+      "youtube": {
+        "hi": "Sdk3J7ZGuO8",
+        "hi_short": "Aq3ZACQOlFE"
+      },
+      "instagram": {
+        "hi": "18098119058186096"
+      },
+      "category": "space",
+      "title": "NavIC के 5 satellites की सारी clocks खराब! India ने क्या किया?",
+      "series": "isro",
+      "series_done": true,
+      "format": "news",
+      "value_score": 3.0,
+      "value_scores": {
+        "takeaway": 4,
+        "opportunity": 3,
+        "density": 3,
+        "freshness": 2,
+        "engagement": 3
+      },
+      "thumbnail_text": "NAVIC SETBACK",
+      "thumbnail_emotion": "alarm",
+      "thumb_queries": [
+        "NavIC satellite",
+        "GSLV launch",
+        "BeiDou satellite"
+      ],
+      "hook": "China's navigation office says BeiDou has 50 satellites. NavIC has four. Is it a match for GPS? Not yet: it is regional, and only just back at its minimum. What broke it? A tiny clock. And India now builds its own.",
+      "lessons_applied": [
+        "Keep one lead Short per story. Open with the one sourced India-vs-China or India-vs-world number and name the source in the first sentence. Add a follow-up only if the lead passes about 100 views in 24 hours, with a different first sentence. If a Short gets few Shorts-feed views, call it distribution, not a script problem. Never trim sourcing to hit 30 s.",
+        "Judge each story by subscribers and long-video retention first, and by Short or Browse views last. A long video with 100+ views and 0 subs is reach without value, so do not repeat that angle just because it was shown widely. Pick timely stories with a clear India stake, and do not repeat an angle within two weeks without a new development.",
+        "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source, or say 'reportedly' or 'claimed' for anything unconfirmed, especially company and startup claims. Do not loosen sourcing to chase the feed.",
+        "Open each long video with the item the title names and its source within 15-20 s, before any background. Use the same named item in the title and the hook. Use 'stay to the end' only if the video delivers it. Compare each new video with SBS-3 (35.5%), carrier (20.8%), NavIC (20.75%), Agnikul (11.2%) and Fatah (3.9%).",
+        "Tighten long videos to about 200-230 s. Put the source, the headline number and the India stake in the first 30-40 s. Cut background, not sourcing. End by asking viewers one specific question about the India stake, so comments can be measured.",
+        "Do not judge the 'mauka' or 'builders' formats or the reviewer's value_score yet. Run each until it has 3 long videos with retention data and 8 stories have a score. Then compare with news on subs_gained, avg_view_pct and comments. Until then keep the format steady and keep collecting data. Do not add Facebook or Instagram posting effort."
+      ],
+      "experiment": "In the next long video, name the source and the headline number in the first 15 s, and end with one specific question about the India stake. Compare comments, retention and Browse/Search views with VYOMRAK (22.3%, 12 views). Change nothing else in the format."
     }
   ],
   "used_urls": [
@@ -923,7 +965,8 @@
   "used_evergreen": [
     "Gaganyaan: how India's human spaceflight programme works and where it stands",
     "How engineers get into ISRO: the ICRB Scientist/Engineer recruitment, eligibility and centres",
-    "iDEX explained: how a startup wins a defence innovation grant, from challenge to contract"
+    "iDEX explained: how a startup wins a defence innovation grant, from challenge to contract",
+    "How India's NavIC compares with GPS, Galileo and BeiDou"
   ],
   "floor_skips": {
     "Skyroot Aerospace: India's first private rocket company, Vikram-S and Vikram-1": 1,
