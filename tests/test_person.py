@@ -36,6 +36,7 @@ def test_names():
 
 def run(tmp_path, monkeypatch, cfg=CFG, script=SCRIPT, evidence=EVIDENCE, fmt="news", name="Jensen Huang", photos=(PHOTO,)):
     pytest.importorskip("cv2")
+    pytest.importorskip("rembg")
     monkeypatch.setattr(visuals, "commons", lambda q, n=12, landscape=True: list(photos))
     monkeypatch.setattr(person, "_download", lambda url, path: portrait(path))
     return person.find(cfg, script, evidence, tmp_path, fmt, ask=lambda s, u: {"person": name, "reason": "r"})
@@ -44,7 +45,8 @@ def run(tmp_path, monkeypatch, cfg=CFG, script=SCRIPT, evidence=EVIDENCE, fmt="n
 def test_passes_and_makes_a_card(tmp_path, monkeypatch):
     who = run(tmp_path, monkeypatch)
     assert who and who["name"] == "Jensen Huang" and who["segment"] == 1
-    assert Image.open(who["card"]).size == (580, 720)
+    cut = Image.open(who["card"])
+    assert cut.mode == "RGBA" and cut.height == 754 and cut.getchannel("A").getextrema() == (0, 255)
     out = render.thumbnail("JETSON 2X?", None, "Edge Cognition", tmp_path / "t.jpg", presenter=Path(who["card"]),
                            inset=True, tricolour=False, presenter_scale=0.72)
     assert Image.open(out).size == (1280, 720)

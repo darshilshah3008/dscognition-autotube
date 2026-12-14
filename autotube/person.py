@@ -1,7 +1,7 @@
 """A named person on the thumbnail (14 Dec 2026, owner's request; Edge Cognition news explainers).
 
 When the video is about something a named person said or announced (NVIDIA's chief executive launching a Jetson
-board, say), a real, freely licensed photo of that person goes on the thumbnail as a framed card with their name,
+board, say), a real, freely licensed photo of that person goes on the thumbnail as a cut-out with a name tag,
 in the place where the presenter's cut-out normally sits. Every rule below has to pass, otherwise the thumbnail is
 made exactly as before:
 
@@ -10,13 +10,15 @@ made exactly as before:
 3. That full name is spoken in the fact-checked script AND appears in the evidence (checked here, not by the model).
 4. Wikimedia Commons has a photo under a reuse licence whose title or description carries the full name.
 5. A face detector finds exactly one clear face in it (no group shots, no photos of a stage from far away).
+   The person is then cut out of the background, and the cut-out must be clean (neither a sliver nor the whole frame).
 6. The same photo is shown inside the video, in the segment that names the person, and credited in the
    description, so the thumbnail promises nothing the video does not show.
 
-No AI-made likeness is ever used, and the photo is never mirrored or altered beyond cropping.
+No AI-made likeness is ever used. The photo is never mirrored or retouched: it is cropped and its background removed.
 """
 from __future__ import annotations
 
+import os
 import re
 import time
 from pathlib import Path
@@ -77,38 +79,46 @@ def one_face(path: Path) -> tuple[int, int, int, int] | None:
     return faces[0]
 
 
-def card(photo: Path, face: tuple[int, int, int, int], name: str, out: Path) -> Path:
-    """A 580x720 panel for the right side of the thumbnail: the photo cropped around the face at full frame
-    height, fading into the background on its left edge, with a small name tag. (The first version, a framed card
-    with a name strip, looked like an ID badge stuck on the corner; 14 Dec 2026.)"""
-    pw, ph = 580, 720
+_SESSION = None
+
+
+def card(photo: Path, face: tuple[int, int, int, int], name: str, out: Path) -> Path | None:
+    """A cut-out of the person (head and chest, background removed) with a small name tag on the chest, the same
+    shape as the founder's cut-outs in assets/presenter/, so the thumbnail treats both the same way. None when the
+    background removal leaves too little or too much of the picture to be a clean cut-out.
+    (Two earlier versions kept the photo's own background, as a framed card and as a fading side panel; both looked
+    pasted on beside the topic photo. 14 Dec 2026.)"""
+    global _SESSION
+    from rembg import new_session, remove      # imported here: the model (176 MB) is fetched only when it is needed
     im = Image.open(photo).convert("RGB")
     W, H = im.size
     fx, fy, fw, fh = face
-    bh = min(H, 2.6 * fh)                                           # the face fills well over a third of the height
-    bw = bh * pw / ph
-    if bw > W:
-        bw, bh = W, W * ph / pw
-    left = min(max(0, fx + fw / 2 - bw * 0.56), W - bw)             # the face sits right of the panel's fading edge
-    top = min(max(0, fy + fh / 2 - bh * 0.42), H - bh)
-    crop = im.crop((round(left), round(top), round(left + bw), round(top + bh))).resize((pw, ph), Image.LANCZOS)
-    mask = Image.new("L", (pw, ph), 255)
-    md = ImageDraw.Draw(mask)
-    fade = 210
-    for x in range(fade):
-        md.line([(x, 0), (x, ph)], fill=int(255 * (x / fade) ** 1.6))
-    crop = crop.convert("RGBA")
-    crop.putalpha(mask)
-    d = ImageDraw.Draw(crop, "RGBA")
-    label, size = name.upper(), 34
-    while size > 20 and d.textlength(label, font=render.font(size, "Bold")) > 330:
+    bw, bh = min(W, 1.9 * fw), 2.6 * fh
+    left = min(max(0, fx + fw / 2 - bw / 2), W - bw)
+    top = max(0, fy - 0.5 * fh)
+    bh = min(bh, H - top)
+    if bh < 1.9 * fh:                           # the photo ends at the chin: no shoulders to stand on
+        return None
+    crop = im.crop((round(left), round(top), round(left + bw), round(top + bh)))
+    if _SESSION is None:
+        _SESSION = new_session("u2net_human_seg")
+    cut = remove(crop, session=_SESSION).convert("RGBA")
+    cut = cut.resize((round(cut.width * 754 / cut.height), 754), Image.LANCZOS)
+    alpha = cut.getchannel("A").point(lambda v: 255 if v > 128 else 0)
+    kept = sum(alpha.histogram()[255:]) / (cut.width * cut.height)
+    if not 0.30 <= kept <= 0.92:
+        log.info("thumbnail person: cut-out keeps %.0f%% of the crop; rejected", kept * 100)
+        return None
+    d = ImageDraw.Draw(cut, "RGBA")
+    label, size = name.upper(), 40
+    while size > 22 and d.textlength(label, font=render.font(size, "Bold")) > cut.width - 60:
         size -= 2
     f = render.font(size, "Bold")
     lw = d.textlength(label, font=f)
-    x1, y1 = pw - 28, ph - 34
-    d.rounded_rectangle([x1 - lw - 32, y1 - size - 22, x1, y1], 10, fill=(10, 16, 34, 225))
-    d.text((x1 - lw - 16, y1 - size - 16), label, font=f, fill="white")
-    crop.save(out, "PNG")
+    x0, y0 = (cut.width - lw) / 2 - 18, 754 - 150 - size      # above the part that falls below the frame
+    d.rounded_rectangle([x0, y0, x0 + lw + 36, y0 + size + 26], 12, fill=(10, 16, 34, 255))
+    d.text((x0 + 18, y0 + 8), label, font=f, fill="white")
+    cut.save(out, "PNG")
     return out
 
 
@@ -128,6 +138,8 @@ def _download(url: str, path: Path) -> bool:
 def find(cfg: dict, script: dict, evidence: list[dict], workdir: Path, fmt_key: str | None, ask=None) -> dict | None:
     """{"name", "segment", "card", "photo"} when every rule in this module's docstring passes, else None."""
     allowed = cfg["video"].get("thumbnail_person") or []
+    if os.environ.get("THUMBNAIL_PERSON"):     # a dry test run switches it on for that run only (the workflow's
+        allowed = os.environ["THUMBNAIL_PERSON"].split(",")   # person_test input, honoured only with dry_run)
     if fmt_key not in allowed:
         return None
     if ask is None:
@@ -157,6 +169,8 @@ def find(cfg: dict, script: dict, evidence: list[dict], workdir: Path, fmt_key: 
                 log.info("thumbnail person: %s rejected (no single clear face)", c["title"][:60])
                 continue
             made = card(path, face, name, workdir / "person_card.png")
+            if not made:
+                continue
         except Exception as e:
             log.warning("thumbnail person: %s failed: %s", c.get("title", "")[:60], e)
             continue

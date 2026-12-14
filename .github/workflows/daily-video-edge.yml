@@ -35,6 +35,10 @@ on:
         description: "Render only, do not upload"
         type: boolean
         default: false   # a start without inputs (backup check, outside timer, gh workflow run) must publish
+      person_test:
+        description: "With dry_run: try a named person's photo on the thumbnail (video.thumbnail_person is off)"
+        type: boolean
+        default: false
       check_feeds:
         description: "Only list what the news feeds return (free, no video)"
         type: boolean
@@ -91,11 +95,16 @@ jobs:
 
       - name: Python packages
         if: steps.ready.outputs.go == 'true'
-        run: pip install -r requirements.txt
+        run: |
+          pip install -r requirements.txt
+          # a named person's photo on the thumbnail (autotube/person.py); the video is made without it if this fails
+          pip install -r requirements-person.txt || echo "::warning::requirements-person.txt did not install; thumbnails are made as usual"
 
       - name: Make video
         if: steps.ready.outputs.go == 'true'
         env:
+          # test of a named person on the thumbnail: only together with dry_run, so nothing is uploaded
+          THUMBNAIL_PERSON: ${{ inputs.dry_run && inputs.person_test && 'news' || '' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # the login is this channel's own; the Google app may be shared with DS Cognition Hub or separate
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_EDGE || secrets.YT_CLIENT_ID }}
