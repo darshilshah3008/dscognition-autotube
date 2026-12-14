@@ -289,7 +289,9 @@ video:
   thumbnail_presenter_scale: 0.72  # same size as DS Cognition Hub, so the board or chip and the number stay the subject
   short_host: false                # Shorts stay as they were (no presenter photo at the start), so the thumbnail
                                    # is the only thing that changes in this test
-  thumbnail_person: [news]         # 14 Dec 2026 (owner's request; autotube/person.py). On a news explainer that is
+  thumbnail_person: []             # SWITCHED OFF the same day: a rectangular photo beside the topic photo looked
+                                   # pasted on. Back to [news] once the person is cut out of the background like the
+                                   # founder's photos and a test run has been checked. Written 14 Dec 2026 (owner's request; autotube/person.py). On a news explainer that is
                                    # about what a named person said or announced (NVIDIA's chief executive launching
                                    # a Jetson board), a licensed Wikimedia Commons photo of that person, with their
                                    # name, takes the founder's place on the thumbnail and is shown inside the video.
