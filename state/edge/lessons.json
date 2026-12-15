@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "lessons": [
     {
       "applies_to": "hook",
-      "lesson": "Keep the rule: single claim, named source, source on screen within 15 seconds. Do not change hook style. Before blaming the topic for the weakest long videos, open the Studio retention curves for TinyML, Waymo police and Ollama laptop and watch their first 10 seconds. Look for a silent or black opening, an audio mismatch, or an intro that does not match the title, and fix any fault found.",
-      "evidence": "Average view of 1 s (1.02%), 9 s (4.95%) and 12 s (5.71%) for TinyML, Waymo police and Ollama laptop, against 22% to 45% for most other long videos. Each of the three has 16 views or fewer, and no curve is in the data.",
+      "lesson": "Keep the rule: single claim, named source, source on screen within 15 seconds. Do not change hook style. The TinyML opening no longer looks faulty. Before judging the topic, open the Studio retention curves for Waymo police and Ollama laptop and watch the first 10 seconds for a silent or black opening, an audio mismatch, or an intro that does not match the title. Check the 12 Dec Quantization curve once its retention is reported.",
+      "evidence": "Average view of 9 s (4.95%) for Waymo police and 12 s (5.71%) for Ollama laptop, against 22% to 41% for most other long videos. TinyML moved from 1 s (1.02%) to 46 s (25.73%). Each of these videos has 18 views or fewer.",
       "confidence": "low",
-      "status": "kept"
+      "status": "changed"
     },
     {
       "applies_to": "title",
@@ -18,32 +18,32 @@
     {
       "applies_to": "short",
       "lesson": "Keep one named-question Short per story, with company and claim in the title using terms people search for. End each Short by saying the three-level explainer is on the channel. Judge Shorts by long-video views and subscribers, and call out Shorts with many views whose long video gained nothing as reach without value. Do not add more Shorts per story.",
-      "evidence": "Orin Nano 2 Short 72 views (62 Search) vs long 13; TinyML 59 (55 Search) vs 7; Motional 54 (48 Search) vs 17. All of these long videos have 0 subscribers gained. Shorts-feed views are 0 to 10 a day channel-wide.",
+      "evidence": "Orin Nano 2 Short 72 views (62 Search) vs long 13; TinyML 60 (55 Search) vs 7; Motional 54 (49 Search) vs 18. All three long videos have 0 subscribers gained. Shorts-feed views are 0 to 10 a day channel-wide. Extra Shorts from the earlier 3-per-story era got 0 to 2 views each.",
       "confidence": "medium",
       "status": "kept"
     },
     {
       "applies_to": "script",
-      "lesson": "Keep the three-level format. Name each figure's source on screen and in speech, and say plainly when a number is a company's own claim. Credit Google's Assistant team and link the paper or post for TinyML and Quantization. Fill in RoboTrack's empty category and hook with credit to the paper and the Hugging Face post. In the 12 Dec Quantization video, point to the 5 Dec one and say which figures each covers (79.9 vs 80.3, and Google's 'up to 75 percent'), with sources. Source the Waymo '15 U.S. cities' claim and state which fleet each Waymo count covers (3,871, 4,488, 'about 4,000'). End each long video with one specific question viewers can answer from their own setup.",
-      "evidence": "No viewer comments appear in the data. The two Quantization videos cover the same ground, the RoboTrack row still has an empty category and hook, and the four Waymo figures are still not tied to specific fleets in any script.",
+      "lesson": "Keep the three-level format. Name each figure's source on screen and in speech, and say plainly when a number is a company's own claim. Credit Google's Assistant team and link the paper or post for TinyML and Quantization. Fill in RoboTrack's empty category and hook with credit to the paper and the Hugging Face post. In the 12 Dec Quantization video, point to the 5 Dec one and say which figures each covers (79.9 vs 80.3, and Google's 'up to 75 percent'), with sources. Source the Waymo '15 U.S. cities' claim and state which fleet each Waymo count covers (3,871, 4,488, 'about 4,000'). End each long video with one specific question viewers can answer from their own setup, and pin it as a comment.",
+      "evidence": "No viewer comments appear in the data. The two Quantization videos cover the same ground (5 and 7 views), the RoboTrack row still has an empty category and hook, and the Waymo figures are still not tied to specific fleets in any script.",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "format",
-      "lesson": "Keep publishing news, run_local and firmware, and do not drop or favour any format yet. Run_local currently leads firmware on views and retention. Re-check once the 12 Dec Quantization video has retention data and there are 4 or more long videos per format, and name a leader only if the gap holds across videos and shows up in subscribers or comments. Treat llama.cpp's 45.26% as one promising result to test again, not a rule.",
-      "evidence": "Run_local long videos: 11, 67 and 32 views, retention 5.71%, 23.53% and 45.26%. Firmware: 7, 5 and 2 views, retention 1.02% and 15.28%, third pending. All formats have 0 subscribers gained.",
+      "lesson": "Keep publishing news, run_local and firmware, and do not drop any format yet. Run_local is ahead of firmware on long-video views, but not on subscribers (0 in both), retention (ranges overlap) or comments (none). Do not name a overall leader until the 12 Dec Quantization video has retention data and either subscribers or viewer comments show a gap. Treat llama.cpp's 41.26% and Pi 5's 26.89% as promising results to test again, not rules.",
+      "evidence": "Run_local long videos: 13, 74 and 37 views, retention 5.71%, 26.89% and 41.26%. Firmware: 7, 5 and 7 views, retention 25.73%, 15.28% and pending. All formats have 0 subscribers gained.",
       "confidence": "low",
-      "status": "kept"
+      "status": "changed"
     },
     {
       "applies_to": "topic",
-      "lesson": "When choosing between candidate stories of equal sourcing quality, lean towards 'can I run or check this on my own machine' local-AI questions, which have drawn the most long-video views so far. Do not chase them at the expense of accuracy, and do not stretch a claim to fit the angle.",
-      "evidence": "AMD llama.cpp 217 views, Pi 5 67, Ollama privacy 36, llama.cpp 32. Recent robotaxi and chip news long videos got 8 to 23 views. Subscribers are 0 across all of them, so this concerns views only.",
+      "lesson": "When choosing between candidate stories of equal sourcing quality, lean towards 'can I run or check this on my own machine' local-AI questions, which have drawn the most long-video views and some Browse/home reach. Do not chase them at the expense of accuracy, and do not stretch a claim to fit the angle.",
+      "evidence": "AMD llama.cpp 217 views, Pi 5 74, llama.cpp 37, Ollama privacy 36 (25 from Browse/home). Recent robotaxi and chip news long videos got 8 to 23 views. Subscribers are 0 across all of them, so this concerns views only.",
       "confidence": "low",
-      "status": "new"
+      "status": "kept"
     }
   ],
-  "experiment": "End the next run_local long video with one concrete question tied to the viewer's own hardware, for example 'How much RAM does your laptop have, and which model size did you try?'. Compare the count of viewer comments (not the channel's own) against the 0 seen so far.",
-  "summary": "The channel has 1,479 views, 3 subscribers and 0 subscribers gained on any video. It is past the 300-view and 8-video thresholds, but each video still has only 2 to 72 views, so every gap between videos is small-number evidence and confidence stays low. Daily views have settled at about 41 to 61 (to 11 Dec), down from 80 to 158 in late November, and the Shorts feed supplies 0 to 6 of them. Shorts bring views mainly through Search, and the long videos behind them get few views and no subscribers. Nothing new was published on 13 Dec. Keep the format steady and fix the known metadata and script gaps."
+  "experiment": "In the next long video, end with one specific question that viewers can answer from their own machine (for example 'What tokens per second do you get, and on what hardware?') and pin it as the channel's comment. Tomorrow's numbers can then show whether it brings the first viewer comments, which is success measure 3.",
+  "summary": "The channel is past 300 views and 8 videos, but the numbers are still small. Only one long video passed 100 views (AMD, 217), most long videos have 5 to 37 views, and subscribers gained are 0 on every row (3 subscribers in total). Daily views outside the Shorts feed fell from 80 to 158 in late November to about 30 to 50 in the second week of December, and the Shorts feed adds 0 to 10 a day. Search is what brings most Short views, and those Shorts do not bring viewers to the long videos. The local-AI videos still lead on long-video views, and Pi 5 (74) and llama.cpp (37) also have good retention. Facebook and Instagram sent no measurable views."
 }

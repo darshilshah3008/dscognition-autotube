@@ -874,6 +874,48 @@
         "Keep publishing firmware and run_local episodes alongside news and do not judge any format yet. Compare news and run_local on subscribers, retention and comments once llama.cpp has retention data, and add firmware when it has a third long video. Say which is ahead only if the gap is large and consistent."
       ],
       "experiment": "End the next long video by asking one specific question viewers can answer from their own setup (e.g. 'How much RAM does your laptop have?'), and pin that question as the channel's first comment. Tomorrow's data then shows whether any viewer comment (not the channel's own) appears."
+    },
+    {
+      "date": "2026-12-15_1118",
+      "topic": "Local LLMs explained: how a ChatGPT-style model runs on your own laptop with no internet",
+      "kind": "evergreen",
+      "youtube": {
+        "en": "dfhh9tJgpBE",
+        "en_short": "4h0C7TBr8NQ"
+      },
+      "instagram": {
+        "en": "17992405473101950"
+      },
+      "category": "llm",
+      "title": "Will Your Laptop Run ChatGPT-Style AI? Check Memory First",
+      "series": "local_llms",
+      "series_done": true,
+      "format": "news",
+      "value_score": 3.2,
+      "value_scores": {
+        "takeaway": 4,
+        "opportunity": 4,
+        "density": 3,
+        "freshness": 2,
+        "engagement": 3
+      },
+      "thumbnail_text": "OPENAI OFFLINE?",
+      "thumbnail_emotion": "doubt",
+      "thumb_queries": [
+        "laptop computer",
+        "MacBook Pro",
+        "computer memory module"
+      ],
+      "hook": "OpenAI says its gpt-oss-20b model needs only 16 gigabytes of memory. Short answer: download the weights once and it runs on your laptop, offline. Blogger Simon Willison watched it use just 11.72 gigabytes on his Mac. But why does memory, no",
+      "lessons_applied": [
+        "Keep the rule: single claim, named source, source on screen within 15 seconds. Do not change hook style. The TinyML opening no longer looks faulty. Before judging the topic, open the Studio retention curves for Waymo police and Ollama laptop and watch the first 10 seconds for a silent or black opening, an audio mismatch, or an intro that does not match the title. Check the 12 Dec Quantization curve once its retention is reported.",
+        "Retitle the OnLogic video in YouTube Studio (still unfixed). Unless a named source supports the 'tester' and 52 tokens/second claim, use the Helix HN800 275-TOPS pre-order story. Also correct the topic field of the 5 Dec Quantization row, which still describes embedded-engineer skills instead of 8-bit versus 32-bit. Keep title, topic, hook and Short describing the same story, and keep titles factual.",
+        "Keep one named-question Short per story, with company and claim in the title using terms people search for. End each Short by saying the three-level explainer is on the channel. Judge Shorts by long-video views and subscribers, and call out Shorts with many views whose long video gained nothing as reach without value. Do not add more Shorts per story.",
+        "Keep the three-level format. Name each figure's source on screen and in speech, and say plainly when a number is a company's own claim. Credit Google's Assistant team and link the paper or post for TinyML and Quantization. Fill in RoboTrack's empty category and hook with credit to the paper and the Hugging Face post. In the 12 Dec Quantization video, point to the 5 Dec one and say which figures each covers (79.9 vs 80.3, and Google's 'up to 75 percent'), with sources. Source the Waymo '15 U.S. cities' claim and state which fleet each Waymo count covers (3,871, 4,488, 'about 4,000'). End each long video with one specific question viewers can answer from their own setup, and pin it as a comment.",
+        "Keep publishing news, run_local and firmware, and do not drop any format yet. Run_local is ahead of firmware on long-video views, but not on subscribers (0 in both), retention (ranges overlap) or comments (none). Do not name a overall leader until the 12 Dec Quantization video has retention data and either subscribers or viewer comments show a gap. Treat llama.cpp's 41.26% and Pi 5's 26.89% as promising results to test again, not rules.",
+        "When choosing between candidate stories of equal sourcing quality, lean towards 'can I run or check this on my own machine' local-AI questions, which have drawn the most long-video views and some Browse/home reach. Do not chase them at the expense of accuracy, and do not stretch a claim to fit the angle."
+      ],
+      "experiment": "In the next long video, end with one specific question that viewers can answer from their own machine (for example 'What tokens per second do you get, and on what hardware?') and pin it as the channel's comment. Tomorrow's numbers can then show whether it brings the first viewer comments, which is success measure 3."
     }
   ],
   "used_urls": [
@@ -900,6 +942,7 @@
     "Run a local LLM with Ollama on an ordinary laptop: which models fit in 8 GB and 16 GB of RAM",
     "Raspberry Pi 5 as a local AI box: which language models run on it and how fast",
     "llama.cpp and GGUF quantization: Q4 vs Q5 vs Q8, what you lose and what you save",
-    "Quantization explained: how a neural network goes from 32-bit floats to 8-bit integers"
+    "Quantization explained: how a neural network goes from 32-bit floats to 8-bit integers",
+    "Local LLMs explained: how a ChatGPT-style model runs on your own laptop with no internet"
   ]
 }
