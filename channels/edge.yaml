@@ -260,7 +260,8 @@ formats:
       - "Model compression beyond quantization: pruning and distillation for small devices"
 
 video:
-  owner_voice: true                # 10 Dec 2026: the view near the end of each video is written for the owner and said
+  owner_voice: true                # 10 Dec 2026: the view that closes each video (15 Dec: in the recap, right before
+                                   # the call to action, research.VIEW_PLACE) is written for the owner and said
                                    # as his own ("My take: ..."), from channel.owner_profile, with the strongest point
                                    # against it. He does not see it before it is published. false = the channel's
                                    # voice again ("Our read: ..."). His own words (workflow input `take`) still win

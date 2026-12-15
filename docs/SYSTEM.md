@@ -528,6 +528,15 @@ set `owner_voice: false`. His own words (workflow input `take`) still replace it
 "Disagree with our read?" became "Disagree with that take?" so it fits either voice.
 Not yet seen in a real script: the first check is the next video on each channel (or a dry run).
 
+## The take closes the video (15 Dec 2026)
+
+The take was one line in the last segment before the recap, and the recap that followed went back to facts. The
+owner watched the videos and still felt the opinion was the missing part. It now sits in the recap, after the
+takeaways and the step to watch and right before the call to action, so it is the last thing said before the
+closing line (`research.VIEW_PLACE`, used by all three forms: "Our read:", the written-for-him "My take:" and his
+own words). It may add up to 50 words to the recap's limit, and it is said only once. The limits on what a take
+may claim are unchanged. First check: the next video on each channel.
+
 ## YouTube, Facebook and Instagram working together (10 Dec 2026)
 
 What already ran: after each video goes public, the run publishes a Facebook link post, the Short as a Facebook

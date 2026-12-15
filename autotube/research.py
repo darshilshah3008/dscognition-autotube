@@ -338,11 +338,20 @@ ENGAGE = """WHAT MAKES PEOPLE STAY (applies to every video; the reviewer scores 
 """
 
 
+# Where the view is said (15 Dec 2026). It was one line in the last segment before the recap, and the owner still
+# felt the videos had no opinion: the recap that followed went back to facts, so the view was not what the viewer
+# was left with. It is now the close of the video: in the recap, after the takeaways, right before the call to action.
+VIEW_PLACE = ("in the RECAP (the last segment), after its takeaways and the step to watch and right before the call "
+              "to action, so it is the last thing the viewer hears before the closing line. It is extra to the "
+              "recap's word limit: up to 50 more words for the view and the point against it together. Do not "
+              "state it anywhere earlier in the script")
+
+
 # The channel has a point of view (6 Dec 2026). The scripts were accurate lists of sourced facts with nothing a
 # viewer could agree or disagree with, which is what a machine-made script sounds like. The view is a judgment
 # about facts already spoken, never a new fact, and the fact-check keeps it only on that condition.
 VIEW = """THE CHANNEL HAS A VIEW (a script that only lists facts gives the viewer nothing to agree or disagree with):
-- Once, in the last segment before the recap, say in one or two sentences what the evidence adds up to, in the
+- Once, {place}, say in one or two sentences what the evidence adds up to, in the
   channel's own voice, beginning with the words "Our read:". It is a judgment a careful person could defend from
   facts already spoken in this script: what the real bottleneck is, what matters more than it seems, what is
   over-rated or under-rated, what a newcomer should do first. It is NOT a new fact, a prediction, a number, or
@@ -360,7 +369,7 @@ VIEW = """THE CHANNEL HAS A VIEW (a script that only lists facts gives the viewe
 # he is, so the judgment comes from his standpoint and not from nowhere.
 OWNER_VIEW = """THE OWNER'S VIEW, WRITTEN FOR HIM (a script that only lists facts gives the viewer nothing to agree or disagree with):
 The channel's owner presents these videos. He is {profile}
-- Once, in the last segment before the recap, give his view in two or three short sentences, beginning with the
+- Once, {place}, give his view in two or three short sentences, beginning with the
   words "My take:". First the judgment, plainly, in the first person. Then the ONE fact already spoken in this
   script that it rests on, joined with "because" or "so". Where it honestly applies, say what his own field makes
   him notice (what is hard to build, test, certify or keep running; what a newcomer should learn first). Never
@@ -384,10 +393,10 @@ def view_block(cfg) -> str:
     if not take:
         if (cfg.get("video") or {}).get("owner_voice"):
             profile = " ".join(str((cfg.get("channel") or {}).get("owner_profile") or OWNER_DEFAULT).split())
-            return OWNER_VIEW.replace("{profile}", profile)
-        return VIEW
+            return OWNER_VIEW.replace("{profile}", profile).replace("{place}", VIEW_PLACE)
+        return VIEW.replace("{place}", VIEW_PLACE)
     return ("THE OWNER'S OWN TAKE. The channel's owner, an embedded-software engineer, wrote this about today's "
-            "subject. In the last segment before the recap, say it as his view, beginning \"My take:\", in his "
+            "subject. Say it " + VIEW_PLACE + ", as his view, beginning \"My take:\", in his "
             "words, tightened for speech. Keep his meaning; add nothing to it. If it states a fact that is not in "
             "the evidence, leave that fact out and keep the opinion. Then one sentence giving the strongest point "
             "against it, from the evidence where the evidence has one. The comment_question asks viewers whether "
@@ -1069,7 +1078,8 @@ def revise(cfg, script: dict, notes: str, evidence: list[dict], fmt: dict | None
             f"- Keep all {len(segs)} segments, in this order, with the same part numbers. Segment 0 stays the cold "
             "open: its first sentence is the most striking verified fact in 12 words or fewer, its second the short "
             "answer, and any question it asks must be answered in plain words later. The last segment stays the "
-            "recap and keeps the closing call to action word for word.\n"
+            "recap and keeps the closing call to action word for word. The view in it (\"My take:\" or \"Our "
+            "read:\") and the point against it stay where they are, right before the call to action.\n"
             "- Leave a sentence alone unless a note or the rules below give a reason to change it. Do not paraphrase "
             "for its own sake, and do not introduce new faults: every sentence you write must be a complete, "
             "natural spoken sentence.\n"

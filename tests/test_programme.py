@@ -262,6 +262,10 @@ def test_view():
     assert "Our read:" not in voiced and "strongest point against" in voiced and "{profile}" not in voiced
     mine = research.view_block({**cfg, "video": {**cfg["video"], "owner_take": "  Ship engines are the\n real gap. "}})
     assert "My take:" in mine and "Ship engines are the real gap." in mine and "Our read:" not in mine
+    # 15 Dec 2026: the view closes the video (in the recap, right before the call to action) in all three forms
+    for block in (research.view_block(off), voiced, mine):
+        assert "right before the call to action" in block and "{place}" not in block
+        assert "last segment before the recap" not in block
 
 
 def test_thumbnail_styles():
