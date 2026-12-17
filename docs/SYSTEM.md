@@ -553,3 +553,19 @@ What was missing, and is added:
 Still by hand (the run cannot do them): the link in each Instagram bio must be the YouTube channel, because links
 in Instagram captions and comments cannot be clicked; and the YouTube handle `@dscognitionhub7968`, which the end
 cards ask Reel viewers to look up, is hard to type next to Instagram's `dscognitionhub`.
+
+## Made for a stranger, not for the channel (17 Dec 2026)
+
+The owner reported too few views and that the videos feel made for the channel itself. The numbers to 15 Dec and the
+prompts agree on where that comes from; every point below is a test, not a proven cause (samples are small).
+
+| Finding | Change |
+|---|---|
+| The Short was written from the cold open alone (about 40 words) and told to fill 48-84 words and "add nothing", then stop on an unfinished sentence. It could only repeat the hook | `video.short_story`: the Short is written from the whole checked script, with a payoff. Every number must be in the script. If it fails, the old looping Short is used |
+| The second sentence of every video gave the answer away ("Not yet"). Viewers stay a median of 45-48 seconds | The second sentence now states the tension; the answer comes in the first or second part and again in the recap |
+| Openings and titles led with sources and audits of claims ("IISS counts...", "Zen is silent") | Open on the thing itself and name the source a sentence later; titles must pass "the stranger test". Sourcing rules are unchanged |
+| On news days defence and space had to alternate, so a weak space story beat a strong defence one (median 13 against 45 views) | `channel.news_any_category`: the strongest story wins |
+| Every subject needed an existing interest in defence news | New series "Kaise Kaam Karta Hai" on Wednesdays in place of Bharat ke Builders, which can still be started by hand |
+
+Not yet seen in a real script: run a dry run of each channel first. Judge after four weeks on the share of viewers
+who chose to watch each Short (YouTube Studio), seconds watched per full video, and subscribers gained.

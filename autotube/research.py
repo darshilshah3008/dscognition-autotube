@@ -442,10 +442,11 @@ SEGMENT PLAN (set "part" on every segment exactly as shown)
    most striking, verifiable fact, with its number or the name viewers know, in 12 words or fewer, so it is
    fully spoken within the first 3-4 seconds (it is also the first line of the Short, where viewers decide in about
    3 seconds whether to scroll on). Retention data shows most viewers leave in the first half minute; nothing may
-   delay this fact. Second sentence: the SHORT ANSWER to the title's question, stated plainly (yes, no, not
-   yet, by which date, who, how much), so a viewer who leaves after 30 seconds already has it; the rest of the
-   video is the proof and the detail. Third: one open loop that doubles as why it matters to India: a specific
-   surprising thing the viewer will learn near the end (it must be answered in Q3 or the recap). Do NOT list the
+   delay this fact. Second sentence: the TENSION, what is strange, risky or unresolved about that fact, so the
+   viewer needs the next minute. Do NOT answer the title's question here ("not yet", "yes", "no"): answer it fully
+   at the end of Q1 or in Q2, and again in the recap. Third: what it changes for India or for the viewer, as
+   something concrete. Never say "stay to the end". Open on the thing itself, not on the name of the report,
+   agency or outlet that gave the number: name that source in the second or third sentence, or on first use in Q1. Do NOT list the
    three questions here: a table of contents delays the story; the on-screen chips already show the format.
    No greeting, no channel name, no "in this video", no background.
 2-3. Q1, part 1 (2 segments). Result first, explanation second: say what happened before how it works.
@@ -543,6 +544,10 @@ WHAT MAKES PEOPLE CLICK (and still trust the channel afterwards)
    title "Why did Adani fire two missiles at one tank?" never said Bagheera; a rival's "Adani made 10 km Range
    Anti Tank weapon: Bagheera!" on the same story got 57,000 views. A plain claim with the name and one hard
    number is as good as a question: "Bagheera: Adani's 10 km anti-tank missile. Can it beat Javelin?".
+7. THE STRANGER TEST. Read the title as someone who has never seen this channel and did not see the news. They
+   must know at once what it is about and why it is interesting. Reject titles that need background ("Zen is
+   silent", "3 of 8 ships to private yards?"), that audit a source or a claim instead of telling the story, or
+   that carry two numbers to compare in the head. One subject, one surprise.
 
 HARD LIMITS
 - Every word must be true to the script below. No promise the video does not keep, no invented conflict,
@@ -912,6 +917,51 @@ class LoopText(str):
         o = super().__new__(cls, text)
         o.title = title
         return o
+
+
+def story_short(cfg, segments: list[dict], lang: str = "en", seconds: tuple = (20, 35)) -> LoopText:
+    """A Short that is a complete small story, written from the WHOLE fact-checked script (17 Dec 2026).
+
+    loop_short sees only the cold open: about 40 words, to be turned into 50-90 with nothing added. Such a Short
+    can only repeat the hook, never answers it, and stops on an unfinished sentence. Here the writer may use any
+    fact in the script, so the Short has a turn and a payoff. No new numbers: each must be in the script."""
+    wps = 2.4 if lang == "hi" else 2.6
+    lo, hi = int(seconds[0] * wps), int(seconds[1] * wps)
+    body = "\n".join(f"- {s.get('heading') or ''}: {s['narration']}" for s in segments)
+    known = _nums(body)
+    style = ("Write in the same conversational Hinglish as the script (Devanagari, common English words in Latin "
+             "letters)." if lang == "hi" else "Write in plain spoken English.")
+
+    def check(out):
+        text, title = str(out.get("narration") or ""), str(out.get("title") or "")
+        n = _words(text)
+        if not lo * 0.8 <= n <= hi * 1.15:
+            raise ValueError(f"short narration is {n} words, wanted {lo}-{hi}")
+        new = _nums(f"{text} {title}") - known
+        if new:
+            raise ValueError(f"numbers that are not in the script: {sorted(new)}")
+
+    user = (f"Write the voice-over of ONE YouTube Short from this fact-checked script. {style}\n"
+            "The viewer is scrolling, has never heard of this channel and does not follow this field. Pick the ONE "
+            "thing in the script that person would repeat to a friend, and tell only that.\n"
+            f"RULES:\n- {lo} to {hi} words in total.\n"
+            "- Use only facts, numbers and names in the script. Add nothing. Keep 'reportedly', 'claims' or 'plans' "
+            "wherever the script has them.\n"
+            "- Sentence 1: the most surprising fact, as a plain statement in 12 words or fewer, with a name the "
+            "viewer already knows. Never open on the name of a report, an agency or an outlet: if a source must be "
+            "named, name it in sentence 2. Not a question, no greeting, not 'imagine'.\n"
+            "- Sentence 2: why that is strange, or what is at stake. This is the question the viewer stays for.\n"
+            "- Middle: two or three short steps, each one new. One everyday comparison if the script has one. At "
+            "most three numbers in the whole Short.\n"
+            "- Last sentence: the PAYOFF. It answers sentence 2 plainly, and is the most satisfying line of the "
+            "Short. If the honest answer is 'nobody has said', give the most useful thing that IS known instead.\n"
+            "- No 'subscribe', no 'full video', no 'stay till the end', no sign-off.\n"
+            "- Also write the TITLE, max 55 characters, same language: a name viewers know plus the surprise, in "
+            "words a class-10 student uses. No hashtags, no emoji.\n\nSCRIPT:\n" + body +
+            '\n\nReturn {"narration": "...", "title": "..."}')
+    out = ask_json(cfg["models"]["writer"], "You write YouTube Shorts from fact-checked scripts.", user, 2000,
+                   need=("narration",), check=check)
+    return LoopText(out["narration"].strip(), (out.get("title") or "").strip()[:70])
 
 
 def pick_series(cfg, title: str, about: str = "") -> str | None:

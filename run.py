@@ -151,17 +151,22 @@ def short_more(cfg, lang: str) -> str:
 
 
 def make_short(cfg, lang_cfg, seg, imgs, mp3, dur, cues, hook, more, wd: Path, name: str, clips, fake_tts,
-               host: Path | None = None):
-    """A Short that loops: its own 20-35 second voice-over, written from this segment only, whose last sentence
+               host: Path | None = None, story: list[dict] | None = None):
+    """story: the whole script. When given (video.short_story), the Short is its own small story with a payoff,
+    written from all of it; if that fails, the loop below is used.
+    A Short that loops: its own 20-35 second voice-over, written from this segment only, whose last sentence
     runs back into its first, with almost no silence at the end. If anything in that fails, or the segment is
     already the right length and the loop cannot be made, the segment's own audio is used as before (12-58 s)."""
     lang = lang_cfg["code"]
     lo, hi = (cfg["video"].get("short_seconds") or [20, 35])
     shot_len = float(cfg["video"].get("short_shot_len", 4.0))   # seconds per picture; shorter = faster cuts
     fill = bool(cfg["video"].get("short_fill", False))          # media covers the whole vertical frame
+    writers = [("story", lambda: research.story_short(cfg, story, lang, (lo, hi)))] if story else []
     if cfg["video"].get("short_loop", True):
+        writers.append(("loop", lambda: research.loop_short(cfg, seg["narration"], lang, (lo, hi))))
+    for kind, write in writers:
         try:
-            text = research.loop_short(cfg, seg["narration"], lang, (lo, hi))
+            text = write()
             lmp3 = wd / f"{name}_loop.mp3"
             ldur, lcues = tts.speak(text, lang_cfg["voice"], lang_cfg.get("rate", "+0%"), lmp3, fake=fake_tts,
                                     pitch=lang_cfg.get("pitch", "+0Hz"))
@@ -170,13 +175,12 @@ def make_short(cfg, lang_cfg, seg, imgs, mp3, dur, cues, hook, more, wd: Path, n
                                    [c for cue in lcues for c in tts.split_cue(cue)], hook, cfg["channel"]["name"],
                                    more, wd, name=name, shot_len=shot_len, clips=clips, tail=0.1, fill=fill,
                                    host=host)
-                log.info("[%s] looping %s rendered (%.0fs): %s ... %s", lang, name, ldur, text[:50], text[-40:])
+                log.info("[%s] %s %s rendered (%.0fs): %s ... %s", lang, kind, name, ldur, text[:50], text[-40:])
                 SHORT_TITLES[str(out)] = getattr(text, "title", "")
                 return out
-            log.warning("[%s] loop voice-over for %s is %.0fs, outside %s-%ss: using the segment", lang, name,
-                        ldur, lo, hi)
+            log.warning("[%s] %s voice-over for %s is %.0fs, outside %s-%ss", lang, kind, name, ldur, lo, hi)
         except Exception as e:  # noqa: BLE001  a loop that fails must never cost the day its Short
-            log.warning("[%s] loop for %s failed, using the segment: %s", lang, name, e)
+            log.warning("[%s] %s voice-over for %s failed: %s", lang, kind, name, e)
     if not 12 <= dur <= 58:
         raise ValueError(f"segment is {dur:.0f}s, outside the 12-58 s a Short allows")
     out = render.short(seg, imgs, mp3, dur, cues, hook, cfg["channel"]["name"], more, wd, name=name,
@@ -227,8 +231,11 @@ def produce(cfg, lang_cfg, script, evidence, images, workdir: Path, fake_tts: bo
         if i == 0 and (cfg["video"].get("shorts", True) or cfg["video"].get("reel")):
             try:  # vertical Short / Reel from the cold open; made here because the segment audio is deleted later
                 more = short_more(cfg, lang)
-                short = make_short(cfg, lang_cfg, seg, images[0], mp3, dur, small, script["thumbnail_text"], more,
-                                   wd, "short", CLIPS[0] if CLIPS else None, fake_tts, host=host)
+                story = script["segments"] if cfg["video"].get("short_story", False) else None
+                # a Short about the whole story also shows one picture from each later segment, after the subject's own
+                pics = list(images[0]) + ([im[0] for im in images[1:] if im] if story else [])
+                short = make_short(cfg, lang_cfg, seg, pics, mp3, dur, small, script["thumbnail_text"], more,
+                                   wd, "short", CLIPS[0] if CLIPS else None, fake_tts, host=host, story=story)
             except Exception as e:
                 log.warning("[%s] short skipped: %s", lang, e)
         # one more Short per question (the first segment of each part), until shorts_per_video is reached
@@ -627,14 +634,17 @@ def main():
     else:
         # DS Cognition Hub alternates defence and space; a profile can switch that off and let the news decide
         alternate = cfg["channel"].get("alternate_categories", True)
-        category = None if args.topic or not alternate or fmt.get("source") == "topics" else day_category(hist)
+        # channel.news_any_category: on news days the strongest story wins, whichever field it is from; the writer
+        # labels it defence or space (17 Dec 2026)
+        free = cfg["channel"].get("news_any_category", False)
+        category = None if args.topic or not alternate or free or fmt.get("source") == "topics" else day_category(hist)
         log.info("today's category: %s", category or "(forced topic)")
         # closed loop: measure what is published, write the daily report, carry its lessons into this video
         lessons = analysis.run(cfg, hist) if os.environ.get("YT_REFRESH_TOKEN") else analysis.previous_lessons()
         kind, topic, angle, evidence, src_url = choose_and_research(cfg, hist, args.topic, category, lessons, fmt)
         if kind not in ("series", "forced") and fmt.get("source") == "topics":   # no series topic held up: news today
             fmt_key, fmt = "news", programme.formats(cfg)["news"]
-            category = day_category(hist) if alternate else None
+            category = day_category(hist) if alternate and not free else None
         if fmt.get("source") == "topics" and alternate:   # DS Cognition Hub: the topic decides defence or space
             category = "space" if is_space(topic) else "defence"
         # a series is a show: the script is told which episode this is and what the next one is about

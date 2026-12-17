@@ -36,20 +36,21 @@ channel:
     - "That is the story, with its sources in the description. Subscribe to DS Cognition Hub for the next one."
   # What this audience watches, from the channel's own numbers (21 Nov 2026). Given to the topic picker to choose
   # between suitable stories; update it as the numbers change.
+  # Updated 17 Dec 2026 from state/metrics.csv (28 full videos, 47 Shorts).
   reach_signals: >
-    Shorts bring almost all viewers: 600-1,200 views each for the best ones, while the full videos get 8-44.
-    The Shorts that worked: India vs China or Pakistan (China to fly a foreigner while India's Gaganyaan flies a
-    robot: 1,170 views), very large defence money (Rs 2.7 lakh crore Rafale deal and who controls the weapons:
-    1,180), and hard weapon facts (Astra missile range: 589; IAF's two non-negotiable conditions: 584).
-    What did least: US or world space news set against "where is ISRO?" (SpaceX Starship catch, Voyager 1,
-    a US rocket losing satellites: 20-125). So, between suitable stories prefer: India's capability or deal set
-    directly against China or Pakistan; big Indian defence or space money and contracts; concrete weapon or
-    mission numbers (range, speed, payload, cost, dates); questions viewers argue about ("can India do this?",
-    "who controls it?"). Prefer an Indian or India-vs-neighbour story over a purely foreign one even on a space day.
-    From 4 Dec 2026 (33 subscribers after 66 uploads: Shorts brought viewers who did not stay or subscribe):
-    between two stories of similar strength, prefer the one with a clear opening for Indian private industry,
-    startups or engineers (a contract to a private firm, a private launch or test, an iDEX or IN-SPACe decision,
-    a technology being indigenised), because that is the part of the story the big news channels leave out.
+    Seven of 47 Shorts brought 75% of all Short views: the Rafale deal and who controls its weapons (1,183),
+    China flying a foreigner while India flies a robot (1,201), the Navy's 175-200 ship target (1,003), two
+    carriers against China's three (615), Astra's range (614), the IAF's two conditions (611) and China's 8x
+    warship output (565). Defence full videos have a median of 45 views against 13 for space.
+    What they share: a name every Indian knows, one simple contrast or stake, and no background needed.
+    What did least: procurement detail, vacancies and scheme statistics, company claims without results, foreign
+    space news set against "where is ISRO?", and a second video on a subject covered in the last two weeks.
+    So prefer, in this order: (1) a story a person who does not follow defence news would still stop for;
+    (2) India set directly against China or Pakistan, or very large Indian defence or space money; (3) a concrete
+    weapon or mission fact. The opening for Indian engineers and startups belongs inside the video, not as the
+    reason to pick a story few people would click.
+  # 17 Dec 2026: defence and space no longer alternate on news days; the strongest story wins.
+  news_any_category: true
   description_footer: |
     नमस्कार दोस्तों, DS Cognition Hub में आपका स्वागत है।
 
@@ -127,6 +128,10 @@ youtube:
       title: "ISRO, Gaganyaan और India का Space"
       about: "Indian space: ISRO missions, Gaganyaan, Chandrayaan, rockets, Indian space startups"
       description: "ISRO, Gaganyaan, Chandrayaan और Indian space startups: हर mission आसान भाषा में."
+    kaise:
+      title: "Kaise Kaam Karta Hai? | Defence और Space आसान भाषा में"
+      about: "How a famous machine or mission works, for a curious viewer: submarines, fighter pilots, carriers, re-entry, stealth, satellites"
+      description: "Submarine, fighter jet, satellite और rocket असल में कैसे काम करते हैं? आसान हिंदी में, sources के साथ."
     builders:
       title: "Bharat ke Builders | India की Private Defence और Space Companies"
       about: "A profile of one Indian private company or startup in defence or space: what it builds, who founded it, and the roles it needs"
@@ -199,6 +204,8 @@ video:
                                    # suggested and browse traffic reward. Raise again once average view passes 40%
   segments: "6-8"                  # cold open, 3 questions (Q3 may be one segment), recap
   segment_words: "40-60"
+  short_story: true                # 17 Dec 2026: the Short is written from the whole script, with a payoff, not from
+                                   # the 40-word cold open alone. false = the old looping cut of the cold open
   short_host: true                 # the presenter's photo (matching the story's emotion) opens every Short for 2.6 s
   max_unsupported_ratio: 0.15      # abort if >15% of sentences fail fact-check
   burn_captions: true
@@ -249,13 +256,50 @@ video:
 # Start one by hand whatever the day: Actions -> Daily video -> Run workflow -> format: builders (or mauka, news).
 # ---------------------------------------------------------------------------------------------------------------
 programme:
-  week: {mon: news, tue: "off", wed: builders, thu: "off", fri: news, sat: "off", sun: mauka}
+  # 17 Dec 2026: Wednesday moved from builders to kaise (broad "how does it work" subjects) as a four-week test.
+  # builders is kept and can be started by hand; put it back by changing wed.
+  week: {mon: news, tue: "off", wed: kaise, thu: "off", fri: news, sat: "off", sun: mauka}
   dates: {"2026-12-07": "off"}       # one-day changes by IST date; 7 Dec: owner asked for Edge Cognition only
 
 formats:
   news:
     name: "News explainer"
     source: news                   # the day's strongest defence or space story (defence and space alternate)
+  kaise:
+    name: "Kaise Kaam Karta Hai"
+    source: topics                 # 17 Dec 2026: subjects a person who does not follow defence news is curious about
+    series: kaise
+    title_rule: >
+      The title asks or states the everyday curiosity in words a class-10 student uses, with the famous name
+      first ("Submarine महीनों तक पानी के अंदर कैसे रहती है?", "Fighter pilot 9G में बेहोश क्यों नहीं होता?"). No
+      programme codes, no policy, no doubt-the-claim question. The thumbnail text is the famous name plus one word.
+    angle: >
+      A curiosity explainer for someone who does not follow defence or space news: how this thing really works,
+      the problem it had to solve, the surprising part most people get wrong, and one real Indian example (a
+      named system, mission, unit or person) carried through the video. Use public, official and established
+      sources (the service's or agency's own pages, NASA, ISRO, museums, textbooks' publishers, established
+      outlets). Public, general explanation only: nothing operational, no construction detail of a weapon.
+    parts:
+      - "यह problem इतनी मुश्किल क्यों है? What goes wrong without it, shown through one real moment or person."
+      - "यह असल में कैसे काम करता है? The mechanism in two or three steps, with one everyday comparison and one number."
+      - "India में यह कहाँ है? The real Indian example, what is special or still missing, and in one sentence the kind of engineer who works on it."
+    brief: >
+      This is not news and not a comparison table. The viewer clicked out of curiosity: give them one 'I did not
+      know that' in each part. The cold open's first sentence is the strangest true fact about the subject. At
+      most five numbers in the whole script. The recap leaves them with one line they will repeat to a friend.
+    topics:
+      - "How a submarine stays underwater for months: air, water and silence, with India's Arihant class"
+      - "Why fighter pilots do not black out at 9G: the G-suit and the training, with the Indian Air Force"
+      - "How a jet stops on an aircraft carrier in about 100 metres: arrestor wires and INS Vikrant"
+      - "How astronauts come back through 1,600-degree heat: re-entry and Gaganyaan's crew module"
+      - "How soldiers live on Siachen: the gear, the food and the helicopters that reach them"
+      - "How an ejection seat saves a pilot in under three seconds"
+      - "How air defence decides what to shoot: radar, tracking and the S-400"
+      - "Why a fighter jet engine is so hard to make: the single-crystal blade and India's Kaveri"
+      - "How Chandrayaan-3 landed by itself: the last fifteen minutes"
+      - "What astronauts eat, and how ISRO and DRDO prepared food for Gaganyaan"
+      - "How stealth aircraft hide from radar, and what India's AMCA is designed to do"
+      - "How a satellite photographs your street from 500 kilometres up"
   builders:
     name: "Bharat ke Builders"
     source: topics                 # the next unused topic below; when the list runs out the day falls back to news

@@ -288,6 +288,7 @@ video:
                                    # viewers and no face to recognise it by. Compare thumbnail click-through on the
                                    # videos from 15 Dec with the ones before; false takes the face off again
   thumbnail_presenter_scale: 0.72  # same size as DS Cognition Hub, so the board or chip and the number stay the subject
+  short_story: true                # 17 Dec 2026: the Short is written from the whole script, with a payoff (see config.yaml)
   short_host: false                # Shorts stay as they were (no presenter photo at the start), so the thumbnail
                                    # is the only thing that changes in this test
   thumbnail_person: [news]         # 14 Dec 2026 (owner's request; autotube/person.py). On a news explainer that is
@@ -520,10 +521,12 @@ prompts:
        DS Cognition Hub 55 words ran 26-31 seconds and 30-40% of viewers had left by second 10). The first
        sentence IS the payoff the title and thumbnail promise: the single most striking, verifiable fact, with
        its number, as a plain statement in 12 words or fewer, so it is fully spoken within the first 3-4 seconds
-       (it is also the first line of the Short). Second sentence: the SHORT ANSWER to the title's question,
-       stated plainly, so a viewer who leaves after 30 seconds already has it; the levels are the proof and the
-       detail. Third: one open loop that doubles as why a normal person should care: a specific surprising thing
-       the viewer will learn in Level 3 (it must be answered there). Do NOT list the three levels here: a table
+       (it is also the first line of the Short). Second sentence: the TENSION, what is strange or
+       unresolved about that fact, so the viewer needs the next minute. Do NOT answer the title's question here;
+       answer it fully by the end of Level 1 or 2, and again in the recap. Third: what it changes for the viewer's
+       own laptop, phone, board or job, as something concrete. Never say "level three answers" or "stay to the end".
+       Open on the thing itself, not on the company page or report that gave the number: name that source in the
+       second or third sentence. Do NOT list the three levels here: a table
        of contents delays the story, and the on-screen chips already show the format.
        No greeting, no channel name, no "in this video", no background.
     2-3. LEVEL 1, part 1 (2 segments). What happened, in words a 14-year-old knows. No acronyms, no part numbers.
@@ -598,6 +601,10 @@ prompts:
        words in both.
     5. Simple words a 14-year-old knows. No jargon, no part numbers or acronyms unless they are famous. The depth
        is inside the video; the title must not scare a beginner away.
+    6. THE STRANGER TEST. Read the title as someone who has never seen this channel. They must know at once what
+       it is about and why it is interesting. Reject titles that rest on a riddle ("Does Ollama Still Call the
+       Shop?"), that audit a source or a claim, or that carry two numbers to compare in the head ("79.9 vs 80.3").
+       For a guide, use the words the viewer would type: the tool, the hardware, the result.
 
     HARD LIMITS
     - Every word must be true to the script below. No promise the video does not keep, no invented conflict,
@@ -610,7 +617,7 @@ prompts:
   package_brief: >
     Write 6 title + thumbnail pairs, each from a DIFFERENT angle: (a) the rivalry or the gap with a named
     competitor, (b) the surprising number, (c) the unanswered how or why, (d) the deadline or what happens
-    next, (e) what it changes for an ordinary driver, worker, farmer or buyer, (f) your own best idea. Score
+    next, (e) what the viewer could do with it on their own laptop, phone or board, (f) your own best idea. Score
     each 1-10 for 'would a curious person with no engineering background tap this in a feed of other videos'
     and 1-10 for 'the video fully keeps this promise'. Then choose the pair with the highest click score among
     those whose promise score is 9 or 10.
