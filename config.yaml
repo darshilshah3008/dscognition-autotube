@@ -62,7 +62,7 @@ channel:
     Instagram: https://www.instagram.com/dscognitionhub/
     Twitter: https://x.com/DSCognitionHub
 
-    Transparency: narration uses an AI voice; research, facts and sources are human-checked and listed above. AI use is declared to YouTube on every upload.
+    Transparency: this video is made by Darshil Shah with AI tools. The script is built only from the sources listed above, every sentence is checked against them by a second AI pass before publishing, and the narration uses an AI voice. AI use is declared to YouTube on every upload.
 
 # Hindi only. To add English back, put this entry above the Hindi one:
 #   - code: en
@@ -396,6 +396,10 @@ formats:
       university admissions pages, the standards bodies and the tool or chip makers' own documentation), then
       established outlets. Never state a rule, fee, date, salary or success rate that a source does not give.
       Visa and admission rules change: say which official page the viewer must check, and never give legal advice.
+      YouTube does not pay channels where an AI voice or avatar presents as a human expert giving advice on legal
+      issues, health, finances or politics (channel monetization policies, "AI personas on sensitive topics"). So
+      this series explains and points to the official page; it never tells a viewer what to do about a visa, a
+      loan or their money, and never says "you should" on those subjects.
     parts:
       - "यह क्या है, और किसके लिए है? What it is and who it is for, in plain words, with the official definition or rule."
       - "असल में कैसे होता है? How it actually works, step by step: the timeline, requirements, costs and numbers as the primary sources give them, with the honest difficulties."
@@ -430,16 +434,23 @@ formats:
       - "Embedded C for beginners: what to learn first, in what order, and the free official resources"
       - "CAN bus explained for students: how a vehicle's computers talk to each other, and a first project on a low-cost board"
       - "A first embedded resume: microcontroller projects on STM32, ESP32 or Arduino and what each one teaches"
-      - "MS in the US for Indian engineers: the steps and timeline from tests and applications to the F-1 visa, as officially published"
-      - "CPT and OPT explained: how international students in the US may legally do internships and work after graduating"
-      - "The STEM OPT extension: who qualifies, how long it lasts and what the employer has to do"
-      - "H-1B explained for Indian engineers: registration, selection and the numbers USCIS publishes"
       - "Working in industry before a master's: what university admissions pages and employers say about work experience"
       - "RTOS explained for students: what FreeRTOS does and when a product needs one"
       - "Functional safety and ISO 26262: why vehicle software is written differently, and the careers around it"
       - "Model-based design with Simulink: what it is, where industry uses it and how a student can learn it"
       - "Hardware-in-the-loop testing: how vehicle software is tested without the vehicle"
       - "Automotive and off-highway software: who hires embedded engineers in India and abroad, and for what work"
+      - "Debugging on real hardware: what JTAG and SWD are, and how a student uses a low-cost debugger"
+      - "Reading a datasheet: how to find what you need in a microcontroller's documentation"
+      - "Git for embedded projects: the habits job postings ask for and how to show them in a project"
+      - "I2C, SPI and UART explained for students: when each is used, with a first sensor project"
+      # HELD until these episodes are narrated in the owner's own recorded voice (30 Dec 2026). They are about visa
+      # and immigration rules, and an AI voice explaining those is too close to YouTube's "AI persona giving legal
+      # advice" example. Move them back into the list above when his voice is in.
+      # - "MS in the US for Indian engineers: the steps and timeline from tests and applications to the F-1 visa, as officially published"
+      # - "CPT and OPT explained: how international students in the US may legally do internships and work after graduating"
+      # - "The STEM OPT extension: who qualifies, how long it lasts and what the employer has to do"
+      # - "H-1B explained for Indian engineers: registration, selection and the numbers USCIS publishes"
 
 # Discovery feeds. tier "official" = primary source (government/agency).
 feeds:

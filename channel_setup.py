@@ -32,9 +32,11 @@ India का Defence और Space sector पहले लगभग पूरी 
 
 किसके लिए: students, engineers और professionals जो India के Defence और Space में contribute करना चाहते हैं।
 
-हर दिन नया video। Sources हर video के description में।
+हर हफ़्ते नए video। Sources हर video के description में।
 
-In English: Indian defence and space, explained in simple Hindi with sources: what is being built, who is building it, and where the opportunity is for you.
+कौन और कैसे बनाता है: Darshil Shah, embedded software engineer। Research और script AI tools की मदद से बनते हैं, हर बात दिए गए sources से check की जाती है, और आवाज़ AI की है।
+
+In English: India's defence and space in simple Hindi, with sources.
 
 हमारा दूसरा channel (English): Edge Cognition, device पर चलने वाला AI, तीन levels में: youtube.com/@EdgeCognition"""
 
