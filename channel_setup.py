@@ -21,7 +21,7 @@ ASSETS = ROOT / "assets" / "channel"
 
 # The channel's purpose text, as published on YouTube on 5 Dec 2026 (docs/PROFILE_TEXT.md lists every place it
 # appears). YouTube allows 1,000 characters. Running "Channel setup" REPLACES the live description with this.
-DESCRIPTION = """नमस्कार दोस्तों, DS Cognition Hub में आपका स्वागत है।
+DESCRIPTION = """DS Cognition Hub: India का Defence और Space, आसान हिंदी में, sources के साथ।
 
 यह channel क्यों है:
 India का Defence और Space sector पहले लगभग पूरी तरह सरकारी था। अब यह private companies और startups के लिए खुल रहा है। हम आसान हिंदी में, sources के साथ दिखाते हैं कि क्या बन रहा है, कौन बना रहा है, और उसमें आपके लिए मौका कहाँ है।
@@ -32,9 +32,11 @@ India का Defence और Space sector पहले लगभग पूरी 
 
 किसके लिए: students, engineers और professionals जो India के Defence और Space में contribute करना चाहते हैं।
 
-हर दिन नया video। Sources हर video के description में।
+हर हफ़्ते नए video। Sources हर video के description में।
 
-In English: Indian defence and space, explained in simple Hindi with sources: what is being built, who is building it, and where the opportunity is for you.
+कौन और कैसे बनाता है: Darshil Shah, embedded software engineer। Research और script AI tools की मदद से बनते हैं, हर बात दिए गए sources से check की जाती है, और आवाज़ AI की है।
+
+In English: India's defence and space in simple Hindi, with sources.
 
 हमारा दूसरा channel (English): Edge Cognition, device पर चलने वाला AI, तीन levels में: youtube.com/@EdgeCognition"""
 

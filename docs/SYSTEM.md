@@ -342,7 +342,7 @@ the videos were still-image slideshows.
 - **YouTube AI rules**: every upload has always set `status.containsSyntheticMedia: true` (the "altered or
   synthetic content" disclosure; config `youtube.contains_synthetic_media`). YouTube states the label does not
   affect reach or monetisation; what is penalised is realistic AI content left undisclosed. The description footer
-  now carries a transparency note (AI narration, human-checked facts). The AI welcome clip is off. For
+  now carries a transparency note (AI narration; since 30 Dec 2026 it says the facts are checked by a second AI pass, which is what happens: nobody reads a script before it is published). The AI welcome clip is off. For
   monetisation, the risk to manage is the "repetitious content" policy: real footage, cited sources and the
   presenter's own recordings are the mitigations.
 
