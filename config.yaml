@@ -135,6 +135,10 @@ youtube:
       title: "Mauka | Defence और Space में Career और Startup"
       about: "Careers and startup routes in Indian defence and space: ISRO and DRDO recruitment, iDEX, IN-SPACe, schemes, skills in demand"
       description: "Defence और Space में career और startup के रास्ते: ISRO, DRDO, iDEX, IN-SPACe, और कौन सी skills काम आती हैं. Sources के साथ."
+    raasta:
+      title: "Engineer ka Raasta | College से Embedded Engineer तक"
+      about: "Practical guides for Indian engineering students and young engineers: embedded-software skills, first projects, a master's abroad, internships and work visas, with the owner's own path as the worked example"
+      description: "Engineering college से embedded software engineer तक का रास्ता: skills, projects, MS abroad, internships और visa के नियम. Official sources के साथ, और जो रास्ता मैंने खुद चला."
     world_space:
       title: "NASA, SpaceX और दुनिया का Space"
       about: "Space news outside India: NASA, SpaceX, China's space programme, ESA, Russia, telescopes and probes"
@@ -175,6 +179,14 @@ models:
   picker: claude-haiku-5-5
   web_search_tool: web_search_20250305
   max_web_searches: 8
+  # USD per million tokens [input, output], from platform.claude.com/docs/en/about-claude/pricing on 29 Dec 2026.
+  # Used only to record what each run cost (state/costs.csv and the log); update when prices or models change.
+  # Cache writes are counted at 1.25x input and cache reads at 0.05x. Haiku is priced at its under-100k-token rate.
+  prices:
+    claude-sonnet-5-5: [2, 10]
+    claude-opus-5-5: [4, 20]
+    claude-haiku-5-5: [0.10, 0.50]
+  web_search_per_1000: 10
 
 video:
   owner_voice: true                # 10 Dec 2026: the view that closes each video (15 Dec: in the recap, right before
@@ -249,7 +261,9 @@ video:
 # Start one by hand whatever the day: Actions -> Daily video -> Run workflow -> format: builders (or mauka, news).
 # ---------------------------------------------------------------------------------------------------------------
 programme:
-  week: {mon: news, tue: "off", wed: builders, thu: "off", fri: news, sat: "off", sun: mauka}
+  # 29 Dec 2026: two long videos a week, not four. Up to 15 Dec the 28 long videos had a median of 37 views and
+  # 17.5% watched, and each costs API money; the two news days are off, the two mission series stay.
+  week: {mon: "off", tue: "off", wed: builders, thu: "off", fri: "off", sat: "off", sun: mauka}
   dates: {"2026-12-07": "off"}       # one-day changes by IST date; 7 Dec: owner asked for Edge Cognition only
 
 formats:
@@ -359,6 +373,64 @@ formats:
       - "The IN-SPACe venture capital fund for space startups: size, rules and who can apply"
       - "Engineering entries to the armed forces: TES, TGC, SSC Tech and the Navy and Air Force technical branches"
       - "Space startups in India: how many there are, what they have raised and what they are hiring for"
+
+  # 29 Dec 2026 (owner's request: videos people can relate to and act on, not AI news). A series only this channel
+  # can make: the route its owner actually took, told as a sourced guide. NOT in the weekly programme yet: start it
+  # by hand (Actions -> Daily video -> Run workflow -> format: raasta, with "Render only" ticked) so the owner reads
+  # every script about his own life before anything is published. Put it in `programme.week` once he is happy.
+  raasta:
+    name: "Engineer ka Raasta"
+    source: topics
+    series: raasta
+    title_rule: >
+      The title is phrased the way a student would search for this ("Embedded engineer कैसे बनें", "MS in USA के बाद
+      job कैसे मिलती है") and promises the practical answer. The thumbnail text names the route or skill in two or
+      three words (EMBEDDED JOB?, CAN BUS, OPT RULES).
+    angle: >
+      A practical, sourced guide for an Indian engineering student or young engineer who wants to improve their
+      own career, told by someone who walked this route. Explain exactly how the thing works (the steps, rules,
+      dates, costs and numbers as officially published), what job postings, universities and the official bodies
+      themselves say they look for, the honest difficulties, and what a viewer with little money and no contacts
+      can do first. Use official and primary sources first (uscis.gov, studyinthestates.dhs.gov, travel.state.gov,
+      university admissions pages, the standards bodies and the tool or chip makers' own documentation), then
+      established outlets. Never state a rule, fee, date, salary or success rate that a source does not give.
+      Visa and admission rules change: say which official page the viewer must check, and never give legal advice.
+    parts:
+      - "यह क्या है, और किसके लिए है? What it is and who it is for, in plain words, with the official definition or rule."
+      - "असल में कैसे होता है? How it actually works, step by step: the timeline, requirements, costs and numbers as the primary sources give them, with the honest difficulties."
+      - "इस हफ़्ते आप क्या करें? One concrete first step the viewer can take this week, and the free or official resource to start with."
+    brief: >
+      This is a guide, not news, and it must leave the viewer able to DO one thing. The cold open's first sentence
+      is the most useful verified fact for someone deciding whether this route is for them. Speak to one viewer
+      directly as "you", in simple words, the way a senior from the same college would explain it. No hype and no
+      promises of a job, visa or salary.
+      THE OWNER'S OWN PATH is the worked example, in the first person, in at most three short sentences per video
+      and only where it fits the topic. These are the ONLY facts about him that may be said: he studied engineering
+      at L.D. College of Engineering, Ahmedabad; he worked for about three years as an engineer at a chemical plant
+      in India before going abroad; he finished a master's degree at the University of Texas at Arlington in 2023;
+      he did two embedded-software internships in the United States during the master's; he now works in the United
+      States as an embedded software engineer on software for vehicle control units, using C and C++, CAN and SAE
+      J1939, Simulink and hardware-in-the-loop testing. Never name his employers. Never invent an anecdote, a
+      number, a feeling, a date, a salary or an event from his life, and never say what he "would recommend" as if
+      it were a rule: advice comes from the sources. If a topic has no honest link to these facts, leave his path
+      out of that video.
+      Part 3 ends with one first step that costs little or nothing and can be started this week. The recap says
+      that step again in one sentence.
+    topics:
+      - "Embedded software engineer: what the job actually is, the skills job postings ask for, and how a student starts"
+      - "Embedded C for beginners: what to learn first, in what order, and the free official resources"
+      - "CAN bus explained for students: how a vehicle's computers talk to each other, and a first project on a low-cost board"
+      - "A first embedded resume: microcontroller projects on STM32, ESP32 or Arduino and what each one teaches"
+      - "MS in the US for Indian engineers: the steps and timeline from tests and applications to the F-1 visa, as officially published"
+      - "CPT and OPT explained: how international students in the US may legally do internships and work after graduating"
+      - "The STEM OPT extension: who qualifies, how long it lasts and what the employer has to do"
+      - "H-1B explained for Indian engineers: registration, selection and the numbers USCIS publishes"
+      - "Working in industry before a master's: what university admissions pages and employers say about work experience"
+      - "RTOS explained for students: what FreeRTOS does and when a product needs one"
+      - "Functional safety and ISO 26262: why vehicle software is written differently, and the careers around it"
+      - "Model-based design with Simulink: what it is, where industry uses it and how a student can learn it"
+      - "Hardware-in-the-loop testing: how vehicle software is tested without the vehicle"
+      - "Automotive and off-highway software: who hires embedded engineers in India and abroad, and for what work"
 
 # Discovery feeds. tier "official" = primary source (government/agency).
 feeds:

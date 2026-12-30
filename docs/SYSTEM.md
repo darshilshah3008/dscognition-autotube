@@ -222,6 +222,11 @@ one link post, and the Short as a Reel with the link in the first comment.
 
 - GitHub Actions: about 30 minutes a day, within the free allowance for a private repository.
 - Anthropic API: the main running cost, a few model calls per video including the daily analysis.
+  From 29 Dec 2026 every run logs "API cost of this run: $..." and adds a row to `state/costs.csv`
+  (`state/edge/costs.csv` for Edge Cognition): calls, web searches, tokens and dollars, worked out from
+  `models.prices` in the settings. A model with no price there is counted as "not priced" and left out of the
+  total, so update `models.prices` when a model or a price changes. The Anthropic Console's usage page is the
+  bill; this record is the per-video breakdown.
 - Voice, pictures, YouTube and Facebook access: free.
 - ImagineArt (avatar): a monthly plan was bought once to make the welcome clip; cancel it if not continuing.
 
@@ -553,3 +558,20 @@ What was missing, and is added:
 Still by hand (the run cannot do them): the link in each Instagram bio must be the YouTube channel, because links
 in Instagram captions and comments cannot be clicked; and the YouTube handle `@dscognitionhub7968`, which the end
 cards ask Reel viewers to look up, is hard to type next to Instagram's `dscognitionhub`.
+
+
+## Engineer ka Raasta (29 Dec 2026)
+
+A series on DS Cognition Hub built on the route the owner took himself: engineering college in Ahmedabad, three
+years in industry, a master's in the US, internships, an embedded-software job. Each episode is a sourced guide
+that ends with one step the viewer can take this week; his own path is the worked example, limited to the facts
+listed in the format's `brief` (`formats.raasta` in `config.yaml`). Nothing about his life may be invented, and his
+employers are not named.
+
+It is not in the weekly programme. Start it by hand with "Render only" ticked (Actions, Daily video, Run workflow,
+format: `raasta`), read the script in the run's saved files, and publish by running it again without the tick. Add
+it to `programme.week` only when the owner is happy with how his story is told. It is made to be narrated in his
+own recorded voice when that step exists; until then it uses the channel's usual voice.
+
+The week itself went from four long videos to two on the same day (Wednesday "Bharat ke Builders", Sunday "Mauka");
+the two news days are off.

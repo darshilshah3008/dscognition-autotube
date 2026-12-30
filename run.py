@@ -10,6 +10,8 @@
 from __future__ import annotations
 
 import argparse
+import atexit
+import csv
 import os
 import json
 import re
@@ -541,6 +543,32 @@ def choose_and_research(cfg, hist, forced_topic: str | None, category: str | Non
     raise RuntimeError("no topic with strong enough sourcing today — nothing published")
 
 
+def record_cost(cfg: dict, info: dict) -> None:
+    """At the end of every run, however it ends: log what the model calls cost and add a row to state/costs.csv
+    (state/edge/costs.csv for Edge Cognition). `info` is filled in as the run goes (format, topic, dry run)."""
+    try:
+        c = research.cost(cfg)
+        if not c["calls"]:
+            return
+        log.info("API cost of this run: $%.2f (%d calls, %d web searches%s) %s", c["usd"], c["calls"], c["searches"],
+                 f", {c['unpriced_calls']} calls not priced" if c["unpriced_calls"] else "",
+                 {k: v["usd"] for k, v in c["by_model"].items()})
+        path = STATE / "costs.csv"
+        new = not path.exists()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            if new:
+                w.writerow(["date_utc", "format", "topic", "dry_run", "published", "calls", "web_searches",
+                            "input_tokens", "output_tokens", "usd", "unpriced_calls"])
+            w.writerow([f"{datetime.now(timezone.utc):%Y-%m-%d %H:%M}", info.get("format", ""),
+                        info.get("topic", ""), info.get("dry_run", False), info.get("published", False), c["calls"],
+                        c["searches"], sum(v["in"] for v in c["by_model"].values()),
+                        sum(v["out"] for v in c["by_model"].values()), c["usd"], c["unpriced_calls"]])
+    except Exception as e:  # noqa: BLE001
+        log.warning("cost not recorded: %s", e)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="render but do not upload")
@@ -569,6 +597,8 @@ def main():
     if not args.dry_run and not args.offline and cfg["channel"].get("handle"):
         from autotube import youtube   # stop now, before any paid step, if the login is for another channel
         youtube.check_channel(cfg)
+    run_info = {"dry_run": bool(args.dry_run), "format": args.format or ""}
+    atexit.register(record_cost, cfg, run_info)
     hist = sources.load_history()
     lessons = {"lessons": []}
     # A scheduled start that arrives after a video already went out today (for example after a manual run
@@ -720,6 +750,7 @@ def main():
             sys.exit("Fact-check gate failed twice — nothing published today.")
         script, fc, val = accepted
         report.update(topic=topic, kind=kind, format=fmt_key, fact_check=fc, value=val)
+        run_info.update(format=fmt_key, topic=topic)
         script["value"] = val
         # the publishing floor (6 Dec 2026): a script the reviewer scores this low is not published. A weak video
         # costs more than a missing one: it is what viewers and YouTube take for mass-produced content.
@@ -978,6 +1009,7 @@ def main():
         if kind in ("evergreen", "series"):
             hist["used_evergreen"].append(topic)
         sources.save_history(hist)
+    run_info["published"] = bool(uploads) and not args.dry_run
     log.info("done: rendered %s, uploaded %s", made, uploads or "(dry run)")
     if not made:
         sys.exit("No video could be produced in any language.")
