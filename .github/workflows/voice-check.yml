@@ -44,6 +44,8 @@ jobs:
           .voice/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           .voice/bin/pip install -q chatterbox-tts
       - run: python run.py --offline ${{ matrix.channel == 'edge' && 'tests/sample_edge.json' || 'tests/sample_script.json' }} --dry-run
+      - if: always()
+        run: tail -n 30 out/voice_worker.log || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

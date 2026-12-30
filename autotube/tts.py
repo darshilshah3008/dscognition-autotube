@@ -8,9 +8,10 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import queue
 import re
-import select
 import subprocess
+import threading
 import time
 from pathlib import Path
 
@@ -39,6 +40,7 @@ async def _speak(text: str, voice: str, rate: str, mp3: Path, pitch: str = "+0Hz
 
 CLONE: dict | None = None      # set by configure(); None means the stock voice everywhere
 _worker = None
+_lines: queue.Queue = queue.Queue()
 USED = {"clone": 0, "stock": 0}   # segments spoken by each voice in this run (logged at the end by run.py)
 
 
@@ -62,15 +64,17 @@ def configure(cfg: dict) -> None:
 
 
 def _reply(proc, timeout: float) -> dict:
-    """The worker's next "@@ {json}" line; other lines (library chatter) are skipped."""
+    """The worker's next "@@ {json}" line; other lines (library chatter) are skipped. Lines arrive through a
+    reader thread: select() on the pipe misses lines Python has already buffered (30 Dec 2026: the worker's
+    "ready" line sat in the buffer and the run waited 15 minutes for it)."""
     end = time.time() + timeout
     while time.time() < end:
-        if proc.poll() is not None:
-            raise RuntimeError("the voice worker stopped")
-        ready, _, _ = select.select([proc.stdout], [], [], 5)
-        if not ready:
+        try:
+            line = _lines.get(timeout=5)
+        except queue.Empty:
+            if proc.poll() is not None:
+                raise RuntimeError("the voice worker stopped") from None
             continue
-        line = proc.stdout.readline()
         if line.startswith("@@ "):
             return json.loads(line[3:])
     raise RuntimeError(f"no answer from the voice worker in {timeout:.0f}s")
@@ -85,6 +89,7 @@ def _start_worker():
         _worker = subprocess.Popen([CLONE["python"], str(ROOT / "tools" / "voice_worker.py"), CLONE["reference"]],
                                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errlog,
                                    text=True, bufsize=1)
+        threading.Thread(target=lambda: [_lines.put(ln) for ln in _worker.stdout], daemon=True).start()
         first = _reply(_worker, 900)          # first start downloads the model (about 3 GB) unless it is cached
         if not first.get("ready"):
             raise RuntimeError(f"voice model did not load: {first.get('error')}")
