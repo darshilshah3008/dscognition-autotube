@@ -135,11 +135,14 @@ def find_images(segments: list[dict], workdir: Path, choose=None, per_segment: i
                 log.warning("image download failed: %s", e)
         results.append(got)
         log.info("segment %d images: %d (%s)", i, len(got), "; ".join(g["title"][:40] for g in got) or "designed background")
-    # a segment with nothing borrows from its neighbours rather than showing a blank background
-    flat = [g for r in results for g in r]
-    for i, r in enumerate(results):
-        if not r and flat:
-            results[i] = [flat[i % len(flat)]]
+    # A segment with nothing borrows rather than showing a blank background, and it borrows from the NEAREST segment
+    # that has pictures (the one before first): that is the same part of the story. Picking by position in the whole
+    # list put an IIT Kharagpur sign under a segment about a Bosch job (29 Dec 2026).
+    have = [i for i, r in enumerate(results) if r]
+    for i, r in enumerate(list(results)):
+        if not r and have:
+            near = min(have, key=lambda j: (abs(j - i), j > i))
+            results[i] = [results[near][(i + abs(near - i)) % len(results[near])]]
     return results
 
 

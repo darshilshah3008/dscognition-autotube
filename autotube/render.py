@@ -127,19 +127,32 @@ def caption(text: str) -> Image.Image:
 
 
 def stat_card(stat: dict) -> Image.Image:
-    """Large on-screen number (already verified as spoken) with a short label."""
+    """Large on-screen number (already verified as spoken) with a short label. A long label is wrapped onto two
+    lines and then made smaller; it is never cut in the middle of a word (29 Dec 2026: a 40-character cut showed
+    "Germany के बाहर Bosch के सबसे बड़े softw")."""
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     vf, lf = font(120, "Bold"), font(40, "Medium")
-    value, label = str(stat["value"])[:18], str(stat.get("label", ""))[:40]
+    value, label = str(stat["value"])[:18], " ".join(str(stat.get("label", "")).split())[:110]
     while d.textlength(value, font=vf) > 760 and vf.size > 60:
         vf = font(vf.size - 8, "Bold")
-    bw = int(max(d.textlength(value, font=vf), d.textlength(label, font=lf))) + 80
-    x, y, bh = 60, 560, int(vf.size * 1.25) + 80
+    lines = wrap(d, label, lf, 860) if label else []
+    while len(lines) > 2 and lf.size > 26:
+        lf = font(lf.size - 4, "Medium")
+        lines = wrap(d, label, lf, 860)
+    if len(lines) > 2:      # still too long at the smallest size: keep whole words and mark the cut
+        lines = lines[:2]
+        lines[1] = lines[1].rsplit(" ", 1)[0] + " …"
+    lh = int(lf.size * 1.3)
+    bw = int(max([d.textlength(value, font=vf)] + [d.textlength(ln, font=lf) for ln in lines])) + 80
+    extra = lh * max(0, len(lines) - 1)
+    x, bh = 60, int(vf.size * 1.25) + 80 + extra
+    y = 560 - extra         # the card grows upwards so it never reaches the captions below it
     d.rounded_rectangle([x, y, x + bw, y + bh], 18, fill=(5, 10, 25, 215))
     d.rectangle([x, y, x + 10, y + bh], fill=ACCENT)
     d.text((x + 40, y + 10), value, font=vf, fill=ACCENT)
-    d.text((x + 42, y + 18 + int(vf.size * 1.12)), label, font=lf, fill="white")
+    for k, ln in enumerate(lines):
+        d.text((x + 42, y + 18 + int(vf.size * 1.12) + k * lh), ln, font=lf, fill="white")
     return im
 
 
@@ -181,6 +194,7 @@ def render_segment(i: int, seg: dict, imgs: list[dict], audio: Path, dur: float,
         spans.append((t, total, None))
     shots = []
     media = _media_order(imgs, clips, n_shots)
+    shown: dict = {}      # how often each still has already been on screen in this segment
     for k in range(n_shots):
         s0, s1 = bounds[k], bounds[k + 1]
         kind, img = media[k]
@@ -197,7 +211,16 @@ def render_segment(i: int, seg: dict, imgs: list[dict], audio: Path, dur: float,
             background(img["path"] if img else None, i + k, (BW, BH)).save(bg_p, quality=92)
             inputs = ["-loop", "1", "-framerate", "30", "-i", str(bg_p)]
             z = "1+0.07*on/{n}".format(n=frames) if k % 2 == 0 else "1.07-0.07*on/{n}".format(n=frames)
-            vf = (f"[0:v]zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps=30[v0]")
+            fx, fy = 0.5, 0.5
+            # A segment with fewer stills than shots used to show the same picture, framed the same way, for 30-40 s
+            # (29 Dec 2026). The 2nd, 3rd... time a still comes back it is shown closer and on a different part of
+            # the picture, drifting slowly, so each shot is a new framing of it.
+            rep = shown.get(img["path"] if img else None, 0)
+            shown[img["path"] if img else None] = rep + 1
+            if rep and img:
+                fx, fy = [(0.22, 0.30), (0.78, 0.62), (0.30, 0.72), (0.72, 0.26)][(rep - 1) % 4]
+                z = ("1.22+0.08*on/{n}" if rep % 2 else "1.34-0.08*on/{n}").format(n=frames)
+            vf = (f"[0:v]zoompan=z='{z}':x='(iw-iw/zoom)*{fx}':y='(ih-ih/zoom)*{fy}':d={frames}:s={W}x{H}:fps=30[v0]")
         n = 0
         for (a, b, text) in spans:
             a2, b2 = max(a, s0), min(b, s1)
