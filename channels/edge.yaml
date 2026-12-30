@@ -74,6 +74,13 @@ languages:
     rate: "+8%"
     pitch: "+0Hz"
 
+voice_clone:                       # the owner's cloned voice; see config.yaml for how it works
+  enabled: true
+  reference: assets/presenter/voice_reference.wav
+  replaces: en-US-AndrewNeural
+  language: en
+  tempo: 1.0
+
 english_dub:
   enabled: false                   # the video is already in English
 

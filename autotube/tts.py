@@ -1,15 +1,23 @@
-"""Narration with Microsoft Edge neural voices (free, no key) + caption cues."""
+"""Narration + caption cues. Two voices:
+  - Microsoft Edge neural voices (free, no key): the stock voice, and the fallback.
+  - the owner's cloned voice (voice_clone in the config): Chatterbox Multilingual, open source, run on the runner
+    itself by tools/voice_worker.py. Free, but about ten times slower than real time on a GitHub runner.
+An AI voice either way: the descriptions and the upload declare it."""
 from __future__ import annotations
 
 import asyncio
 import json
+import os
+import queue
+import re
 import subprocess
+import threading
 import time
 from pathlib import Path
 
 import edge_tts
 
-from .common import log
+from .common import ROOT, log
 
 
 def duration(path: Path) -> float:
@@ -30,8 +38,150 @@ async def _speak(text: str, voice: str, rate: str, mp3: Path, pitch: str = "+0Hz
     return cues
 
 
+CLONE: dict | None = None      # set by configure(); None means the stock voice everywhere
+_worker = None
+_lines: queue.Queue = queue.Queue()
+USED = {"clone": 0, "stock": 0}   # segments spoken by each voice in this run (logged at the end by run.py)
+
+
+def configure(cfg: dict) -> None:
+    """Turn the cloned voice on for this run if the config asks for it and everything it needs is in place.
+    Anything missing leaves the stock voice in use: a video in the stock voice is better than no video."""
+    global CLONE
+    vc = cfg.get("voice_clone") or {}
+    if not vc.get("enabled"):
+        return
+    py = Path(os.environ.get("VOICE_PYTHON") or ROOT / ".voice" / "bin" / "python")
+    ref = ROOT / str(vc.get("reference") or "assets/presenter/voice_reference.wav")
+    if not py.exists() or not ref.exists():
+        log.warning("cloned voice is on in the config but %s is missing; using the stock voice",
+                    py if not py.exists() else ref)
+        return
+    CLONE = {"python": str(py), "reference": str(ref), "replaces": str(vc.get("replaces") or ""),
+             "language": str(vc.get("language") or "hi"), "tempo": float(vc.get("tempo") or 1.0)}
+    log.info("cloned voice on: it replaces %s (language %s, tempo %.2f)", CLONE["replaces"] or "every voice",
+             CLONE["language"], CLONE["tempo"])
+
+
+def _reply(proc, timeout: float) -> dict:
+    """The worker's next "@@ {json}" line; other lines (library chatter) are skipped. Lines arrive through a
+    reader thread: select() on the pipe misses lines Python has already buffered (30 Dec 2026: the worker's
+    "ready" line sat in the buffer and the run waited 15 minutes for it)."""
+    end = time.time() + timeout
+    while time.time() < end:
+        try:
+            line = _lines.get(timeout=5)
+        except queue.Empty:
+            if proc.poll() is not None:
+                raise RuntimeError("the voice worker stopped") from None
+            continue
+        if line.startswith("@@ "):
+            return json.loads(line[3:])
+    raise RuntimeError(f"no answer from the voice worker in {timeout:.0f}s")
+
+
+def _start_worker():
+    global _worker
+    if _worker is None:
+        t = time.time()
+        (ROOT / "out").mkdir(exist_ok=True)
+        errlog = open(ROOT / "out" / "voice_worker.log", "w")   # the model's own messages, kept with the run's outputs
+        _worker = subprocess.Popen([CLONE["python"], str(ROOT / "tools" / "voice_worker.py"), CLONE["reference"]],
+                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errlog,
+                                   text=True, bufsize=1)
+        threading.Thread(target=lambda: [_lines.put(ln) for ln in _worker.stdout], daemon=True).start()
+        first = _reply(_worker, 900)          # first start downloads the model (about 3 GB) unless it is cached
+        if not first.get("ready"):
+            raise RuntimeError(f"voice model did not load: {first.get('error')}")
+        log.info("cloned voice ready in %.0fs", time.time() - t)
+    return _worker
+
+
+def sentences(text: str, limit: int = 260, least: int = 70) -> list[str]:
+    """Sentences for the cloned voice: one request each, so every caption cue has a measured length and no request
+    is long enough for the model to drift. A sentence over the limit is cut at commas."""
+    out = []
+    for s in re.split(r"(?<=[.!?।])\s+", text.strip()):
+        s = s.strip()
+        if not s:
+            continue
+        if len(s) <= limit:
+            out.append(s)
+            continue
+        cur = ""
+        for part in re.split(r"(?<=[,;:])\s+", s):
+            if cur and len(cur) + len(part) + 1 > limit:
+                out.append(cur)
+                cur = part
+            else:
+                cur = f"{cur} {part}".strip()
+        if cur:
+            out.append(cur)
+    # The model rambles on very short requests (30 Dec 2026: 7 seconds of sound for "14 जुलाई को लॉन्च।"), so short
+    # sentences are spoken together with a neighbour: every request is at least `least` characters where it can be.
+    merged = []
+    for s in out:
+        if merged and (len(merged[-1]) < least or len(s) < least) and len(merged[-1]) + len(s) + 1 <= limit:
+            merged[-1] = f"{merged[-1]} {s}"
+        else:
+            merged.append(s)
+    return merged
+
+
+def _clone_speak(text: str, mp3: Path) -> tuple[float, list[dict]]:
+    proc = _start_worker()
+    tempo, gap = CLONE["tempo"], 0.18
+    pieces, cues, t = [], [], 0.0
+    for i, s in enumerate(sentences(text)):
+        wav = mp3.with_name(f"{mp3.stem}_c{i:02d}.wav")
+        secs = 0.0
+        for attempt in range(2):
+            proc.stdin.write(json.dumps({"text": s, "lang": CLONE["language"], "out": str(wav)}) + "\n")
+            proc.stdin.flush()
+            ans = _reply(proc, 900)
+            if not ans.get("ok"):
+                raise RuntimeError(f"voice worker: {ans.get('error')}")
+            secs = float(ans["secs"])
+            # a plausible reading is roughly 8 to 25 characters a second; far outside that the model has skipped
+            # words or run on after the sentence, so ask once more
+            # (figures are read out as words, so the upper limit is generous)
+            if len(s) / 30 <= secs <= len(s) / 4 + 4:
+                break
+            log.warning("cloned voice gave %.1fs for %d characters (try %d): %s", secs, len(s), attempt + 1, s[:60])
+        else:
+            raise RuntimeError("cloned voice gave an implausible length twice")
+        d = secs / tempo
+        cues.append({"start": t, "end": t + d, "text": s})
+        t += d + gap
+        pieces.append(wav)
+    if not pieces:
+        raise RuntimeError("nothing to speak")
+    cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+    for w in pieces:
+        cmd += ["-i", str(w)]
+    chain = "".join(f"[{i}:a]aresample=24000,atempo={tempo:.3f},apad=pad_dur={gap}[a{i}];" for i in range(len(pieces)))
+    chain += "".join(f"[a{i}]" for i in range(len(pieces))) + f"concat=n={len(pieces)}:v=0:a=1,loudnorm=I=-16:TP=-1.5[out]"
+    subprocess.run(cmd + ["-filter_complex", chain, "-map", "[out]", "-ar", "24000", "-ac", "1",
+                          "-c:a", "libmp3lame", "-q:a", "3", str(mp3)], check=True)
+    for w in pieces:
+        w.unlink(missing_ok=True)
+    return duration(mp3), cues
+
+
 def speak(text: str, voice: str, rate: str, mp3: Path, fake: bool = False, pitch: str = "+0Hz") -> tuple[float, list[dict]]:
     """Returns (seconds, sentence cues relative to clip start)."""
+    global CLONE
+    if CLONE and not fake and (not CLONE["replaces"] or voice == CLONE["replaces"]):
+        try:
+            out = _clone_speak(text, mp3)
+            USED["clone"] += 1
+            return out
+        except Exception as e:  # noqa: BLE001
+            # one voice per video matters less than having a video: the rest of this run uses the stock voice
+            log.warning("cloned voice failed (%s); the rest of this run uses the stock voice", e)
+            CLONE = None
+    if not fake:
+        USED["stock"] += 1
     if fake:  # offline test mode: silent audio sized to ~150 wpm
         secs = max(3.0, len(text.split()) / 2.5)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
