@@ -74,6 +74,18 @@ languages:
     rate: "+15%"                    # energetic pace; raise for more (e.g. "+20%"), lower if it feels rushed
     pitch: "+0Hz"                   # natural male tone: lively without sounding thin
 
+# The owner's own voice, cloned (30 Dec 2026). Chatterbox Multilingual (open source, MIT licence) runs on the
+# GitHub runner from a 14-second clip of him speaking; no key and no cost, but about 10 seconds of work for each
+# second of speech, so a run takes roughly 45 minutes longer. It replaces only the voice named in `replaces`
+# (the Hindi narration); the English audio track keeps the stock voice. If the model is not installed or fails,
+# the run goes on in the stock voice. It is an AI voice: the description and the upload keep saying so.
+voice_clone:
+  enabled: true
+  reference: assets/presenter/voice_reference.wav
+  replaces: hi-IN-MadhurNeural
+  language: hi
+  tempo: 1.0                       # 1.1 = 10% faster; the stock voice's `rate` does not apply to the clone
+
 english_dub:                       # English audio track and subtitles for the same Hindi video
   enabled: true
   voice: en-IN-PrabhatNeural       # Indian English male

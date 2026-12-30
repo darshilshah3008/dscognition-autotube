@@ -547,6 +547,8 @@ def record_cost(cfg: dict, info: dict) -> None:
     """At the end of every run, however it ends: log what the model calls cost and add a row to state/costs.csv
     (state/edge/costs.csv for Edge Cognition). `info` is filled in as the run goes (format, topic, dry run)."""
     try:
+        if tts.USED["clone"] or tts.USED["stock"]:
+            log.info("voice: %d segments in the cloned voice, %d in the stock voice", tts.USED["clone"], tts.USED["stock"])
         c = research.cost(cfg)
         if not c["calls"]:
             return
@@ -582,6 +584,7 @@ def main():
     args = ap.parse_args()
     setup_logging()
     cfg = load_config()
+    tts.configure(cfg)               # the owner's cloned voice, if the config turns it on and it is installed
     log.info("channel: %s", cfg["channel"]["name"])
     if args.check_feeds:   # no model calls and no upload: only shows which feeds answer and what passes the filter
         every = []

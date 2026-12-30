@@ -84,7 +84,9 @@ jobs:
       - uses: actions/setup-python@v5
         if: steps.ready.outputs.go == 'true'
         with:
-          python-version: "3.12"
+          python-version: |
+            3.11
+            3.12
           cache: pip
 
       - name: System packages
@@ -99,6 +101,22 @@ jobs:
           pip install -r requirements.txt
           # a named person's photo on the thumbnail (autotube/person.py); the video is made without it if this fails
           pip install -r requirements-person.txt || echo "::warning::requirements-person.txt did not install; thumbnails are made as usual"
+
+      - name: Keep the voice model between runs (about 3 GB)
+        if: steps.ready.outputs.go == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: voice-chatterbox-multilingual-v1
+
+      - name: Cloned voice (open source, free; the stock voice is used if this fails)
+        if: steps.ready.outputs.go == 'true'
+        continue-on-error: true
+        run: |
+          python3.11 -m venv .voice
+          .voice/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          .voice/bin/pip install -q chatterbox-tts
+          .voice/bin/python -c "import chatterbox.mtl_tts; print('cloned voice installed')"
 
       - name: Make video
         if: steps.ready.outputs.go == 'true'
