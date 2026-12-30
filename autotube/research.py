@@ -19,6 +19,47 @@ def client() -> anthropic.Anthropic:
     return _client
 
 
+USAGE: list[dict] = []      # one row per model reply in this run, for the cost record (cost() below)
+
+
+def _note(model: str, resp) -> None:
+    """Remember what one reply used. Never raises: the cost record must not be able to stop a video."""
+    try:
+        u = resp.usage
+        st = getattr(u, "server_tool_use", None)
+        USAGE.append({"model": model, "in": u.input_tokens or 0, "out": u.output_tokens or 0,
+                      "cache_write": getattr(u, "cache_creation_input_tokens", 0) or 0,
+                      "cache_read": getattr(u, "cache_read_input_tokens", 0) or 0,
+                      "searches": (getattr(st, "web_search_requests", 0) or 0) if st else 0})
+    except Exception as e:  # noqa: BLE001
+        log.warning("usage not recorded: %s", e)
+
+
+def cost(cfg: dict) -> dict:
+    """What this run's model calls cost so far, from models.prices (USD per million tokens [input, output]).
+    A model with no price is counted in `unpriced_calls` and left out of `usd`, so the total is never a guess."""
+    m = cfg.get("models") or {}
+    prices, per_search = m.get("prices") or {}, float(m.get("web_search_per_1000") or 0) / 1000
+    by, unpriced = {}, 0
+    for u in USAGE:
+        row = by.setdefault(u["model"], {"calls": 0, "in": 0, "out": 0, "searches": 0, "usd": 0.0})
+        row["calls"] += 1
+        row["in"] += u["in"] + u["cache_write"] + u["cache_read"]
+        row["out"] += u["out"]
+        row["searches"] += u["searches"]
+        row["usd"] += u["searches"] * per_search
+        p = prices.get(u["model"])
+        if not p:
+            unpriced += 1
+            continue
+        row["usd"] += ((u["in"] + 1.25 * u["cache_write"] + 0.05 * u["cache_read"]) * float(p[0])
+                       + u["out"] * float(p[1])) / 1e6
+    for row in by.values():
+        row["usd"] = round(row["usd"], 4)
+    return {"usd": round(sum(r["usd"] for r in by.values()), 4), "calls": len(USAGE),
+            "searches": sum(r["searches"] for r in by.values()), "unpriced_calls": unpriced, "by_model": by}
+
+
 def _text(resp) -> str:
     return "".join(b.text for b in resp.content if b.type == "text")
 
@@ -27,6 +68,7 @@ def ask(model: str, system: str, user, max_tokens: int = 8000) -> str:
     content = user if isinstance(user, list) else [{"type": "text", "text": user}]
     r = client().messages.create(model=model, max_tokens=max_tokens, system=system,
                                  messages=[{"role": "user", "content": content}])
+    _note(model, r)
     return _text(r)
 
 
@@ -50,6 +92,7 @@ def ask_json(model: str, system: str, user, max_tokens: int = 8000, tries: int =
                                     "Do not write the JSON as text.",
                     messages=[{"role": "user", "content": content}]) as st:
                 r = st.get_final_message()
+            _note(model, r)
             if r.stop_reason == "max_tokens":
                 last = f"reply cut off at {max_tokens} tokens"
                 log.warning("JSON reply cut off at %d tokens, retrying with more", max_tokens)
@@ -172,6 +215,7 @@ def research(cfg, topic: str, angle: str, docs: list[dict]) -> list[dict]:
         r = client().messages.create(model=cfg["models"]["research"], max_tokens=16000,
                                      system=prompt(cfg, "research_sys", RESEARCH_SYS).rstrip() + SOURCE_RULES,
                                      messages=messages, tools=tools)
+        _note(cfg["models"]["research"], r)
         blocks.extend(r.content)
         if r.stop_reason != "pause_turn":
             break
