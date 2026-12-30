@@ -97,7 +97,7 @@ def _start_worker():
     return _worker
 
 
-def sentences(text: str, limit: int = 260) -> list[str]:
+def sentences(text: str, limit: int = 260, least: int = 70) -> list[str]:
     """Sentences for the cloned voice: one request each, so every caption cue has a measured length and no request
     is long enough for the model to drift. A sentence over the limit is cut at commas."""
     out = []
@@ -117,7 +117,15 @@ def sentences(text: str, limit: int = 260) -> list[str]:
                 cur = f"{cur} {part}".strip()
         if cur:
             out.append(cur)
-    return out
+    # The model rambles on very short requests (30 Dec 2026: 7 seconds of sound for "14 जुलाई को लॉन्च।"), so short
+    # sentences are spoken together with a neighbour: every request is at least `least` characters where it can be.
+    merged = []
+    for s in out:
+        if merged and (len(merged[-1]) < least or len(s) < least) and len(merged[-1]) + len(s) + 1 <= limit:
+            merged[-1] = f"{merged[-1]} {s}"
+        else:
+            merged.append(s)
+    return merged
 
 
 def _clone_speak(text: str, mp3: Path) -> tuple[float, list[dict]]:
@@ -136,7 +144,8 @@ def _clone_speak(text: str, mp3: Path) -> tuple[float, list[dict]]:
             secs = float(ans["secs"])
             # a plausible reading is roughly 8 to 25 characters a second; far outside that the model has skipped
             # words or run on after the sentence, so ask once more
-            if len(s) / 30 <= secs <= len(s) / 5 + 2:
+            # (figures are read out as words, so the upper limit is generous)
+            if len(s) / 30 <= secs <= len(s) / 4 + 4:
                 break
             log.warning("cloned voice gave %.1fs for %d characters (try %d): %s", secs, len(s), attempt + 1, s[:60])
         else:
