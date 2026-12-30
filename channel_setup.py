@@ -21,7 +21,7 @@ ASSETS = ROOT / "assets" / "channel"
 
 # The channel's purpose text, as published on YouTube on 5 Dec 2026 (docs/PROFILE_TEXT.md lists every place it
 # appears). YouTube allows 1,000 characters. Running "Channel setup" REPLACES the live description with this.
-DESCRIPTION = """नमस्कार दोस्तों, DS Cognition Hub में आपका स्वागत है।
+DESCRIPTION = """DS Cognition Hub: India का Defence और Space, आसान हिंदी में, sources के साथ।
 
 यह channel क्यों है:
 India का Defence और Space sector पहले लगभग पूरी तरह सरकारी था। अब यह private companies और startups के लिए खुल रहा है। हम आसान हिंदी में, sources के साथ दिखाते हैं कि क्या बन रहा है, कौन बना रहा है, और उसमें आपके लिए मौका कहाँ है।
