@@ -667,6 +667,8 @@ def main():
             category = day_category(hist) if alternate else None
         if fmt.get("source") == "topics" and alternate:   # DS Cognition Hub: the topic decides defence or space
             category = "space" if is_space(topic) else "defence"
+        if fmt.get("category"):   # a series that is neither (formats.raasta: careers) names its own, so its episodes
+            category = str(fmt["category"])   # are not filed in the Defence or Space news playlist
         # a series is a show: the script is told which episode this is and what the next one is about
         ep = programme.episode(fmt, topic, series_used(hist), lambda t: sources.already_covered(t, hist)) \
             if fmt.get("source") == "topics" else None

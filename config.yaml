@@ -382,6 +382,7 @@ formats:
     name: "Engineer ka Raasta"
     source: topics
     series: raasta
+    category: careers              # not defence or space: only its own series playlist, not a news playlist
     title_rule: >
       The title is phrased the way a student would search for this ("Embedded engineer कैसे बनें", "MS in USA के बाद
       job कैसे मिलती है") and promises the practical answer. The thumbnail text names the route or skill in two or
@@ -404,8 +405,16 @@ formats:
       is the most useful verified fact for someone deciding whether this route is for them. Speak to one viewer
       directly as "you", in simple words, the way a senior from the same college would explain it. No hype and no
       promises of a job, visa or salary.
-      THE OWNER'S OWN PATH is the worked example, in the first person, in at most three short sentences per video
-      and only where it fits the topic. These are the ONLY facts about him that may be said: he studied engineering
+      EVERY section must help this viewer take their own next step. Leave out government schemes, funding totals,
+      company sizes and programme announcements unless the viewer can use them personally this month; a fact that
+      only shows the field is big is filler here. Follow one concrete example (one posting, one course, one rule)
+      from start to finish instead of listing many.
+      THE OWNER'S OWN PATH is the worked example, in the first person ("मैंने..."), and it is what makes this
+      series different from any other guide: say it in one or two short sentences in Part 1 or Part 2, and at most
+      three sentences in the video, whenever the topic touches something on the list below (studying engineering
+      in India, working in industry first, a master's in the US, internships, embedded or vehicle software work).
+      It tells the viewer who is speaking and why he knows; it is never proof of a rule and never a promise that
+      the same route will work for them. These are the ONLY facts about him that may be said: he studied engineering
       at L.D. College of Engineering, Ahmedabad; he worked for about three years as an engineer at a chemical plant
       in India before going abroad; he finished a master's degree at the University of Texas at Arlington in 2023;
       he did two embedded-software internships in the United States during the master's; he now works in the United
