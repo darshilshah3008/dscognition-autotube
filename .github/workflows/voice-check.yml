@@ -2,8 +2,6 @@ name: Cloned voice check (free, publishes nothing)
 
 # Renders the built-in sample script with the cloned voice. No model API calls, no upload.
 on:
-  push:
-    branches: [cloned-voice]
   workflow_dispatch:
     inputs:
       channel:
@@ -20,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        channel: ${{ github.event_name == 'push' && fromJSON('["", "edge"]') || fromJSON(format('["{0}"]', inputs.channel)) }}
+        channel: ${{ fromJSON(format('["{0}"]', inputs.channel)) }}
     env:
       AUTOTUBE_CHANNEL: ${{ matrix.channel }}
     steps:
