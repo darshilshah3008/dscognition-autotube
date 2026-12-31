@@ -275,7 +275,11 @@ video:
 programme:
   # 29 Dec 2026: two long videos a week, not four. Up to 15 Dec the 28 long videos had a median of 37 views and
   # 17.5% watched, and each costs API money; the two news days are off, the two mission series stay.
-  week: {mon: "off", tue: "off", wed: builders, thu: "off", fri: "off", sat: "off", sun: mauka}
+  # 31 Dec 2026 (optional, owner decides): one news day back, on Friday. The only two long videos the home page
+  # picked up were news with an India-vs-world number in the title (NavIC 406 views, 391 from Browse; Navy
+  # tonnage 179, 160 from Browse); the four series episodes so far have 10 to 63 views. Two cases, so a hint.
+  # Neither gained a subscriber. About 1.35 USD more a week (state/costs.csv). To undo: fri: "off".
+  week: {mon: "off", tue: "off", wed: builders, thu: "off", fri: news, sat: "off", sun: mauka}
   dates: {"2026-12-07": "off"}       # one-day changes by IST date; 7 Dec: owner asked for Edge Cognition only
 
 formats:
