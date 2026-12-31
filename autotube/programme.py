@@ -103,6 +103,14 @@ def writer_block(fmt: dict) -> str:
     lines += [f"  Part {i + 1}: {p}" for i, p in enumerate(parts[:3])]
     if fmt.get("brief"):
         lines.append(" ".join(str(fmt["brief"]).split()))
+    if fmt.get("guide"):
+        lines.append(
+            "USE BEFORE NUMBERS. The cold open's first sentence says what the viewer can do or make with this "
+            "device, tool or idea, with at most one figure, and the second makes that use concrete (who does it, "
+            "where, with what). Part 1 shows one everyday use from the evidence and the rest of the script comes "
+            "back to that same use. Speak at most two figures in a segment, three in part 3, and say after each "
+            "one what it means for that use ('fast enough to read along with'), without adding any fact the "
+            "evidence lacks. Leave the other figures out; the sources are in the description.")
     ep = fmt.get("episode") or {}
     if ep.get("next"):
         subject = str(ep["next"]).split(":")[0].strip()

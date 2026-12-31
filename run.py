@@ -25,7 +25,7 @@ from rapidfuzz import fuzz
 if "--channel" in sys.argv[:-1]:   # before autotube is imported: the channel decides the settings file and state folder
     os.environ["AUTOTUBE_CHANNEL"] = sys.argv[sys.argv.index("--channel") + 1]
 
-from autotube import analysis, dub, person, programme, render, research, sources, tts, visuals  # noqa: E402
+from autotube import alert, analysis, dub, person, programme, render, research, sources, tts, visuals  # noqa: E402
 from autotube.common import OUT, STATE, domain, is_official, load_config, log, setup_logging  # noqa: E402
 
 CLIPS: list[list[dict]] = []   # real footage per segment, filled in main() (empty = stills only)
@@ -490,8 +490,22 @@ def performance(hist) -> list[str]:
 def series_used(hist) -> list[str]:
     """Series topics that are done: made, or held back twice by the publishing floor (video.publish_floor), so
     one subject that keeps producing a weak script cannot stop a series for good."""
-    twice = [t for t, n in (hist.get("floor_skips") or {}).items() if int(n) >= 2]
+    held = [hist.get("floor_skips") or {}, hist.get("picture_skips") or {}]
+    twice = [t for t in dict.fromkeys(t for h in held for t in h) if sum(int(h.get(t, 0)) for h in held) >= 2]
     return list(hist.get("used_evergreen") or []) + twice
+
+
+def hold_back(cfg, hist, key: str, topic: str, stamp: str, src_url: str | None, why: str) -> None:
+    """Nothing is published today: record it (so the day's second start does not try again), save, tell the owner."""
+    skips = hist.setdefault(key, {})
+    skips[topic] = int(skips.get(topic, 0)) + 1
+    hist["floor_last"] = stamp[:10]
+    if src_url:
+        hist["used_urls"].append(src_url)      # the same story is not tried again tomorrow
+    sources.save_history(hist)
+    log.warning("NOTHING PUBLISHED TODAY. Topic: %s. %s", topic, why)
+    alert.owner(f"{cfg['channel']['name']}: no video today",
+                f"Held back: \"{topic[:160]}\". {why} To publish anyway, start the workflow by hand with force ticked.")
 
 
 def choose_and_research(cfg, hist, forced_topic: str | None, category: str | None = None, lessons: dict | None = None,
@@ -632,7 +646,7 @@ def main():
     # one attempt a day at the publishing floor: the second scheduled start must not research and write the same
     # subject again an hour later (the first start already found the day's script too weak to publish)
     if guarded and hist.get("floor_last") == f"{datetime.now(timezone.utc):%Y-%m-%d}":
-        log.info("today's script was held back by the publishing floor; not trying again today "
+        log.info("today's video was held back; not trying again today "
                  "(tick force to make and publish a video anyway)")
         return
     # the weekly programme (autotube/programme.py): which series today, or no video at all. A forced topic, an
@@ -737,7 +751,10 @@ def main():
             said = research.spoken_sites(cand)
             if said:
                 log.info("script says web addresses aloud (attempt %d): %s", attempt + 1, ", ".join(said))
-            if attempt == 0 and ((weak and val["fix"]) or said):
+            heavy = research.number_heavy(cand) if fmt.get("guide") else []      # guides: use before numbers
+            if heavy:
+                log.info("too many figures (attempt %d): %s", attempt + 1, "; ".join(heavy))
+            if attempt == 0 and ((weak and val["fix"]) or said or heavy):
                 notes = ""
                 if weak and val["fix"]:
                     notes += ("\n- A REVIEWER READ THE FIRST DRAFT AND SCORED IT " + json.dumps(val["scores"]) +
@@ -747,6 +764,9 @@ def main():
                     notes += ("\n- THE DRAFT SAYS WEB ADDRESSES ALOUD (" + ", ".join(said) + "). Follow the SOURCES "
                               "rules: name the organisation or a publication viewers know, say what kind of source "
                               "an unknown site is, or cut the fact. No web address may be spoken.")
+                if heavy:
+                    notes += ("\n- TOO MANY FIGURES ARE READ OUT IN: " + "; ".join(heavy) + ". Keep the one or two that "
+                              "matter for what the viewer wants to do, say what each means for that, and cut the rest.")
                 continue
             break
         if accepted is None:
@@ -768,21 +788,9 @@ def main():
                             "(continuing because this is a dry run, a forced topic or a forced run)",
                             val["overall"], floor)
             else:
-                skips = hist.setdefault("floor_skips", {})
-                skips[topic] = int(skips.get(topic, 0)) + 1
-                hist["floor_last"] = stamp[:10]
-                if src_url:
-                    hist["used_urls"].append(src_url)      # the same story is not tried again tomorrow
-                sources.save_history(hist)
-                log.warning("value %.2f is below the publishing floor %.2f: NOTHING PUBLISHED TODAY. Topic: %s. "
-                            "Reviewer: %s", val["overall"], floor, topic, val["fix"][:500])
-                try:   # tell the owner on Telegram when it is set up; a missing video should not be a surprise
-                    from autotube import telegram
-                    telegram.send(f"{cfg['channel']['name']}: no video today. The script on \"{topic[:120]}\" "
-                                  f"scored {val['overall']:.1f} of 5, under the publishing floor of {floor:.1f}. "
-                                  "To publish anyway, start the workflow by hand with force ticked.")
-                except Exception as e:  # noqa: BLE001
-                    log.warning("telegram notice failed: %s", e)
+                hold_back(cfg, hist, "floor_skips", topic, stamp, src_url,
+                          f"The script scored {val['overall']:.1f} of 5, under the publishing floor of {floor:.1f}. "
+                          f"Reviewer: {val['fix'][:500]}")
                 return
         hindi = None
         try:  # title and thumbnail words get their own pass: six angles, scored, best one kept
@@ -821,12 +829,31 @@ def main():
     elif args.offline:
         images = visuals.find_images(script["segments"], workdir)
     else:
-        images = visuals.find_images(script["segments"], workdir, choose=lambda l: research.choose_images(cfg, l))
+        enough = int(cfg["video"].get("min_pictures") or 0)
+        images = visuals.find_images(script["segments"], workdir, choose=lambda l: research.choose_images(cfg, l),
+                                     wider=lambda: research.wider_searches(cfg, script),
+                                     choose_wide=lambda l: research.choose_wide_images(cfg, script, l),
+                                     must_name=visuals.name_words(script.get("title", "")) if fmt.get("guide") else None,
+                                     enough=enough or 4)
         if cfg["video"].get("footage", True):
             CLIPS[:] = visuals.find_clips(script["segments"], workdir,
                                           choose=lambda l: research.choose_clips(cfg, l),
                                           max_total=int(cfg["video"].get("max_clips", 5)))
             log.info("footage: %d of %d segments have real video", sum(1 for c in CLIPS if c), len(CLIPS))
+        # a video that is text on a plain background is not published (31 Dec 2026: the Jetson guide went out with no
+        # picture at all). Checked before the narration, so a held-back day costs no rendering time.
+        shown = visuals.distinct(images, CLIPS)
+        report["pictures"] = shown
+        log.info("different pictures and clips: %d (at least %d needed)", shown, enough)
+        if shown < enough:
+            if args.dry_run or os.environ.get("FORCE", "").lower() == "true":
+                log.warning("too few pictures: a scheduled run would NOT publish this (continuing because this is a "
+                            "dry run or a forced run)")
+            else:
+                (workdir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+                hold_back(cfg, hist, "picture_skips", topic, stamp, src_url,
+                          f"Only {shown} usable free pictures or clips were found; a video needs at least {enough}.")
+                return
         try:   # a named person on the thumbnail, only when the video is about what they said (autotube/person.py)
             who = person.find(cfg, script, evidence, workdir, fmt_key)
         except Exception as e:

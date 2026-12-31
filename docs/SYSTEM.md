@@ -577,3 +577,23 @@ own recorded voice when that step exists; until then it uses the channel's usual
 
 The week itself went from four long videos to two on the same day (Wednesday "Bharat ke Builders", Sunday "Mauka");
 the two news days are off.
+
+
+## No video without pictures (31 Dec 2026)
+
+The Jetson Orin Nano Super guide was published as text on a plain background: 0 pictures in 8 segments. The searches
+were for the exact board, and Wikimedia Commons had three files under that name, all of another maker's box. The
+picker is told to prefer none to a wrong photo, and nothing checked the result.
+
+- **A second, wider search.** Segments left empty are searched again under shorter and broader names ("Nvidia Jetson":
+  27 files). These photos may show a relative of the subject, so each carries its own title on screen: "Shown:
+  NVIDIA Jetson Nano Developer Kit | credit". In a guide (`guide: true`), when the model accepts too few, results whose title
+  carries the product's name are used. On the news and DS Cognition Hub formats only accepted photos are used,
+  because a wrong missile or rocket misleads.
+- **A gate.** With fewer than `video.min_pictures` (4) different photos and clips the video is not published. It is
+  checked before narration, but after the script, so the script's API cost is still spent. A topic held back
+  twice is dropped, as with the publishing floor. Dry runs and forced runs go on.
+- **An alert.** `autotube/alert.py`: Telegram if set up, otherwise an issue in this repository, which GitHub emails.
+- **Labels.** The large on-screen figure was cut at 18 characters. It is now made smaller, then cut between words.
+- **Guides: use before numbers.** Both Edge Cognition guide series open with what the viewer can do, and a segment with
+  more than three figures (five in part 3) goes back to the editor once.
