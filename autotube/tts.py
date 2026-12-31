@@ -17,6 +17,7 @@ from pathlib import Path
 
 import edge_tts
 
+from . import cleanvoice
 from .common import ROOT, log
 
 
@@ -57,7 +58,14 @@ def configure(cfg: dict) -> None:
         log.warning("cloned voice is on in the config but %s is missing; using the stock voice",
                     py if not py.exists() else ref)
         return
-    CLONE = {"python": str(py), "reference": str(ref), "replaces": str(vc.get("replaces") or ""),
+    if vc.get("clean", True):      # the model copies the sample's background, so the sample is cleaned first
+        (ROOT / "out").mkdir(exist_ok=True)
+        tidy = ROOT / "out" / "voice_reference_clean.wav"
+        got = cleanvoice.clean(ref, tidy, float(vc.get("reference_seconds") or 0) or None)
+        if got:
+            ref = tidy
+            log.info("voice sample cleaned: background %.0f dB under the speech, was %.0f", got[1], got[0])
+    CLONE = {"clean": bool(vc.get("clean", True)), "python": str(py), "reference": str(ref), "replaces": str(vc.get("replaces") or ""),
              "language": str(vc.get("language") or "hi"), "tempo": float(vc.get("tempo") or 1.0)}
     log.info("cloned voice on: it replaces %s (language %s, tempo %.2f)", CLONE["replaces"] or "every voice",
              CLONE["language"], CLONE["tempo"])
@@ -131,7 +139,7 @@ def sentences(text: str, limit: int = 260, least: int = 70) -> list[str]:
 def _clone_speak(text: str, mp3: Path) -> tuple[float, list[dict]]:
     proc = _start_worker()
     tempo, gap = CLONE["tempo"], 0.18
-    pieces, cues, t = [], [], 0.0
+    pieces, cues, t, heard = [], [], 0.0, []
     for i, s in enumerate(sentences(text)):
         wav = mp3.with_name(f"{mp3.stem}_c{i:02d}.wav")
         secs = 0.0
@@ -150,12 +158,18 @@ def _clone_speak(text: str, mp3: Path) -> tuple[float, list[dict]]:
             log.warning("cloned voice gave %.1fs for %d characters (try %d): %s", secs, len(s), attempt + 1, s[:60])
         else:
             raise RuntimeError("cloned voice gave an implausible length twice")
+        got = cleanvoice.clean(wav, wav) if CLONE.get("clean") else None
+        if got:
+            heard.append(got)
         d = secs / tempo
         cues.append({"start": t, "end": t + d, "text": s})
         t += d + gap
         pieces.append(wav)
     if not pieces:
         raise RuntimeError("nothing to speak")
+    if heard:
+        log.info("voice: background %.0f dB under the speech after cleaning, %.0f before (worst sentence)",
+                 min(b for _, b in heard), min(a for a, _ in heard))
     cmd = ["ffmpeg", "-y", "-loglevel", "error"]
     for w in pieces:
         cmd += ["-i", str(w)]

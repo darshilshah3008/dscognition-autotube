@@ -77,6 +77,8 @@ languages:
 voice_clone:                       # the owner's cloned voice; see config.yaml for how it works
   enabled: true
   reference: assets/presenter/voice_reference.wav
+  reference_seconds: 10.4          # only this much of the sample is used: there is a beep at 10.7 s
+  clean: true                      # take out the background hiss, in the sample and in every sentence
   replaces: en-US-AndrewNeural
   language: en
   tempo: 1.0
@@ -252,6 +254,10 @@ formats:
       - "TinyML explained: running AI on a microcontroller that costs a few dollars"
       - "From firmware to edge AI: the skills an embedded engineer adds, according to vendors and job postings"
       - "Quantization explained: how a neural network goes from 32-bit floats to 8-bit integers"
+      # 31 Dec 2026: the next two are new. Small channels do very well with them: "Every Hardware Protocol Explained in 6
+      # Minutes" 685,000 views (25,600 subscribers), an embedded career roadmap 1.5 million (23,000 subscribers).
+      - "UART, I2C, SPI and CAN explained: how chips talk to each other, and which one to use when"
+      - "How to become an embedded systems engineer: the skills in order, a first project on a cheap board, and what job postings ask for"
       - "NPUs explained: the AI chip inside new phones, laptops and microcontrollers, and what it can really run"
       - "RTOS explained: FreeRTOS, Zephyr and why machines need real-time software"
       - "CAN bus explained: the 1980s network that still runs your car"

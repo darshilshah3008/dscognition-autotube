@@ -8,3 +8,4 @@ pyyaml>=6.0
 Pillow>=10.0
 google-api-python-client>=2.100
 google-auth>=2.23
+noisereduce>=3.0.3,<4     # takes the hiss out of the cloned voice (autotube/cleanvoice.py)
