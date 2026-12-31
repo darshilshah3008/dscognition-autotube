@@ -1,35 +1,78 @@
-# DS Cognition Hub: automated daily videos
+# DS Cognition Hub and Edge Cognition: automated explainer videos
 
-> **Full plain-language description of the whole system: [docs/SYSTEM.md](docs/SYSTEM.md).** Daily analysis reports are in [state/reports/](state/reports/).
+[![Tests](https://github.com/darshilshah3008/dscognition-autotube/actions/workflows/tests.yml/badge.svg)](https://github.com/darshilshah3008/dscognition-autotube/actions/workflows/tests.yml)
 
-Every day at **08:47 IST** this repository runs on GitHub Actions (free) and publishes one video to
-[@dscognitionhub7968](https://www.youtube.com/@dscognitionhub7968), in **Hindi**. (English can be switched back on in `config.yaml`.)
-There are no manual steps after setup.
+A Python pipeline on GitHub Actions that researches, writes, fact-checks, narrates, renders and publishes sourced
+explainer videos for two YouTube channels. A free-time project by Darshil Shah, an embedded software engineer.
 
-## What each run does
+| Channel | Language | About | Long videos (18:30 IST) |
+|---|---|---|---|
+| [DS Cognition Hub](https://www.youtube.com/@dscognitionhub7968) | Hinglish | India's defence and space | Wed, Sun |
+| [Edge Cognition](https://www.youtube.com/@EdgeCognition) | English | AI on real hardware | Tue, Thu, Sat |
+
+Each long video comes with one Short. On other days a run only measures the channel and writes a report.
+The full description, written for a non-programmer, is in [docs/SYSTEM.md](docs/SYSTEM.md).
+
+## How a video is made
+
+```mermaid
+flowchart LR
+    A[Topic: series list or news feeds] --> B[Research: facts with source quotes]
+    B --> C{Enough sources?}
+    C -- no --> X[Nothing published]
+    C -- yes --> D[Script]
+    D --> E[Fact-check by a second model]
+    E --> F{Passes checks?}
+    F -- "no, twice" --> X
+    F -- yes --> G[Narration, pictures, render]
+    G --> H[YouTube, Facebook, Instagram]
+    H --> I[Next run: measure and learn]
+    I --> A
+```
 
 | Step | How |
 |---|---|
-| 1. Find news | Reads RSS from PIB (Govt of India), NASA, ESA, U.S. DoD, SpaceNews, Breaking Defense, Defense News, The Hindu and Space.com. Keeps defence/space items from the last 48 h that haven't been covered yet. |
-| 2. Pick the topic | Claude picks the strongest story for your audience. On a slow news day it uses the next topic from the `evergreen_topics` list in `config.yaml`. |
-| 3. Research with citations | Claude reads the full articles and runs up to 8 web searches to confirm each fact with a second source. **Only facts with a verbatim quote from a source are kept.** |
-| 4. Source gate | The run stops if there are fewer than 15 cited facts, or if there's no official source and fewer than 3 independent sites. |
-| 5. Script | A ~750-word script (5–6 min) that opens with the most striking fact. Each segment lists the evidence IDs it relies on. |
-| 6. Fact-check | A **different model** checks every sentence against the quotes. Sentences that are unsupported or contradicted get deleted, and any number not found in the sources gets deleted too. If more than 15% fails, or fewer than 650 words survive, the script is rewritten once. If it fails again, **nothing is published that day**. |
-| 7. Hindi version | Translated from the checked English script, adding no new facts. If any number differs from the English, the Hindi video is skipped. |
-| 8. Voice | Microsoft neural voices (free): `en-IN-PrabhatNeural` and `hi-IN-MadhurNeural`. |
-| 9. Visuals | Real photos from Wikimedia Commons and NASA, limited to licences that allow reuse (CC0, CC BY, CC BY-SA, public domain). Each one is credited on screen and in the description. A model picks the photos that really show the subject and rejects joke or merchandise images. The picture changes about every 9 seconds with a slow zoom. Each segment shows its source sites, burned-in captions and, where one stands out, a large on-screen number that is spoken and fact-checked. |
-| 10. Upload | YouTube Data API: video, thumbnail, captions file, chapters, a full **Sources** list, image credits, and the AI-voice disclosure (`containsSyntheticMedia`). |
+| Topic | The day's series takes the next unused topic from its list; news days read the RSS feeds in the settings. |
+| Research | Claude reads the sources and searches the web (up to 8 searches). Only facts with a quote from a source are kept. |
+| Source gate | Stops with fewer than 15 cited facts, or with no official source and fewer than 3 independent sites. |
+| Script | About 320 to 440 words (DS Cognition Hub) or 400 to 520 (Edge Cognition); each segment lists the evidence it rests on. |
+| Fact-check | A different model checks every sentence against the quotes and deletes what they do not support. If more than 15% goes, or too little is left, the script is written once more; after a second failure nothing is published. |
+| Value check | A model scores what the viewer gets. A weak script is edited once; below the publishing floor it is not published. |
+| Hinglish version | DS Cognition Hub only: made from the checked English script, adding no facts. |
+| Voice | The owner's cloned voice (Chatterbox, open source), with a stock voice as fallback. |
+| Pictures | Wikimedia Commons and NASA, only under licences that allow reuse, credited on screen and in the description. |
+| Publishing | YouTube with captions, chapters, sources and the AI disclosure, then Facebook and Instagram. |
 
-The video, script, evidence and fact-check report (with every deleted sentence and the reason) are kept as a
-run artifact for 7 days under **Actions → the run → Artifacts**.
+The script, evidence and fact-check report are kept for 7 days under **Actions → the run → Artifacts**.
+
+## Where things are
+
+| Path | What |
+|---|---|
+| `run.py` | One run, from topic to upload |
+| `autotube/` | The steps: `research`, `visuals`, `render`, `tts`, `youtube`, `facebook`, `instagram`, `analysis` |
+| `config.yaml`, `channels/edge.yaml` | All settings and prompts, one file per channel |
+| `state/` | History, daily reports, metrics and what each run cost (`costs.csv`) |
+| `tests/` | See below |
+
+## Tests
+
+Every pull request runs these for both channels (`.github/workflows/tests.yml`). They use no secrets and call no API.
+
+```bash
+pip install -r requirements.txt pytest       # ffmpeg is needed too
+python tests/test_programme.py               # add "edge" for Edge Cognition
+python -m pytest tests/test_cost.py tests/test_person.py
+python tests/test_render.py                  # a whole sample video, a few minutes; "edge" as above
+```
 
 ---
 
 ## One-time setup (about 30 minutes)
 
 ### 1. Put this folder in a GitHub repository
-Create a repository (private is fine) and push this folder to it.
+Create a repository and push this folder to it. In a public one everyone can read the files, including the recordings
+in `assets/presenter/`; in a private one the free minutes of GitHub Actions are limited (see Costs).
 
 ### 2. Anthropic API key
 1. Go to https://console.anthropic.com, add billing and create an API key.
@@ -83,7 +126,8 @@ Once you're happy with it, the daily schedule takes over.
 ## Everyday controls
 
 * **Make a video on a specific topic now:** Actions → Daily video → Run workflow → type the topic.
-* **Change the time:** edit `cron` in `.github/workflows/daily-video.yml` (it's in UTC; IST = UTC + 5:30).
+* **Change the days:** `programme.week` in the channel's settings file.
+* **Change the time:** `youtube.publish_at_ist`, and `cron` in the workflow (in UTC; IST = UTC + 5:30) so a run starts early enough.
 * **Add English back:** restore the commented-out `en` entry under `languages` in `config.yaml`.
 * **Different voice:** change `voice` (e.g. `en-IN-NeerjaNeural`, `hi-IN-SwaraNeural`).
 * **Background music:** add a royalty-free track as `assets/music.mp3`. Only use music you have the rights to.
@@ -96,17 +140,17 @@ Once you're happy with it, the daily schedule takes over.
 pip install -r requirements.txt     # also needs ffmpeg installed
 export ANTHROPIC_API_KEY=...
 python run.py --dry-run             # full run without uploading
-python run.py --offline tests/sample_script.json --dry-run --fake-tts   # render test, no API calls
+python run.py --offline tests/sample_script.json --dry-run --fake-tts   # render only, no API key needed
 ```
 
 ## Costs
-* GitHub Actions: free on public repos. Private repos get 2,000 free minutes a month, and a run takes roughly 15–25 minutes.
+* GitHub Actions: free on public repos. Private repos get 2,000 free minutes a month, and a video run takes up to two hours with the cloned voice.
 * Voices, images and YouTube API: free.
-* Claude API: research, web searches, writing, an independent check and translation for two videos a day.
-  Expect roughly a few dollars a day. Check **Console → Usage** after the first week.
+* Claude API: about $1.35 for the 30 Dec 2026 video. Every run logs its cost and adds a row to `state/costs.csv`
+  (`state/edge/costs.csv` for Edge Cognition), from the price list in `config.yaml`.
 
 ## Things to know
-* YouTube's monetisation rules penalise "mass-produced, repetitive" content. Daily explainers with real
+* YouTube's monetisation rules penalise "mass-produced, repetitive" content. Explainers with real
   sources, varied topics and a clear point of view are the safest approach. Reply to comments yourself when you can.
 * No automated check is perfect. Every sentence must trace back to a source quote, but the source itself can be wrong.
   The description invites viewers to report errors, and you can pin corrections.
@@ -114,7 +158,7 @@ python run.py --offline tests/sample_script.json --dry-run --fake-tts   # render
 
 ## Presenter intro (AI avatar)
 
-Drop avatar clips into `assets/presenter/` as `.mp4`, one per outfit. Each daily video opens with one of
+Drop avatar clips into `assets/presenter/` as `.mp4`, one per outfit. Each video opens with one of
 them, picked by date so the outfit changes from day to day. The clip is scaled to 1080p, gets the channel
 bar, and its length is added to the chapter and caption timings. The description notes that the presenter
 is an AI avatar. Set `video.presenter_intro: false` in `config.yaml` to turn it off.
@@ -147,7 +191,7 @@ video on which weekday, IST) and `formats` (the series: their topic lists, quest
 
 | Channel | Days |
 |---|---|
-| DS Cognition Hub | Mon news, Wed **Bharat ke Builders** (one private company), Fri news, Sun **Mauka** (careers and startup routes) |
+| DS Cognition Hub | Wed **Bharat ke Builders** (one private company), Sun **Mauka** (careers and startup routes) |
 | Edge Cognition | Tue news, Thu **Run It Yourself** (local AI on your own hardware), Sat **Firmware to Edge AI** |
 
 On other days the run only measures the channel and writes the daily report. Every script also passes a
@@ -185,7 +229,7 @@ When Instagram is set up, every run also posts the day's Short as a Reel on http
 is added to the Short, the caption is the hook plus a YouTube line and hashtags, the Reel is also shown in the
 profile grid, and a first comment gives the full video's link. The file is uploaded directly (Meta's resumable
 upload), so no public video URL is needed. Settings are under `instagram:` in `config.yaml`; a channel without
-that section (Edge Cognition) never posts to Instagram. Any Instagram error is logged and the run carries on.
+that section never posts to Instagram (both channels have one). Any Instagram error is logged and the run carries on.
 
 One-time setup:
 

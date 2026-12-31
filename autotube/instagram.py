@@ -95,7 +95,7 @@ def end_card(short: Path, cfg: dict, out: Path, seconds: float = 3.0) -> Path:
 
         def centre(y: int, text: str, f, fill, box=None, pad=(36, 18)) -> int:
             b = d.textbbox((0, 0), text, font=f)
-            w, h = b[2] - b[0], b[3] - b[1]
+            w = b[2] - b[0]
             x = (SW - w) // 2
             if box:
                 d.rounded_rectangle([x - pad[0], y + b[1] - pad[1], x + w + pad[0], y + b[3] + pad[1]], 22, fill=box)

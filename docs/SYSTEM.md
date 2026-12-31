@@ -18,7 +18,7 @@ did, writes a report, and passes the lessons to the next script.
 | Facebook Page | https://www.facebook.com/profile.php?id=100064256642115 (Page ID 428576724630693) |
 | X (Twitter) | https://x.com/DSCognitionHub |
 | Telegram | https://t.me/DS_Cognition_Hub |
-| Code and records | GitHub, private repository `darshilshah3008/dscognition-autotube` |
+| Code and records | GitHub, public repository `darshilshah3008/dscognition-autotube`: everything in it can be read by anyone |
 
 ## 2. The daily run, step by step
 
@@ -222,7 +222,8 @@ one link post, and the Short as a Reel with the link in the first comment.
 
 ## 10. Costs
 
-- GitHub Actions: about 30 minutes a day, within the free allowance for a private repository.
+- GitHub Actions: about 30 minutes a day, free because the repository is public. (With the cloned voice a video day takes up to two hours, which
+  could exceed the free allowance of a private one.)
 - Anthropic API: the main running cost, a few model calls per video including the daily analysis.
   From 29 Dec 2026 every run logs "API cost of this run: $..." and adds a row to `state/costs.csv`
   (`state/edge/costs.csv` for Edge Cognition): calls, web searches, tokens and dollars, worked out from
