@@ -1,2 +1,3 @@
 date_utc,format,topic,dry_run,published,calls,web_searches,input_tokens,output_tokens,usd,unpriced_calls
 2026-12-30 11:22,,,False,False,1,0,26941,6747,0.0,1
+2026-12-31 13:03,run_local,NVIDIA Jetson Orin Nano Super: running LLMs and vision models on a $249 board,False,True,17,8,267207,90043,0.0,17

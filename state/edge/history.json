@@ -916,6 +916,49 @@
         "When choosing between candidate stories of equal sourcing quality, lean towards 'can I run or check this on my own machine' local-AI questions, which have drawn the most long-video views and some Browse/home reach. Do not chase them at the expense of accuracy, and do not stretch a claim to fit the angle."
       ],
       "experiment": "In the next long video, end with one specific question that viewers can answer from their own machine (for example 'What tokens per second do you get, and on what hardware?') and pin it as the channel's comment. Tomorrow's numbers can then show whether it brings the first viewer comments, which is success measure 3."
+    },
+    {
+      "date": "2026-12-31_1119",
+      "topic": "NVIDIA Jetson Orin Nano Super: running LLMs and vision models on a $249 board",
+      "kind": "series",
+      "youtube": {
+        "en": "hM9Rw_xKgjk",
+        "en_short": "gn8TkIBzQq8"
+      },
+      "instagram": {
+        "en": "17972991462238740"
+      },
+      "category": "llm",
+      "title": "How to Fit an 8B Model on a Jetson Orin Nano Super (8 GB)",
+      "series": "run_local",
+      "series_done": true,
+      "format": "run_local",
+      "episode": 4,
+      "value_score": 3.2,
+      "value_scores": {
+        "takeaway": 4,
+        "opportunity": 4,
+        "density": 3,
+        "freshness": 2,
+        "engagement": 3
+      },
+      "thumbnail_text": "JETSON FITS?",
+      "thumbnail_emotion": "curiosity",
+      "thumb_queries": [
+        "Nvidia Jetson Orin Nano",
+        "Nvidia Jetson developer kit",
+        "single-board computer"
+      ],
+      "hook": "This board runs an eight-billion-parameter model at about 19 tokens per second. That's NVIDIA's own table, and a token is a small chunk of text. But the headline 67 TOPS rating doesn't set that speed. One memory figure does. Which one?",
+      "lessons_applied": [
+        "Keep the rule: single claim, named source, source on screen within 15 seconds. Open the Studio retention curves for Waymo police, Ollama laptop and OpenAI offline, and watch the first 10 seconds for a silent or black opening, an audio mismatch, or an intro that doesn't match the title. Check whether the thumbnail text 'OPENAI OFFLINE?' could read as 'OpenAI is down'. This is still only a hypothesis. In the next video, the first spoken sentence must name the exact subject, with a matching visual in the first 3 seconds.",
+        "Retitle the OnLogic video in YouTube Studio (still unfixed). Unless a named source supports the 'tester' and 52 tokens/second claim, use the Helix HN800 275-TOPS pre-order story. Correct the topic field of the 5 Dec Quantization row, which still describes embedded-engineer skills instead of 8-bit versus 32-bit. Keep title, topic, hook and Short on the same story, and keep titles factual.",
+        "Keep one named-question Short per story, with company, product and figure in the title, because Search is where Shorts are found. End each Short by saying the three-level explainer is on the channel. Judge Shorts by long-video views and subscribers, and treat the 60 to 77 view Shorts as reach without value until their long videos gain subscribers. Do not add more Shorts per story.",
+        "Keep the three-level format. Name each figure's source on screen and in speech, and say plainly when a number is a company's own claim. Credit Google's Assistant team and link the paper or post for TinyML and Quantization. Fill in RoboTrack's empty category and hook, with credit to the paper and the Hugging Face post. In Quantization videos, say which figures each covers (79.9 vs 80.3, and Google's 'up to 75 percent'), with sources. State which fleet each Waymo count covers (3,871, 4,488, 'about 4,000'). End each long video with one specific question viewers can answer from their own setup, and pin it as a comment.",
+        "Keep publishing news, run_local and firmware, and don't name a winner yet. Run_local leads on views (Pi 5 and llama.cpp) and firmware has the only subscriber, but retention overlaps (about 21% vs 22% mean). Publish the next 2 to 3 long videos on the usual schedule rather than leaving another gap, and change the script reviewer's questions: the score has not tracked retention or subscribers across 8 scored videos. Ask the reviewer instead whether the first sentence names the subject and whether each figure has a named source.",
+        "When two candidate stories have equal sourcing quality, lean towards a specific 'can I run or check this on my own machine' question tied to a named device or tool (Pi 5, llama.cpp, AMD dashboard). Generic 'your laptop' framings have done worse. Never stretch a claim to fit the angle."
+      ],
+      "experiment": "In the next long video, make the first spoken sentence name the exact device or tool and show it on screen at 0 to 3 seconds. Compare its average view duration and retention at the 30-second mark with the 7.0% and 1.65% videos. Change nothing else in the script format."
     }
   ],
   "used_urls": [
@@ -943,6 +986,7 @@
     "Raspberry Pi 5 as a local AI box: which language models run on it and how fast",
     "llama.cpp and GGUF quantization: Q4 vs Q5 vs Q8, what you lose and what you save",
     "Quantization explained: how a neural network goes from 32-bit floats to 8-bit integers",
-    "Local LLMs explained: how a ChatGPT-style model runs on your own laptop with no internet"
+    "Local LLMs explained: how a ChatGPT-style model runs on your own laptop with no internet",
+    "NVIDIA Jetson Orin Nano Super: running LLMs and vision models on a $249 board"
   ]
 }
