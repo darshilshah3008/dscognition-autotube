@@ -158,13 +158,13 @@ def stat_card(stat: dict) -> Image.Image:
     lh = int(lf.size * 1.3)
     bw = int(max([d.textlength(value, font=vf)] + [d.textlength(ln, font=lf) for ln in lines])) + 80
     extra = lh * max(0, len(lines) - 1)
-    x, bh = 60, int(vf.size * 1.25) + 80 + extra
-    y = 560 - extra         # the card grows upwards so it never reaches the captions below it
+    x, bh = 60, int(vf.size * 1.25) + 100 + extra
+    y = 540 - extra         # the card grows upwards so it never reaches the captions below it
     d.rounded_rectangle([x, y, x + bw, y + bh], 18, fill=(5, 10, 25, 215))
     d.rectangle([x, y, x + 10, y + bh], fill=ACCENT)
     d.text((x + 40, y + 10), value, font=vf, fill=ACCENT)
     for k, ln in enumerate(lines):
-        d.text((x + 42, y + 18 + int(vf.size * 1.12) + k * lh), ln, font=lf, fill="white")
+        d.text((x + 42, y + 38 + int(vf.size * 1.12) + k * lh), ln, font=lf, fill="white")
     return im
 
 
