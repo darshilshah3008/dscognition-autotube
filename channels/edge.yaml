@@ -188,9 +188,11 @@ formats:
     source: topics                 # the next unused topic below; when the list runs out the day falls back to news
     series: run_local
     title_rule: >
-      The title is phrased the way someone would search for this guide and names the tool and the hardware
-      ("Ollama on 8 GB or 16 GB RAM: Which Models Fit?"). It promises the practical answer; it is not a
-      curiosity question about one detail. The thumbnail text names the tool or board plus one word or number.
+      The title is phrased the way someone would search for this guide and names the tool and the exact hardware
+      ("llama.cpp on a 16 GB Mac mini", "Offline AI on Raspberry Pi 5"), never "a laptop" or "your laptop" on its
+      own: give the device or the memory size. It promises the practical answer; it is not a curiosity question
+      about one detail. The thumbnail text names the tool or board plus one word or number, and must not read as
+      news about a company (31 Dec 2026: "OPENAI OFFLINE?" read as an outage; that video was watched for 3 s).
     angle: >
       A practical three-level guide for someone who wants to try this on their own hardware: what it lets them do
       and why it is worth doing locally (privacy, cost, offline, latency); what hardware it needs (RAM, storage,
@@ -204,28 +206,31 @@ formats:
       - "LEVEL 2. How it fits and runs: model size, quantization, memory, the runtime, and the steps as the official documentation gives them."
       - "LEVEL 3. The engineer's numbers: published tokens per second, latency, memory and power on named hardware with who measured them, the trade-offs between settings, and the limits."
     brief: >
-      This is a guide, not news. The cold open's first sentence is the most useful verified fact for someone
-      deciding whether to try it (what runs, on what, how fast). Any command is spoken in words and kept short
+      This is a guide, not news. The cold open's first sentence names the exact device and tool in the title and
+      gives the most useful verified fact for someone deciding whether to try it (what runs, on what, how fast). Any command is spoken in words and kept short
       (the exact text goes in the description through the sources). Say plainly that the figures are published
       ones, name who measured them, and invite viewers to post their own results in the comments. The recap's
       last takeaway is the one thing to try first. The title is phrased the way someone would search for it.
+    # 31 Dec 2026: the topics not yet made name their device. Guides that named one (Raspberry Pi 5: 279 views,
+    # 29% watched; llama.cpp on a Mac mini: 99, 26%) did far better than the two "your laptop" ones (16 and 12
+    # views, under 8% watched). Views only: no guide has gained a subscriber. Used topics keep their wording.
     topics:
       - "Run a local LLM with Ollama on an ordinary laptop: which models fit in 8 GB and 16 GB of RAM"
       - "Raspberry Pi 5 as a local AI box: which language models run on it and how fast"
       - "llama.cpp and GGUF quantization: Q4 vs Q5 vs Q8, what you lose and what you save"
       - "NVIDIA Jetson Orin Nano Super: running LLMs and vision models on a $249 board"
-      - "whisper.cpp: speech recognition on your own laptop, phone or Raspberry Pi without the cloud"
+      - "whisper.cpp on a Raspberry Pi 5 and on a laptop: speech recognition without the cloud, and how fast it runs"
       - "LiteRT for Microcontrollers (TensorFlow Lite Micro): keyword spotting in kilobytes on an ESP32 or STM32"
-      - "Local RAG: chat with your own documents on your own PC, with no data leaving it"
-      - "Apple MLX: why Macs with unified memory run local LLMs well"
+      - "Local RAG with Ollama on a 16 GB laptop: chat with your own documents, with no data leaving it"
+      - "Apple MLX on an M-series Mac: how much unified memory a local LLM needs and how fast it runs"
       - "Raspberry Pi AI HAT+ and Hailo: real-time vision AI on a Raspberry Pi"
       - "Edge Impulse: from sensor data to a trained model on a microcontroller"
       - "Google AI Edge and Gemma on a phone: what runs fully on-device"
       - "STM32N6 and its Neural-ART accelerator: an NPU inside a microcontroller"
       - "ExecuTorch: how PyTorch models get onto phones and microcontrollers"
-      - "LM Studio vs Ollama vs llama.cpp: three ways to run local models and how they differ"
+      - "LM Studio vs Ollama vs llama.cpp on a 16 GB machine: three ways to run local models and how they differ"
       - "Small language models on a Copilot+ PC NPU: what Phi Silica runs locally"
-      - "Vision-language models at the edge: running a small VLM on a Jetson or a laptop"
+      - "A small vision-language model on a Jetson Orin Nano or a Raspberry Pi 5: what runs and how fast"
   firmware:
     name: "Firmware to Edge AI"
     source: topics
