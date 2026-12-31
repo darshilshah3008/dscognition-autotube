@@ -35,6 +35,7 @@ concurrency:
 
 permissions:
   contents: write                # to save state/history.json
+  issues: write                  # to tell the owner when a video is held back (autotube/alert.py)
   actions: write                 # to start Edge Cognition's run if nothing else has
 
 jobs:
@@ -114,6 +115,7 @@ jobs:
           OWNER_TAKE: ${{ inputs.take }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}     # only for the held-back alert
           DRY_RUN: ${{ inputs.dry_run }}
           FORCE: ${{ inputs.force }}
         run: |

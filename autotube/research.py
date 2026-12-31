@@ -6,7 +6,7 @@ import re
 
 import anthropic
 
-from . import programme
+from . import programme, visuals
 from .common import domain, is_official, log, parse_json, prompt, source_grade
 
 _client = None
@@ -840,7 +840,43 @@ def choose_images(cfg, listing: list[dict]) -> dict:
            "It is better to return fewer images, or none, than a poor match. Prefer variety across segments.")
     user = ("Segments and candidates:\n" + json.dumps(listing, ensure_ascii=False) +
             '\n\nReturn {"picks": {"<segment index>": [candidate i, ...]}} with the best first.')
-    return ask_json(cfg["models"]["picker"], prompt(cfg, "images_sys", sys), user, 3000).get("picks", {})
+    return ask_json(cfg["models"]["picker"], prompt(cfg, "images_sys", sys), user, 3000, need=("picks",)).get("picks", {})
+
+
+def wider_searches(cfg, script: dict) -> list[str]:
+    """Broader Commons searches for a script whose own searches left segments without a picture. A library of free
+    photos often has the product family and not the exact model, so each name is also tried shorter."""
+    asked = [q for s in script["segments"] for q in (s.get("image_queries") or [])]
+    names: list[str] = []
+    try:
+        user = (f"VIDEO TITLE: {script.get('title', '')}\nSEGMENTS:\n- "
+                + "\n- ".join(s["heading"] for s in script["segments"])
+                + "\n\nALREADY SEARCHED, TOO FEW PHOTOS:\n- " + "\n- ".join(dict.fromkeys(asked))
+                + "\n\nGive 6 broader searches of 1-3 words for Wikimedia Commons, the most relevant first: the maker "
+                "with the product family (without the exact model), then the kind of object, then a real place or "
+                "activity in the story. Name only things this video is about. Return "
+                '{"searches": ["...", ...]}')
+        names = [str(q) for q in ask_json(cfg["models"]["picker"], "You search a free photo library for a factual "
+                                          "video.", user, 1500, need=("searches",))["searches"]][:6]
+    except Exception as e:  # noqa: BLE001
+        log.warning("wider searches not suggested, shortening the script's own: %s", e)
+    main = [x for q in (script["segments"][0].get("image_queries") or [])[:2] for x in visuals.shorter_searches(q)[1:]]
+    out = [q.strip() for q in names[:4] + main + names[4:] if q.strip()]
+    return [q for q in dict.fromkeys(out) if q not in asked]
+
+
+def choose_wide_images(cfg, script: dict, listing: list[dict]) -> list[int]:
+    sys = ("You pick photographs for a factual explainer video when no photo of the exact subject was found. Each "
+           "photo is shown with its own title on screen. Accept a real photo of the same product family, the same "
+           "maker's closely related hardware, the organisation's own site, or the kind of object, place or activity "
+           "the video is about. Reject logos, charts, screenshots, toys, merchandise, portraits of unrelated people, "
+           "a competitor's product, a different country's or company's weapon, vehicle or rocket, and anything a "
+           "viewer would take for something it is not. Prefer variety: not several near-identical shots.")
+    user = (f"VIDEO TITLE: {script.get('title', '')}\nWHAT IT COVERS: "
+            + "; ".join(s["heading"] for s in script["segments"]) + "\n\nPHOTOS:\n"
+            + json.dumps(listing, ensure_ascii=False)
+            + '\n\nReturn {"picks": [i, ...]} with up to 14, the best first; an empty list if none fits.')
+    return ask_json(cfg["models"]["picker"], sys, user, 3000, need=("picks",))["picks"]
 
 
 def choose_clips(cfg, listing: list[dict]) -> dict:
@@ -985,6 +1021,13 @@ VALUE_SYS = ("You review explainer-video scripts for one thing only: what the vi
              "script and you owe it nothing. The channel exists so that viewers understand a subject and leave "
              "with something they can use: a clear idea, and a sense of where the opportunity for them is. "
              "Score what is on the page, strictly; a 5 is rare.")
+
+
+def number_heavy(script: dict) -> list[str]:
+    """Headings of the segments of a guide that read out too many figures (31 Dec 2026: the Jetson guide was mostly
+    a list of numbers). Model and version numbers count too, so the limits leave room for a few."""
+    return [s.get("heading", "") for s in script["segments"]
+            if len(re.findall(r"(?<![\w.])\d[\d,.]*", s["narration"])) > (5 if s.get("part") == 3 else 3)]
 
 
 def value_check(cfg, script: dict, recent_titles: list[str], fmt: dict | None = None) -> dict:

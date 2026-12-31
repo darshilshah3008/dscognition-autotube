@@ -262,6 +262,8 @@ video:
   shorts_per_video: 1
   footage: true                    # cut real NASA / Wikimedia Commons video into the segments and Shorts
   max_clips: 5                     # source clips per video (each gives up to two 9-second pieces)
+  min_pictures: 4                  # 31 Dec 2026: with fewer different photos and clips than this, after a second and
+                                   # wider search, the video is NOT published and the owner is told. 0 = off
   music_file: assets/music.mp3     # optional; used only if the file exists (royalty-free only!)
   music_volume_db: -24
 

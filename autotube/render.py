@@ -99,7 +99,7 @@ def overlay(heading: str, sources: list[str], credit: str, channel: str, title_m
     if sources:
         lines.append("Source: " + ", ".join(sources[:3]))
     if credit:
-        lines.append("Credit: " + credit)
+        lines.append(credit if credit.startswith("Shown: ") else "Credit: " + credit)
     yy = 54
     for ln in lines:
         ln = ln if len(ln) < 95 else ln[:92] + "…"
@@ -126,16 +126,28 @@ def caption(text: str) -> Image.Image:
     return im
 
 
+def fit_words(d, text: str, weight: str, size: int, smallest: int, width: int):
+    """(text, font): one line made smaller until it fits, then cut only between words, never inside one."""
+    text, f = " ".join(str(text).split()), font(size, weight)
+    while d.textlength(text, font=f) > width and f.size > smallest:
+        f = font(max(smallest, f.size - 8), weight)
+    while d.textlength(text, font=f) > width and " " in text:
+        text = text.rstrip(" …").rsplit(" ", 1)[0] + " …"
+        if " " not in text.rstrip(" …"):
+            break
+    return text, f
+
+
 def stat_card(stat: dict) -> Image.Image:
     """Large on-screen number (already verified as spoken) with a short label. A long label is wrapped onto two
     lines and then made smaller; it is never cut in the middle of a word (29 Dec 2026: a 40-character cut showed
     "Germany के बाहर Bosch के सबसे बड़े softw")."""
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    vf, lf = font(120, "Bold"), font(40, "Medium")
-    value, label = str(stat["value"])[:18], " ".join(str(stat.get("label", "")).split())[:110]
-    while d.textlength(value, font=vf) > 760 and vf.size > 60:
-        vf = font(vf.size - 8, "Bold")
+    lf = font(40, "Medium")
+    # the value was cut at 18 characters, which put "67 sparse vs 33 de" on screen (31 Dec 2026)
+    value, vf = fit_words(d, stat["value"], "Bold", 120, 60, 1100)
+    label = " ".join(str(stat.get("label", "")).split())
     lines = wrap(d, label, lf, 860) if label else []
     while len(lines) > 2 and lf.size > 26:
         lf = font(lf.size - 4, "Medium")
@@ -146,13 +158,13 @@ def stat_card(stat: dict) -> Image.Image:
     lh = int(lf.size * 1.3)
     bw = int(max([d.textlength(value, font=vf)] + [d.textlength(ln, font=lf) for ln in lines])) + 80
     extra = lh * max(0, len(lines) - 1)
-    x, bh = 60, int(vf.size * 1.25) + 80 + extra
-    y = 560 - extra         # the card grows upwards so it never reaches the captions below it
+    x, bh = 60, int(vf.size * 1.25) + 100 + extra
+    y = 540 - extra         # the card grows upwards so it never reaches the captions below it
     d.rounded_rectangle([x, y, x + bw, y + bh], 18, fill=(5, 10, 25, 215))
     d.rectangle([x, y, x + 10, y + bh], fill=ACCENT)
     d.text((x + 40, y + 10), value, font=vf, fill=ACCENT)
     for k, ln in enumerate(lines):
-        d.text((x + 42, y + 18 + int(vf.size * 1.12) + k * lh), ln, font=lf, fill="white")
+        d.text((x + 42, y + 38 + int(vf.size * 1.12) + k * lh), ln, font=lf, fill="white")
     return im
 
 
@@ -321,7 +333,8 @@ def short(seg: dict, imgs: list[dict], audio: Path, dur: float, cues: list[dict]
             d.text(((SW - sw_) / 2, 1652), sub, font=sf, fill="white", stroke_width=5, stroke_fill=(0, 0, 0))
         if credit:
             cf = font(22, "Medium")
-            c = ("Credit: " + credit)[:80]
+            c = credit if credit.startswith("Shown: ") else "Credit: " + credit
+            c = c if len(c) <= 80 else c[:79] + "…"
             d.text((24, int(SH * 0.295) + 10), c, font=cf, fill=(240, 240, 240, 230), stroke_width=2, stroke_fill=(0, 0, 0, 200))
         return ov
 

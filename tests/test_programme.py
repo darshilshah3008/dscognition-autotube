@@ -14,15 +14,16 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 if len(sys.argv) > 1:
     os.environ["AUTOTUBE_CHANNEL"] = sys.argv[1]
-for k in ("YT_REFRESH_TOKEN", "GITHUB_EVENT_NAME", "TELEGRAM_BOT_TOKEN"):
+for k in ("YT_REFRESH_TOKEN", "GITHUB_EVENT_NAME", "TELEGRAM_BOT_TOKEN", "GITHUB_TOKEN", "FORCE"):
     os.environ.pop(k, None)
 
 import run  # noqa: E402
-from autotube import analysis, programme, research, sources, visuals  # noqa: E402
+from autotube import alert, analysis, person, programme, render, research, sources, visuals  # noqa: E402
 from autotube.common import load_config  # noqa: E402
 
 cfg = load_config()
 fm = programme.formats(cfg)
+find_images = visuals.find_images                     # test_run replaces it
 
 
 def test_week():
@@ -176,7 +177,8 @@ def test_title_history():
     assert "different" in block and research.title_history(["a", None, "", "b", "c"]).count("\n- ") == 3
 
 
-def test_run(fmt_key: str, scores: list[float], fact_ok: list[bool], dry: bool = True, hist: dict | None = None):
+def test_run(fmt_key: str, scores: list[float], fact_ok: list[bool], dry: bool = True, hist: dict | None = None,
+             images=None):
     """One dry run through main() with stand-ins: returns (script written to disk, report)."""
     sample = json.loads((ROOT / "tests" / ("sample_edge.json" if os.environ.get("AUTOTUBE_CHANNEL") else
                                            "sample_script.json")).read_text(encoding="utf-8"))
@@ -218,6 +220,11 @@ def test_run(fmt_key: str, scores: list[float], fact_ok: list[bool], dry: bool =
     sources.fetch_candidates = lambda c: []
     analysis.previous_lessons = lambda: {"lessons": []}
     visuals.find_images = stop                        # the run ends once the script is settled
+    if images is not None:                            # ...or, with pictures given, once they have been counted
+        visuals.find_images = lambda *a, **k: images
+        visuals.find_clips = lambda segs, *a, **k: [[] for _ in segs]
+        person.find = lambda *a, **k: None
+        run.produce, research.translate_hindi = stop, lambda c, s: s
     sys.argv = ["run.py"] + (["--dry-run"] if dry else []) + ["--format", fmt_key]
     calls["made"] = False
     try:
@@ -320,6 +327,88 @@ def test_floor():
     assert calls["made"] and script is not None and "saved" not in calls
 
 
+def test_pictures():
+    """31 Dec 2026: the Jetson guide was published with no picture in it. Empty segments get a wider search, and a
+    video with too few pictures is held back."""
+    import tempfile
+    real = visuals.commons, visuals.nasa, visuals._download
+    photo = lambda n: {"url": f"u/{n}", "page": "p", "title": n, "desc": "", "credit": "A / Wikimedia Commons, CC0"}
+    library = {"Nvidia Jetson": [photo(f"NVIDIA Jetson Nano Developer Kit ({47616885630 + k})") for k in range(9)]
+               + [photo("Graphics card")], "Jetson Orin Nano": [photo("ClawBox AI assistant device")]}
+    asked = []
+    visuals.commons = lambda q, n=12, landscape=True: asked.append(q) or list(library.get(q, []))
+    visuals.nasa = lambda q, n=8: []
+    visuals._download = lambda c, path, sess, state: {**c, "path": str(path)}
+    segs = [{"heading": f"h{i}", "narration": "n", "image_queries": ["Jetson Orin Nano"]} for i in range(8)]
+    find = lambda **k: find_images(segs, Path(tempfile.gettempdir()), choose=lambda l: {}, **k)
+    try:
+        assert visuals.distinct(find()) == 0                                     # what happened on 31 Dec
+        words = visuals.name_words("How to Fit an 8B Model on a Jetson Orin Nano Super (8 GB)")
+        assert words == {"jetson", "orin"}, words
+        got = find(wider=lambda: ["Nvidia Jetson"], choose_wide=lambda l: [], must_name=words)
+        shown = [g["title"] for s in got for g in s]
+        assert all(got) and visuals.distinct(got) == 9 and "Graphics card" not in shown, shown
+        assert got[0][0]["credit"] == "Shown: NVIDIA Jetson Nano Developer Kit | A / Wikimedia Commons, CC0"
+        # without must_name (DS Cognition Hub, news) only what the model accepted is used
+        assert visuals.distinct(find(wider=lambda: ["Nvidia Jetson"], choose_wide=lambda l: [])) == 0
+        assert visuals.distinct(find(wider=lambda: ["Nvidia Jetson"], choose_wide=lambda l: [2, 0, 2, 99, "x"])) == 2
+        # segments that all have a picture never trigger the wider search
+        asked.clear()
+        find_images(segs[:1], Path(tempfile.gettempdir()), choose=lambda l: {"0": [0]},
+                            wider=lambda: 1 / 0, choose_wide=lambda l: [])
+        assert asked == ["Jetson Orin Nano"]
+    finally:
+        visuals.commons, visuals.nasa, visuals._download = real
+    assert visuals.shorter_searches("Nvidia Jetson Orin Nano") == ["Nvidia Jetson Orin Nano", "Nvidia Jetson Orin",
+                                                                  "Nvidia Jetson"]
+    assert visuals.shorter_searches("Waymo") == ["Waymo"]
+
+    # the gate, on a real run: held back, recorded, the owner told, and no second try that day
+    need, told = cfg["video"]["min_pictures"], []
+    keep = (alert.owner, run.produce, visuals.find_clips, person.find, visuals.find_images)
+    alert.owner = lambda title, text: told.append((title, text))
+    series = next(k for k, f in fm.items() if f.get("source") == "topics")
+    first = fm[series]["topics"][0]
+    pics = lambda n: [[{"path": f"{k}.jpg", "credit": "c", "page": "p", "title": "t"}] for k in range(n)] + [[]] * 8
+    try:
+        hist = {"videos": [], "used_urls": [], "used_evergreen": []}
+        _, err, calls = test_run(series, [5.0], [True], dry=False, hist=hist, images=pics(need - 1))
+        assert err is None and not calls["made"] and hist["picture_skips"] == {first: 1} and len(told) == 1, (err, hist)
+        assert calls["saved"][-1]["floor_last"] == f"{datetime.now(timezone.utc):%Y-%m-%d}"
+        assert "no video today" in told[0][0] and first[:40] in told[0][1]
+        assert run.series_used({"picture_skips": {"a": 1, "b": 2}, "floor_skips": {"a": 1, "c": 1}}) == ["a", "b"]
+        # a dry run is still made, so it can be looked at; nobody is told
+        _, err, calls = test_run(series, [5.0], [True], images=pics(0))
+        assert len(told) == 1 and "saved" not in calls and "No video could be produced" in str(err), err
+    finally:
+        alert.owner, run.produce, visuals.find_clips, person.find, visuals.find_images = keep
+
+
+def test_labels():
+    """The big on-screen figure is never cut inside a word (31 Dec 2026: "67 sparse vs 33 de")."""
+    from PIL import Image, ImageDraw
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    for value in ("67 sparse vs 33 dense", "19.14 tokens per s", "$249", "about 100 million tokens per second on every one of the boards"):
+        text, f = render.fit_words(d, value, "Bold", 120, 60, 1100)
+        assert d.textlength(text, font=f) <= 1100
+        assert set(text.replace(" …", "").split()) <= set(value.split()), text
+    assert render.fit_words(d, "67 sparse vs 33 dense", "Bold", 120, 60, 1100)[0] == "67 sparse vs 33 dense"
+    render.stat_card({"value": "67 sparse vs 33 dense", "label": "TOPS"})
+
+
+def test_guide():
+    """Guides are told to put the use before the numbers, and a list of figures goes back to the editor."""
+    guides = [f for f in fm.values() if f.get("guide")]
+    assert len(guides) == (2 if os.environ.get("AUTOTUBE_CHANNEL") else 0)
+    for f in guides:
+        assert "USE BEFORE NUMBERS" in programme.writer_block(f)
+    assert "USE BEFORE NUMBERS" not in programme.writer_block({"parts": ["a"], "brief": "b"})
+    seg = lambda text, part=1: {"segments": [{"part": part, "heading": "h", "narration": text}]}
+    assert research.number_heavy(seg("It has 8 GB, 67 TOPS, 102 GB/s and costs $399.")) == ["h"]
+    assert not research.number_heavy(seg("It has 8 GB and costs $1,399.50 with JetPack 6.1."))
+    assert not research.number_heavy(seg("8, 67, 102 and 399", part=3))
+
+
 def test_edit_entries():
     """The editor's reply is understood in the shapes it has come back in, and a wrong one is caught."""
     a, b, c = {"narration": "one"}, {"narration": "two"}, {"narration": "three"}
@@ -366,6 +455,7 @@ def test_value_loop():
 
 if __name__ == "__main__":
     for t in (test_week, test_formats, test_share_tags, test_upload_tags, test_episode, test_length, test_sources, test_title_history,
-              test_variation, test_view, test_thumbnail_styles, test_edit_entries, test_value_loop, test_floor):
+              test_variation, test_view, test_thumbnail_styles, test_edit_entries, test_value_loop, test_floor, test_pictures,
+              test_labels, test_guide):
         t()
         print("ok", t.__name__)

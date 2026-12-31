@@ -185,6 +185,7 @@ formats:
     source: news
   run_local:
     name: "Run It Yourself"
+    guide: true                    # what the viewer can do comes before the numbers (programme.writer_block)
     source: topics                 # the next unused topic below; when the list runs out the day falls back to news
     series: run_local
     title_rule: >
@@ -228,6 +229,7 @@ formats:
       - "Vision-language models at the edge: running a small VLM on a Jetson or a laptop"
   firmware:
     name: "Firmware to Edge AI"
+    guide: true                    # what the viewer can do comes before the numbers (programme.writer_block)
     source: topics
     series: firmware
     title_rule: >
@@ -325,6 +327,8 @@ video:
   short_slots_utc: [[1, 0], [9, 0], [20, 0]]   # next-day publish times for the extra Shorts (US evening, Europe, US afternoon)
   footage: true
   max_clips: 4
+  min_pictures: 4                  # 31 Dec 2026: with fewer different photos and clips than this, after a second and
+                                   # wider search, the video is NOT published and the owner is told. 0 = off
   music_file: assets/music.mp3
   music_volume_db: -24
 
