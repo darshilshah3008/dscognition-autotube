@@ -1,0 +1,53 @@
+name: Tests
+
+# Runs on every pull request and on code pushed to main. The daily "history" commits only touch state/, so they do not
+# start it. It uses no secrets, calls no API and publishes nothing.
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore: ["state/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: DS Cognition Hub, channel: ""}
+          - {name: Edge Cognition, channel: edge}
+    env:
+      CHANNEL: ${{ matrix.channel }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"         # the version the daily videos run on
+          cache: pip
+      - name: System packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b
+      - name: Python packages
+        run: pip install -r requirements.txt pytest pyflakes opencv-python-headless
+      - name: Mistakes a linter finds (undefined names and the like)
+        run: python -m pyflakes run.py channel_setup.py get_youtube_token.py autotube tools tests
+      - name: Programme, value check, cost and publishing rules
+        run: python tests/test_programme.py $CHANNEL
+      - name: Cost record, and the named person on the thumbnail
+        env:
+          AUTOTUBE_CHANNEL: ${{ matrix.channel }}
+        run: python -m pytest -q tests/test_cost.py tests/test_person.py
+      - name: Render a whole sample video
+        run: python tests/test_render.py $CHANNEL

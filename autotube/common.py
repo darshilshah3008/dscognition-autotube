@@ -36,6 +36,12 @@ def load_config(path: Path | None = None) -> dict:
     global UA, OFFICIAL_DOMAINS
     with open(path or CONFIG, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
+    if CHANNEL and path is None and "prices" not in cfg["models"]:
+        # one price list for every channel: the profile had none, so Edge Cognition's runs were recorded as $0.00
+        with open(ROOT / "config.yaml", encoding="utf-8") as f:
+            shared = yaml.safe_load(f)["models"]
+        for key in ("prices", "web_search_per_1000"):
+            cfg["models"].setdefault(key, shared[key])
     if cfg["channel"].get("user_agent"):          # each channel identifies itself to Wikimedia and the feeds
         UA = cfg["channel"]["user_agent"]
     if cfg.get("official_domains"):               # primary sources for this channel's subject

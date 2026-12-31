@@ -193,6 +193,7 @@ models:
   max_web_searches: 8
   # USD per million tokens [input, output], from platform.claude.com/docs/en/about-claude/pricing on 29 Dec 2026.
   # Used only to record what each run cost (state/costs.csv and the log); update when prices or models change.
+  # The other channels' settings files use this list too (common.load_config). Checked again on 31 Dec 2026.
   # Cache writes are counted at 1.25x input and cache reads at 0.05x. Haiku is priced at its under-100k-token rate.
   prices:
     claude-sonnet-5-5: [2, 10]

@@ -14,7 +14,6 @@ in which case the images made so far are kept and the run says so.
 import argparse
 import json
 import os
-import shutil
 import sys
 from pathlib import Path
 
