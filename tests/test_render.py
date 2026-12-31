@@ -10,6 +10,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -27,7 +28,7 @@ def main(channel: str) -> None:
     sample = json.loads((ROOT / "tests" / ("sample_edge.json" if channel else "sample_script.json")).read_text(encoding="utf-8"))
     env = {k: v for k, v in os.environ.items() if not k.endswith(("_TOKEN", "_KEY", "_TOKEN_EDGE"))}   # nothing to log in with
     env["AUTOTUBE_CHANNEL"] = channel
-    before = set((ROOT / "out").glob("*"))
+    started = time.time()
     with tempfile.TemporaryDirectory() as tmp:
         photo = Path(tmp) / "photo.jpg"
         im = Image.new("RGB", (1920, 1080), (90, 120, 150))
@@ -38,16 +39,17 @@ def main(channel: str) -> None:
         r = subprocess.run([sys.executable, "run.py", "--offline", str(script), "--dry-run", "--fake-tts"], cwd=ROOT, env=env,
                            capture_output=True, text=True, timeout=1500)
     assert r.returncode == 0, r.stderr[-3000:]
-    new = sorted(set((ROOT / "out").glob("*")) - before)
-    assert new, "run.py made no output folder"
-    video = new[-1] / lang / f"video_{lang}.mp4"
+    # by time, not by new folder: folders are named by the minute, and another test may have made this one already
+    made = [p for p in (ROOT / "out").glob(f"*/{lang}/video_{lang}.mp4") if p.stat().st_mtime >= started]
+    assert made, "run.py made no video:\n" + r.stderr[-3000:]
+    video = max(made, key=lambda p: p.stat().st_mtime)
     info = probe(video)
     kinds = {s["codec_type"] for s in info["streams"]}
     size = next((s["width"], s["height"]) for s in info["streams"] if s["codec_type"] == "video")
     assert kinds >= {"video", "audio"} and size == (1920, 1080), info
     assert float(info["format"]["duration"]) > 30, info
     # the photo really is on screen: the plain background is dark blue and has no orange disc
-    frame = new[-1] / "check.png"
+    frame = video.with_name("check.png")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "2", "-i", str(video), "-frames:v", "1", str(frame)], check=True)
     px = list(Image.open(frame).convert("RGB").resize((96, 54)).crop((30, 10, 66, 44)).getdata())
     orange = sum(1 for a, b, c in px if a > 110 and a > c + 50)
