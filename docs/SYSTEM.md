@@ -562,6 +562,16 @@ in Instagram captions and comments cannot be clicked; and the YouTube handle `@d
 cards ask Reel viewers to look up, is hard to type next to Instagram's `dscognitionhub`.
 
 
+## The hiss in the cloned voice (31 Dec 2026)
+
+The owner heard noise behind the narration. Measured: the voice sample has a steady hiss 21 dB under the speech (his
+HeyGen clips: 49 dB), and the model copies it. In the published videos the pauses inside a sentence sat at -40 to
+-46 dB, against -95 dB with the stock voice, and the gaps between sentences were silent, so the hiss switched on and off.
+`autotube/cleanvoice.py` now cleans the sample once per run and every spoken sentence after it (`voice_clone.clean`). The
+log says how far the background lies under the speech; 45 dB or more is clean. A new recording made in a quiet room
+is still better than a cleaned one. Only the first 10.4 seconds of the sample are used (`reference_seconds`).
+
+
 ## Engineer ka Raasta (29 Dec 2026)
 
 A series on DS Cognition Hub built on the route the owner took himself: engineering college in Ahmedabad, three

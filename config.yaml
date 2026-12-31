@@ -82,6 +82,8 @@ languages:
 voice_clone:
   enabled: true
   reference: assets/presenter/voice_reference.wav
+  reference_seconds: 10.4          # only this much of the sample is used: there is a beep at 10.7 s
+  clean: true                      # take out the background hiss, in the sample and in every sentence
   replaces: hi-IN-MadhurNeural
   language: hi
   tempo: 1.0                       # 1.1 = 10% faster; the stock voice's `rate` does not apply to the clone
@@ -295,9 +297,11 @@ formats:
     #   segments: "11-13"            # cold open, three parts of 3-4 segments, recap
     #   segment_words: "50-65"
     title_rule: >
-      The title names the company and promises what the viewer gets from the profile: what it built and where
-      an engineer or student could fit in. It is about the builders and the opening, never a doubt-the-claim
-      news question, and never India-vs-rival. The thumbnail text is the company's name plus one word.
+      The title tells a story about PEOPLE in plain words: who they were and the hard or surprising thing they did,
+      with the company's name in it ("Two ISRO engineers quit to build a rocket: the Skyroot story"). No test
+      figure, no unit and no "where do you fit in" in the title: that part is inside the video. Only what the
+      script says: no invented drama. It is never a doubt-the-claim news question, and never India-vs-rival. The
+      thumbnail text is the company's name plus one word.
     angle: >
       A profile of this Indian company for a student or engineer who has never heard of it: what it builds and
       how its main product works, who founded it and how it started (incubator, grants, first customers), its
@@ -310,9 +314,10 @@ formats:
       - "यह कहाँ तक पहुँची है? Founders and how it began, funding, contracts, tests or launches with dates, a fair comparison with an established player, and what is not yet proven."
       - "आपके लिए मौका कहाँ है? Which engineering disciplines and skills this work needs, the roles, internships or programmes the company or official schemes have published, and what its path teaches someone who wants to build something similar."
     brief: >
-      The cold open's first sentence names the company and its most striking verified fact. There is no
-      India-vs-rival gap to dramatise here: the tension is how a small team did something hard, and the payoff is
-      where the viewer could fit in. The title names the company and what is surprising about it; the thumbnail
+      The cold open's first sentence names the founders or the company and the turning point of their story (what
+      they left, risked or did first), with its number. Tell part 2 as that story, in the order it happened: the
+      problem, what went wrong, what worked. There is no India-vs-rival gap to dramatise here: the tension is how a small team did something hard, and the payoff is
+      where the viewer could fit in. The thumbnail
       text is the company's name plus one word. The comment question asks which company or skill viewers want next.
     topics:
       - "Skyroot Aerospace: India's first private rocket company, Vikram-S and Vikram-1"
@@ -345,7 +350,9 @@ formats:
     series: mauka
     title_rule: >
       The title is phrased the way a student or engineer would search for this route ("ISRO में engineer कैसे
-      बनें", "iDEX grant कैसे मिलता है") and promises the practical answer. The thumbnail text names the route.
+      बनें", "iDEX grant कैसे मिलता है") and promises the practical answer: the route's name first, then two or three
+      of the things people look for that the script really answers (eligibility, stipend or salary, how to apply)
+      and the year when the script gives it. The thumbnail text names the route.
     angle: >
       A practical, sourced guide for an Indian student, engineer or would-be founder: exactly how this route works
       (who is eligible, the steps, the dates and numbers as officially published), what it has produced so far
@@ -369,7 +376,10 @@ formats:
       disagreements between websites about a figure; if the evidence has no results, say so in one sentence and
       spend the part on what the work is. The title promises the practical answer; the thumbnail text names the route
       (ISRO JOB?, iDEX GRANT, IN-SPACe).
+    # 31 Dec 2026: the internship topic is new and comes next. An Internshala video on ISRO and DRDO internships for 2027
+    # had 230,000 views after 8 days, and applying for one is something a viewer can do this month.
     topics:
+      - "ISRO and DRDO internships 2027: who can apply, the stipend, the dates and how to apply"
       - "How engineers get into ISRO: the ICRB Scientist/Engineer recruitment, eligibility and centres"
       - "iDEX explained: how a startup wins a defence innovation grant, from challenge to contract"
       - "IN-SPACe explained: what a private company needs to build, launch or operate a satellite in India"
