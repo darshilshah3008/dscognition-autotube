@@ -1,30 +1,30 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "lessons": [
     {
       "applies_to": "short",
-      "lesson": "Keep one lead Short per story and never leave a gap longer than 2-3 days between uploads. Open each Short with the one sourced India-vs-world number and name the source in the first sentence. Add a follow-up only if the lead passes about 100 views in 24 hours, and give it a different first sentence. Never trim sourcing to fit 30 s.",
-      "evidence": "Shorts-feed views fell from 84 a day on 11 Dec to 4 or fewer a day from 15 Dec, and the next upload came only on 30 Dec. The Skyroot Short has 47 views in 1.93 days, so restarting the schedule has not lifted reach yet.",
-      "confidence": "low",
-      "status": "kept"
+      "lesson": "Publish a Short or a long video every 2-3 days without a break, even if the output is smaller. Keep one lead Short per story and open it with the sourced India-vs-world number, naming the source in the first sentence. Add a follow-up only if the lead passes about 100 views in 24 hours, and give it a different first sentence. Never trim sourcing to fit 30 s.",
+      "evidence": "Shorts-feed views were 39 and 17 on 13-14 Dec, about 6 in total from 15 to 29 Dec (no uploads), and 46 on 30 Dec when uploading resumed. The Skyroot Short has 47 views in 2.9 days, so one upload does not make a trend.",
+      "confidence": "medium",
+      "status": "changed"
     },
     {
       "applies_to": "topic",
       "lesson": "Judge each story by subscribers and long-video retention first, and by Short or Browse views last. A Short with 500+ views whose long video has 0 subs is reach without value. Pick timely stories with a clear India stake, preferably with a sourced India-vs-world number in the title. Do not repeat an angle within two weeks without a clearly new development.",
-      "evidence": "Carrier Short 615 views and 2 subs, long video 44 views and 0 subs. All 7 long videos since 4 Dec have 0 subs. NavIC and Navy gap long videos were mostly Browse-driven (391 of 406, 160 of 179).",
+      "evidence": "Carrier Short 615 views and 2 subs, long video 44 views and 0 subs. All 8 long videos since 4 Dec have 0 subs. NavIC and Navy gap long videos were mostly Browse-driven (391 of 406, 160 of 179).",
       "confidence": "low",
       "status": "kept"
     },
     {
       "applies_to": "script",
-      "lesson": "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source, or say 'reportedly' or 'claimed', for anything unconfirmed. The Skyroot hook states the 18 July 2026 launch and the founders without naming an outlet. Check both claims against a named source, and add that source to the description or pinned comment if the script did not name it. Apply the same check to every future company or startup claim before publishing.",
-      "evidence": "Best retention comes from sourced stories: SBS-3 33.2%, VYOMRAK 28.4%, Antariksh 26.9%, JWALA 26.4%, iDEX 24.0%. The Skyroot hook names no outlet and the video is already live.",
+      "lesson": "Keep the core format: a sourced, attributed fact, then 'where does India stand'. Name the source, or say 'reportedly' or 'claimed', for anything unconfirmed. The Skyroot hook states the 18 July 2026 launch and the founders without naming an outlet. Check both claims against a named source, and add that source to the description or pinned comment. Apply the same check to every future company or startup claim before publishing.",
+      "evidence": "Best retention comes from sourced stories: SBS-3 33.2%, VYOMRAK 28.4%, Antariksh 26.9%, iDEX 26.6%, JWALA 26.4%. The Skyroot video (20.0%) is live and its hook still names no outlet.",
       "confidence": "low",
-      "status": "changed"
+      "status": "kept"
     },
     {
       "applies_to": "hook",
-      "lesson": "Open each long video with the item the title names and its source within 15-20 s, before any background. Title and hook must name the same item and number. Use 'stay to the end' only if the video delivers it. Compare each new video with SBS-3 (33.2%), VYOMRAK (28.4%), iDEX (24.0%), NavIC (21.6%) and carrier (20.8%), and treat Fatah (3.9%) as the floor to avoid.",
+      "lesson": "Open each long video with the item the title names and its source within 15-20 s, before any background. Title and hook must name the same item and number. Use 'stay to the end' only if the video delivers it. Compare each new video with SBS-3 (33.2%), VYOMRAK (28.4%), iDEX (26.6%) and Skyroot (20.0%), and treat Fatah (3.9%) as the floor to avoid.",
       "evidence": "Weakest long videos: Fatah 3.9%, Agnikul 10.3%, space-weapon 11.6%, vacancies 13.2%. Each is a single case, so hook effects remain a hypothesis.",
       "confidence": "low",
       "status": "kept"
@@ -39,11 +39,11 @@
     {
       "applies_to": "format",
       "lesson": "Do not judge the 'mauka' or 'builders' formats or the reviewer's value_score yet. Run each until it has 3 long videos with retention data and 8 stories have a score, then compare with news on subs_gained, avg_view_pct and comments. Keep the format steady and keep collecting data. Do not add Facebook or Instagram posting effort.",
-      "evidence": "Mauka has 2 long videos with data (13.2%, 24.0%), and builders has 1 (10.3%) plus Skyroot pending. 7 stories have a value_score, and no pattern with retention is visible. The iDEX long video got 52 of 69 views from Search. Facebook sent 1 view, Google Search 1 and Instagram 0 in 28 days.",
+      "evidence": "Mauka has 2 long videos with data (13.2%, 26.6%) and builders has 2 (10.3%, 20.0%). 7 stories have a value_score, with no pattern against retention. In 28 days, Google Search sent 1 view and Facebook and Instagram none.",
       "confidence": "low",
       "status": "kept"
     }
   ],
-  "experiment": "In the next long video, name the source in the first sentence. Give the India number by 30 s and end with one specific yes/no question about the India stake. Next check: does avg_view_pct land above 21%, and does any real viewer comment appear beyond the automatic one?",
-  "summary": "No upload on 31 Dec. The channel has 36 subscribers and about 9,800 views across 59 videos, so comparisons are possible but each video's numbers are still small. The Skyroot pair from 30 Dec is the only new data. The long video has 15 views and the Short has 47 after about two days. Both are typical for this channel, not a hit and not a miss. The pattern that matters is unchanged. Since 4 Dec, Shorts have brought most of the views, and none of the 7 long videos with subscriber data has gained a subscriber. There is no shorts-feed alert. The feed's fall to near zero after 15 Dec matches the 15-day gap in uploads, so the cause is known."
+  "experiment": "In the next long video, state the source and the headline India number in the first 15 seconds, and end with one specific question about the India stake. Pin the same question as the first comment. Tomorrow's numbers will show whether the 30-s retention and any viewer comments change.",
+  "summary": "The channel is past both thresholds (9,802 channel views, about 60 videos), so comparisons are allowed, but most single videos have only 2-100 views and 36 subscribers. The only new upload since the last report is the Skyroot pair on 30 Dec. It is small: the long video has 37 views and the Short 47, of which 46 came from the Shorts feed. Nothing has been published on 31 Dec, 1 Jan or today. The Shorts feed was almost silent during the 16-day gap from 14 to 30 Dec and came back on the day of the upload. The bigger problem is still value: none of the 8 long videos since 4 Dec gained a subscriber, while the biggest Shorts (about 1,200 views) reached people who did not subscribe through the long video."
 }
