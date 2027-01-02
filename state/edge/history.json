@@ -988,5 +988,9 @@
     "Quantization explained: how a neural network goes from 32-bit floats to 8-bit integers",
     "Local LLMs explained: how a ChatGPT-style model runs on your own laptop with no internet",
     "NVIDIA Jetson Orin Nano Super: running LLMs and vision models on a $249 board"
-  ]
+  ],
+  "floor_skips": {
+    "NPUs explained: the AI chip inside new phones, laptops and microcontrollers, and what it can really run": 1
+  },
+  "floor_last": "2027-01-02"
 }
