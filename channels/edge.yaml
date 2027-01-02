@@ -252,7 +252,11 @@ formats:
       - "TinyML explained: running AI on a microcontroller that costs a few dollars"
       - "From firmware to edge AI: the skills an embedded engineer adds, according to vendors and job postings"
       - "Quantization explained: how a neural network goes from 32-bit floats to 8-bit integers"
-      - "NPUs explained: the AI chip inside new phones, laptops and microcontrollers, and what it can really run"
+      # 2 Jan 2027: was "NPUs explained: the AI chip inside new phones, laptops and microcontrollers, and what it
+      # can really run". The publishing floor held it back (2.60 of 5): three kinds of device in 440 words, and a
+      # title question (what can the STM32N6 run?) that no source answered. Narrowed to microcontrollers, to what
+      # a datasheet does answer, and to one measured example the script can stay with.
+      - "NPUs in microcontrollers explained: what a neural processing unit does, how to read its datasheet numbers (MACs, GOPS, TOPS), and what one measured demo, Arm's small language model on the Ethos-U85, really shows"
       - "RTOS explained: FreeRTOS, Zephyr and why machines need real-time software"
       - "CAN bus explained: the 1980s network that still runs your car"
       - "NVIDIA Jetson vs a microcontroller: where AI runs at the edge and why"
